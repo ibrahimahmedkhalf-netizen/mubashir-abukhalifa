@@ -29,6 +29,14 @@
     return d;
   }
 
+  /* قوائم الأنواع الفرعية: التخصصات للأطباء + subs لباقي الأقسام */
+  function subOf(id) {
+    if (id === 'doctors') return { label: 'التخصص', all: 'كل التخصصات', items: (S.data && S.data.specialties) || [] };
+    const x = ((S.data && S.data.subs) || {})[id];
+    return x ? { label: x.label || 'النوع', all: 'الكل', items: x.items || [] } : null;
+  }
+  const PRICED = { realestate: 1, buysell: 1 };
+
   function catOf(id) {
     return ((S.data && S.data.categories) || []).find((c) => c.id === id) || { id: id, name: id, icon: '' };
   }
@@ -41,10 +49,11 @@
       .join('');
 
     const specBox = $('dir-specs');
-    if (S.cat === 'doctors') {
-      const specs = S.data.specialties || [];
+    const sub = S.cat === 'all' ? null : subOf(S.cat);
+    if (sub && sub.items.length) {
+      const specs = sub.items;
       specBox.classList.remove('hidden');
-      specBox.innerHTML = ['<button class="chip spec' + (S.spec === 'all' ? ' on' : '') + '" data-spec="all">كل التخصصات</button>']
+      specBox.innerHTML = ['<button class="chip spec' + (S.spec === 'all' ? ' on' : '') + '" data-spec="all">' + esc(sub.all) + '</button>']
         .concat(specs.map((s) => '<button class="chip spec' + (S.spec === s ? ' on' : '') + '" data-spec="' + esc(s) + '">' + esc(s) + '</button>'))
         .join('');
     } else {
@@ -62,9 +71,9 @@
   /* ---------- عرض النتائج ---------- */
   function matches(e) {
     if (S.cat !== 'all' && e.cat !== S.cat) return false;
-    if (S.cat === 'doctors' && S.spec !== 'all' && e.spec !== S.spec) return false;
+    if (S.spec !== 'all' && subOf(S.cat) && e.spec !== S.spec) return false;
     if (!S.q) return true;
-    const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), (e.phones || []).join(' ')].join(' '));
+    const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), e.price, (e.phones || []).join(' ')].join(' '));
     return S.q.split(' ').every((w) => hay.indexOf(w) !== -1);
   }
 
@@ -106,6 +115,7 @@
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
       '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span></div></div>' +
+      (e.price ? '<div class="price">💰 ' + esc(e.price) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
@@ -127,6 +137,7 @@
       : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
+      (e.price ? '<p class="d-line price">💰 ' + esc(e.price) + '</p>' : '') +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
       (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
       (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
@@ -146,8 +157,8 @@
     return '<div class="empty">' +
       '<div class="big">' + (S.q ? '🔍' : '📭') + '</div>' +
       '<h3>' + esc(what) + '</h3>' +
-      '<p>' + (S.q ? 'جرّب تكتب اسم تاني أو تختار قسم تاني.' : 'كن أول واحد يسجّل بياناته، وبعد المراجعة هتظهر هنا بصورتك وأرقامك.') + '</p>' +
-      '<button class="btn yellow" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك</button>' +
+      '<p>' + (S.q ? 'جرّب تكتب اسم تاني أو تختار قسم تاني.' : (S.cat === 'realestate' || S.cat === 'buysell' ? 'أعلن عن أول عقار أو سلعة، وبعد المراجعة هيظهر هنا برقمك وصورك.' : 'كن أول واحد يسجّل بياناته، وبعد المراجعة هتظهر هنا بصورتك وأرقامك.')) + '</p>' +
+      '<button class="btn yellow" data-goto="tab-reg" style="margin-top:12px">➕ سجّل أو أعلن</button>' +
       '</div>';
   }
 
@@ -167,9 +178,11 @@
   function renderCatGrid() {
     const grid = $('cat-grid');
     if (!grid) return;
-    grid.innerHTML = (S.data.categories || [])
-      .map((c) => '<button class="cat-tile" data-cat="' + esc(c.id) + '"><span class="ic">' + esc(c.icon || '•') + '</span><b>' + esc(c.name) + '</b></button>')
-      .join('');
+    const tile = (c) => c.featured
+      ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '"><span class="ic">' + esc(c.icon || '•') + '</span><b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
+      : '<button class="cat-tile" data-cat="' + esc(c.id) + '"><span class="ic">' + esc(c.icon || '•') + '</span><b>' + esc(c.name) + '</b></button>';
+    const all = S.data.categories || [];
+    grid.innerHTML = all.filter((c) => c.featured).map(tile).join('') + all.filter((c) => !c.featured).map(tile).join('');
   }
 
   /* ---------- التسجيل ---------- */
@@ -177,15 +190,29 @@
     const catSel = $('reg-cat');
     catSel.innerHTML = '<option value="">اختار نوع النشاط</option>' +
       (S.data.categories || []).map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
-    $('reg-spec').innerHTML = '<option value="">اختار التخصص</option>' +
-      (S.data.specialties || []).map((s) => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+
   }
 
   function syncSpec() {
-    $('reg-spec-wrap').classList.toggle('hidden', $('reg-cat').value !== 'doctors');
+    const cat = $('reg-cat').value;
+    const sub = cat ? subOf(cat) : null;
+    const prev = $('reg-spec').value || S.draftSpec || '';
+    $('reg-spec-wrap').classList.toggle('hidden', !sub);
+    if (sub) {
+      $('reg-spec-label').textContent = sub.label;
+      $('reg-spec').innerHTML = '<option value="">اختار ' + esc(sub.label) + '</option>' +
+        sub.items.map((x) => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('');
+      if (sub.items.indexOf(prev) !== -1) $('reg-spec').value = prev;
+    }
+    S.draftSpec = '';
+    $('reg-price-wrap').classList.toggle('hidden', !PRICED[cat]);
+    const adLike = !!PRICED[cat];
+    $('reg-name-label').textContent = adLike ? 'عنوان الإعلان' : 'اسم النشاط أو الدكتور';
+    $('reg-name').placeholder = adLike ? 'مثال: شقة 120 متر للبيع في أبوخليفة' : 'مثال: صيدلية النور / د. محمد سعيد';
+    $('reg-notes-label').textContent = adLike ? 'تفاصيل الإعلان (المساحة، الدور، الحالة...)' : 'ملاحظات (اختياري)';
   }
 
-  const FIELDS = ['reg-cat', 'reg-spec', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-addr', 'reg-hours', 'reg-notes'];
+  const FIELDS = ['reg-cat', 'reg-spec', 'reg-price', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-addr', 'reg-hours', 'reg-notes'];
 
   function saveDraft() {
     const d = {};
@@ -197,16 +224,18 @@
     try {
       const d = JSON.parse(localStorage.getItem('mb_reg_draft') || '{}');
       FIELDS.forEach((f) => { if (d[f]) $(f).value = d[f]; });
+      S.draftSpec = d['reg-spec'] || '';
     } catch (e) {}
   }
 
   function buildMessage() {
     const cat = catOf($('reg-cat').value);
     const lines = [
-      'تسجيل جديد في مباشر من أبوخليفة',
+      (PRICED[$('reg-cat').value] ? 'إعلان جديد في مباشر من أبوخليفة' : 'تسجيل جديد في مباشر من أبوخليفة'),
       '',
       'القسم: ' + cat.name,
-      'التخصص: ' + ($('reg-cat').value === 'doctors' ? ($('reg-spec').value || 'غير محدد') : '-'),
+      (subOf($('reg-cat').value) ? subOf($('reg-cat').value).label : 'التخصص') + ': ' + ($('reg-spec').value || '-'),
+      (PRICED[$('reg-cat').value] ? 'السعر: ' + ($('reg-price').value.trim() || 'عند الاتصال') : 'السعر: -'),
       'الاسم: ' + $('reg-name').value.trim(),
       'المسؤول: ' + ($('reg-owner').value.trim() || '-'),
       'موبايل: ' + $('reg-phone1').value.trim(),
@@ -214,7 +243,7 @@
       'العنوان: ' + $('reg-addr').value.trim(),
       'المواعيد: ' + ($('reg-hours').value.trim() || '-'),
       'ملاحظات: ' + ($('reg-notes').value.trim() || '-'),
-      'الصور: ' + ($('reg-pics').checked ? 'هبعت لوجو وصور شغل في رسالة جاية على نفس الشات' : 'مفيش صور دلوقتي')
+      'الصور: ' + ($('reg-pics').checked ? 'هبعت صور أو لوجو في رسالة جاية على نفس الشات' : 'مفيش صور دلوقتي')
     ];
     return lines.join('\n');
   }
@@ -223,8 +252,9 @@
     const err = $('reg-err');
     err.textContent = '';
     if (!$('reg-cat').value) { err.textContent = 'اختار نوع النشاط الأول.'; return false; }
-    if ($('reg-cat').value === 'doctors' && !$('reg-spec').value) { err.textContent = 'اختار التخصص.'; return false; }
-    if ($('reg-name').value.trim().length < 3) { err.textContent = 'اكتب اسم النشاط أو الدكتور.'; return false; }
+    const sb = subOf($('reg-cat').value);
+    if (sb && !$('reg-spec').value) { err.textContent = 'اختار ' + sb.label + '.'; return false; }
+    if ($('reg-name').value.trim().length < 3) { err.textContent = 'اكتب اسم النشاط أو عنوان الإعلان.'; return false; }
     const p = $('reg-phone1').value.replace(/\D/g, '');
     if (p.length < 8) { err.textContent = 'اكتب رقم موبايل صح (11 رقم).'; return false; }
     if ($('reg-addr').value.trim().length < 3) { err.textContent = 'اكتب العنوان.'; return false; }

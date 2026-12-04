@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
-<link rel="stylesheet" href="assets/css/dark.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/dark.css?v=2">
 <meta name="theme-color" content="#050d26">
 </head>
 <body>
@@ -39,10 +39,10 @@
       <a class="btn wide fb-open" href="#" target="_blank" rel="noopener">افتح الصفحة على فيسبوك</a>
     </div>
     <div class="card">
-      <h2>أقسام مباشر من أبوخليفة</h2>
+      <h2>الأقسام والإعلانات</h2>
       <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، تفتح لك أرقام الناس وعناوينهم، وتضغط على الرقم وتكلمه.</p>
       <div class="cat-grid" id="cat-grid"></div>
-      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك</button>
+      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك أو أعلن</button>
     </div>
     <div class="card">
       <h2>مساحة الإعلانات</h2>
@@ -95,18 +95,22 @@
     <div class="card">
       <h2>سجّل نشاطك</h2>
       <div class="reg-note">
-        اكتب بياناتك هنا وابعتها. التسجيل بيوصل لإدارة مباشر من أبوخليفة، ومش بيظهر في التطبيق غير بعد المراجعة والموافقة.
+        اكتب بياناتك هنا وابعتها. ده بيشمل تسجيل الأنشطة والإعلانات (عقار للبيع أو الإيجار، مطلوب شراء، بيع ومقايضة). كل حاجة بتوصل لإدارة مباشر من أبوخليفة ومش بتظهر في التطبيق غير بعد المراجعة والموافقة.
       </div>
       <div class="field">
         <label for="reg-cat">نوع النشاط</label>
         <select id="reg-cat"></select>
       </div>
       <div class="field hidden" id="reg-spec-wrap">
-        <label for="reg-spec">التخصص</label>
+        <label for="reg-spec" id="reg-spec-label">التخصص</label>
         <select id="reg-spec"></select>
       </div>
+      <div class="field hidden" id="reg-price-wrap">
+        <label for="reg-price">السعر</label>
+        <input id="reg-price" placeholder="مثال: 850 ألف جنيه، أو 3000 جنيه في الشهر">
+      </div>
       <div class="field">
-        <label for="reg-name">اسم النشاط أو الدكتور</label>
+        <label for="reg-name" id="reg-name-label">اسم النشاط أو الدكتور</label>
         <input id="reg-name" placeholder="مثال: صيدلية النور / د. محمد سعيد">
       </div>
       <div class="field">
@@ -130,22 +134,22 @@
         <input id="reg-hours" placeholder="مثال: من 8 ص لـ 11 م ما عدا الجمعة">
       </div>
       <div class="field">
-        <label for="reg-notes">ملاحظات (اختياري)</label>
+        <label for="reg-notes" id="reg-notes-label">ملاحظات (اختياري)</label>
         <textarea id="reg-notes" placeholder="أي تفاصيل تحب تضيفها"></textarea>
       </div>
       <div class="pics-box">
-        <h3>📷 اللوجو وصور الشغل</h3>
+        <h3>📷 اللوجو وصور الشغل أو العقار أو العقار</h3>
         <p>عايز لوجو المحل أو صور من شغلك تظهر في التطبيق؟ بعد ما تبعت البيانات على واتساب، ابعت الصور في نفس الشات على رقم الإدارة (مش بترفع من هنا). بنضيفها بعد المراجعة.</p>
         <ul>
           <li>اللوجو: صورة واحدة واضحة.</li>
           <li>صور الشغل: لحد 6 صور.</li>
           <li>اكتب اسم النشاط مع الصور عشان نعرف نربطها بمين.</li>
         </ul>
-        <label class="check pics-check"><input type="checkbox" id="reg-pics"><span>هبعت لوجو وصور شغل على واتساب.</span></label>
+        <label class="check pics-check"><input type="checkbox" id="reg-pics"><span>هبعت لوجو أو صور (الشغل أو العقار أو السلعة) على واتساب.</span></label>
       </div>
       <label class="check">
         <input type="checkbox" id="reg-ok">
-        <span>أنا صاحب النشاط وموافق إن بياناتي وأرقامي تظهر في مباشر من أبوخليفة.</span>
+        <span>أنا صاحب النشاط أو الإعلان وموافق إن بياناتي وأرقامي تظهر في مباشر من أبوخليفة.</span>
       </label>
       <p class="status err" id="reg-err"></p>
       <button class="btn wide" id="reg-review">مراجعة البيانات</button>
@@ -249,7 +253,7 @@
 <div id="dir-modal" class="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" data-close aria-label="إغلاق">✕</button><div id="dir-modal-body"></div></div></div>
 <div id="dir-zoom" class="zoom"><img id="dir-zoom-img" alt=""></div>
 <script src="assets/js/store.js"></script>
-<script src="assets/js/directory.js?v=4"></script>
+<script src="assets/js/directory.js?v=5"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

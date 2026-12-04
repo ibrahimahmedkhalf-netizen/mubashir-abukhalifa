@@ -130,3 +130,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 @keyframes kenburns { to { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .wrap { position: relative; z-index: 2; }
+
+/* عقارات وبيع وشراء: بلاطات كبيرة */
+.cat-grid { grid-template-columns: repeat(4, 1fr); }
+.cat-tile.big { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; text-align: right; padding: 14px 12px; min-height: 104px;
+  background: linear-gradient(145deg, rgba(246,197,20,.22), rgba(59,120,255,.28) 60%, rgba(10,30,90,.8)); border-color: rgba(246,197,20,.55); }
+.cat-tile.big .ic { font-size: 2rem; margin-bottom: 4px; }
+.cat-tile.big b { font-size: 1.05rem; font-weight: 900; font-family: "Cairo", sans-serif; }
+.cat-tile.big small { color: #cfdcf7; font-size: .7rem; line-height: 1.5; margin-top: 3px; font-weight: 500; }
+.price { display: inline-block; margin-top: 8px; background: rgba(246,197,20,.14); border: 1px solid rgba(246,197,20,.5); color: var(--yellow);
+  font-weight: 900; border-radius: 10px; padding: 3px 12px; font-size: .95rem; }
+p.d-line.price { display: inline-block; }
