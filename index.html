@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=5">
-<link rel="stylesheet" href="assets/css/dark.css?v=3">
+<link rel="stylesheet" href="assets/css/dark.css?v=6">
 <meta name="theme-color" content="#050d26">
 </head>
 <body>
@@ -34,7 +34,16 @@
     </div>
     <div class="card news-hero">
       <div class="sec-title"><span class="live-dot"></span><h2>الأخبار</h2><button class="link" data-goto="tab-news">كل الأخبار ‹</button></div>
-      <div id="news-feature"><p class="muted">جاري التحميل...</p></div>
+      <section class="vid-card" id="vid-card" aria-label="نشرة أخبار مباشر من أبوخليفة">
+      <div class="vid-badge"><span class="vid-dot"></span> مثبّت · نشرة الأخبار</div>
+      <div class="vid-frame">
+        <video id="vid-el" poster="assets/video/bulletin.jpg" muted loop playsinline preload="none" data-src="assets/video/bulletin.mp4"></video>
+        <button class="vid-sound" id="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
+        <button class="vid-play" id="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
+      </div>
+      <p class="vid-t">نشرة أخبار مباشر من أبوخليفة</p>
+    </section>
+    <div id="news-feature"><p class="muted">جاري التحميل...</p></div>
     </div>
     <div class="card fbcard">
       <div class="sec-title"><span class="fb-ico">f</span><h2>من صفحتنا على فيسبوك</h2></div>
@@ -258,7 +267,8 @@
 <div id="dir-zoom" class="zoom"><img id="dir-zoom-img" alt=""></div>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/directory.js?v=5"></script>
-<script src="assets/js/slides.js?v=1"></script>
+<script src="assets/js/video.js?v=1"></script>
+<script src="assets/js/slides.js?v=4"></script>
 <script src="assets/js/app.js?v=2"></script>
 </body>
 </html>

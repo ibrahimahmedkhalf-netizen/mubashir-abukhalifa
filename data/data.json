@@ -21,14 +21,55 @@
   "ads": [],
   "slides": [
     {
-      "image": "assets/img/logo.jpg",
+      "image": "assets/img/slides/logo.jpg",
       "title": "مباشر من أبوخليفة",
       "caption": "كل جديد من أبوخليفة لحظة بلحظة"
     },
     {
-      "image": "assets/img/frame.jpg",
-      "title": "الأخبار بإطار مباشر",
-      "caption": "أخبار المنطقة بهوية واحدة"
+      "image": "assets/img/slides/friday.jpg",
+      "title": "",
+      "caption": "",
+      "until": "2026-12-04"
+    },
+    {
+      "image": "assets/img/slides/welcome.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/ads.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/buysell.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/news.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/crown.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/cartoon1.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/cartoon2.jpg",
+      "title": "",
+      "caption": ""
+    },
+    {
+      "image": "assets/img/slides/oval.jpg",
+      "title": "",
+      "caption": ""
     },
     {
       "image": "",

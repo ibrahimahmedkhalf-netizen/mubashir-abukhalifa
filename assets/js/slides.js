@@ -10,11 +10,12 @@
     const stage = document.getElementById('ss-stage');
     stage.innerHTML = list.map((s, i) => {
       const img = s.image
-        ? '<div class="ss-bg" style="background-image:url(\'' + esc(s.image) + '\')"></div><img class="ss-img" src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '"' + (i === 0 ? '' : ' loading="lazy"') + '>'
+        ? '<div class="ss-bg" data-bg="' + esc(s.image) + '"></div><img class="ss-img" src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '"' + (i === 0 ? '' : ' loading="lazy"') + '>'
         : '<div class="ss-brand"><i></i><i></i><i></i></div>';
       const cta = s.goto ? '<button class="ss-cta" data-goto="' + esc(s.goto) + '">' + esc(s.cta || 'اعرف أكتر') + '</button>' : '';
-      return '<figure class="ss-slide' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' + img +
-        '<figcaption><b>' + esc(s.title || '') + '</b><span>' + esc(s.caption || '') + '</span>' + cta + '</figcaption></figure>';
+      const hasCap = !!(s.title || s.caption || s.goto);
+      return '<figure class="ss-slide' + (i === 0 ? ' on' : '') + (hasCap ? ' has-cap' : '') + '" data-i="' + i + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' + img +
+        (hasCap ? '<figcaption><b>' + esc(s.title || '') + '</b><span>' + esc(s.caption || '') + '</span>' + cta + '</figcaption>' : '') + '</figure>';
     }).join('');
     document.getElementById('ss-dots').innerHTML = list.map((_, i) => '<button aria-label="صورة ' + (i + 1) + '" data-d="' + i + '"><u></u></button>').join('');
   }
@@ -23,6 +24,7 @@
     const els = document.querySelectorAll('#ss-stage .ss-slide');
     const dots = document.querySelectorAll('#ss-dots button');
     cur = (i + n) % n;
+    [cur, (cur + 1) % n].forEach((k) => { const b = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] .ss-bg'); if (b && b.dataset.bg) { b.style.backgroundImage = 'url(' + b.dataset.bg + ')'; b.dataset.bg = ''; } const im = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] img'); if (im) im.loading = 'eager'; });
     els.forEach((el, k) => { const on = k === cur; el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); });
     dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.classList.remove('run'); });
     void document.getElementById('ss-dots').offsetWidth;
@@ -50,7 +52,9 @@
 
   window.MBSlides = {
     init(list) {
-      slides = (list || []).filter((s) => s && (s.image || s.title));
+      const t = new Date(); const today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+      /* slide.until = آخر يوم يظهر فيه (للتهاني المؤقتة) */
+      slides = (list || []).filter((s) => s && (s.image || s.title) && (!s.until || s.until >= today));
       const box = document.getElementById('slideshow');
       if (!slides.length) { box.classList.add('hidden'); return; }
       n = slides.length;
