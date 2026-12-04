@@ -35,77 +35,84 @@
 <main class="wrap">
 
   <!-- الرئيسية -->
-  <section id="tab-home" class="tab active">
+    <section id="tab-home" class="tab active">
     <div class="promo-week" data-promo="home">🎁 التسجيل مجاني ومفتوح لكل أهل أبوخليفة لفترة محدودة. <button type="button" class="promo-go" data-goto="tab-reg">سجّل دلوقتي</button></div>
-    <section class="emg" id="emergency" aria-label="أرقام الطوارئ">
-      <h2>🚨 أرقام الطوارئ في مصر</h2>
-      <p class="emg-sub">اضغط على الرقم للاتصال مباشرة</p>
-      <a class="emg-main" href="tel:114"><span>الشبكة الوطنية للطوارئ والسلامة العامة</span><b>114</b><i>📞</i></a>
-      <div class="emg-h">أولاً: الطوارئ والأمن</div>
-      <div class="emg-grid"><a href="tel:123"><span>الإسعاف</span><b>123</b></a><a href="tel:122"><span>شرطة النجدة</span><b>122</b></a><a href="tel:180"><span>المطافي والحماية المدنية</span><b>180</b></a><a href="tel:112"><span>الرقم الموحد للطوارئ</span><b>112</b></a><a href="tel:128"><span>شرطة المرور</span><b>128</b></a><a href="tel:126"><span>شرطة السياحة</span><b>126</b></a><a href="tel:108"><span>مباحث الإنترنت (جرائم المعلومات)</span><b>108</b></a></div>
-      <div class="emg-h">ثانياً: المرافق والصحة والخدمات</div>
-      <div class="emg-grid"><a href="tel:121"><span>طوارئ الكهرباء</span><b>121</b></a><a href="tel:125"><span>أعطال المياه والصرف الصحي</span><b>125</b></a><a href="tel:129"><span>طوارئ الغاز الطبيعي</span><b>129</b></a><a href="tel:175"><span>الصرف الصحي (القاهرة والإسكندرية)</span><b>175</b></a><a href="tel:137"><span>طوارئ وزارة الصحة</span><b>137</b></a><a href="tel:16000"><span>نجدة الطفل</span><b>16000</b></a></div>
-      <details class="emg-more">
-        <summary>🏛️ شكاوى وجهات حكومية · الإسماعيلية والقنطرة غرب</summary>
-        <div class="emg-grid"><a href="tel:16528"><span>شكاوى مجلس الوزراء</span><b>16528</b></a><a href="tel:15344"><span>التأمين الصحي الشامل</span><b>15344</b></a><a href="tel:16100"><span>الرقابة الإدارية</span><b>16100</b></a><a href="tel:15044"><span>ذوي الهمم (الخدمات المتكاملة)</span><b>15044</b></a><a href="tel:16023"><span>مكافحة وعلاج الإدمان</span><b>16023</b></a><a class="wide" href="tel:0643321071"><span>ديوان عام محافظة الإسماعيلية</span><b>064-3321071</b></a><a class="wide" href="tel:0643561313"><span>مركز ومدينة القنطرة غرب</span><b>064-3561313</b></a></div>
-        <p class="emg-note">المصادر: منظومة الشكاوى الحكومية بمجلس الوزراء (وزارة التضامن moss.gov.eg)، هيئة التأمين الصحي الشامل (uhia.gov.eg)، والموقع الرسمي لمحافظة الإسماعيلية (ismailia.gov.eg، بيانات الديوان العام ومركز القنطرة غرب منشورة بتاريخ 2017). تمت المراجعة يوم 5 ديسمبر 2026. أرقام الوحدة المحلية لأبوخليفة ومديرية الصحة وباقي الجهات هتتضاف بعد التأكد منها.</p>
-      </details>
-      <p class="emg-note">أرقام الطوارئ المعلنة من الجهات الرسمية. في الخطر الشديد اتصل بالإسعاف 123 أو النجدة 122 فوراً.</p>
-      <div class="emg-foot">مباشر من أبوخليفة</div>
-    </section>
-    <div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="صور مباشر من أبوخليفة">
-      <div class="ss-stage" id="ss-stage"></div>
-      <div class="ss-dots" id="ss-dots"></div>
-    </div>
-    <div class="card news-hero">
-      <div class="sec-title"><span class="live-dot"></span><h2>الأخبار</h2><button class="link" data-goto="tab-news">كل الأخبار ‹</button></div>
-      <section class="vid-card" id="vid-card" aria-label="فيديوهات مباشر من أبوخليفة">
-      <div class="vid-badge"><span class="vid-dot"></span> مثبّت · فيديوهات مباشر من أبوخليفة</div>
-      <div class="vid-track" id="vid-track">
-      <div class="vid-item" data-ratio="3 / 4">
-        <div class="vid-frame " style="aspect-ratio:3 / 4">
-          <video class="vid-el" poster="assets/video/bulletin.jpg?v=2" muted loop playsinline preload="none" data-src="assets/video/bulletin.mp4?v=2"></video>
-          <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
-          <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
-        </div>
-        <p class="vid-t">من قرية أبوخليفة</p>
-      </div>
-      <div class="vid-item" data-ratio="3 / 4">
-        <div class="vid-frame crop" style="aspect-ratio:3 / 4">
-          <video class="vid-el" poster="assets/video/car.jpg" muted loop playsinline preload="none" data-src="assets/video/car.mp4"></video>
-          <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
-          <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
-        </div>
-        <p class="vid-t">مباشر من أبوخليفة، إبراهيم خلف</p>
-      </div>
-      </div>
-      <div class="vid-dots" id="vid-dots"><button class="on" aria-label="الفيديو 1"></button><button aria-label="الفيديو 2"></button></div>
-    </section>
-    <div id="news-feature"><p class="muted">جاري التحميل...</p></div>
-    </div>
-    <div class="card fbcard">
-      <div class="sec-title"><span class="fb-ico">f</span><h2>من صفحتنا على فيسبوك</h2></div>
-      <p class="muted">بوستات الصفحة بتظهر هنا لوحدها أول بأول، من غير ما تنشر مرتين.</p>
-      <div class="fb-embed" data-h="560"></div>
-      <a class="btn wide fb-open" href="#" target="_blank" rel="noopener">افتح الصفحة على فيسبوك</a>
-    </div>
-    <div class="card">
-      <h2>الأقسام والإعلانات</h2>
-      <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، تفتح لك أرقام الناس وعناوينهم، وتضغط على الرقم وتكلمه.</p>
-      <div class="cat-grid" id="cat-grid"></div>
-      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك أو أعلن</button>
-    </div>
-    <div class="card">
-      <h2>مساحة الإعلانات</h2>
-      <div id="ads"></div>
-    </div>
-    <div class="card">
-      <h2>عن التطبيق</h2>
-      <p id="site-about"></p>
-    </div>
-  </section>
 
-  <!-- الأخبار -->
+    <section class="vid-card" id="vid-card" aria-label="فيديوهات مباشر من أبوخليفة">
+          <div class="vid-badge"><span class="vid-dot"></span> مثبّت · فيديوهات مباشر من أبوخليفة</div>
+          <div class="vid-track" id="vid-track">
+          <div class="vid-item" data-ratio="3 / 4">
+            <div class="vid-frame " style="aspect-ratio:3 / 4">
+              <video class="vid-el" poster="assets/video/bulletin.jpg?v=2" muted loop playsinline preload="none" data-src="assets/video/bulletin.mp4?v=2"></video>
+              <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
+              <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
+            </div>
+            <p class="vid-t">من قرية أبوخليفة</p>
+          </div>
+          <div class="vid-item" data-ratio="3 / 4">
+            <div class="vid-frame crop" style="aspect-ratio:3 / 4">
+              <video class="vid-el" poster="assets/video/car.jpg" muted loop playsinline preload="none" data-src="assets/video/car.mp4"></video>
+              <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
+              <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
+            </div>
+            <p class="vid-t">مباشر من أبوخليفة، إبراهيم خلف</p>
+          </div>
+          </div>
+          <div class="vid-dots" id="vid-dots"><button class="on" aria-label="الفيديو 1"></button><button aria-label="الفيديو 2"></button></div>
+        </section>
+    <div class="card">
+          <h2>الأقسام والإعلانات</h2>
+          <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، تفتح لك أرقام الناس وعناوينهم، وتضغط على الرقم وتكلمه.</p>
+          <div class="cat-grid" id="cat-grid"></div>
+          <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك أو أعلن</button>
+        </div>
+
+    <div class="card news-hero">
+          <div class="sec-title"><span class="live-dot"></span><h2>الأخبار</h2><button class="link" data-goto="tab-news">كل الأخبار ‹</button></div>
+
+        <div id="news-feature"><p class="muted">جاري التحميل...</p></div>
+        </div>
+
+    <div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="صور مباشر من أبوخليفة">
+          <div class="ss-stage" id="ss-stage"></div>
+          <div class="ss-dots" id="ss-dots"></div>
+        </div>
+
+    <section class="emg" id="emergency" aria-label="أرقام الطوارئ">
+          <h2>🚨 أرقام الطوارئ في مصر</h2>
+          <p class="emg-sub">اضغط على الرقم للاتصال مباشرة</p>
+          <a class="emg-main" href="tel:114"><span>الشبكة الوطنية للطوارئ والسلامة العامة</span><b>114</b><i>📞</i></a>
+          <div class="emg-h">أولاً: الطوارئ والأمن</div>
+          <div class="emg-grid"><a href="tel:123"><span>الإسعاف</span><b>123</b></a><a href="tel:122"><span>شرطة النجدة</span><b>122</b></a><a href="tel:180"><span>المطافي والحماية المدنية</span><b>180</b></a><a href="tel:112"><span>الرقم الموحد للطوارئ</span><b>112</b></a><a href="tel:128"><span>شرطة المرور</span><b>128</b></a><a href="tel:126"><span>شرطة السياحة</span><b>126</b></a><a href="tel:108"><span>مباحث الإنترنت (جرائم المعلومات)</span><b>108</b></a></div>
+          <div class="emg-h">ثانياً: المرافق والصحة والخدمات</div>
+          <div class="emg-grid"><a href="tel:121"><span>طوارئ الكهرباء</span><b>121</b></a><a href="tel:125"><span>أعطال المياه والصرف الصحي</span><b>125</b></a><a href="tel:129"><span>طوارئ الغاز الطبيعي</span><b>129</b></a><a href="tel:175"><span>الصرف الصحي (القاهرة والإسكندرية)</span><b>175</b></a><a href="tel:137"><span>طوارئ وزارة الصحة</span><b>137</b></a><a href="tel:16000"><span>نجدة الطفل</span><b>16000</b></a></div>
+          <details class="emg-more">
+            <summary>🏛️ شكاوى وجهات حكومية · الإسماعيلية والقنطرة غرب</summary>
+            <div class="emg-grid"><a href="tel:16528"><span>شكاوى مجلس الوزراء</span><b>16528</b></a><a href="tel:15344"><span>التأمين الصحي الشامل</span><b>15344</b></a><a href="tel:16100"><span>الرقابة الإدارية</span><b>16100</b></a><a href="tel:15044"><span>ذوي الهمم (الخدمات المتكاملة)</span><b>15044</b></a><a href="tel:16023"><span>مكافحة وعلاج الإدمان</span><b>16023</b></a><a class="wide" href="tel:0643321071"><span>ديوان عام محافظة الإسماعيلية</span><b>064-3321071</b></a><a class="wide" href="tel:0643561313"><span>مركز ومدينة القنطرة غرب</span><b>064-3561313</b></a></div>
+            <p class="emg-note">المصادر: منظومة الشكاوى الحكومية بمجلس الوزراء (وزارة التضامن moss.gov.eg)، هيئة التأمين الصحي الشامل (uhia.gov.eg)، والموقع الرسمي لمحافظة الإسماعيلية (ismailia.gov.eg، بيانات الديوان العام ومركز القنطرة غرب منشورة بتاريخ 2017). تمت المراجعة يوم 5 ديسمبر 2026. أرقام الوحدة المحلية لأبوخليفة ومديرية الصحة وباقي الجهات هتتضاف بعد التأكد منها.</p>
+          </details>
+          <p class="emg-note">أرقام الطوارئ المعلنة من الجهات الرسمية. في الخطر الشديد اتصل بالإسعاف 123 أو النجدة 122 فوراً.</p>
+          <div class="emg-foot">مباشر من أبوخليفة</div>
+        </section>
+
+    <div class="card fbcard">
+          <div class="sec-title"><span class="fb-ico">f</span><h2>من صفحتنا على فيسبوك</h2></div>
+          <p class="muted">بوستات الصفحة بتظهر هنا لوحدها أول بأول، من غير ما تنشر مرتين.</p>
+          <div class="fb-embed" data-h="560"></div>
+          <a class="btn wide fb-open" href="#" target="_blank" rel="noopener">افتح الصفحة على فيسبوك</a>
+        </div>
+
+    <div class="card">
+          <h2>مساحة الإعلانات</h2>
+          <div id="ads"></div>
+        </div>
+
+    <div class="card">
+          <h2>عن التطبيق</h2>
+          <p id="site-about"></p>
+        </div>
+      </section>
+    <!-- الأخبار -->
   <section id="tab-news" class="tab">
     <div class="card news-hero">
       <div class="sec-title"><span class="live-dot"></span><h2>آخر الأخبار</h2></div>
