@@ -215,6 +215,21 @@
         "assets/uploads/re-1/p4.jpg",
         "assets/uploads/re-1/p5.jpg"
       ]
+    },
+    {
+      "id": "mobiles-2",
+      "cat": "mobiles",
+      "spec": "",
+      "name": "المعني ستور لخدمات المحمول",
+      "sub": "المسؤول: محمد المعني",
+      "address": "بجوار فرع فودافون — أبوخليفة",
+      "hours": "من 11 ص ل 11 م",
+      "phones": [
+        "01002865169"
+      ],
+      "whatsapp": "01002865169",
+      "maps": "",
+      "price": ""
     }
   ],
   "subs": {
