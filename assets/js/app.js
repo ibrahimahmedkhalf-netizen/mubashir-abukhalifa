@@ -1,0 +1,204 @@
+/* app.js — واجهة التطبيق */
+(function () {
+  'use strict';
+
+  /* ---------- التبويبات ---------- */
+  const tabButtons = document.querySelectorAll('.tabbar button');
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0 });
+    });
+  });
+
+  /* ---------- تحميل البيانات ---------- */
+  let DATA = null;
+  MB.loadData()
+    .then((data) => {
+      DATA = data;
+      const s = data.settings || {};
+      if (s.title) { document.getElementById('site-title').textContent = s.title; document.title = s.title; }
+      if (s.tagline) document.getElementById('site-tagline').textContent = s.tagline;
+      if (s.about) document.getElementById('site-about').textContent = s.about;
+
+      const p1 = document.getElementById('c-phone1');
+      const p2 = document.getElementById('c-phone2');
+      const em = document.getElementById('c-email');
+      if (s.phone1) { p1.textContent = s.phone1; p1.href = 'tel:+2' + s.phone1; }
+      if (s.phone2) { p2.textContent = s.phone2; p2.href = 'tel:+2' + s.phone2; }
+      if (s.email) { em.textContent = s.email; em.href = 'mailto:' + s.email; }
+
+      renderPosts(data.posts || []);
+    })
+    .catch(() => {
+      document.getElementById('posts').innerHTML = '<p class="muted">حصلت مشكلة في تحميل البيانات. جرّب تاني.</p>';
+    });
+
+  function renderPosts(posts) {
+    const box = document.getElementById('posts');
+    if (!posts.length) { box.innerHTML = '<p class="muted">لسه مفيش منشورات.</p>'; return; }
+    box.innerHTML = posts
+      .slice()
+      .reverse()
+      .map((p) => {
+        const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        return (
+          '<div class="post"><div class="date">' + esc(p.date) + '</div>' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<p>' + esc(p.body).replace(/\n/g, '<br>') + '</p>' +
+          (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '') +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  /* ---------- استوديو التصميم: الإطار ---------- */
+  const frameText = document.getElementById('frame-text');
+  const framePreview = document.getElementById('frame-preview');
+  frameText.addEventListener('input', () => { framePreview.textContent = frameText.value; });
+
+  document.getElementById('download-post').addEventListener('click', () => {
+    const text = frameText.value.trim();
+    if (!text) { frameText.focus(); return; }
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+
+      const R = MB.FRAME_RECT;
+      const rx = R.x * canvas.width, ry = R.y * canvas.height;
+      const rw = R.w * canvas.width, rh = R.h * canvas.height;
+
+      ctx.fillStyle = '#12294b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.direction = 'rtl';
+
+      /* قلّل حجم الخط لحد ما الكلام يدخل المساحة */
+      let size = Math.floor(rw / 9);
+      const lines = [];
+      function wrap(fontSize) {
+        ctx.font = '700 ' + fontSize + 'px Tahoma, Arial, sans-serif';
+        lines.length = 0;
+        text.split('\n').forEach((para) => {
+          const words = para.split(/\s+/);
+          let line = '';
+          words.forEach((w) => {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > rw && line) { lines.push(line); line = w; }
+            else line = test;
+          });
+          lines.push(line);
+        });
+        return lines.length * fontSize * 1.5 <= rh;
+      }
+      while (size > 16 && !wrap(size)) size -= 2;
+      wrap(size);
+
+      const lh = size * 1.5;
+      let y = ry + rh / 2 - ((lines.length - 1) * lh) / 2;
+      lines.forEach((ln) => { ctx.fillText(ln, rx + rw / 2, y); y += lh; });
+
+      const a = document.createElement('a');
+      a.download = 'مباشر-من-أبوخليفة.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    img.src = 'assets/img/frame.jpg';
+  });
+
+  /* ---------- أفكار منشورات (أوفلاين) ---------- */
+  const TEMPLATES = [
+    '🔴 عاجل | {topic} — كل التفاصيل أول بأول على مباشر من أبوخليفة.',
+    '📢 {topic}: إيه اللي بيحصل دلوقتي وإيه اللي جاي؟ متابعة مستمرة مع إبراهيم خلف.',
+    '💬 رأيك يهمنا: قولنا في كومنت إيه اللي عايز تعرفه عن {topic}.',
+    '📍 من قلب أبوخليفة — تغطية خاصة عن {topic}.',
+    '⭐ {topic}: 3 نقط لازم كل أهالي المنطقة يعرفوهم. 1) ... 2) ... 3) ...'
+  ];
+  document.getElementById('make-ideas').addEventListener('click', () => {
+    const topic = document.getElementById('idea-topic').value.trim() || 'موضوع المنشور';
+    const shuffled = TEMPLATES.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    document.getElementById('ideas').innerHTML = shuffled
+      .map((t) => '<div class="idea">' + t.replace(/\{topic\}/g, topic) + '</div>')
+      .join('');
+  });
+
+  /* ---------- المساعد الذكي (Gemini مجاني) ---------- */
+  const KEY = 'mb_gemini_key', MODEL = 'mb_gemini_model';
+  const aiSetup = document.getElementById('ai-setup');
+  const aiChat = document.getElementById('ai-chat');
+  const keyInput = document.getElementById('ai-key');
+  const modelInput = document.getElementById('ai-model');
+  const chatLog = document.getElementById('chat-log');
+  const chatInput = document.getElementById('chat-input');
+  const chatStatus = document.getElementById('chat-status');
+
+  if (localStorage.getItem(KEY)) {
+    aiSetup.classList.add('hidden');
+    aiChat.classList.remove('hidden');
+  }
+  if (localStorage.getItem(MODEL)) modelInput.value = localStorage.getItem(MODEL);
+
+  document.getElementById('save-key').addEventListener('click', () => {
+    const k = keyInput.value.trim();
+    if (!k) { keyInput.focus(); return; }
+    localStorage.setItem(KEY, k);
+    localStorage.setItem(MODEL, modelInput.value.trim() || 'gemini-2.5-flash');
+    aiSetup.classList.add('hidden');
+    aiChat.classList.remove('hidden');
+  });
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.textContent = text;
+    div.appendChild(b);
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return b;
+  }
+
+  async function sendChat() {
+    const q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = '';
+    addMsg(q, 'user');
+    const bubble = addMsg('بيفكر...', 'ai');
+    chatStatus.textContent = '';
+    const key = localStorage.getItem(KEY);
+    const model = localStorage.getItem(MODEL) || 'gemini-2.5-flash';
+    try {
+      const res = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: 'أنت مساعد تطبيق "مباشر من أبوخليفة" مع إبراهيم خلف. رد بالعربي المصري باختصار وبشكل مفيد.' }] },
+            contents: [{ role: 'user', parts: [{ text: q }] }]
+          })
+        }
+      );
+      const json = await res.json();
+      if (!res.ok) throw new Error((json.error && json.error.message) || 'خطأ من الخدمة');
+      bubble.textContent =
+        (json.candidates && json.candidates[0] && json.candidates[0].content &&
+          json.candidates[0].content.parts.map((p) => p.text).join('')) || 'مفيش رد.';
+    } catch (e) {
+      bubble.textContent = 'حصل خطأ: ' + e.message;
+      chatStatus.textContent = 'لو الخطأ عن المفتاح أو الموديل، امسح المفتاح من إعدادات المتصفح وجرب موديل تاني.';
+      chatStatus.className = 'status err';
+    }
+  }
+  document.getElementById('chat-send').addEventListener('click', sendChat);
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+})();
