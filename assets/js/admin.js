@@ -11,7 +11,7 @@
   let data = null;
   let dataSha = null;
 
-  $('repo').value = repo;
+  if (repo) $('repo').value = repo;
   $('token').value = token;
 
   /* ---------- GitHub API ---------- */
