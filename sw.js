@@ -1,5 +1,5 @@
-const V = 'mubashir-v15';
-const SHELL = ['./', 'index.html', 'assets/css/style.css?v=5', 'assets/css/dark.css?v=11', 'assets/css/emergency.css?v=4', 'assets/js/store.js', 'assets/js/directory.js?v=7', 'assets/js/promo.js?v=2', 'assets/js/video.js?v=2', 'assets/js/slides.js?v=4', 'assets/js/app.js?v=2', 'assets/js/owner.js?v=2', 'assets/img/logo.jpg', 'assets/icons/icon-192.png'];
+const V = 'mubashir-v16';
+const SHELL = ['./', 'index.html', 'assets/css/style.css?v=5', 'assets/css/dark.css?v=13', 'assets/js/store.js', 'assets/js/directory.js?v=8', 'assets/js/promo.js?v=2', 'assets/js/video.js?v=2', 'assets/js/slides.js?v=4', 'assets/js/app.js?v=2', 'assets/js/owner.js?v=2', 'assets/img/logo.jpg', 'assets/icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
