@@ -1,17 +1,36 @@
 (function () {
-  const v = document.getElementById('vid-el'); if (!v) return;
-  const pb = document.getElementById('vid-play'), sb = document.getElementById('vid-sound');
-  let loaded = false, manual = false;
-  function load() { if (!loaded) { v.src = v.dataset.src; loaded = true; } }
-  function play() { load(); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-  function sync() { pb.textContent = v.paused ? '▶' : '❚❚'; sb.textContent = v.muted ? '🔇' : '🔊'; }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { if (!manual) play(); } else if (loaded) v.pause();
-    }), { threshold: 0.5 }).observe(v);
+  const items = document.querySelectorAll('.vid-item'); if (!items.length) return;
+  const track = document.getElementById('vid-track');
+  const dots = document.querySelectorAll('#vid-dots button');
+  const manual = new Map();
+  function sync(it) {
+    const v = it.querySelector('video');
+    it.querySelector('.vid-play').textContent = v.paused ? '▶' : '❚❚';
+    it.querySelector('.vid-sound').textContent = v.muted ? '🔇' : '🔊';
   }
-  pb.addEventListener('click', () => { manual = true; if (v.paused) play(); else v.pause(); });
-  sb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { manual = true; play(); } sync(); });
-  v.addEventListener('play', sync); v.addEventListener('pause', sync);
-  sync();
+  function play(it) {
+    const v = it.querySelector('video');
+    if (!v.src) v.src = v.dataset.src;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  }
+  items.forEach((it) => {
+    const v = it.querySelector('video');
+    it.querySelector('.vid-play').addEventListener('click', () => { manual.set(it, true); if (v.paused) play(it); else v.pause(); });
+    it.querySelector('.vid-sound').addEventListener('click', () => {
+      if (v.muted) { items.forEach((o) => { if (o !== it) o.querySelector('video').muted = true; sync(o); }); }
+      v.muted = !v.muted; if (!v.muted) { manual.set(it, true); play(it); } sync(it);
+    });
+    v.addEventListener('play', () => sync(it)); v.addEventListener('pause', () => sync(it));
+    sync(it);
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const it = e.target, v = it.querySelector('video');
+      if (e.isIntersecting) { if (!manual.get(it)) play(it); } else if (v.src) { v.pause(); v.muted = true; sync(it); }
+    }), { threshold: 0.6 });
+    items.forEach((it) => io.observe(it));
+  }
+  function idx() { const w = track.clientWidth; return Math.round(Math.abs(track.scrollLeft) / w); }
+  track.addEventListener('scroll', () => { const i = idx(); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true });
+  dots.forEach((d, k) => d.addEventListener('click', () => { track.scrollTo({ left: (document.dir === 'rtl' || getComputedStyle(track).direction === 'rtl' ? -1 : 1) * k * track.clientWidth, behavior: 'smooth' }); }));
 })();
