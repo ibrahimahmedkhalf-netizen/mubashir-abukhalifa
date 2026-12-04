@@ -16,7 +16,9 @@
 
   /* ---------- GitHub API ---------- */
   async function gh(path, opts) {
-    const res = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
+    let res;
+    try {
+    res = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
       method: (opts && opts.method) || 'GET',
       headers: {
         Authorization: 'Bearer ' + token,
@@ -26,7 +28,12 @@
       },
       body: opts && opts.body ? JSON.stringify(opts.body) : undefined
     });
+    } catch (netErr) {
+      throw new Error('تعذر الاتصال بـ GitHub. تأكد من النت، وأوقف موفر البيانات أو أي مانع إعلانات، وجرب شبكة تانية (واي فاي أو بيانات الموبايل).');
+    }
     const json = await res.json().catch(() => ({}));
+    if (res.status === 401) throw new Error('الرمز غير صحيح أو منتهي. انسخه تاني كامل من اللينك.');
+    if (res.status === 404) throw new Error('المستودع غير صحيح أو الرمز مالوش صلاحية عليه.');
     if (!res.ok) throw new Error(json.message || ('GitHub error ' + res.status));
     return json;
   }
@@ -52,7 +59,8 @@
   /* ---------- الدخول ---------- */
   $('login-btn').addEventListener('click', async () => {
     repo = $('repo').value.trim();
-    token = $('token').value.trim();
+    token = $('token').value.replace(/[^A-Za-z0-9_]/g, '');
+    repo = repo.replace(/\s+/g, '');
     const st = $('login-status');
     if (!repo || !token) { st.textContent = 'اكتب المستودع والرمز.'; st.className = 'status err'; return; }
     st.textContent = 'جاري التحقق...'; st.className = 'status';
