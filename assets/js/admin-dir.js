@@ -201,7 +201,21 @@
     await t('github.com (الموقع)', 'https://github.com/favicon.ico', { mode: 'no-cors' });
     const z = await t('api.github.com (من غير رمز)', 'https://api.github.com/zen');
     const tk = (document.getElementById('token').value || '').replace(/[^A-Za-z0-9_]/g, '');
-    if (tk) await t('api.github.com (بالرمز)', 'https://api.github.com/repos/ibrahimahmedkhalf-netizen/mubashir-abukhalifa', { headers: { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' } });
+    if (tk) {
+      const rp = (document.getElementById('repo').value || '').replace(/[^A-Za-z0-9_.\/-]/g, '') || 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa';
+      const H = { headers: { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' } };
+      const r1 = await t('الرمز + المستودع ' + rp, 'https://api.github.com/repos/' + rp, H);
+      if (r1) {
+        if (r1.status === 401) L.push('→ 401: الرمز نفسه مرفوض (غلط أو ناقص أو منتهي). اعمل رمز جديد.');
+        else if (r1.status === 404) L.push('→ 404: الرمز سليم لكن مالوش وصول للمستودع ده. في Repository access اختار المستودع mubashir-abukhalifa على حسابك (ibrahimahmedkhalf-netizen) بالظبط.');
+        else if (r1.status === 403) L.push('→ 403: الرمز ممنوع أو الطلبات كترت.');
+        else if (r1.ok) {
+          const r2 = await t('قراءة data/data.json', 'https://api.github.com/repos/' + rp + '/contents/data/data.json', H);
+          if (r2 && r2.ok) L.push('→ القراءة شغالة. الكتابة محتاجة Contents: Read and write (لو اخترت Read-only هتفشل وقت الحفظ).');
+          else if (r2) L.push('→ المستودع اتفتح بس الملف رجع كود ' + r2.status + '.');
+        }
+      }
+    }
     L.push('');
     if (!z) L.push('الخلاصة: شبكتك أو موبايلك مانع api.github.com. جرّب بالترتيب: (1) غيّر من واي فاي لداتا الموبايل أو العكس. (2) اقفل Private DNS: الإعدادات ← الشبكة ← Private DNS ← إيقاف أو تلقائي. (3) اقفل موفر البيانات في كروم ومانع الإعلانات وأي VPN. (4) جرّب متصفح تاني. ولو برضه لأ، اضغط "وضع النسخ" تحت.');
     else L.push('الاتصال بـ GitHub شغال. لو الدخول فشل برضه، المشكلة في الرمز نفسه (الصلاحية أو المستودع).');
