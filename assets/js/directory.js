@@ -175,6 +175,27 @@
       .join('');
   }
 
+
+  /* ---------- شريط الإعلانات الأفقي في الرئيسية ---------- */
+  function renderHomeAds() {
+    const row = $('home-ads');
+    if (!row) return;
+    const list = (S.data.entries || []).slice().reverse().filter((e) => e.cat !== 'hospital').slice(0, 8);
+    row.innerHTML = list.map((e) => {
+      const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
+      const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
+        : '<span class="ph">' + esc(catOf(e.cat).icon || (e.name || '?').trim().charAt(0)) + '</span>';
+      const tag = e.spec || catOf(e.cat).name;
+      const meta = e.price || e.address || e.hours || '';
+      return '<button class="ad-card" type="button" data-open="' + esc(e.id) + '">' +
+        '<span class="ad-thumb">' + thumb + '</span>' +
+        '<b class="ad-name">' + esc(e.name) + '</b>' +
+        '<span class="ad-tag">' + esc(tag) + '</span>' +
+        (meta ? '<span class="ad-meta">' + esc(meta) + '</span>' : '') +
+        '</button>';
+    }).join('');
+  }
+
   function renderCatGrid() {
     const grid = $('cat-grid');
     if (!grid) return;
@@ -337,6 +358,11 @@
       });
     }
 
+    const homeAds = $('home-ads');
+    if (homeAds) homeAds.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-open]');
+      if (b) openDetail(b.dataset.open);
+    });
     $('dir-list').addEventListener('click', (ev) => {
       if (ev.target.closest('.acts a')) return;
       const b = ev.target.closest('[data-open]');
@@ -386,6 +412,7 @@
           renderList();
           renderHotlines();
           renderCatGrid();
+          renderHomeAds();
           fillSelects();
           loadDraft();
           syncSpec();
