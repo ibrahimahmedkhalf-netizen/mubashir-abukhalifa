@@ -68,23 +68,76 @@
     return S.q.split(' ').every((w) => hay.indexOf(w) !== -1);
   }
 
-  function entryHtml(e) {
-    const cat = catOf(e.cat);
-    const tag = e.spec || cat.name;
+  const IMG_DIR = 'assets/img/biz/';
+  const imgSrc = (p) => (/^(https?:|assets\/)/.test(p) ? p : IMG_DIR + p);
+
+  function logoHtml(e, cls) {
+    const letter = (String(e.name || '').replace(/^(د\.|دكتور|الدكتور|صيدلية|محل|مستشفى)\s*/, '').trim().charAt(0)) || '•';
+    const ph = '<span class="logo-ph">' + esc(letter) + '</span>';
+    if (e.logo) {
+      return '<span class="biz-logo ' + cls + '"><img src="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" onerror="this.parentNode.innerHTML=this.parentNode.dataset.ph" data-x="1"></span>'
+        .replace('<span class="biz-logo ' + cls + '">', '<span class="biz-logo ' + cls + '" data-ph="' + esc(ph) + '">');
+    }
+    return '<span class="biz-logo ' + cls + '">' + ph + '</span>';
+  }
+
+  function actsHtml(e) {
     const phones = (e.phones || []).filter(Boolean);
     let acts = phones
       .map((p) => '<a class="call" href="' + esc(telHref(p)) + '">📞 ' + esc(fmtPhone(p)) + '</a>')
       .join('');
     if (e.whatsapp) acts += '<a class="wa" href="' + esc(waHref(e.whatsapp)) + '" target="_blank" rel="noopener">واتساب</a>';
     if (e.maps) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
+    return acts;
+  }
 
-    return '<div class="entry">' +
-      '<div class="top"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span></div>' +
+  function entryHtml(e) {
+    const cat = catOf(e.cat);
+    const tag = e.spec || cat.name;
+    const photos = (e.photos || []).filter(Boolean);
+    const acts = actsHtml(e);
+    let strip = '';
+    if (photos.length) {
+      strip = '<div class="thumbs">' + photos.slice(0, 3).map((p, i) => {
+        const more = i === 2 && photos.length > 3 ? '<em>+' + (photos.length - 3) + '</em>' : '';
+        return '<span class="th"><img src="' + esc(imgSrc(p)) + '" alt="" loading="lazy">' + more + '</span>';
+      }).join('') + '</div>';
+    }
+    return '<div class="entry" data-id="' + esc(e.id) + '">' +
+      '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
+      '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span></div></div>' +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
+      strip +
       (acts ? '<div class="acts">' + acts + '</div>' : '') +
+      '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
       '</div>';
+  }
+
+  /* ---------- نافذة التفاصيل والمعرض ---------- */
+  function openDetail(id) {
+    const e = ((S.data && S.data.entries) || []).find((x) => x.id === id);
+    if (!e) return;
+    const cat = catOf(e.cat);
+    const photos = (e.photos || []).filter(Boolean);
+    const gallery = photos.length
+      ? '<h4>صور من شغلنا</h4><div class="gallery">' + photos.map((p) =>
+          '<img src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
+      : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
+    $('dir-modal-body').innerHTML =
+      '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
+      (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
+      (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
+      (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
+      '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery;
+    $('dir-modal').classList.add('open');
+    document.body.classList.add('noscroll');
+  }
+  function closeDetail() {
+    $('dir-modal').classList.remove('open');
+    $('dir-zoom').classList.remove('open');
+    document.body.classList.remove('noscroll');
   }
 
   function emptyHtml() {
@@ -160,7 +213,8 @@
       'رقم تاني: ' + ($('reg-phone2').value.trim() || '-'),
       'العنوان: ' + $('reg-addr').value.trim(),
       'المواعيد: ' + ($('reg-hours').value.trim() || '-'),
-      'ملاحظات: ' + ($('reg-notes').value.trim() || '-')
+      'ملاحظات: ' + ($('reg-notes').value.trim() || '-'),
+      'الصور: ' + ($('reg-pics').checked ? 'هبعت لوجو وصور شغل في رسالة جاية على نفس الشات' : 'مفيش صور دلوقتي')
     ];
     return lines.join('\n');
   }
@@ -249,6 +303,19 @@
         renderList();
       });
     }
+
+    $('dir-list').addEventListener('click', (ev) => {
+      if (ev.target.closest('.acts a')) return;
+      const b = ev.target.closest('[data-open]');
+      if (b) openDetail(b.dataset.open);
+    });
+    $('dir-modal').addEventListener('click', (ev) => {
+      const z = ev.target.closest('[data-zoom]');
+      if (z) { $('dir-zoom-img').src = z.dataset.zoom; $('dir-zoom').classList.add('open'); return; }
+      if (ev.target.closest('[data-close]') || ev.target === $('dir-modal')) closeDetail();
+    });
+    $('dir-zoom').addEventListener('click', () => $('dir-zoom').classList.remove('open'));
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDetail(); });
 
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-goto]');

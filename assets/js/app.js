@@ -8,6 +8,7 @@
     tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === id));
     window.scrollTo({ top: 0 });
+    if (MB.mountFb) MB.mountFb();
   }
   tabButtons.forEach((btn) => btn.addEventListener('click', () => goTab(btn.dataset.tab)));
   MB.goTab = goTab;
@@ -44,6 +45,7 @@
       if (s.facebook && /^https?:\/\//.test(s.facebook)) { fb.href = s.facebook; document.getElementById('fb-row').classList.remove('hidden'); }
 
       renderPosts(data.posts || []);
+      mountFb();
       renderAds(data.ads || [], s);
 
       if (window.MBDir) window.MBDir.init(s);
@@ -52,24 +54,45 @@
       document.getElementById('posts').innerHTML = '<p class="muted">حصلت مشكلة في تحميل البيانات. جرّب تاني.</p>';
     });
 
+  const escH = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
   function renderPosts(posts) {
     const box = document.getElementById('posts');
-    if (!posts.length) { box.innerHTML = '<p class="muted">لسه مفيش منشورات.</p>'; return; }
-    box.innerHTML = posts
-      .slice()
-      .reverse()
-      .map((p) => {
-        const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-        return (
-          '<div class="post"><div class="date">' + esc(p.date) + '</div>' +
-          '<h3>' + esc(p.title) + '</h3>' +
-          '<p>' + esc(p.body).replace(/\n/g, '<br>') + '</p>' +
-          (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '') +
-          '</div>'
-        );
-      })
-      .join('');
+    const feat = document.getElementById('news-feature');
+    const list = posts.slice().reverse();
+    if (!list.length) {
+      const m = '<p class="muted">لسه مفيش أخبار.</p>';
+      box.innerHTML = m; if (feat) feat.innerHTML = m; return;
+    }
+    const big = (p) => '<article class="news-big">' +
+      (p.image ? '<div class="nb-img"><img src="' + escH(p.image) + '" alt=""></div>' : '') +
+      '<div class="nb-body"><span class="nb-date">' + escH(p.date) + '</span>' +
+      '<h3>' + escH(p.title) + '</h3><p>' + escH(p.body).replace(/\n/g, '<br>') + '</p></div></article>';
+    if (feat) feat.innerHTML = big(list[0]);
+    box.innerHTML = big(list[0]) + (list.length > 1 ? '<h3 class="sub-h">أخبار سابقة</h3>' + list.slice(1).map((p) =>
+      '<div class="post"><div class="date">' + escH(p.date) + '</div><h3>' + escH(p.title) + '</h3><p>' +
+      escH(p.body).replace(/\n/g, '<br>') + '</p>' + (p.image ? '<img src="' + escH(p.image) + '" alt="">' : '') + '</div>').join('') : '');
   }
+
+  /* ---------- فيسبوك: Page Plugin (بيتحدّث أوتوماتيك من الصفحة) ---------- */
+  function mountFb() {
+    const s = (DATA && DATA.settings) || {};
+    const page = s.facebookPage || s.facebook;
+    if (!page) return;
+    document.querySelectorAll('.fb-open').forEach((a) => { a.href = s.facebook || page; });
+    document.querySelectorAll('.tab.active .fb-embed:not([data-on])').forEach((el) => {
+      const w = Math.max(280, Math.min(500, Math.floor(el.clientWidth || 340)));
+      const h = parseInt(el.dataset.h || '560', 10);
+      const src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(page) +
+        '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lang=ar_AR';
+      el.dataset.on = '1';
+      el.innerHTML = '<div class="fb-skel">جاري تحميل بوستات الصفحة...</div><iframe title="صفحة مباشر من أبوخليفة على فيسبوك" src="' + src +
+        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden;opacity:0;transition:opacity .5s" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+      const f = el.querySelector('iframe');
+      f.addEventListener('load', () => { f.style.opacity = 1; const k = el.querySelector('.fb-skel'); if (k) k.remove(); });
+    });
+  }
+  MB.mountFb = mountFb;
 
   /* ---------- مساحة الإعلانات ---------- */
   function renderAds(ads, s) {

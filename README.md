@@ -73,3 +73,10 @@
 ## المساعد الذكي
 
 بيشتغل بمفتاح Google Gemini مجاني من <https://aistudio.google.com/apikey>. المفتاح بيتخزن على جهاز المستخدم بس.
+
+## صور اللوجو والشغل
+في data/directory.json أي نشاط ممكن يبقى فيه: "logo": "ID/logo.png" و "photos": ["ID/p1.jpg", ...] (المسار نسبة لـ assets/img/biz/). الأنشطة القديمة من غير الحقول دي بتشتغل عادي ويظهر لها حرف بدل اللوجو.
+الإضافة: python3 tools/add_images.py ENTRY_ID --logo logo.png --photos a.jpg b.jpg (بيصغّر الصور ويحدّث الملف).
+
+## الأخبار وفيسبوك
+بوستات الصفحة (settings.facebookPage في data/data.json) بتظهر أوتوماتيك عن طريق Facebook Page Plugin. النشر من التطبيق للفيسبوك مش أوتوماتيك: الخبر بيتضاف في data/data.json posts عن طريق المساعد.
