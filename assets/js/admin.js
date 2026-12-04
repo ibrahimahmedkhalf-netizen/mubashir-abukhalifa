@@ -17,23 +17,25 @@
   /* ---------- GitHub API ---------- */
   async function gh(path, opts) {
     let res;
+    const method = (opts && opts.method) || 'GET';
+    const url = 'https://api.github.com/repos/' + repo + '/' + path;
+    const init = { method: method, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } };
+    if (opts && opts.body) { init.body = JSON.stringify(opts.body); init.headers['Content-Type'] = 'application/json'; }
     try {
-    res = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
-      method: (opts && opts.method) || 'GET',
-      headers: {
-        Authorization: 'Bearer ' + token,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json'
-      },
-      body: opts && opts.body ? JSON.stringify(opts.body) : undefined
-    });
+      res = await fetch(url, init);
     } catch (netErr) {
-      throw new Error('تعذر الاتصال بـ GitHub. تأكد من النت، وأوقف موفر البيانات أو أي مانع إعلانات، وجرب شبكة تانية (واي فاي أو بيانات الموبايل).');
+      /* محاولة تانية بصيغة "token" القديمة */
+      try {
+        init.headers.Authorization = 'token ' + token;
+        res = await fetch(url, init);
+      } catch (netErr2) {
+        throw new Error('تعذر الاتصال بـ GitHub (' + (netErr2 && netErr2.message || 'network') + '). جرب شبكة تانية، وأوقف موفر البيانات أو مانع الإعلانات.');
+      }
     }
     const json = await res.json().catch(() => ({}));
-    if (res.status === 401) throw new Error('الرمز غير صحيح أو منتهي. انسخه تاني كامل من اللينك.');
-    if (res.status === 404) throw new Error('المستودع غير صحيح أو الرمز مالوش صلاحية عليه.');
+    if (res.status === 401) throw new Error('الرمز غير صحيح أو منتهي (طوله ' + token.length + ' حرف). اعمل رمز جديد وانسخه كامل.');
+    if (res.status === 404) throw new Error('المستودع غير صحيح أو الرمز مالوش صلاحية عليه. لازم يكون الرمز على مستودع ' + repo + ' وصلاحية Contents: Read and write.');
+    if (res.status === 403) throw new Error('الرمز مالوش صلاحية كافية: ' + (json.message || ''));
     if (!res.ok) throw new Error(json.message || ('GitHub error ' + res.status));
     return json;
   }
@@ -60,6 +62,9 @@
   $('login-btn').addEventListener('click', async () => {
     repo = $('repo').value.trim();
     token = $('token').value.replace(/[^A-Za-z0-9_]/g, '');
+    const raw = $('token').value.trim();
+    if (/^(AQ\.|AIza)/.test(raw)) { const st0 = $('login-status'); st0.textContent = 'ده مفتاح Gemini مش رمز GitHub. رمز GitHub بيبدأ بـ github_pat_ أو ghp_ أو gho_.'; st0.className = 'status err'; return; }
+    if (!/^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(token)) { const st1 = $('login-status'); st1.textContent = 'الرمز شكله مش رمز GitHub (لازم يبدأ بـ github_pat_ أو ghp_ أو gho_). الطول اللي وصلنا: ' + token.length; st1.className = 'status err'; return; }
     repo = repo.replace(/\s+/g, '');
     const st = $('login-status');
     if (!repo || !token) { st.textContent = 'اكتب المستودع والرمز.'; st.className = 'status err'; return; }
