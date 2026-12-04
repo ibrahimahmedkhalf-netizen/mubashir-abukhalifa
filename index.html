@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>مباشر من أبوخليفة</title>
-<meta name="description" content="تطبيق مباشر من أبوخليفة: أخبار وتصميمات ومساعد ذكي.">
+<meta name="description" content="دليل أبوخليفة الكامل: أطباء وصيدليات وسوبر ماركت ودليفري ومستشفيات ومؤسسات وخدمات، مع أرقام اتصال مباشرة.">
 <meta property="og:title" content="مباشر من أبوخليفة">
 <meta property="og:image" content="assets/img/logo.jpg">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -27,12 +27,102 @@
   <!-- الرئيسية -->
   <section id="tab-home" class="tab active">
     <div class="card">
+      <h2>دليل أبوخليفة</h2>
+      <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، وكل حد بيفتح وانت شايف رقمه وتضغط وتكلمه.</p>
+      <div class="cat-grid" id="cat-grid"></div>
+      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك في الدليل</button>
+    </div>
+    <div class="card">
       <h2>آخر الأخبار والمنشورات</h2>
       <div id="posts"><p class="muted">جاري التحميل...</p></div>
     </div>
     <div class="card">
       <h2>عن التطبيق</h2>
       <p id="site-about"></p>
+    </div>
+  </section>
+
+  <!-- الدليل -->
+  <section id="tab-dir" class="tab">
+    <div class="card">
+      <h2>دليل أبوخليفة</h2>
+      <div class="dir-search">
+        <span class="sico">🔍</span>
+        <input id="dir-q" type="search" placeholder="دوّر بالاسم أو التخصص أو الشارع...">
+      </div>
+      <div class="chips" id="dir-chips"></div>
+      <div class="chips hidden" id="dir-specs"></div>
+      <div class="dir-head">
+        <span class="muted" id="dir-count"></span>
+        <button class="btn small" data-goto="tab-reg">➕ سجّل نشاطك</button>
+      </div>
+      <div id="dir-list"><p class="muted">جاري التحميل...</p></div>
+    </div>
+    <div class="card">
+      <h2>أرقام مهمة</h2>
+      <div class="hot" id="dir-hot"></div>
+    </div>
+  </section>
+
+  <!-- تسجيل نشاط -->
+  <section id="tab-reg" class="tab">
+    <div class="card">
+      <h2>سجّل نشاطك في الدليل</h2>
+      <div class="reg-note">
+        اكتب بياناتك هنا وابعتها. التسجيل بيوصل لإدارة التطبيق، ومش بيظهر في الدليل غير بعد المراجعة والموافقة.
+      </div>
+      <div class="field">
+        <label for="reg-cat">نوع النشاط</label>
+        <select id="reg-cat"></select>
+      </div>
+      <div class="field hidden" id="reg-spec-wrap">
+        <label for="reg-spec">التخصص</label>
+        <select id="reg-spec"></select>
+      </div>
+      <div class="field">
+        <label for="reg-name">اسم النشاط أو الدكتور</label>
+        <input id="reg-name" placeholder="مثال: صيدلية النور / د. محمد سعيد">
+      </div>
+      <div class="field">
+        <label for="reg-owner">اسم المسؤول (اختياري)</label>
+        <input id="reg-owner" placeholder="اسم صاحب النشاط">
+      </div>
+      <div class="field">
+        <label for="reg-phone1">رقم الموبايل</label>
+        <input id="reg-phone1" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+      </div>
+      <div class="field">
+        <label for="reg-phone2">رقم تاني (اختياري)</label>
+        <input id="reg-phone2" type="tel" inputmode="tel" placeholder="أرضي أو موبايل تاني">
+      </div>
+      <div class="field">
+        <label for="reg-addr">العنوان</label>
+        <input id="reg-addr" placeholder="مثال: شارع السوق، قبل مسجد النور">
+      </div>
+      <div class="field">
+        <label for="reg-hours">مواعيد العمل (اختياري)</label>
+        <input id="reg-hours" placeholder="مثال: من 8 ص لـ 11 م ما عدا الجمعة">
+      </div>
+      <div class="field">
+        <label for="reg-notes">ملاحظات (اختياري)</label>
+        <textarea id="reg-notes" placeholder="أي تفاصيل تحب تضيفها"></textarea>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="reg-ok">
+        <span>أنا صاحب النشاط وموافق إن بياناتي وأرقامي تظهر في دليل أبوخليفة.</span>
+      </label>
+      <p class="status err" id="reg-err"></p>
+      <button class="btn wide" id="reg-review">مراجعة البيانات</button>
+    </div>
+
+    <div class="card hidden" id="reg-send-card">
+      <h2>خطوة أخيرة: ابعت التسجيل</h2>
+      <p class="muted">شوف البيانات، وبعدين اختار طريقة الإرسال.</p>
+      <div class="preview" id="reg-preview"></div>
+      <a class="btn green wide" id="reg-wa" target="_blank" rel="noopener">📲 ابعت على واتساب</a>
+      <a class="btn wide" id="reg-mail" style="margin-top:8px">✉️ ابعت على الإيميل</a>
+      <button class="btn gray wide" id="reg-copy" style="margin-top:8px">📋 انسخ البيانات</button>
+      <p class="status" id="reg-status"></p>
     </div>
   </section>
 
@@ -100,6 +190,11 @@
       <div class="contact-row"><span class="ico">✉️</span><a id="c-email" href="#"></a></div>
       <div class="contact-row fb hidden" id="fb-row"><span class="ico">📘</span><a id="c-facebook" href="#" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></div>
     </div>
+    <div class="card">
+      <h2>عندك نشاط؟</h2>
+      <p class="muted">سجّل بياناتك في الدليل، وبعد المراجعة هتظهر للناس بأرقامك وعنوانك.</p>
+      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:10px">➕ سجّل نشاطك</button>
+    </div>
   </section>
 
   <p class="footer-note">مباشر من أبوخليفة — البيانات محفوظة على GitHub من غير قاعدة بيانات.</p>
@@ -107,12 +202,15 @@
 
 <nav class="tabbar">
   <button class="active" data-tab="tab-home"><span>🏠</span>الرئيسية</button>
+  <button data-tab="tab-dir"><span>📖</span>الدليل</button>
+  <button data-tab="tab-reg"><span>➕</span>سجّل</button>
   <button data-tab="tab-studio"><span>🎨</span>التصميم</button>
   <button data-tab="tab-ai"><span>🤖</span>المساعد</button>
   <button data-tab="tab-contact"><span>📞</span>تواصل</button>
 </nav>
 
 <script src="assets/js/store.js"></script>
+<script src="assets/js/directory.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

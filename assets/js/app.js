@@ -4,15 +4,24 @@
 
   /* ---------- التبويبات ---------- */
   const tabButtons = document.querySelectorAll('.tabbar button');
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabButtons.forEach((b) => b.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-      window.scrollTo({ top: 0 });
-    });
-  });
+  function goTab(id) {
+    tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === id));
+    window.scrollTo({ top: 0 });
+  }
+  tabButtons.forEach((btn) => btn.addEventListener('click', () => goTab(btn.dataset.tab)));
+  MB.goTab = goTab;
+
+  /* روابط مباشرة للتبويبات: index.html#dir / #reg ... */
+  function tabFromHash() {
+    const h = (location.hash || '').replace('#', '').trim();
+    if (!h) return null;
+    const id = h.indexOf('tab-') === 0 ? h : 'tab-' + h;
+    return document.getElementById(id) && document.getElementById(id).classList.contains('tab') ? id : null;
+  }
+  const startTab = tabFromHash();
+  if (startTab) goTab(startTab);
+  window.addEventListener('hashchange', () => { const t = tabFromHash(); if (t) goTab(t); });
 
   /* ---------- تحميل البيانات ---------- */
   let DATA = null;
@@ -35,6 +44,8 @@
       if (s.facebook && /^https?:\/\//.test(s.facebook)) { fb.href = s.facebook; document.getElementById('fb-row').classList.remove('hidden'); }
 
       renderPosts(data.posts || []);
+
+      if (window.MBDir) window.MBDir.init(s);
     })
     .catch(() => {
       document.getElementById('posts').innerHTML = '<p class="muted">حصلت مشكلة في تحميل البيانات. جرّب تاني.</p>';
