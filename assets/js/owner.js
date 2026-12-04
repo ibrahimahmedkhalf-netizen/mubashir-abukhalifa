@@ -4,7 +4,7 @@
   var n = 0, t = 0;
   f.addEventListener('click', function () {
     var now = Date.now(); if (now - t > 2500) n = 0; t = now; n++;
-    if (n >= 5) { n = 0; location.href = 'admin.html'; }
+    if (n >= 5) { n = 0; try { if (localStorage.getItem('mb_token')) location.href = 'admin.html'; } catch (e) {} }
   });
   try {
     if (localStorage.getItem('mb_token')) {
