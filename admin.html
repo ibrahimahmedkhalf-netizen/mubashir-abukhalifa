@@ -33,14 +33,15 @@
     </div>
     <button class="btn" id="login-btn">دخول وتحميل البيانات</button>
     <p class="status" id="login-status"></p>
+    <button class="btn gray" id="diag-btn" type="button" style="margin-top:8px">🔎 اختبار الاتصال (لو الدخول مش شغال)</button>
+    <pre class="status" id="diag-out" dir="rtl" style="white-space:pre-wrap"></pre>
+    <button class="btn yellow" id="manual-btn" type="button" style="margin-top:8px">الاتصال مش شغال؟ استخدم وضع النسخ</button>
   </div>
 
-  <!-- لوحة التحكم -->
-  <div id="panel" class="hidden">
-
-    <div class="card" id="dir-card">
+    <div class="card hidden" id="dir-card">
       <h2>الأنشطة والإعلانات (الموافقة والإخفاء والمسح)</h2>
       <div class="notice">اللي بيظهر في التطبيق هو اللي إنت توافق عليه هنا بس. أي تسجيل بيجيلك على واتساب مش بيظهر لحد ما تعتمده.</div>
+      <div class="notice hidden" id="d-manual-note">⚠️ وضع النسخ: مفيش اتصال بـ GitHub. الصور مش بتترفع هنا (ابعتها على واتساب). كل تغيير بيطلع ملف جاهز تنسخه وتلصقه في محرر GitHub.</div>
       <h3 style="margin:12px 0 6px">1) اعتماد تسجيل جديد</h3>
       <div class="field"><label for="d-paste">الصق رسالة التسجيل من واتساب</label>
         <textarea id="d-paste" rows="6" placeholder="الصق الرسالة هنا ثم اضغط تحليل"></textarea></div>
@@ -62,11 +63,17 @@
         <button class="btn green" id="d-approve" type="button">✅ اعتماد ونشر في التطبيق</button>
         <button class="btn gray hidden" id="d-cancel" type="button">إلغاء التعديل</button>
         <p class="status" id="d-status"></p>
+        <div id="d-out" class="hidden"><label>الملف الجاهز (انسخه كله)</label><textarea id="d-out-text" rows="6" dir="ltr" readonly></textarea><button class="btn yellow" id="d-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="d-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
       </div>
       <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
       <h3 style="margin:0 0 6px">2) المنشور حاليًا</h3>
       <div id="d-list"><p class="muted">جاري التحميل...</p></div>
     </div>
+
+
+
+  <!-- لوحة التحكم -->
+  <div id="panel" class="hidden">
 
     <div class="card">
       <h2>إعدادات التطبيق</h2>
@@ -103,6 +110,6 @@
 
 <script src="assets/js/store.js?v=3"></script>
 <script src="assets/js/admin.js?v=4"></script>
-<script src="assets/js/admin-dir.js?v=1"></script>
+<script src="assets/js/admin-dir.js?v=2"></script>
 </body>
 </html>

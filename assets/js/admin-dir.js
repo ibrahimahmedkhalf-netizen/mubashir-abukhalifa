@@ -4,16 +4,29 @@
   const $ = (id) => document.getElementById(id);
   const DIR = 'data/directory.json';
   let dir = null;
+  let manual = false;
+  const REPO_ED = 'https://github.com/ibrahimahmedkhalf-netizen/mubashir-abukhalifa/edit/main/data/directory.json';
 
   const NUM = (s) => String(s || '').replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[^\d+]/g, '');
   const clean = (v) => { v = String(v || '').trim(); return v === '-' || v === '—' ? '' : v; };
 
   async function loadDir() {
+    if (manual) {
+      const r = await fetch(DIR + '?t=' + Date.now(), { cache: 'no-store' });
+      dir = { json: await r.json(), sha: '' };
+      return dir;
+    }
     const f = await MB.gh('contents/' + DIR);
     dir = { json: JSON.parse(MB.dec(f.content)), sha: f.sha };
     return dir;
   }
   async function saveDir(msg) {
+    if (manual) {
+      $('d-out-text').value = JSON.stringify(dir.json, null, 2);
+      $('d-gh-edit').href = REPO_ED; $('d-out').classList.remove('hidden');
+      $('d-out').scrollIntoView({ block: 'center' });
+      return;
+    }
     const res = await MB.gh('contents/' + DIR, { method: 'PUT', body: { message: msg, content: MB.enc(JSON.stringify(dir.json, null, 2)), sha: dir.sha } });
     dir.sha = res.content.sha;
   }
@@ -93,9 +106,9 @@
       Object.assign(e, { cat: $('d-cat').value, spec: $('d-spec').value.trim(), name: name, sub: $('d-sub').value.trim(), address: $('d-addr').value.trim(), hours: $('d-hours').value.trim(), phones: phones, whatsapp: NUM($('d-wa').value), maps: $('d-maps').value.trim() });
       const price = $('d-price').value.trim(); if (price) e.price = price; else delete e.price;
       const base = 'assets/img/biz/' + e.id + '/';
-      const lf = $('d-logo').files[0];
+      const lf = manual ? null : $('d-logo').files[0];
       if (lf) { await MB.commitFile(base + 'logo.jpg', await resize(lf, 256, 0.8), 'admin: لوجو ' + name); e.logo = e.id + '/logo.jpg'; }
-      const pf = Array.prototype.slice.call($('d-photos').files, 0, 6);
+      const pf = manual ? [] : Array.prototype.slice.call($('d-photos').files, 0, 6);
       if (pf.length) {
         const ph = e.photos || [];
         for (let i = 0; i < pf.length; i++) {
@@ -108,12 +121,13 @@
       if (isNew) dir.json.entries.push(e);
       await loadDirKeepEdit(e);
       await saveDir('admin: ' + (isNew ? 'اعتماد ' : 'تعديل ') + name);
-      st('اتنشر. هيظهر في التطبيق خلال دقيقة.', 'ok');
+      st(manual ? 'الملف جاهز تحت. انسخه والصقه في محرر GitHub.' : 'اتنشر. هيظهر في التطبيق خلال دقيقة.', 'ok');
       reset(); render();
     } catch (err) { st('فشل: ' + err.message, 'err'); } finally { btn.disabled = false; }
   }
   /* لو حد غيّر الملف أثناء رفع الصور نعيد القراءة ونطبّق التعديل على النسخة الجديدة */
   async function loadDirKeepEdit(e) {
+    if (manual) return;
     const mine = JSON.parse(JSON.stringify(e));
     const fresh = await MB.gh('contents/' + DIR);
     const j = JSON.parse(MB.dec(fresh.content));
@@ -123,7 +137,7 @@
   }
 
   async function mutate(id, fn, msg) {
-    try { await loadDir(); const i = dir.json.entries.findIndex((x) => x.id === id); if (i < 0) throw new Error('النشاط مش موجود'); fn(dir.json.entries, i); await saveDir(msg); render(); st('تم. التغيير هيظهر في التطبيق خلال دقيقة.', 'ok'); }
+    try { await loadDir(); const i = dir.json.entries.findIndex((x) => x.id === id); if (i < 0) throw new Error('النشاط مش موجود'); fn(dir.json.entries, i); await saveDir(msg); render(); st(manual ? 'الملف الجاهز تحت. انسخه والصقه في محرر GitHub.' : 'تم. التغيير هيظهر في التطبيق خلال دقيقة.', 'ok'); }
     catch (e) { alert('فشل: ' + e.message); }
   }
 
@@ -154,9 +168,44 @@
   }
 
   document.addEventListener('mb-login', async () => {
+    manual = false; $('d-manual-note').classList.add('hidden'); $('d-out').classList.add('hidden'); $('dir-card').classList.remove('hidden'); $('login-card').classList.add('hidden');
     try { await loadDir(); fillCats(); render(); } catch (e) { $('d-list').innerHTML = '<p class="status err">تعذر تحميل الأنشطة: ' + e.message + '</p>'; }
   });
   $('d-parse').addEventListener('click', () => { if (!dir) { st('سجّل دخول الأول.', 'err'); return; } parse(); });
   $('d-approve').addEventListener('click', approve);
   $('d-cancel').addEventListener('click', () => { reset(); st(''); });
+
+  /* وضع النسخ: من غير تسجيل دخول ومن غير api.github.com */
+  $('manual-btn').addEventListener('click', async () => {
+    manual = true; $('dir-card').classList.remove('hidden'); $('d-manual-note').classList.remove('hidden');
+    try { await loadDir(); fillCats(); render(); $('dir-card').scrollIntoView(); } catch (e) { $('d-list').innerHTML = '<p class="status err">تعذر تحميل الأنشطة: ' + e.message + '</p>'; }
+  });
+  $('d-copy').addEventListener('click', () => {
+    const ta = $('d-out-text'); ta.select(); ta.setSelectionRange(0, 999999);
+    const ok = () => { st('اتنسخ الملف. افتح محرر GitHub والصقه.', 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok).catch(() => { document.execCommand('copy'); ok(); });
+    else { document.execCommand('copy'); ok(); }
+  });
+
+  /* اختبار الاتصال */
+  $('diag-btn').addEventListener('click', async () => {
+    const out = $('diag-out'); const L = [];
+    const show = () => { out.textContent = L.join('\n'); };
+    const t = async (label, url, init) => {
+      try { const r = await fetch(url, init); L.push((r.ok || r.status < 500 ? '✅ ' : '⚠️ ') + label + ': وصل (كود ' + r.status + ')'); return r; }
+      catch (e) { L.push('❌ ' + label + ': ماوصلش (' + (e && e.message || 'network') + ')'); return null; }
+      finally { show(); }
+    };
+    L.push('بختبر الاتصال...'); show();
+    await t('موقع التطبيق نفسه', 'data/directory.json?t=' + Date.now(), { cache: 'no-store' });
+    await t('github.com (الموقع)', 'https://github.com/favicon.ico', { mode: 'no-cors' });
+    const z = await t('api.github.com (من غير رمز)', 'https://api.github.com/zen');
+    const tk = (document.getElementById('token').value || '').replace(/[^A-Za-z0-9_]/g, '');
+    if (tk) await t('api.github.com (بالرمز)', 'https://api.github.com/repos/ibrahimahmedkhalf-netizen/mubashir-abukhalifa', { headers: { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' } });
+    L.push('');
+    if (!z) L.push('الخلاصة: شبكتك أو موبايلك مانع api.github.com. جرّب بالترتيب: (1) غيّر من واي فاي لداتا الموبايل أو العكس. (2) اقفل Private DNS: الإعدادات ← الشبكة ← Private DNS ← إيقاف أو تلقائي. (3) اقفل موفر البيانات في كروم ومانع الإعلانات وأي VPN. (4) جرّب متصفح تاني. ولو برضه لأ، اضغط "وضع النسخ" تحت.');
+    else L.push('الاتصال بـ GitHub شغال. لو الدخول فشل برضه، المشكلة في الرمز نفسه (الصلاحية أو المستودع).');
+    show();
+  });
 })();
+

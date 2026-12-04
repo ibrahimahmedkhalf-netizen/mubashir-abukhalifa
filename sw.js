@@ -1,10 +1,11 @@
-const V = 'mubashir-v4';
+const V = 'mubashir-v5';
 const SHELL = ['./', 'index.html', 'assets/css/style.css?v=5', 'assets/css/dark.css?v=11', 'assets/js/store.js', 'assets/js/directory.js?v=7', 'assets/js/promo.js?v=2', 'assets/js/video.js?v=2', 'assets/js/slides.js?v=4', 'assets/js/app.js?v=2', 'assets/img/logo.jpg', 'assets/icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET') return;
+  if (r.url.indexOf('api.github.com') >= 0) return; /* never touch GitHub API calls */
   const u = new URL(r.url);
   if (u.origin !== location.origin || /\.(mp4|webm)$/.test(u.pathname) || r.headers.has('range')) return;
   // data and pages: network first so news and approvals show up fast; cache when offline
