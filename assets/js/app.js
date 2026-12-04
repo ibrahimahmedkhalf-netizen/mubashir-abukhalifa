@@ -46,6 +46,8 @@
 
       renderPosts(data.posts || []);
       mountFb();
+      if (window.MBSlides) window.MBSlides.init(data.slides || [], s);
+      initReveal();
       renderAds(data.ads || [], s);
 
       if (window.MBDir) window.MBDir.init(s);
@@ -93,6 +95,14 @@
     });
   }
   MB.mountFb = mountFb;
+
+  /* ظهور الكروت تدريجي أثناء التمرير */
+  function initReveal() {
+    const cards = document.querySelectorAll('.card');
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+    cards.forEach((c) => { c.classList.add('rv'); io.observe(c); });
+  }
 
   /* ---------- مساحة الإعلانات ---------- */
   function renderAds(ads, s) {
