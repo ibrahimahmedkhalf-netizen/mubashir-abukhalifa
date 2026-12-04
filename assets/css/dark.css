@@ -213,3 +213,6 @@ p { text-wrap: pretty; }
 .promo-week { margin: 0 0 14px; padding: 11px 14px; border-radius: 14px; background: linear-gradient(135deg, #3a2b06, #1a1405); border: 1px solid #c9a24a; color: #f5e3a8; font-weight: 700; font-size: 14px; line-height: 1.7; text-align: center; }
 .promo-go { margin-inline-start: 6px; padding: 5px 12px; border-radius: 999px; border: 0; background: #e8c872; color: #1a1405; font-weight: 800; font-family: inherit; font-size: 13px; cursor: pointer; }
 #reg-geo-msg { display: block; margin-top: 4px; }
+
+.founder { margin-top: 10px; font-size: 14px; color: #f5e3a8; }
+.founder b { color: #fff; font-family: Cairo, Tajawal, sans-serif; font-weight: 900; font-size: 17px; text-shadow: 0 0 14px rgba(232,200,114,.55); }
