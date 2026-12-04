@@ -34,7 +34,7 @@
   }
 
   /* ---------- عرض الأقسام والتخصصات ---------- */
-  function renderChips() {
+  function renderChips(scrollActive) {
     const cats = [{ id: 'all', name: 'كل الأقسام' }].concat(S.data.categories || []);
     $('dir-chips').innerHTML = cats
       .map((c) => '<button class="chip' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '</button>')
@@ -50,6 +50,12 @@
     } else {
       specBox.classList.add('hidden');
       specBox.innerHTML = '';
+    }
+
+    /* خلّي القسم المختار ظاهر في الشريط */
+    const on = scrollActive && document.querySelector('#dir-chips .chip.on');
+    if (on && on.scrollIntoView) {
+      try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
     }
   }
 
@@ -212,7 +218,7 @@
       if (!b) return;
       S.cat = b.dataset.cat;
       S.spec = 'all';
-      renderChips();
+      renderChips(true);
       renderList();
     });
 
@@ -220,7 +226,7 @@
       const b = ev.target.closest('[data-spec]');
       if (!b) return;
       S.spec = b.dataset.spec;
-      renderChips();
+      renderChips(true);
       renderList();
     });
 
@@ -238,9 +244,9 @@
         S.spec = 'all';
         S.q = '';
         $('dir-q').value = '';
-        renderChips();
-        renderList();
         if (window.MB && window.MB.goTab) window.MB.goTab('tab-dir');
+        renderChips(true);
+        renderList();
       });
     }
 
