@@ -192,6 +192,29 @@
       ],
       "whatsapp": "",
       "maps": ""
+    },
+    {
+      "id": "re-1",
+      "cat": "realestate",
+      "spec": "شقة للإيجار",
+      "name": "شقة للإيجار في أبوخليفة",
+      "sub": "٤ شقق للإيجار في عمارة واحدة: الدور الأول والثالث والرابع — للتواصل: أستاذة هناء أم خالد",
+      "address": "أبوخليفة خلف فرن رمضان",
+      "hours": "8 ص",
+      "phones": [
+        "01007439425"
+      ],
+      "whatsapp": "01063888915",
+      "maps": "",
+      "price": "",
+      "logo": "assets/uploads/re-1/logo.jpg",
+      "photos": [
+        "assets/uploads/re-1/p1.jpg",
+        "assets/uploads/re-1/p2.jpg",
+        "assets/uploads/re-1/p3.jpg",
+        "assets/uploads/re-1/p4.jpg",
+        "assets/uploads/re-1/p5.jpg"
+      ]
     }
   ],
   "subs": {
