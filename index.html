@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مباشر من أبوخليفة</title>
+<meta name="description" content="تطبيق مباشر من أبوخليفة: أخبار وتصميمات ومساعد ذكي.">
+<meta property="og:title" content="مباشر من أبوخليفة">
+<meta property="og:image" content="assets/img/logo.jpg">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="logo" src="assets/img/logo.jpg" alt="لوجو مباشر من أبوخليفة">
+  <h1 id="site-title">مباشر من أبوخليفة</h1>
+  <div class="tagline" id="site-tagline"></div>
+  <div class="badge">مباشر</div>
+</header>
+
+<main class="wrap">
+
+  <!-- الرئيسية -->
+  <section id="tab-home" class="tab active">
+    <div class="card">
+      <h2>آخر الأخبار والمنشورات</h2>
+      <div id="posts"><p class="muted">جاري التحميل...</p></div>
+    </div>
+    <div class="card">
+      <h2>عن التطبيق</h2>
+      <p id="site-about"></p>
+    </div>
+  </section>
+
+  <!-- استوديو التصميم -->
+  <section id="tab-studio" class="tab">
+    <div class="card">
+      <h2>منشور بإطار الهوية</h2>
+      <p class="muted">اكتب الكلام وهيتحط جوه الإطار الجاهز، وبعدها نزّله صورة.</p>
+      <div class="field">
+        <label for="frame-text">نص المنشور</label>
+        <textarea id="frame-text" placeholder="اكتب الخبر أو الإعلان هنا..."></textarea>
+      </div>
+      <div class="frame-stage">
+        <img class="frame-bg" src="assets/img/frame.jpg" alt="إطار مباشر من أبوخليفة">
+        <div class="frame-text" id="frame-preview"></div>
+      </div>
+      <button class="btn green" id="download-post">تنزيل المنشور صورة</button>
+    </div>
+
+    <div class="card">
+      <h2>أفكار منشورات</h2>
+      <div class="field">
+        <label for="idea-topic">الموضوع</label>
+        <input id="idea-topic" placeholder="مثال: افتتاح محل جديد، خبر عاجل، مناسبة">
+      </div>
+      <button class="btn" id="make-ideas">طلّع أفكار</button>
+      <div id="ideas" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- المساعد الذكي -->
+  <section id="tab-ai" class="tab">
+    <div class="card">
+      <h2>المساعد الذكي</h2>
+      <div id="ai-setup">
+        <p class="muted">المساعد بيشتغل بمفتاح مجاني من Google Gemini. المفتاح بيتخزن على جهازك بس ومبيتبعتش لأي حد غير جوجل.</p>
+        <div class="field">
+          <label for="ai-key">مفتاح Gemini</label>
+          <input id="ai-key" type="password" placeholder="AIza...">
+        </div>
+        <div class="field">
+          <label for="ai-model">الموديل</label>
+          <input id="ai-model" value="gemini-2.5-flash">
+        </div>
+        <button class="btn" id="save-key">حفظ المفتاح</button>
+        <p class="muted" style="margin-top:8px">مفيش مفتاح؟ افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> واعمل واحد مجانًا.</p>
+      </div>
+      <div id="ai-chat" class="hidden">
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chat-row">
+          <input id="chat-input" placeholder="اسأل أو اطلب تصميم منشور...">
+          <button class="btn" id="chat-send">ابعت</button>
+        </div>
+        <p class="status" id="chat-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- تواصل -->
+  <section id="tab-contact" class="tab">
+    <div class="card">
+      <h2>للتواصل</h2>
+      <div class="contact-row"><span class="ico">📞</span><a id="c-phone1" href="#"></a></div>
+      <div class="contact-row"><span class="ico">📞</span><a id="c-phone2" href="#"></a></div>
+      <div class="contact-row"><span class="ico">✉️</span><a id="c-email" href="#"></a></div>
+    </div>
+  </section>
+
+  <p class="footer-note">مباشر من أبوخليفة — البيانات محفوظة على GitHub من غير قاعدة بيانات.</p>
+</main>
+
+<nav class="tabbar">
+  <button class="active" data-tab="tab-home"><span>🏠</span>الرئيسية</button>
+  <button data-tab="tab-studio"><span>🎨</span>التصميم</button>
+  <button data-tab="tab-ai"><span>🤖</span>المساعد</button>
+  <button data-tab="tab-contact"><span>📞</span>تواصل</button>
+</nav>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
