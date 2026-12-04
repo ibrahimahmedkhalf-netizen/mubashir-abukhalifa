@@ -31,6 +31,9 @@
       if (s.phone2) { p2.textContent = s.phone2; p2.href = 'tel:+2' + s.phone2; }
       if (s.email) { em.textContent = s.email; em.href = 'mailto:' + s.email; }
 
+      const fb = document.getElementById('c-facebook');
+      if (s.facebook && /^https?:\/\//.test(s.facebook)) { fb.href = s.facebook; document.getElementById('fb-row').classList.remove('hidden'); }
+
       renderPosts(data.posts || []);
     })
     .catch(() => {
