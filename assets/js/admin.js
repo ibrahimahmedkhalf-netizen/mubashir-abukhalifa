@@ -80,6 +80,8 @@
       $('panel').classList.remove('hidden');
       fillSettings();
       renderPostList();
+      window.MB = { gh: gh, commitFile: commitFile, enc: b64encodeUnicode, dec: b64decodeUnicode };
+      document.dispatchEvent(new Event('mb-login'));
     } catch (e) {
       st.textContent = 'فشل الدخول: ' + e.message;
       st.className = 'status err';

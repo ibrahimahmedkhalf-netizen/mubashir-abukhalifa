@@ -1,0 +1,162 @@
+/* admin-dir.js: اعتماد وإخفاء ومسح الأنشطة. بيكتب data/directory.json على GitHub بالرمز بتاع صاحب المشروع بس. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const DIR = 'data/directory.json';
+  let dir = null;
+
+  const NUM = (s) => String(s || '').replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[^\d+]/g, '');
+  const clean = (v) => { v = String(v || '').trim(); return v === '-' || v === '—' ? '' : v; };
+
+  async function loadDir() {
+    const f = await MB.gh('contents/' + DIR);
+    dir = { json: JSON.parse(MB.dec(f.content)), sha: f.sha };
+    return dir;
+  }
+  async function saveDir(msg) {
+    const res = await MB.gh('contents/' + DIR, { method: 'PUT', body: { message: msg, content: MB.enc(JSON.stringify(dir.json, null, 2)), sha: dir.sha } });
+    dir.sha = res.content.sha;
+  }
+  function st(msg, cls) { const s = $('d-status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
+
+  function fillCats() {
+    $('d-cat').innerHTML = (dir.json.categories || []).map((c) => '<option value="' + c.id + '">' + c.name + '</option>').join('');
+  }
+
+  /* تحليل رسالة واتساب */
+  function parse() {
+    const t = $('d-paste').value.replace(/\r/g, '');
+    if (!t.trim()) { st('الصق الرسالة الأول.', 'err'); return; }
+    const map = {};
+    const lines = t.split('\n').map((l) => l.trim()).filter(Boolean);
+    const known = ['القسم', 'السعر', 'الاسم', 'المسؤول', 'موبايل', 'رقم تاني', 'واتساب النشاط', 'العنوان', 'لوكيشن', 'المواعيد', 'ملاحظات', 'الصور'];
+    let specKey = '';
+    lines.forEach((l) => {
+      const i = l.indexOf(':'); if (i < 1) return;
+      const k = l.slice(0, i).trim(), v = l.slice(i + 1).trim();
+      if (known.indexOf(k) >= 0) map[k] = v; else if (!specKey && Object.keys(map).indexOf('القسم') >= 0) { specKey = k; map.__spec = v; }
+    });
+    const cats = dir.json.categories || [];
+    const cat = cats.find((c) => c.name === (map['القسم'] || '').trim());
+    if (cat) $('d-cat').value = cat.id;
+    $('d-spec').value = clean(map.__spec);
+    $('d-name').value = clean(map['الاسم']);
+    const parts = [];
+    if (clean(map['المسؤول'])) parts.push('المالك: ' + clean(map['المسؤول']));
+    if (clean(map['ملاحظات'])) parts.push(clean(map['ملاحظات']));
+    $('d-sub').value = parts.join(' — ');
+    const pr = clean(map['السعر']); $('d-price').value = pr === 'عند الاتصال' ? '' : pr;
+    $('d-phones').value = [map['موبايل'], map['رقم تاني']].map(clean).map(NUM).filter(Boolean).join(', ');
+    $('d-wa').value = NUM(clean(map['واتساب النشاط']));
+    $('d-addr').value = clean(map['العنوان']);
+    $('d-maps').value = clean(map['لوكيشن']);
+    $('d-hours').value = clean(map['المواعيد']);
+    st(cat ? 'اتحللت. راجع البيانات وبعدين اضغط اعتماد.' : 'اتحللت بس القسم مش واضح. اختاره بإيدك.', cat ? 'ok' : 'err');
+    $('d-name').scrollIntoView({ block: 'center' });
+  }
+
+  function resize(file, max, q) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, max / Math.max(im.width, im.height));
+          const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', q).split(',')[1]);
+        };
+        im.onerror = rej; im.src = r.result;
+      };
+      r.onerror = rej; r.readAsDataURL(file);
+    });
+  }
+
+  function reset() {
+    ['d-paste', 'd-spec', 'd-name', 'd-sub', 'd-price', 'd-phones', 'd-wa', 'd-addr', 'd-maps', 'd-hours', 'd-edit'].forEach((i) => { $(i).value = ''; });
+    $('d-logo').value = ''; $('d-photos').value = '';
+    $('d-cancel').classList.add('hidden'); $('d-approve').textContent = '✅ اعتماد ونشر في التطبيق';
+  }
+
+  async function approve() {
+    const name = $('d-name').value.trim();
+    const phones = $('d-phones').value.split(/[,،\s]+/).map(NUM).filter(Boolean);
+    if (name.length < 2) { st('اكتب الاسم.', 'err'); return; }
+    if (!phones.length) { st('اكتب رقم موبايل واحد على الأقل.', 'err'); return; }
+    const btn = $('d-approve'); btn.disabled = true; st('جاري النشر...');
+    try {
+      await loadDir();
+      const editId = $('d-edit').value;
+      let e = editId ? dir.json.entries.find((x) => x.id === editId) : null;
+      const isNew = !e;
+      if (isNew) e = { id: $('d-cat').value + '-' + Date.now().toString(36) };
+      Object.assign(e, { cat: $('d-cat').value, spec: $('d-spec').value.trim(), name: name, sub: $('d-sub').value.trim(), address: $('d-addr').value.trim(), hours: $('d-hours').value.trim(), phones: phones, whatsapp: NUM($('d-wa').value), maps: $('d-maps').value.trim() });
+      const price = $('d-price').value.trim(); if (price) e.price = price; else delete e.price;
+      const base = 'assets/img/biz/' + e.id + '/';
+      const lf = $('d-logo').files[0];
+      if (lf) { await MB.commitFile(base + 'logo.jpg', await resize(lf, 256, 0.8), 'admin: لوجو ' + name); e.logo = e.id + '/logo.jpg'; }
+      const pf = Array.prototype.slice.call($('d-photos').files, 0, 6);
+      if (pf.length) {
+        const ph = e.photos || [];
+        for (let i = 0; i < pf.length; i++) {
+          let n = ph.length + 1; while (ph.indexOf(e.id + '/p' + n + '.jpg') >= 0) n++;
+          await MB.commitFile(base + 'p' + n + '.jpg', await resize(pf[i], 1000, 0.75), 'admin: صورة ' + name);
+          ph.push(e.id + '/p' + n + '.jpg');
+        }
+        e.photos = ph;
+      }
+      if (isNew) dir.json.entries.push(e);
+      await loadDirKeepEdit(e);
+      await saveDir('admin: ' + (isNew ? 'اعتماد ' : 'تعديل ') + name);
+      st('اتنشر. هيظهر في التطبيق خلال دقيقة.', 'ok');
+      reset(); render();
+    } catch (err) { st('فشل: ' + err.message, 'err'); } finally { btn.disabled = false; }
+  }
+  /* لو حد غيّر الملف أثناء رفع الصور نعيد القراءة ونطبّق التعديل على النسخة الجديدة */
+  async function loadDirKeepEdit(e) {
+    const mine = JSON.parse(JSON.stringify(e));
+    const fresh = await MB.gh('contents/' + DIR);
+    const j = JSON.parse(MB.dec(fresh.content));
+    const i = j.entries.findIndex((x) => x.id === mine.id);
+    if (i >= 0) j.entries[i] = mine; else j.entries.push(mine);
+    dir = { json: j, sha: fresh.sha };
+  }
+
+  async function mutate(id, fn, msg) {
+    try { await loadDir(); const i = dir.json.entries.findIndex((x) => x.id === id); if (i < 0) throw new Error('النشاط مش موجود'); fn(dir.json.entries, i); await saveDir(msg); render(); st('تم. التغيير هيظهر في التطبيق خلال دقيقة.', 'ok'); }
+    catch (e) { alert('فشل: ' + e.message); }
+  }
+
+  function render() {
+    const L = $('d-list'); const es = dir.json.entries || [];
+    if (!es.length) { L.innerHTML = '<p class="muted">مفيش أنشطة منشورة.</p>'; return; }
+    L.innerHTML = '';
+    es.forEach((e) => {
+      const row = document.createElement('div'); row.className = 'admin-post';
+      const t = document.createElement('span');
+      t.textContent = e.name + ' (' + ((dir.json.categories.find((c) => c.id === e.cat) || {}).name || e.cat) + ')' + (e.hidden ? ' — مخفي' : '');
+      if (e.hidden) t.style.opacity = '.55';
+      const ops = document.createElement('span'); ops.className = 'ops';
+      const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = txt; b.type = 'button'; b.addEventListener('click', fn); ops.appendChild(b); };
+      mk('تعديل', 'gray', () => edit(e));
+      mk(e.hidden ? 'إظهار' : 'إخفاء', 'yellow', () => mutate(e.id, (a, i) => { if (a[i].hidden) delete a[i].hidden; else a[i].hidden = true; }, 'admin: ' + (e.hidden ? 'إظهار ' : 'إخفاء ') + e.name));
+      mk('مسح', 'red', () => { if (confirm('تمسح "' + e.name + '" نهائيًا من التطبيق؟')) mutate(e.id, (a, i) => { a.splice(i, 1); }, 'admin: مسح ' + e.name); });
+      row.appendChild(t); row.appendChild(ops); L.appendChild(row);
+    });
+  }
+
+  function edit(e) {
+    $('d-edit').value = e.id; $('d-cat').value = e.cat; $('d-spec').value = e.spec || ''; $('d-name').value = e.name || '';
+    $('d-sub').value = e.sub || ''; $('d-price').value = e.price || ''; $('d-phones').value = (e.phones || []).join(', ');
+    $('d-wa').value = e.whatsapp || ''; $('d-addr').value = e.address || ''; $('d-maps').value = e.maps || ''; $('d-hours').value = e.hours || '';
+    $('d-cancel').classList.remove('hidden'); $('d-approve').textContent = '💾 حفظ التعديل ونشره';
+    st('بتعدّل: ' + e.name, ''); $('d-name').scrollIntoView({ block: 'center' });
+  }
+
+  document.addEventListener('mb-login', async () => {
+    try { await loadDir(); fillCats(); render(); } catch (e) { $('d-list').innerHTML = '<p class="status err">تعذر تحميل الأنشطة: ' + e.message + '</p>'; }
+  });
+  $('d-parse').addEventListener('click', () => { if (!dir) { st('سجّل دخول الأول.', 'err'); return; } parse(); });
+  $('d-approve').addEventListener('click', approve);
+  $('d-cancel').addEventListener('click', () => { reset(); st(''); });
+})();

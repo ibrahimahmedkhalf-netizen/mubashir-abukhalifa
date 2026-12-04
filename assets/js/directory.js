@@ -274,6 +274,7 @@
       '?subject=' + encodeURIComponent('تسجيل نشاط في مباشر من أبوخليفة') +
       '&body=' + encodeURIComponent(msg);
     $('reg-send-card').classList.remove('hidden');
+    $('reg-after').classList.add('hidden');
     $('reg-status').textContent = '';
     saveDraft();
     $('reg-send-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -365,6 +366,7 @@
         m.textContent = 'تم تحديد الموقع. تأكد إنك واقف في المحل.'; saveDraft();
       }, () => { m.textContent = 'ماقدرناش نحدد الموقع. اسمح بالموقع أو الصق رابط الخريطة.'; }, { enableHighAccuracy: true, timeout: 12000 });
     });
+    $('reg-wa').addEventListener('click', () => { setTimeout(() => { const a = $('reg-after'); a.classList.remove('hidden'); a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400); });
     $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); });
     FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', saveDraft); });
     $('reg-review').addEventListener('click', review);
@@ -379,6 +381,7 @@
         .then((r) => { if (!r.ok) throw new Error('fail'); return r.json(); })
         .then((d) => {
           S.data = d || {};
+          S.data.entries = (S.data.entries || []).filter((x) => !x.hidden);
           renderChips();
           renderList();
           renderHotlines();

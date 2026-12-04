@@ -216,3 +216,8 @@ p { text-wrap: pretty; }
 
 .founder { margin-top: 10px; font-size: 14px; color: #f5e3a8; }
 .founder b { color: #fff; font-family: Cairo, Tajawal, sans-serif; font-weight: 900; font-size: 17px; text-shadow: 0 0 14px rgba(232,200,114,.55); }
+
+.send-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: rgba(232,200,114,.12); border: 1px solid #c9a24a; color: #f5e3a8; font-size: 13.5px; line-height: 1.8; }
+.send-note b, .send-after b { color: #fff; }
+.send-after { margin-top: 10px; padding: 12px; border-radius: 12px; background: #3a1010; border: 1px solid #e0384a; color: #ffd6d6; font-size: 14px; line-height: 1.8; font-weight: 700; }
+.send-after.hidden { display: none; }
