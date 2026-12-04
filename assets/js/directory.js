@@ -83,7 +83,7 @@
 
   function emptyHtml() {
     const cat = S.cat === 'all' ? null : catOf(S.cat);
-    const what = S.q ? 'مفيش نتيجة للبحث ده' : (cat ? 'قسم ' + cat.name + ' لسه فاضي' : 'الدليل لسه فاضي');
+    const what = S.q ? 'مفيش نتيجة للبحث ده' : (cat ? 'قسم ' + cat.name + ' لسه فاضي' : 'لسه مفيش حد مسجل');
     return '<div class="empty">' +
       '<div class="big">' + (S.q ? '🔍' : '📭') + '</div>' +
       '<h3>' + esc(what) + '</h3>' +
@@ -144,7 +144,7 @@
   function buildMessage() {
     const cat = catOf($('reg-cat').value);
     const lines = [
-      'تسجيل جديد في دليل أبوخليفة',
+      'تسجيل جديد في مباشر من أبوخليفة',
       '',
       'القسم: ' + cat.name,
       'التخصص: ' + ($('reg-cat').value === 'doctors' ? ($('reg-spec').value || 'غير محدد') : '-'),
@@ -168,7 +168,7 @@
     const p = $('reg-phone1').value.replace(/\D/g, '');
     if (p.length < 8) { err.textContent = 'اكتب رقم موبايل صح (11 رقم).'; return false; }
     if ($('reg-addr').value.trim().length < 3) { err.textContent = 'اكتب العنوان.'; return false; }
-    if (!$('reg-ok').checked) { err.textContent = 'لازم توافق على ظهور بياناتك في الدليل.'; return false; }
+    if (!$('reg-ok').checked) { err.textContent = 'لازم توافق على ظهور بياناتك في التطبيق.'; return false; }
     return true;
   }
 
@@ -179,7 +179,7 @@
     $('reg-preview').textContent = msg;
     $('reg-wa').href = 'https://wa.me/' + intl(owner) + '?text=' + encodeURIComponent(msg);
     $('reg-mail').href = 'mailto:' + ((S.settings && S.settings.email) || '') +
-      '?subject=' + encodeURIComponent('تسجيل نشاط في دليل أبوخليفة') +
+      '?subject=' + encodeURIComponent('تسجيل نشاط في مباشر من أبوخليفة') +
       '&body=' + encodeURIComponent(msg);
     $('reg-send-card').classList.remove('hidden');
     $('reg-status').textContent = '';
@@ -274,7 +274,7 @@
           bind();
         })
         .catch(() => {
-          $('dir-list').innerHTML = '<p class="muted">حصلت مشكلة في تحميل الدليل. جرّب تحديث الصفحة.</p>';
+          $('dir-list').innerHTML = '<p class="muted">حصلت مشكلة في تحميل الأقسام. جرّب تحديث الصفحة.</p>';
         });
     }
   };

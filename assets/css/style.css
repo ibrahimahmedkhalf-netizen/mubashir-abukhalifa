@@ -265,3 +265,13 @@ button { font-family: inherit; cursor: pointer; }
 /* شريط التبويبات: 6 أزرار */
 .tabbar button { font-size: .68rem; padding: 9px 2px 8px; }
 .tabbar button span { font-size: 1.05rem; margin-bottom: 1px; }
+
+/* إعلانات */
+.ad { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.ad img { border-radius: 10px; margin-bottom: 8px; }
+.ad h3 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+.ad p { font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
+.ad .btn { padding: 8px 16px; font-size: .85rem; margin-left: 6px; }
+.ad-empty { text-align: center; padding: 8px 4px 4px; }
+.ad-empty p { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+.chips { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%); mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%); }

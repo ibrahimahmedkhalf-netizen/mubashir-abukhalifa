@@ -44,6 +44,7 @@
       if (s.facebook && /^https?:\/\//.test(s.facebook)) { fb.href = s.facebook; document.getElementById('fb-row').classList.remove('hidden'); }
 
       renderPosts(data.posts || []);
+      renderAds(data.ads || [], s);
 
       if (window.MBDir) window.MBDir.init(s);
     })
@@ -68,6 +69,29 @@
         );
       })
       .join('');
+  }
+
+  /* ---------- مساحة الإعلانات ---------- */
+  function renderAds(ads, s) {
+    const box = document.getElementById('ads');
+    if (!box) return;
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    if (!ads.length) {
+      const num = String((s && s.phone1) || '').replace(/\D/g, '');
+      const wa = num ? 'https://wa.me/' + (num.indexOf('0') === 0 ? '2' + num : num) + '?text=' + encodeURIComponent('عايز أعلن في مباشر من أبوخليفة') : '#';
+      box.innerHTML = '<div class="ad-empty"><p>المساحة دي للإعلانات. لو عندك محل أو نشاط وعايز إعلانك يظهر هنا، كلمنا.</p>' +
+        '<a class="btn yellow" href="' + wa + '" target="_blank" rel="noopener">أعلن معانا</a></div>';
+      return;
+    }
+    box.innerHTML = ads.map((a) => (
+      '<div class="ad">' +
+      (a.image ? '<img src="' + esc(a.image) + '" alt="">' : '') +
+      '<h3>' + esc(a.title) + '</h3>' +
+      '<p>' + esc(a.text).replace(/\n/g, '<br>') + '</p>' +
+      (a.phone ? '<a class="btn green" href="tel:+' + esc(String(a.phone).replace(/\D/g, '').replace(/^0/, '20')) + '">اتصل</a>' : '') +
+      (a.link ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="noopener">تفاصيل</a>' : '') +
+      '</div>'
+    )).join('');
   }
 
   /* ---------- استوديو التصميم: الإطار ---------- */

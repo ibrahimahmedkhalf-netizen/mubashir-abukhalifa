@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>مباشر من أبوخليفة</title>
-<meta name="description" content="دليل أبوخليفة الكامل: أطباء وصيدليات وسوبر ماركت ودليفري ومستشفيات ومؤسسات وخدمات، مع أرقام اتصال مباشرة.">
+<meta name="description" content="مباشر من أبوخليفة: أقسام المنطقة كاملة — أطباء وعيادات وصيدليات ومحلات ومصانع ومؤسسات، بأرقام اتصال مباشرة.">
 <meta property="og:title" content="مباشر من أبوخليفة">
 <meta property="og:image" content="assets/img/logo.jpg">
 <link rel="icon" href="assets/img/logo.jpg">
@@ -27,14 +27,18 @@
   <!-- الرئيسية -->
   <section id="tab-home" class="tab active">
     <div class="card">
-      <h2>دليل أبوخليفة</h2>
-      <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، وكل حد بيفتح وانت شايف رقمه وتضغط وتكلمه.</p>
-      <div class="cat-grid" id="cat-grid"></div>
-      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك في الدليل</button>
+      <h2>آخر الأخبار اليومية</h2>
+      <div id="posts"><p class="muted">جاري التحميل...</p></div>
     </div>
     <div class="card">
-      <h2>آخر الأخبار والمنشورات</h2>
-      <div id="posts"><p class="muted">جاري التحميل...</p></div>
+      <h2>أقسام مباشر من أبوخليفة</h2>
+      <p class="muted" style="margin-bottom:10px">اختار القسم اللي محتاجه، تفتح لك أرقام الناس وعناوينهم، وتضغط على الرقم وتكلمه.</p>
+      <div class="cat-grid" id="cat-grid"></div>
+      <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:12px">➕ سجّل نشاطك</button>
+    </div>
+    <div class="card">
+      <h2>مساحة الإعلانات</h2>
+      <div id="ads"></div>
     </div>
     <div class="card">
       <h2>عن التطبيق</h2>
@@ -45,7 +49,7 @@
   <!-- الدليل -->
   <section id="tab-dir" class="tab">
     <div class="card">
-      <h2>دليل أبوخليفة</h2>
+      <h2>أقسام مباشر من أبوخليفة</h2>
       <div class="dir-search">
         <span class="sico">🔍</span>
         <input id="dir-q" type="search" placeholder="دوّر بالاسم أو التخصص أو الشارع...">
@@ -67,9 +71,9 @@
   <!-- تسجيل نشاط -->
   <section id="tab-reg" class="tab">
     <div class="card">
-      <h2>سجّل نشاطك في الدليل</h2>
+      <h2>سجّل نشاطك</h2>
       <div class="reg-note">
-        اكتب بياناتك هنا وابعتها. التسجيل بيوصل لإدارة التطبيق، ومش بيظهر في الدليل غير بعد المراجعة والموافقة.
+        اكتب بياناتك هنا وابعتها. التسجيل بيوصل لإدارة مباشر من أبوخليفة، ومش بيظهر في التطبيق غير بعد المراجعة والموافقة.
       </div>
       <div class="field">
         <label for="reg-cat">نوع النشاط</label>
@@ -109,7 +113,7 @@
       </div>
       <label class="check">
         <input type="checkbox" id="reg-ok">
-        <span>أنا صاحب النشاط وموافق إن بياناتي وأرقامي تظهر في دليل أبوخليفة.</span>
+        <span>أنا صاحب النشاط وموافق إن بياناتي وأرقامي تظهر في مباشر من أبوخليفة.</span>
       </label>
       <p class="status err" id="reg-err"></p>
       <button class="btn wide" id="reg-review">مراجعة البيانات</button>
@@ -192,7 +196,7 @@
     </div>
     <div class="card">
       <h2>عندك نشاط؟</h2>
-      <p class="muted">سجّل بياناتك في الدليل، وبعد المراجعة هتظهر للناس بأرقامك وعنوانك.</p>
+      <p class="muted">سجّل بياناتك، وبعد المراجعة هتظهر للناس بأرقامك وعنوانك.</p>
       <button class="btn yellow wide" data-goto="tab-reg" style="margin-top:10px">➕ سجّل نشاطك</button>
     </div>
   </section>
@@ -202,7 +206,7 @@
 
 <nav class="tabbar">
   <button class="active" data-tab="tab-home"><span>🏠</span>الرئيسية</button>
-  <button data-tab="tab-dir"><span>📖</span>الدليل</button>
+  <button data-tab="tab-dir"><span>📖</span>الأقسام</button>
   <button data-tab="tab-reg"><span>➕</span>سجّل</button>
   <button data-tab="tab-studio"><span>🎨</span>التصميم</button>
   <button data-tab="tab-ai"><span>🤖</span>المساعد</button>

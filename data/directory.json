@@ -1,46 +1,21 @@
 {
   "categories": [
-    {
-      "id": "doctors",
-      "name": "أطباء",
-      "icon": "🩺"
-    },
-    {
-      "id": "pharmacy",
-      "name": "صيدليات",
-      "icon": "💊"
-    },
-    {
-      "id": "market",
-      "name": "سوبر ماركت",
-      "icon": "🛒"
-    },
-    {
-      "id": "delivery",
-      "name": "دليفري ومشاوير",
-      "icon": "🛵"
-    },
-    {
-      "id": "hospital",
-      "name": "مستشفيات ومراكز",
-      "icon": "🏥"
-    },
-    {
-      "id": "state",
-      "name": "مؤسسات وخدمات",
-      "icon": "🏛️"
-    },
-    {
-      "id": "gov",
-      "name": "جهات حكومية",
-      "icon": "📋"
-    },
-    {
-      "id": "industrial",
-      "name": "المنطقة الصناعية",
-      "icon": "🏭"
-    }
+    { "id": "doctors", "name": "أطباء وعيادات", "icon": "🩺" },
+    { "id": "pharmacy", "name": "صيدليات", "icon": "💊" },
+    { "id": "hospital", "name": "مستشفيات ومراكز", "icon": "🏥" },
+    { "id": "market", "name": "سوبر ماركت", "icon": "🛒" },
+    { "id": "produce", "name": "خضار وفاكهة", "icon": "🥬" },
+    { "id": "delivery", "name": "دليفري ومشاوير", "icon": "🛵" },
+    { "id": "trade", "name": "تجارة ومحلات", "icon": "🏪" },
+    { "id": "factories", "name": "مصانع", "icon": "🏭" },
+    { "id": "industry", "name": "ورش وصناعة", "icon": "🔧" },
+    { "id": "agri", "name": "زراعة ومستلزمات", "icon": "🌾" },
+    { "id": "gov", "name": "جهات حكومية", "icon": "🏛️" },
+    { "id": "council", "name": "مجالس محلية", "icon": "🏢" },
+    { "id": "health", "name": "الإدارة الصحية", "icon": "💉" },
+    { "id": "education", "name": "الإدارة التعليمية", "icon": "🎓" }
   ],
+
   "specialties": [
     "باطنة",
     "أطفال",
@@ -62,32 +37,16 @@
     "تغذية",
     "ممارس عام"
   ],
+
   "hotlines": [
-    {
-      "label": "الإسعاف",
-      "num": "123"
-    },
-    {
-      "label": "الشرطة",
-      "num": "122"
-    },
-    {
-      "label": "المطافئ",
-      "num": "180"
-    },
-    {
-      "label": "المرور",
-      "num": "128"
-    },
-    {
-      "label": "كهرباء",
-      "num": "121"
-    },
-    {
-      "label": "غاز",
-      "num": "129"
-    }
+    { "label": "الإسعاف", "num": "123" },
+    { "label": "الشرطة", "num": "122" },
+    { "label": "المطافئ", "num": "180" },
+    { "label": "المرور", "num": "128" },
+    { "label": "كهرباء", "num": "121" },
+    { "label": "غاز", "num": "129" }
   ],
+
   "entries": [
     {
       "id": "hosp-1",
