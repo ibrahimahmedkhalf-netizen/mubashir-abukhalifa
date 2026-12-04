@@ -209,3 +209,7 @@ p { text-wrap: pretty; }
 .vid-dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
 .vid-dots button { width: 18px; height: 5px; border: 0; padding: 0; border-radius: 3px; background: rgba(245,227,168,.3); }
 .vid-dots button.on { background: #e8c872; }
+
+.promo-week { margin: 0 0 14px; padding: 11px 14px; border-radius: 14px; background: linear-gradient(135deg, #3a2b06, #1a1405); border: 1px solid #c9a24a; color: #f5e3a8; font-weight: 700; font-size: 14px; line-height: 1.7; text-align: center; }
+.promo-go { margin-inline-start: 6px; padding: 5px 12px; border-radius: 999px; border: 0; background: #e8c872; color: #1a1405; font-weight: 800; font-family: inherit; font-size: 13px; cursor: pointer; }
+#reg-geo-msg { display: block; margin-top: 4px; }

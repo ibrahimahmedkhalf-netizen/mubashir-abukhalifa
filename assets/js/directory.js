@@ -212,7 +212,7 @@
     $('reg-notes-label').textContent = adLike ? 'تفاصيل الإعلان (المساحة، الدور، الحالة...)' : 'ملاحظات (اختياري)';
   }
 
-  const FIELDS = ['reg-cat', 'reg-spec', 'reg-price', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-addr', 'reg-hours', 'reg-notes'];
+  const FIELDS = ['reg-cat', 'reg-spec', 'reg-price', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-wa2', 'reg-map', 'reg-addr', 'reg-hours', 'reg-notes'];
 
   function saveDraft() {
     const d = {};
@@ -240,7 +240,9 @@
       'المسؤول: ' + ($('reg-owner').value.trim() || '-'),
       'موبايل: ' + $('reg-phone1').value.trim(),
       'رقم تاني: ' + ($('reg-phone2').value.trim() || '-'),
+      'واتساب النشاط: ' + ($('reg-wa2').value.trim() || '-'),
       'العنوان: ' + $('reg-addr').value.trim(),
+      'لوكيشن: ' + ($('reg-map').value.trim() || '-'),
       'المواعيد: ' + ($('reg-hours').value.trim() || '-'),
       'ملاحظات: ' + ($('reg-notes').value.trim() || '-'),
       'الصور: ' + ($('reg-pics').checked ? 'هبعت صور أو لوجو في رسالة جاية على نفس الشات' : 'مفيش صور دلوقتي')
@@ -353,6 +355,16 @@
       if (window.MB && window.MB.goTab) window.MB.goTab(b.dataset.goto);
     });
 
+    const geo = $('reg-geo');
+    if (geo) geo.addEventListener('click', () => {
+      const m = $('reg-geo-msg');
+      if (!navigator.geolocation) { m.textContent = 'جهازك مش بيدعم تحديد الموقع. الصق رابط الخريطة بإيدك.'; return; }
+      m.textContent = 'بحدد موقعك...';
+      navigator.geolocation.getCurrentPosition((p) => {
+        $('reg-map').value = 'https://www.google.com/maps?q=' + p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+        m.textContent = 'تم تحديد الموقع. تأكد إنك واقف في المحل.'; saveDraft();
+      }, () => { m.textContent = 'ماقدرناش نحدد الموقع. اسمح بالموقع أو الصق رابط الخريطة.'; }, { enableHighAccuracy: true, timeout: 12000 });
+    });
     $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); });
     FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', saveDraft); });
     $('reg-review').addEventListener('click', review);
