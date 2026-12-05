@@ -139,9 +139,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 .cat-grid { grid-template-columns: repeat(4, 1fr); }
 .cat-tile.big { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; text-align: right; padding: 14px 12px; min-height: 104px;
   background: linear-gradient(145deg, rgba(246,197,20,.22), rgba(59,120,255,.28) 60%, rgba(10,30,90,.8)); border-color: rgba(246,197,20,.55); }
-.cat-tile.big .ic { font-size: 2rem; margin-bottom: 4px; }
+.cat-tile.big .ic { font-size: 1.4rem; margin-bottom: 3px; }
 .cat-tile.big b { font-size: 1.05rem; font-weight: 900; font-family: "Cairo", sans-serif; }
 .cat-tile.big small { color: #cfdcf7; font-size: .7rem; line-height: 1.5; margin-top: 3px; font-weight: 500; }
+/* لو عدد الأقسام فردي، آخر قسم بياخد السطر كله عشان الشبكة تفضل متساوية */
+.cat-grid .cat-tile:last-child:nth-child(odd) { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cat-grid .cat-tile:last-child:nth-child(odd) .ic { margin: 0; }
 .price { display: inline-block; margin-top: 8px; background: rgba(246,197,20,.14); border: 1px solid rgba(246,197,20,.5); color: var(--yellow);
   font-weight: 900; border-radius: 10px; padding: 3px 12px; font-size: .95rem; }
 p.d-line.price { display: inline-block; }
@@ -241,24 +244,26 @@ p { text-wrap: pretty; }
 .ad-meta { font-size: .74rem; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* أرقام الخدمات والطوارئ — قسم مستقل بالنصوص فقط، من غير صورة */
-.srv { padding: 16px 14px; }
-.srv .srv-sub { text-align: center; font-size: .8rem; margin: -4px 0 12px; }
-.srv-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(246,197,20,.16); border: 1px solid rgba(246,197,20,.55); border-radius: 14px; padding: 10px 14px; margin-bottom: 6px; text-decoration: none; color: #fff; }
-.srv-main b { font-size: 2rem; line-height: 1; direction: ltr; color: var(--yellow); }
-.srv-main span { font-size: .84rem; font-weight: 800; line-height: 1.5; flex: 1; }
-.srv-h { font-size: .82rem; font-weight: 800; color: var(--yellow); margin: 14px 2px 8px; }
-.srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.srv-grid a { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-height: 48px; text-decoration: none; color: var(--ink); }
-.srv-grid a span { font-size: .78rem; font-weight: 700; line-height: 1.35; flex: 1; }
-.srv-grid a b { font-size: 1.1rem; direction: ltr; color: var(--yellow); white-space: nowrap; }
+.srv { padding: 11px 10px 9px; }
+.srv h2 { font-size: 1.02rem; margin-bottom: 4px; }
+.srv .srv-sub { text-align: center; font-size: .66rem; margin: -2px 0 8px; color: var(--muted); }
+.srv-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(246,197,20,.16); border: 1px solid rgba(246,197,20,.55); border-radius: 11px; padding: 7px 10px; margin-bottom: 4px; text-decoration: none; color: #fff; }
+.srv-main b { font-size: 1.5rem; line-height: 1; direction: ltr; color: var(--yellow); }
+.srv-main span { font-size: .74rem; font-weight: 800; line-height: 1.4; flex: 1; }
+.srv-h { font-size: .7rem; font-weight: 800; color: var(--yellow); margin: 9px 2px 5px; }
+.srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.srv-grid a { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; min-height: 36px; text-decoration: none; color: var(--ink); }
+.srv-grid a span { font-size: .72rem; font-weight: 700; line-height: 1.3; flex: 1; }
+.srv-grid a b { font-size: .96rem; direction: ltr; color: var(--yellow); white-space: nowrap; }
 .srv-grid a.wide { grid-column: 1 / -1; }
-.srv-note { font-size: .7rem; color: var(--muted); text-align: center; line-height: 1.6; margin: 10px 0 0; }
-.srv-more { margin-top: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
-.srv-more summary { cursor: pointer; font-weight: 800; font-size: .88rem; color: var(--yellow); padding: 6px 4px; list-style: none; }
+.srv-note { font-size: .6rem; color: var(--muted); text-align: center; line-height: 1.55; margin: 7px 0 0; }
+.srv-more { margin-top: 8px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+.srv-more summary { cursor: pointer; font-weight: 800; font-size: .74rem; color: var(--yellow); padding: 4px 2px; list-style: none; }
 .srv-more summary::-webkit-details-marker { display: none; }
 .srv-more summary::after { content: " ▾"; }
 .srv-more[open] summary::after { content: " ▴"; }
-@media(max-width:340px){ .srv-grid a b { font-size: 1rem; } .srv-grid a span { font-size: .72rem; } }
+.srv-more .srv-grid a b { font-size: .86rem; }
+@media(max-width:340px){ .srv-grid a b { font-size: .88rem; } .srv-grid a span { font-size: .68rem; } }
 
 /* شريط الإعلانات المتحرك — بعد الفيديوهات (إضافة جديدة، مش بديل عن صف الإعلانات) */
 .ads-marquee { padding: 14px 0 10px; }
@@ -290,12 +295,12 @@ p { text-wrap: pretty; }
 
 /* أيقونات الأقسام: SVG ثابتة بتظهر زي بعضها على كل الأجهزة */
 .cat-tile .ic { line-height: 0; }
-.cat-tile .ic img { width: 28px; height: 28px; display: block; }
-.cat-tile.big .ic img { width: 42px; height: 42px; }
+.cat-tile .ic img { width: 22px; height: 22px; display: block; }
+.cat-tile.big .ic img { width: 30px; height: 30px; }
 .cat-tile .ic .em, .ad-thumb .ic .em { display: none; }
-.cat-tile .ic.ic-fallback .em, .ad-thumb .ic.ic-fallback .em { display: inline; font-size: 1.3rem; }
+.cat-tile .ic.ic-fallback .em, .ad-thumb .ic.ic-fallback .em { display: inline; font-size: 1rem; }
 .ad-thumb .ic { display: grid; place-items: center; line-height: 0; }
-.ad-thumb .ic img { width: 40px; height: 40px; object-fit: contain; }
+.ad-thumb .ic img { width: 26px; height: 26px; object-fit: contain; }
 .sf-credit { text-align: center; color: var(--muted); font-size: .66rem; opacity: .75; margin-top: 6px; }
 
 /* سعر الدولار: سطر توضيحي صغير تحت العنوان */
