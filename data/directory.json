@@ -873,6 +873,30 @@
         "assets/uploads/restaurants-3/p4.jpg",
         "assets/uploads/restaurants-3/p5.jpg"
       ]
+    },
+    {
+      "id": "contracting-1",
+      "cat": "contracting",
+      "spec": "تشطيبات",
+      "name": "الباش مهندس ديزين",
+      "sub": "المسؤول: مهندس عاطف اسماعيل",
+      "fit": "contain",
+      "about": "مصنع متكامل لتنفيز الأثاث والديكور وأحدث المطابخ والابواب والشبابيك والتشطيب الداخلي",
+      "address": "أبوخليفة - الجبسات - معرض الباش مهندس",
+      "hours": "من 11 صباحاً حتى 9 مساءً",
+      "phones": [
+        "01095590868",
+        "01095694387"
+      ],
+      "whatsapp": "01095694387",
+      "maps": "https://www.google.com/maps/search/?api=1&query=30.762065,32.253147",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-06",
+      "logo": "assets/uploads/contracting-1/logo.jpg",
+      "photos": [
+        "assets/uploads/contracting-1/logo.jpg"
+      ]
     }
   ],
   "subs": {
