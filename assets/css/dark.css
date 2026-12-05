@@ -293,3 +293,13 @@ p { text-wrap: pretty; }
 .ad-thumb .ic { display: grid; place-items: center; line-height: 0; }
 .ad-thumb .ic img { width: 40px; height: 40px; object-fit: contain; }
 .sf-credit { text-align: center; color: var(--muted); font-size: .66rem; opacity: .75; margin-top: 6px; }
+
+/* سعر الدولار: سطر توضيحي صغير تحت العنوان */
+.usd-lbl { display: flex; flex-direction: column; line-height: 1.25; }
+.usd-sub { font-size: .62rem; font-weight: 600; color: var(--muted); margin-top: 1px; }
+.usd-time { max-width: 62%; }
+@media (max-width: 359px) {
+  .usd-card { flex-wrap: wrap; }
+  .usd-body { width: 100%; align-items: flex-start; }
+  .usd-time { max-width: 100%; text-align: right; }
+}
