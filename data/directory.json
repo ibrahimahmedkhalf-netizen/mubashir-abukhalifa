@@ -321,6 +321,40 @@
       "updated": "2026-12-05"
     },
     {
+      "id": "mobiles-3",
+      "cat": "mobiles",
+      "spec": "",
+      "name": "محل المتخصص فون",
+      "sub": "المسؤول: احمد ابراهيم",
+      "address": "ميدان الحمامه شارع الموقف الخلفي",
+      "hours": "من 8 صباحًا حتى 12 منتصف الليل",
+      "phones": [
+        "01066500455"
+      ],
+      "whatsapp": "",
+      "maps": "",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "clothes-1",
+      "cat": "clothes",
+      "spec": "ملابس رجالي",
+      "name": "Alsadq",
+      "sub": "المسؤول: ابراهيم الصادق · صفحة بيع اون لاين",
+      "address": "القراقره",
+      "hours": "",
+      "phones": [
+        "01289778406"
+      ],
+      "whatsapp": "",
+      "maps": "",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
+    },
+    {
       "id": "sports-1",
       "cat": "sports",
       "spec": "كرة قدم",
