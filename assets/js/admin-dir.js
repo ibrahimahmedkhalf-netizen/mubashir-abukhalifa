@@ -86,7 +86,8 @@
   }
 
   function reset() {
-    ['d-paste', 'd-spec', 'd-name', 'd-sub', 'd-price', 'd-phones', 'd-wa', 'd-addr', 'd-maps', 'd-hours', 'd-edit'].forEach((i) => { $(i).value = ''; });
+    ['d-paste', 'd-spec', 'd-name', 'd-sub', 'd-price', 'd-phones', 'd-wa', 'd-addr', 'd-maps', 'd-hours', 'd-edit', 'd-state', 'd-updated', 'd-expires'].forEach((i) => { $(i).value = ''; });
+    $('d-verified').checked = false;
     $('d-logo').value = ''; $('d-photos').value = '';
     $('d-cancel').classList.add('hidden'); $('d-approve').textContent = '✅ اعتماد ونشر في التطبيق';
   }
@@ -95,7 +96,7 @@
     const name = $('d-name').value.trim();
     const phones = $('d-phones').value.split(/[,،\s]+/).map(NUM).filter(Boolean);
     if (name.length < 2) { st('اكتب الاسم.', 'err'); return; }
-    if (!phones.length) { st('اكتب رقم موبايل واحد على الأقل.', 'err'); return; }
+    if (!phones.length && !$('d-edit').value) { st('اكتب رقم موبايل واحد على الأقل.', 'err'); return; }
     const btn = $('d-approve'); btn.disabled = true; st('جاري النشر...');
     try {
       await loadDir();
@@ -105,6 +106,14 @@
       if (isNew) e = { id: $('d-cat').value + '-' + Date.now().toString(36) };
       Object.assign(e, { cat: $('d-cat').value, spec: $('d-spec').value.trim(), name: name, sub: $('d-sub').value.trim(), address: $('d-addr').value.trim(), hours: $('d-hours').value.trim(), phones: phones, whatsapp: NUM($('d-wa').value), maps: $('d-maps').value.trim() });
       const price = $('d-price').value.trim(); if (price) e.price = price; else delete e.price;
+      /* حقول جديدة (إضافة فقط): الحالة، الانتهاء، آخر تحديث، معتمد */
+      const stVal = $('d-state').value;
+      if (stVal) e.state = stVal; else delete e.state;
+      const expVal = $('d-expires').value;
+      if (expVal) e.expires = expVal; else delete e.expires;
+      const updVal = $('d-updated').value || (isNew ? new Date().toISOString().slice(0, 10) : '');
+      if (updVal) e.updated = updVal; else delete e.updated;
+      if ($('d-verified').checked) e.verified = true; else delete e.verified;
       const base = 'assets/img/biz/' + e.id + '/';
       const lf = manual ? null : $('d-logo').files[0];
       if (lf) { await MB.commitFile(base + 'logo.jpg', await resize(lf, 256, 0.8), 'admin: لوجو ' + name); e.logo = e.id + '/logo.jpg'; }
@@ -163,6 +172,7 @@
     $('d-edit').value = e.id; $('d-cat').value = e.cat; $('d-spec').value = e.spec || ''; $('d-name').value = e.name || '';
     $('d-sub').value = e.sub || ''; $('d-price').value = e.price || ''; $('d-phones').value = (e.phones || []).join(', ');
     $('d-wa').value = e.whatsapp || ''; $('d-addr').value = e.address || ''; $('d-maps').value = e.maps || ''; $('d-hours').value = e.hours || '';
+    $('d-state').value = e.state || ''; $('d-updated').value = e.updated || ''; $('d-expires').value = e.expires || ''; $('d-verified').checked = !!e.verified;
     $('d-cancel').classList.remove('hidden'); $('d-approve').textContent = '💾 حفظ التعديل ونشره';
     st('بتعدّل: ' + e.name, ''); $('d-name').scrollIntoView({ block: 'center' });
   }

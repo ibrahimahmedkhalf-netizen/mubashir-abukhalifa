@@ -205,7 +205,7 @@
   function renderHomeAds() {
     const row = $('home-ads');
     if (!row) return;
-    const list = (S.data.entries || []).slice().reverse().filter((e) => e.cat !== 'hospital').slice(0, 8);
+    const list = (S.data.entries || []).slice().reverse().filter((e) => e.cat !== 'hospital');
     row.innerHTML = list.map((e) => {
       const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
       const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
@@ -432,7 +432,12 @@
         .then((r) => { if (!r.ok) throw new Error('fail'); return r.json(); })
         .then((d) => {
           S.data = d || {};
-          S.data.entries = (S.data.entries || []).filter((x) => !x.hidden);
+          const todayISO = new Date().toISOString().slice(0, 10);
+          S.data.entries = (S.data.entries || []).filter((x) =>
+            !x.hidden &&
+            (!x.state || x.state === 'accepted') &&
+            (!x.expires || String(x.expires) >= todayISO)
+          );
           renderChips();
           renderList();
           renderHotlines();

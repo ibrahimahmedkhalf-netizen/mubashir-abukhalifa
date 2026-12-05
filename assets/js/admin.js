@@ -99,16 +99,19 @@
     $('s-phone1').value = s.phone1 || '';
     $('s-phone2').value = s.phone2 || '';
     $('s-email').value = s.email || '';
+    $('s-breaking').value = s.breaking || '';
   }
   function collectSettings() {
-    data.settings = {
+    const base = data.settings || {};
+    data.settings = Object.assign({}, base, {
       title: $('s-title').value.trim(),
       tagline: $('s-tagline').value.trim(),
       about: $('s-about').value.trim(),
       phone1: $('s-phone1').value.trim(),
       phone2: $('s-phone2').value.trim(),
-      email: $('s-email').value.trim()
-    };
+      email: $('s-email').value.trim(),
+      breaking: $('s-breaking').value.trim()
+    });
   }
 
   /* ---------- المنشورات ---------- */
@@ -131,6 +134,10 @@
         $('p-title').value = p.title || '';
         $('p-body').value = p.body || '';
         $('p-date').value = p.date || '';
+        $('p-source').value = p.source || '';
+        $('p-editor').value = p.editor || '';
+        $('p-urgent').checked = !!p.urgent;
+        $('p-pinned').checked = !!p.pinned;
         $('cancel-edit').classList.remove('hidden');
       });
       const del = document.createElement('button');
@@ -148,6 +155,7 @@
 
   $('cancel-edit').addEventListener('click', () => {
     $('p-id').value = ''; $('p-title').value = ''; $('p-body').value = ''; $('p-date').value = ''; $('p-image').value = '';
+    $('p-source').value = ''; $('p-editor').value = ''; $('p-urgent').checked = false; $('p-pinned').checked = false;
     $('cancel-edit').classList.add('hidden');
   });
 
@@ -160,7 +168,11 @@
       title: title,
       body: body,
       date: $('p-date').value || new Date().toISOString().slice(0, 10),
-      image: $('p-id').value ? (data.posts[+$('p-id').value].image || '') : ''
+      image: $('p-id').value ? (data.posts[+$('p-id').value].image || '') : '',
+      source: $('p-source').value.trim(),
+      editor: $('p-editor').value.trim(),
+      urgent: !!$('p-urgent').checked,
+      pinned: !!$('p-pinned').checked
     };
     const imgFile = $('p-image').files[0];
     if (imgFile) {
