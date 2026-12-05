@@ -86,12 +86,15 @@
 
   const IMG_DIR = 'assets/img/biz/';
   const imgSrc = (p) => (/^(https?:|assets\/)/.test(p) ? p : IMG_DIR + p);
+  /* نسخة العرض الخفيفة للكروت والشرايط بس — الأصل بيفضل في التفاصيل والتكبير */
+  const thumbSrc = (p) => String(imgSrc(p)).replace('assets/uploads/', 'assets/thumbs/');
 
   function logoHtml(e, cls) {
     const letter = (String(e.name || '').replace(/^(د\.|دكتور|الدكتور|صيدلية|محل|مستشفى)\s*/, '').trim().charAt(0)) || '•';
     const ph = '<span class="logo-ph">' + esc(letter) + '</span>';
     if (e.logo) {
-      return '<span class="biz-logo ' + cls + '"><img src="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" onerror="this.parentNode.innerHTML=this.parentNode.dataset.ph" data-x="1"></span>'
+      const logoSrc = cls === 'lg' ? imgSrc(e.logo) : thumbSrc(e.logo);
+      return '<span class="biz-logo ' + cls + '"><img src="' + esc(logoSrc) + '" data-full="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.onerror=null;this.src=this.dataset.full}else{this.parentNode.innerHTML=this.parentNode.dataset.ph}" data-x="1"></span>'
         .replace('<span class="biz-logo ' + cls + '">', '<span class="biz-logo ' + cls + '" data-ph="' + esc(ph) + '">');
     }
     return '<span class="biz-logo ' + cls + '">' + ph + '</span>';
@@ -161,7 +164,7 @@
     if (photos.length) {
       strip = '<div class="thumbs">' + photos.slice(0, 3).map((p, i) => {
         const more = i === 2 && photos.length > 3 ? '<em>+' + (photos.length - 3) + '</em>' : '';
-        return '<span class="th' + (e.fit === 'contain' ? ' fit-contain' : '') + '"><img src="' + esc(imgSrc(p)) + '" alt="" loading="lazy">' + more + '</span>';
+        return '<span class="th' + (e.fit === 'contain' ? ' fit-contain' : '') + '"><img src="' + esc(thumbSrc(p)) + '" data-full="' + esc(imgSrc(p)) + '" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">' + more + '</span>';
       }).join('') + '</div>';
     }
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
@@ -187,7 +190,7 @@
     const photos = (e.photos || []).filter(Boolean);
     const gallery = photos.length
       ? '<h4>صور من شغلنا</h4><div class="gallery">' + photos.map((p) =>
-          '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
+          '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" decoding="async" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
       : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
@@ -246,7 +249,7 @@
 
   function adCardHtml(e) {
     const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
-    const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
+    const thumb = pic ? '<img src="' + esc(thumbSrc(pic)) + '" data-full="' + esc(imgSrc(pic)) + '" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">'
       : catIcon(catOf(e.cat), 'ph-ic');
     const tag = e.spec || catOf(e.cat).name;
     const meta = e.price || e.address || e.hours || '';
@@ -265,9 +268,22 @@
   }
 
   /* شريط الإعلانات المتحرك بعد الفيديوهات — نفس الإعلانات ونفس القواعد */
+  let mqDone = false, mqWatch = null;
   function renderAdsMarquee() {
     const track = $('ads-mq-track');
     if (!track) return;
+    if (!mqDone && 'IntersectionObserver' in window) {
+      if (mqWatch) return;
+      mqWatch = new IntersectionObserver((ents) => {
+        if (ents.some((x) => x.isIntersecting)) { mqWatch.disconnect(); mqWatch = null; buildMarquee(track); }
+      }, { rootMargin: '700px' });
+      mqWatch.observe(track);
+      return;
+    }
+    if (!mqDone) { buildMarquee(track); }
+  }
+  function buildMarquee(track) {
+    mqDone = true;
     const cards = homeAdsList().map(adCardHtml).join('');
     if (!cards) { track.innerHTML = ''; return; }
     track.innerHTML = '<div class="mq-group">' + cards + '</div>' +

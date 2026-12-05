@@ -49,7 +49,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ---------- layout ---------- */
-.wrap { max-width: 720px; margin: -46px auto 90px; padding: 0 14px; }
+.wrap { max-width: 720px; margin: -46px auto 90px; padding: 0 10px; }
 .card {
   background: var(--card);
   border-radius: var(--radius);
@@ -158,6 +158,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 10px; padding: 10px 14px; font-size: .88rem; margin-bottom: 12px;
 }
 .status { font-size: .85rem; margin-top: 8px; }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); margin-top: 10px; width: 100%; }
 .status.ok { color: #178a4c; }
 .status.err { color: var(--red); }
 .admin-post {
@@ -286,10 +287,10 @@ button { font-family: inherit; cursor: pointer; }
   background: #fff; border: 1px solid #dfe6f1; }
 .biz-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .biz-logo.sm { width: 52px; height: 52px; border-radius: 14px; }
-.biz-logo.lg { width: 76px; height: 76px; border-radius: 20px; }
+.biz-logo.lg { width: 86px; height: 86px; border-radius: 22px; }
 .biz-logo .logo-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(145deg, #e8eefb, #d3def4); color: #3a5190; font-weight: 800; font-size: 1.4rem; }
-.biz-logo.lg .logo-ph { font-size: 2.1rem; }
+.biz-logo.lg .logo-ph { font-size: 2.4rem; }
 .thumbs { display: flex; gap: 6px; margin-top: 10px; }
 .thumbs .th { position: relative; flex: 1; aspect-ratio: 4/3; max-width: 33%; border-radius: 10px; overflow: hidden; background: #eef2f8; }
 .thumbs .th img { width: 100%; height: 100%; object-fit: cover; display: block; }

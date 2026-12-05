@@ -231,14 +231,14 @@ p { text-wrap: pretty; }
 .home-ads .sec-title { margin-bottom: 10px; }
 .ads-row { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
 .ads-row::-webkit-scrollbar { display: none; }
-.ad-card { flex: 0 0 150px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 9px; border-radius: 18px; border: 1px solid rgba(246,197,20,.35); background: linear-gradient(165deg, #14213d, #0b1226); color: var(--ink); font: inherit; cursor: pointer; }
+.ad-card { flex: 0 0 200px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 9px; border-radius: 18px; border: 1px solid rgba(246,197,20,.35); background: linear-gradient(165deg, #14213d, #0b1226); color: var(--ink); font: inherit; cursor: pointer; }
 .ad-card:active { transform: scale(.98); }
 .ad-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden; background: #0e1a3a; display: grid; place-items: center; border: 1px solid var(--line); }
 .ad-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ad-thumb .ph { font-size: 34px; line-height: 1; filter: saturate(1.1); }
-.ad-name { font-size: .84rem; font-weight: 800; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ad-tag { font-size: .66rem; font-weight: 800; color: var(--yellow); background: rgba(246,197,20,.14); border-radius: 999px; padding: 1px 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ad-meta { font-size: .68rem; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ad-name { font-size: .95rem; font-weight: 800; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ad-tag { font-size: .72rem; font-weight: 800; color: var(--yellow); background: rgba(246,197,20,.14); border-radius: 999px; padding: 1px 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-meta { font-size: .74rem; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* أرقام الخدمات والطوارئ — قسم مستقل بالنصوص فقط، من غير صورة */
 .srv { padding: 16px 14px; }
@@ -268,7 +268,7 @@ p { text-wrap: pretty; }
   mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%); }
 .mq-track { display: flex; direction: ltr; width: max-content; will-change: transform; animation: mq-run 48s linear infinite; }
 .mq-track .mq-group { display: flex; gap: 10px; padding-right: 10px; }
-.mq-track .ad-card { flex: 0 0 150px; direction: rtl; }
+.mq-track .ad-card { flex: 0 0 200px; direction: rtl; }
 .mq.paused .mq-track, .mq:hover .mq-track { animation-play-state: paused; }
 @keyframes mq-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {

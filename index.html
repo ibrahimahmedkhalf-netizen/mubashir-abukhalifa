@@ -10,11 +10,12 @@
 <link rel="icon" href="assets/img/logo-round.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/dark.css?v=18">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/dark.css?v=19">
 <link rel="stylesheet" href="assets/css/emergency.css?v=4">
-<link rel="stylesheet" href="assets/css/splash.css?v=1">
 <meta name="theme-color" content="#050d26">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -25,10 +26,9 @@
 <link rel="stylesheet" href="assets/css/v2.css?v=1">
 </head>
 <body>
-<script src="assets/js/splash.js?v=1"></script>
 
 <header class="hero">
-  <img class="logo" src="assets/img/logo-round.png" alt="لوجو مباشر من أبوخليفة">
+  <img class="logo" src="assets/img/logo-round.png" width="384" height="384" fetchpriority="high" decoding="async" alt="لوجو مباشر من أبوخليفة">
   <h1 id="site-title">مباشر من أبوخليفة</h1>
   <div class="tagline" id="site-tagline"></div>
   <div class="badge"><i></i>مباشر</div>
@@ -58,7 +58,7 @@
           <div class="vid-track" id="vid-track">
           <div class="vid-item" data-ratio="3 / 4">
             <div class="vid-frame " style="aspect-ratio:3 / 4">
-              <video class="vid-el" poster="assets/video/bulletin.jpg?v=2" muted loop playsinline preload="none" data-src="assets/video/bulletin.mp4?v=2"></video>
+              <video class="vid-el" poster="assets/video/bulletin.jpg?v=2" width="480" height="640" muted loop playsinline preload="none" data-src="assets/video/bulletin.mp4?v=2"></video>
               <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
               <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
             </div>
@@ -66,7 +66,7 @@
           </div>
           <div class="vid-item" data-ratio="3 / 4">
             <div class="vid-frame crop" style="aspect-ratio:3 / 4">
-              <video class="vid-el" poster="assets/video/car.jpg" muted loop playsinline preload="none" data-src="assets/video/car.mp4"></video>
+              <video class="vid-el" poster="assets/video/car.jpg" width="478" height="850" muted loop playsinline preload="none" data-src="assets/video/car.mp4"></video>
               <button class="vid-sound" type="button" aria-label="تشغيل الصوت">🔇</button>
               <button class="vid-play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button>
             </div>
@@ -280,7 +280,7 @@
         <textarea id="frame-text" placeholder="اكتب الخبر أو الإعلان هنا..."></textarea>
       </div>
       <div class="frame-stage">
-        <img class="frame-bg" src="assets/img/frame.jpg" alt="إطار مباشر من أبوخليفة">
+        <img class="frame-bg" src="assets/img/frame.jpg" width="1054" height="1492" loading="lazy" decoding="async" alt="إطار مباشر من أبوخليفة">
         <div class="frame-text" id="frame-preview"></div>
       </div>
       <button class="btn green" id="download-post">تنزيل المنشور صورة</button>
@@ -309,9 +309,16 @@
         </div>
         <div class="field">
           <label for="ai-model">الموديل</label>
-          <input id="ai-model" value="gemini-2.5-flash">
+          <input id="ai-model" list="ai-models" value="gemini-2.5-flash">
+          <datalist id="ai-models">
+            <option value="gemini-2.5-flash"></option>
+            <option value="gemini-2.0-flash"></option>
+            <option value="gemini-2.5-pro"></option>
+            <option value="gemini-flash-latest"></option>
+          </datalist>
         </div>
-        <button class="btn" id="save-key">حفظ المفتاح</button>
+        <button class="btn" id="save-key">حفظ وتجربة المفتاح</button>
+        <p class="status" id="ai-status"></p>
         <p class="muted" style="margin-top:8px">مفيش مفتاح؟ افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> واعمل واحد مجانًا.</p>
       </div>
       <div id="ai-chat" class="hidden">
@@ -321,6 +328,7 @@
           <button class="btn" id="chat-send">ابعت</button>
         </div>
         <p class="status" id="chat-status"></p>
+        <button class="btn ghost" id="ai-reset" type="button">تغيير المفتاح أو الموديل</button>
       </div>
     </div>
   </section>
@@ -381,11 +389,11 @@
 <div id="dir-modal" class="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" data-close aria-label="إغلاق">✕</button><div id="dir-modal-body"></div></div></div>
 <div id="dir-zoom" class="zoom"><img id="dir-zoom-img" alt=""></div>
 <script src="assets/js/store.js"></script>
-<script src="assets/js/directory.js?v=19"></script>
+<script src="assets/js/directory.js?v=21"></script>
 <script src="assets/js/promo.js?v=2"></script>
 <script src="assets/js/video.js?v=2"></script>
 <script src="assets/js/slides.js?v=4"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/app.js?v=3"></script>
 <script src="assets/js/owner.js?v=3"></script>
 <script src="assets/js/v2.js?v=1"></script>
 <script src="assets/js/rate.js?v=2"></script>

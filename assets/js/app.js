@@ -214,28 +214,53 @@
 
   /* ---------- المساعد الذكي (Gemini مجاني) ---------- */
   const KEY = 'mb_gemini_key', MODEL = 'mb_gemini_model';
+  const mem = {};
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; }
   const aiSetup = document.getElementById('ai-setup');
   const aiChat = document.getElementById('ai-chat');
   const keyInput = document.getElementById('ai-key');
   const modelInput = document.getElementById('ai-model');
+  const aiStatus = document.getElementById('ai-status');
   const chatLog = document.getElementById('chat-log');
   const chatInput = document.getElementById('chat-input');
   const chatStatus = document.getElementById('chat-status');
+  const MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro', 'gemini-flash-latest'];
 
-  if (localStorage.getItem(KEY)) {
-    aiSetup.classList.add('hidden');
-    aiChat.classList.remove('hidden');
+  function setStatus(el, text, bad) { if (!el) return; el.textContent = text || ''; el.className = 'status' + (text ? (bad ? ' err' : ' ok') : ''); }
+
+  function arErr(msg) {
+    const m = String(msg || '');
+    if (/API key not valid|API_KEY_INVALID|invalid key/i.test(m)) return 'المفتاح غلط أو مش مفعّل. هاته من aistudio.google.com/apikey وجرب تاني.';
+    if (/not found|NOT_FOUND|not supported|does not support/i.test(m)) return 'الموديل ده مش متاح لحسابك. جرّب موديل تاني من القايمة.';
+    if (/quota|RESOURCE_EXHAUSTED|429/i.test(m)) return 'المفتاح شغال بس عدّيت الحد المجاني دلوقتي. استنى شوية وجرب تاني.';
+    if (/PERMISSION_DENIED|403|not enabled|disabled/i.test(m)) return 'المفتاح مش مسموح له يستخدم Gemini. فعّل Gemini API من Google AI Studio.';
+    return m || 'حصل خطأ مش معروف.';
   }
-  if (localStorage.getItem(MODEL)) modelInput.value = localStorage.getItem(MODEL);
 
-  document.getElementById('save-key').addEventListener('click', () => {
-    const k = keyInput.value.trim();
-    if (!k) { keyInput.focus(); return; }
-    localStorage.setItem(KEY, k);
-    localStorage.setItem(MODEL, modelInput.value.trim() || 'gemini-2.5-flash');
-    aiSetup.classList.add('hidden');
-    aiChat.classList.remove('hidden');
-  });
+  async function callGemini(key, model, text, maxTokens) {
+    const body = {
+      systemInstruction: { parts: [{ text: 'أنت مساعد تطبيق "مباشر من أبوخليفة" مع إبراهيم خلف. رد بالعربي المصري باختصار وبشكل مفيد.' }] },
+      contents: [{ role: 'user', parts: [{ text: text }] }]
+    };
+    if (maxTokens) body.generationConfig = { maxOutputTokens: maxTokens };
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((json.error && json.error.message) || ('HTTP ' + res.status));
+    const cand = json.candidates && json.candidates[0];
+    const parts = (cand && cand.content && cand.content.parts) || [];
+    return parts.map((p) => p.text || '').join('').trim();
+  }
+
+  function showChat() { aiSetup.classList.add('hidden'); aiChat.classList.remove('hidden'); }
+  function showSetup() { aiChat.classList.add('hidden'); aiSetup.classList.remove('hidden'); }
+  if (lsGet(KEY)) showChat(); else showSetup();
+  if (lsGet(MODEL)) modelInput.value = lsGet(MODEL);
 
   function addMsg(text, who) {
     const div = document.createElement('div');
@@ -249,36 +274,64 @@
     return b;
   }
 
+  document.getElementById('save-key').addEventListener('click', async () => {
+    const k = keyInput.value.trim();
+    const m = (modelInput.value || '').trim() || 'gemini-2.5-flash';
+    if (!k) { keyInput.focus(); setStatus(aiStatus, 'اكتب المفتاح الأول.', true); return; }
+    setStatus(aiStatus, 'بنجرب المفتاح...', false);
+    let lastErr = null;
+    const order = [m].concat(MODELS.filter((x) => x !== m));
+    for (const cand of order) {
+      try {
+        await callGemini(k, cand, 'اكتب كلمة: تمام', 24);
+        lsSet(KEY, k); lsSet(MODEL, cand); modelInput.value = cand;
+        setStatus(aiStatus, 'المفتاح شغال ✅' + (cand !== m ? ' (اشتغل على موديل ' + cand + ')' : ''), false);
+        chatLog.innerHTML = '';
+        showChat();
+        addMsg('المساعد جاهز. اسأل أي حاجة أو اطلب تصميم منشور.', 'ai');
+        return;
+      } catch (e) {
+        lastErr = e;
+        if (!/not found|NOT_FOUND|not supported|does not support|404/i.test(String(e.message))) break;
+      }
+    }
+    setStatus(aiStatus, arErr(lastErr && lastErr.message), true);
+  });
+
+  document.getElementById('ai-reset').addEventListener('click', () => {
+    lsDel(KEY);
+    chatLog.innerHTML = '';
+    chatStatus.textContent = '';
+    keyInput.value = '';
+    showSetup();
+    setStatus(aiStatus, 'اكتب مفتاح جديد أو غيّر الموديل.', false);
+  });
+
   async function sendChat() {
     const q = chatInput.value.trim();
     if (!q) return;
+    const key = lsGet(KEY);
+    if (!key) { showSetup(); setStatus(aiStatus, 'محتاج تحط مفتاح Gemini الأول.', true); return; }
     chatInput.value = '';
     addMsg(q, 'user');
     const bubble = addMsg('بيفكر...', 'ai');
-    chatStatus.textContent = '';
-    const key = localStorage.getItem(KEY);
-    const model = localStorage.getItem(MODEL) || 'gemini-2.5-flash';
+    setStatus(chatStatus, '', false);
     try {
-      const res = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key),
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: 'أنت مساعد تطبيق "مباشر من أبوخليفة" مع إبراهيم خلف. رد بالعربي المصري باختصار وبشكل مفيد.' }] },
-            contents: [{ role: 'user', parts: [{ text: q }] }]
-          })
-        }
-      );
-      const json = await res.json();
-      if (!res.ok) throw new Error((json.error && json.error.message) || 'خطأ من الخدمة');
-      bubble.textContent =
-        (json.candidates && json.candidates[0] && json.candidates[0].content &&
-          json.candidates[0].content.parts.map((p) => p.text).join('')) || 'مفيش رد.';
+      let text = '';
+      const model = lsGet(MODEL) || 'gemini-2.5-flash';
+      try {
+        text = await callGemini(key, model, q);
+      } catch (e) {
+        if (/not found|NOT_FOUND|not supported|does not support|404/i.test(String(e.message))) {
+          const alt = MODELS.filter((x) => x !== model)[0];
+          text = await callGemini(key, alt, q);
+          lsSet(MODEL, alt); modelInput.value = alt;
+        } else throw e;
+      }
+      bubble.textContent = text || 'مفيش رد.';
     } catch (e) {
-      bubble.textContent = 'حصل خطأ: ' + e.message;
-      chatStatus.textContent = 'لو الخطأ عن المفتاح أو الموديل، امسح المفتاح من إعدادات المتصفح وجرب موديل تاني.';
-      chatStatus.className = 'status err';
+      bubble.textContent = 'حصل خطأ: ' + arErr(e.message);
+      setStatus(chatStatus, 'لو المفتاح جديد، اضغط «تغيير المفتاح» وجرب تاني.', true);
     }
   }
   document.getElementById('chat-send').addEventListener('click', sendChat);
