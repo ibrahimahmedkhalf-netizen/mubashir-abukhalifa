@@ -204,8 +204,9 @@
   function emptyHtml() {
     const cat = S.cat === 'all' ? null : catOf(S.cat);
     const what = S.q ? 'مفيش نتيجة للبحث ده' : (cat ? 'قسم ' + cat.name + ' لسه فاضي' : 'لسه مفيش حد مسجل');
+    const bigIc = S.q ? '🔍' : (cat ? catIcon(cat, 'empty-ic') : '📭');
     return '<div class="empty">' +
-      '<div class="big">' + (S.q ? '🔍' : '📭') + '</div>' +
+      '<div class="big">' + bigIc + '</div>' +
       '<h3>' + esc(what) + '</h3>' +
       (cat && cat.hint ? '<p class="muted">' + esc(cat.hint) + '</p>' : '') +
       '<p>' + (S.q ? 'جرّب تكتب اسم تاني أو تختار قسم تاني.' : (S.cat === 'realestate' || S.cat === 'buysell' ? 'أعلن عن أول عقار أو سلعة، وبعد المراجعة هيظهر هنا برقمك وصورك.' : 'كن أول واحد يسجّل بياناته، وبعد المراجعة هتظهر هنا بصورتك وأرقامك.')) + '</p>' +

@@ -484,6 +484,29 @@
       "updated": "2026-12-05"
     },
     {
+      "id": "sports-3",
+      "cat": "sports",
+      "spec": "أخرى",
+      "name": "اكاديمية  الكنغوفو والكيك بوكسنج للفنون القتاليه وطرف الدفاع عن النفس",
+      "sub": "المسؤول: كابتن حماده المغربي",
+      "address": "مركز شباب ابوخليفه",
+      "hours": "السبت والاثنين والأربعاء من الساعة 6 إلى الساعة 9 مساءً",
+      "phones": [
+        "01274878818",
+        "01008537682"
+      ],
+      "whatsapp": "01274878818",
+      "maps": "",
+      "price": "",
+      "logo": "assets/uploads/sports-3/logo.jpg",
+      "photos": [
+        "assets/uploads/sports-3/logo.jpg",
+        "assets/uploads/sports-3/p1.jpg"
+      ],
+      "verified": true,
+      "updated": "2026-12-05"
+    },
+    {
       "id": "other-1",
       "cat": "other",
       "spec": "خدمة أخرى",

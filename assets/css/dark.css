@@ -99,6 +99,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 .thumbs .th { background: #0b1a40; }
 .empty { background: rgba(255,255,255,.03); border-color: rgba(120,160,255,.3); }
 .empty h3 { color: #fff; }
+.empty .big .ic { display: block; line-height: 0; margin-bottom: 6px; }
+.empty .big .ic img { width: 48px; height: 48px; display: block; margin: 0 auto; }
+.empty .big .ic .em { display: none; }
+.empty .big .ic.ic-fallback .em { display: inline; font-size: 1.7rem; }
 .hot a { background: rgba(246,197,20,.1); border-color: rgba(246,197,20,.5); color: #fff; }
 .hot a span { color: #f3da7a; }
 .reg-note { background: rgba(246,197,20,.1); border-color: rgba(246,197,20,.45); color: #f3e3a0; }
