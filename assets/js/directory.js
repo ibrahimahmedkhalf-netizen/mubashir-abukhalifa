@@ -97,12 +97,36 @@
     return '<span class="biz-logo ' + cls + '">' + ph + '</span>';
   }
 
+  /* أرقام واتساب النشاط: رقم واحد أو أكتر، وكل رقم ممكن يكون قبله اسم الفرع
+     مثال: "أبوخليفة: 01013206563 - القنطرة غرب: 01039213010" */
+  function waList(v) {
+    const raw = Array.isArray(v) ? v.join(' - ') : String(v || '');
+    const out = [];
+    raw.split(/[-–—,\u060C\/\n]+/).forEach(function (seg) {
+      const d = seg.replace(/\D/g, '');
+      if (d.length < 8) return;
+      if (out.some(function (o) { return o.num === d; })) return;
+      const label = String(seg.split(/\d/)[0] || '').replace(/[:\u061A\s]+/g, ' ').trim();
+      out.push({ num: d, label: label });
+    });
+    if (!out.length) {
+      const d = raw.replace(/\D/g, '');
+      if (d.length >= 8) out.push({ num: d, label: '' });
+    }
+    return out;
+  }
+
   function actsHtml(e) {
     const phones = (e.phones || []).filter(Boolean);
     let acts = phones
       .map((p) => '<a class="call" href="' + esc(telHref(p)) + '">📞 ' + esc(fmtPhone(p)) + '</a>')
       .join('');
-    if (e.whatsapp) acts += '<a class="wa" href="' + esc(waHref(e.whatsapp)) + '" target="_blank" rel="noopener">واتساب</a>';
+    const was = waList(e.whatsapp);
+    was.forEach((w) => {
+      acts += '<a class="wa" href="' + esc(waHref(w.num)) + '" target="_blank" rel="noopener">واتساب' +
+        (w.label ? ' ' + esc(w.label) : '') +
+        ((was.length > 1 || w.label) ? ' ' + esc(fmtPhone(w.num)) : '') + '</a>';
+    });
     if (e.maps) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
     return acts;
   }

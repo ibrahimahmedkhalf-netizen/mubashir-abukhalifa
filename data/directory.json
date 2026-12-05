@@ -433,6 +433,35 @@
       ],
       "verified": true,
       "updated": "2026-12-05"
+    },
+    {
+      "id": "doctors-1",
+      "cat": "doctors",
+      "spec": "نفسية",
+      "name": "مركز عزة محمود للتخاطب والتربية الخاصة",
+      "sub": "المسؤول: عزة محمود. يتم تحديد موعد للتقيم من خلال الاتصال على الأرقام الخاصة بالمركز",
+      "address": "ابو خليفة شارع الجباسات عمارة محمود ابو السعود الدور التاني علوي بجوارعاطف السباك /القنطرة غرب برج الاطباء الدور التاني علوي أعلى دكتور الراوي للعيون",
+      "hours": "",
+      "phones": [
+        "01210128482",
+        "01012775919",
+        "01013206563",
+        "01039213010",
+        "01062497218"
+      ],
+      "whatsapp": "أبوخليفة: 01013206563 - القنطرة غرب: 01039213010",
+      "maps": "",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/doctors-1/logo.jpg",
+      "photos": [
+        "assets/uploads/doctors-1/logo.jpg",
+        "assets/uploads/doctors-1/p1.jpg",
+        "assets/uploads/doctors-1/p2.jpg",
+        "assets/uploads/doctors-1/p3.jpg",
+        "assets/uploads/doctors-1/p4.jpg",
+        "assets/uploads/doctors-1/p5.jpg"
+      ]
     }
   ],
   "subs": {
