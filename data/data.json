@@ -26,18 +26,18 @@
   "ads": [],
   "slides": [
     {
-      "image": "assets/img/slides/logo.jpg",
+      "image": "assets/img/slides/logo-s.jpg",
       "title": "مباشر من أبوخليفة",
       "caption": "كل جديد من أبوخليفة لحظة بلحظة"
     },
     {
-      "image": "assets/img/slides/friday.jpg",
+      "image": "assets/img/slides/friday-s.jpg",
       "title": "",
       "caption": "",
       "until": "2026-12-04"
     },
     {
-      "image": "assets/img/slides/welcome.jpg",
+      "image": "assets/img/slides/welcome-s.jpg",
       "title": "",
       "caption": ""
     },
@@ -47,7 +47,7 @@
       "caption": ""
     },
     {
-      "image": "assets/img/slides/buysell.jpg",
+      "image": "assets/img/slides/buysell-s.jpg",
       "title": "",
       "caption": ""
     },
@@ -57,22 +57,22 @@
       "caption": ""
     },
     {
-      "image": "assets/img/slides/crown.jpg",
+      "image": "assets/img/slides/crown-s.jpg",
       "title": "",
       "caption": ""
     },
     {
-      "image": "assets/img/slides/cartoon1.jpg",
+      "image": "assets/img/slides/cartoon1-s.jpg",
       "title": "",
       "caption": ""
     },
     {
-      "image": "assets/img/slides/cartoon2.jpg",
+      "image": "assets/img/slides/cartoon2-s.jpg",
       "title": "",
       "caption": ""
     },
     {
-      "image": "assets/img/slides/oval.jpg",
+      "image": "assets/img/slides/oval-s.jpg",
       "title": "",
       "caption": ""
     },
