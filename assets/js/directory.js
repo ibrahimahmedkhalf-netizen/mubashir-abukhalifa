@@ -153,7 +153,7 @@
     if (photos.length) {
       strip = '<div class="thumbs">' + photos.slice(0, 3).map((p, i) => {
         const more = i === 2 && photos.length > 3 ? '<em>+' + (photos.length - 3) + '</em>' : '';
-        return '<span class="th"><img src="' + esc(imgSrc(p)) + '" alt="" loading="lazy">' + more + '</span>';
+        return '<span class="th' + (e.fit === 'contain' ? ' fit-contain' : '') + '"><img src="' + esc(imgSrc(p)) + '" alt="" loading="lazy">' + more + '</span>';
       }).join('') + '</div>';
     }
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
@@ -178,7 +178,7 @@
     const photos = (e.photos || []).filter(Boolean);
     const gallery = photos.length
       ? '<h4>صور من شغلنا</h4><div class="gallery">' + photos.map((p) =>
-          '<img src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
+          '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
       : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +

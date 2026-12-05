@@ -667,6 +667,8 @@
       "spec": "أسنان",
       "name": "مركز الدكتور محمد الجزار",
       "sub": "المسؤول: د. محمد الجزار",
+      "about": "خدماتنا:\n• زراعة الأسنان\n• تقويم الأسنان\n• تجميل الأسنان",
+      "fit": "contain",
       "address": "ميدان الحمامه - فوق سوبر ماركت حاتم",
       "hours": "من 3 عصرًا حتى 10 مساءً، مغلق يوم الجمعة",
       "phones": [
@@ -676,7 +678,11 @@
       "maps": "",
       "price": "",
       "verified": true,
-      "updated": "2026-12-05"
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/doctors-2/logo.jpg",
+      "photos": [
+        "assets/uploads/doctors-2/logo.jpg"
+      ]
     },
     {
       "id": "restaurants-1",
