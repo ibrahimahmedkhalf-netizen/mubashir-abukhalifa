@@ -367,6 +367,32 @@
       "updated": "2026-12-05"
     },
     {
+      "id": "clothes-2",
+      "cat": "clothes",
+      "spec": "أحذية",
+      "name": "العايدى ستور",
+      "sub": "المسؤول: احمد العايدي",
+      "fit": "contain",
+      "address": "شارع الجباسات بجوار فرع فودافون",
+      "hours": "من 8 صباحًا حتى 12 منتصف الليل",
+      "phones": [
+        "01094395002",
+        "01012306400"
+      ],
+      "whatsapp": "01094395002",
+      "maps": "https://maps.app.goo.gl/ziJSRvt1ZENXaw5T6",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/clothes-2/logo.jpg",
+      "photos": [
+        "assets/uploads/clothes-2/logo.jpg",
+        "assets/uploads/clothes-2/p1.jpg",
+        "assets/uploads/clothes-2/p2.jpg",
+        "assets/uploads/clothes-2/p3.jpg"
+      ]
+    },
+    {
       "id": "sports-1",
       "cat": "sports",
       "spec": "كرة قدم",
