@@ -119,13 +119,13 @@
   function actsHtml(e) {
     const phones = (e.phones || []).filter(Boolean);
     let acts = phones
-      .map((p) => '<a class="call" href="' + esc(telHref(p)) + '">📞 ' + esc(fmtPhone(p)) + '</a>')
+      .map((p) => '<a class="call" href="' + esc(telHref(p)) + '">📞 <bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>')
       .join('');
     const was = waList(e.whatsapp);
     was.forEach((w) => {
       acts += '<a class="wa" href="' + esc(waHref(w.num)) + '" target="_blank" rel="noopener">واتساب' +
         (w.label ? ' ' + esc(w.label) : '') +
-        ((was.length > 1 || w.label) ? ' ' + esc(fmtPhone(w.num)) : '') + '</a>';
+        ((was.length > 1 || w.label) ? ' <bdi dir="ltr">' + esc(fmtPhone(w.num)) + '</bdi>' : '') + '</a>';
     });
     if (e.maps) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
     return acts;
