@@ -838,6 +838,34 @@
       "photos": [
         "assets/uploads/re-4/p1.jpg"
       ]
+    },
+    {
+      "id": "restaurants-3",
+      "cat": "restaurants",
+      "spec": "مطعم",
+      "name": "مطعم ملوك الحواوشي الاسكندراني",
+      "sub": "المسؤول: سعد السيد",
+      "fit": "contain",
+      "about": "حواوشي اسكندراني علي أصوله / بيتزا اسكندراني مختلفة عن الاخرين",
+      "address": "أبوخليفة - القرية النموذجية - ميدان الحمامة",
+      "hours": "من 12 الظهر حتى 4 الفجر",
+      "phones": [
+        "01042065155",
+        "01063632590"
+      ],
+      "whatsapp": "01042065155",
+      "maps": "",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/restaurants-3/logo.jpg",
+      "photos": [
+        "assets/uploads/restaurants-3/p1.jpg",
+        "assets/uploads/restaurants-3/p2.jpg",
+        "assets/uploads/restaurants-3/p3.jpg",
+        "assets/uploads/restaurants-3/p4.jpg",
+        "assets/uploads/restaurants-3/p5.jpg"
+      ]
     }
   ],
   "subs": {
