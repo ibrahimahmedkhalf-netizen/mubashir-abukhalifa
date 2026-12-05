@@ -814,6 +814,30 @@
       "photos": [
         "assets/uploads/re-3/p1.jpg"
       ]
+    },
+    {
+      "id": "re-4",
+      "cat": "realestate",
+      "spec": "بيت أو فيلا للبيع",
+      "name": "ابراهيم شعبان للتسويق العقاري",
+      "sub": "المسؤول: ابراهيم شعبان",
+      "fit": "contain",
+      "about": "",
+      "address": "شارع القرية - الجمعية الزراعية",
+      "hours": "مفتوح دائمًا",
+      "phones": [
+        "01002970311",
+        "01229145650"
+      ],
+      "whatsapp": "01002970311",
+      "maps": "",
+      "price": "عند الاتصال",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/re-4/logo.jpg",
+      "photos": [
+        "assets/uploads/re-4/p1.jpg"
+      ]
     }
   ],
   "subs": {
