@@ -421,7 +421,11 @@
       "maps": "",
       "price": "",
       "verified": true,
-      "updated": "2026-12-05"
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/schools-1/logo.jpg",
+      "photos": [
+        "assets/uploads/schools-1/logo.jpg"
+      ]
     },
     {
       "id": "pharmacy-2",
@@ -501,7 +505,19 @@
       "logo": "assets/uploads/sports-3/logo.jpg",
       "photos": [
         "assets/uploads/sports-3/logo.jpg",
-        "assets/uploads/sports-3/p1.jpg"
+        "assets/uploads/sports-3/p1.jpg",
+        "assets/uploads/sports-3/p2.jpg",
+        "assets/uploads/sports-3/p3.jpg",
+        "assets/uploads/sports-3/p4.jpg",
+        "assets/uploads/sports-3/p5.jpg",
+        "assets/uploads/sports-3/p6.jpg",
+        "assets/uploads/sports-3/p7.jpg",
+        "assets/uploads/sports-3/p8.jpg",
+        "assets/uploads/sports-3/p9.jpg",
+        "assets/uploads/sports-3/p10.jpg",
+        "assets/uploads/sports-3/p11.jpg",
+        "assets/uploads/sports-3/p12.jpg",
+        "assets/uploads/sports-3/p13.jpg"
       ],
       "verified": true,
       "updated": "2026-12-05"
@@ -570,6 +586,31 @@
       "logo": "assets/uploads/other-3/logo.jpg",
       "maps": "",
       "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "other-4",
+      "cat": "other",
+      "spec": "خدمة أخرى",
+      "name": "ستوديو الشموع",
+      "sub": "المسؤول: أ/ عادل سعد — تصوير: م/ جورج عادل — تأسس سنة 1979 · خدماتنا المتكاملة: 1. التصوير الفوتوغرافي: تصوير شخصي، تصوير فوري وصور شخصية، الأفراح والمناسبات، جلسات خارجية (Outdoor)، الأطفال والعائلات · 2. خدمات الطباعة: طباعة الصور بجميع المقاسات، السبلميشن على الصور والهدايا، الطباعة على الخامات والأسطح المختلفة، طباعة الموبايل والفلاشات، الدعوات وكروت المناسبات، الاستيكرات المدرسية، تكعيب وتجليد المطبوعات، تغليف السوليفان والتغليف الحراري · 3. الخدمات الطلابية والمكتبية: تصوير المستندات والأوراق، طباعة المستندات والأبحاث، تصوير وطباعة الملازم والمذكرات، طباعة الأبحاث والتكليفات الدراسية، طباعة الملفات بمختلف الأحجام، تكجيع وتجليد الأبحاث والمشروعات، تغليف المستندات، تغليف حراري وتجليد سلك وسوستة، تجهيز الملفات والمذكرات والمطبوعات، وجميع خدمات التصوير والطباعة المكتبية والطلابية · 4. الهدايا والإكسسوارات: طباعة المجات (الأبيض والسحري والزجاج الملون)، التابلوهات والصور التذكارية، الميداليات والهدايا الشخصية، السلاسل والإكسسوارات، تجهيز هدايا وتوزيعات المناسبات، مستلزمات كتب الكتاب · 5. خدمات الفيديو والإنتاج: تصوير الإعلانات والفيديوهات، تحويل شرائط الفيديو القديمة إلى فلاش ميموري، إنتاج فيديوهات دعائية وتسويقية · 6. خدمات الأفراح والمناسبات: تصوير الأفراح والخطوبة، تصميم وطباعة دعوات الأفراح، تجهيز هدايا وتوزيعات المناسبات، تنفيذ المطبوعات التذكارية للأفراح",
+      "address": "شارع القرية النموذجية",
+      "hours": "من 10 صباحًا حتى 10 مساءً",
+      "phones": [
+        "01223549481",
+        "01010201250",
+        "0643574667"
+      ],
+      "whatsapp": "01223549481",
+      "maps": "https://maps.app.goo.gl/EYNvFk9dWkWPQ5Lz9",
+      "price": "",
+      "logo": "assets/uploads/other-4/logo.jpg",
+      "photos": [
+        "assets/uploads/other-4/p1.jpg",
+        "assets/uploads/other-4/p2.jpg",
+        "assets/uploads/other-4/p3.jpg"
+      ],
       "verified": true,
       "updated": "2026-12-05"
     },
