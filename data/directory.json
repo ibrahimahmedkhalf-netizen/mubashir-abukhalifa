@@ -103,6 +103,46 @@
       "id": "sports",
       "name": "رياضة",
       "icon": "⚽"
+    },
+    {
+      "id": "restaurants",
+      "name": "مطاعم وكافيهات",
+      "icon": "🍽️"
+    },
+    {
+      "id": "clothes",
+      "name": "ملابس وأحذية",
+      "icon": "👕"
+    },
+    {
+      "id": "labs",
+      "name": "معامل وأشعة",
+      "icon": "🔬"
+    },
+    {
+      "id": "homeservices",
+      "name": "خدمات منزلية",
+      "icon": "🧰"
+    },
+    {
+      "id": "contracting",
+      "name": "مقاولات وتشطيبات",
+      "icon": "🏗️"
+    },
+    {
+      "id": "transport",
+      "name": "مواصلات",
+      "icon": "🚕"
+    },
+    {
+      "id": "personal",
+      "name": "خدمات شخصية",
+      "icon": "💈"
+    },
+    {
+      "id": "other",
+      "name": "خدمات أخرى",
+      "icon": "🧩"
     }
   ],
   "specialties": [
@@ -163,7 +203,9 @@
       "hours": "الطوارئ 24 ساعة",
       "phones": [],
       "whatsapp": "",
-      "maps": ""
+      "maps": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "trade-1",
@@ -177,7 +219,9 @@
         "01063183331"
       ],
       "whatsapp": "",
-      "maps": ""
+      "maps": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "mobiles-1",
@@ -194,7 +238,9 @@
       "maps": "",
       "photos": [
         "assets/uploads/mobiles-1/p1.jpg"
-      ]
+      ],
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "re-1",
@@ -217,7 +263,9 @@
         "assets/uploads/re-1/p3.jpg",
         "assets/uploads/re-1/p4.jpg",
         "assets/uploads/re-1/p5.jpg"
-      ]
+      ],
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "mobiles-2",
@@ -232,7 +280,9 @@
       ],
       "whatsapp": "01002865169",
       "maps": "",
-      "price": ""
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "sports-1",
@@ -247,7 +297,9 @@
       ],
       "whatsapp": "",
       "maps": "",
-      "price": ""
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "pharmacy-1",
@@ -262,7 +314,9 @@
       ],
       "whatsapp": "01015715921",
       "maps": "",
-      "price": ""
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "schools-1",
@@ -278,7 +332,9 @@
       ],
       "whatsapp": "01015497674",
       "maps": "",
-      "price": ""
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "pharmacy-2",
@@ -293,7 +349,9 @@
       ],
       "whatsapp": "01040408392",
       "maps": "",
-      "price": ""
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
     },
     {
       "id": "talents-1",
@@ -311,7 +369,9 @@
       "logo": "assets/uploads/talents-1/logo.jpg",
       "maps": "",
       "price": "",
-      "photos": []
+      "photos": [],
+      "verified": true,
+      "updated": "2026-12-05"
     }
   ],
   "subs": {
@@ -366,6 +426,85 @@
         "شعر وكتابة",
         "حرف يدوية",
         "أخرى"
+      ]
+    },
+    "restaurants": {
+      "label": "النوع",
+      "items": [
+        "مطعم",
+        "كافيه",
+        "مشويات",
+        "مأكولات بحرية",
+        "حلويات",
+        "وجبات سريعة"
+      ]
+    },
+    "clothes": {
+      "label": "النوع",
+      "items": [
+        "ملابس رجالي",
+        "ملابس حريمي",
+        "ملابس أطفال",
+        "أحذية",
+        "شنط وإكسسوارات",
+        "مفروشات"
+      ]
+    },
+    "labs": {
+      "label": "النوع",
+      "items": [
+        "تحاليل طبية",
+        "أشعة",
+        "مركز تحاليل",
+        "معمل أسنان"
+      ]
+    },
+    "homeservices": {
+      "label": "الخدمة",
+      "items": [
+        "كهرباء",
+        "سباكة",
+        "تكييف وتبريد",
+        "تنظيف",
+        "نجارة",
+        "ألمنيوم",
+        "نقل عفش"
+      ]
+    },
+    "contracting": {
+      "label": "النوع",
+      "items": [
+        "مقاولات",
+        "تشطيبات",
+        "دهانات",
+        "محارة",
+        "بلاط",
+        "جبس وأسقف"
+      ]
+    },
+    "transport": {
+      "label": "النوع",
+      "items": [
+        "تاكسي",
+        "ميكروباص",
+        "نقل خفيف",
+        "تأجير سيارات",
+        "توك توك"
+      ]
+    },
+    "personal": {
+      "label": "الخدمة",
+      "items": [
+        "حلاقة",
+        "كوافير",
+        "عناية وتجميل",
+        "خياطة وترزي"
+      ]
+    },
+    "other": {
+      "label": "النوع",
+      "items": [
+        "خدمة أخرى"
       ]
     }
   }

@@ -21,6 +21,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مباشر أبوخليفة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="assets/css/v2.css?v=1">
 </head>
 <body>
 
@@ -30,9 +31,17 @@
   <div class="tagline" id="site-tagline"></div>
   <div class="badge"><i></i>مباشر</div>
   <div class="founder">مؤسس المشروع ومقدّمه: <b>إبراهيم خلف</b></div>
+  <form class="hero-search" id="hero-search" role="search" autocomplete="off">
+    <input id="hero-q" type="search" placeholder="دوّر على نشاط أو خدمة أو دكتور..." aria-label="بحث في دليل الخدمات">
+    <button type="submit" aria-label="ابحث">🔍</button>
+  </form>
 </header>
 
 <main class="wrap">
+  <div class="ticker" id="mb-ticker" hidden aria-live="polite">
+    <span class="tk-lbl">عاجل</span>
+    <div class="tk-track"><span id="mb-ticker-text"></span></div>
+  </div>
 
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
@@ -311,6 +320,29 @@
     </div>
   </section>
 
+  <footer class="site-footer">
+    <div class="sf-grid">
+      <div>
+        <h4>عن مباشر من أبوخليفة</h4>
+        <p>منصة محلية لأهل أبوخليفة ومركز ومدينة القنطرة غرب: دليل الأنشطة والخدمات، الأخبار، الإعلانات، أرقام الطوارئ، وأدوات للتصميم والمساعدة.</p>
+        <p>مؤسس المشروع ومقدّمه: <b>إبراهيم خلف</b></p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <div class="sf-links">
+          <button type="button" data-tab="tab-news">الأخبار</button>
+          <button type="button" data-tab="tab-dir">الأقسام</button>
+          <button type="button" data-tab="tab-reg">سجّل نشاطك</button>
+          <button type="button" data-tab="tab-studio">التصميم</button>
+          <button type="button" data-tab="tab-ai">المساعد</button>
+          <button type="button" data-tab="tab-contact">تواصل</button>
+        </div>
+        <p style="margin-top:10px">التسجيل مجاني ومفتوح لكل أهل أبوخليفة لفترة محدودة، وكل تسجيل بيظهر بعد المراجعة.</p>
+      </div>
+    </div>
+    <div class="sf-bottom">© <span id="sf-year">2026</span> مباشر من أبوخليفة — كل الحقوق محفوظة.</div>
+  </footer>
+
   <p class="footer-note">مباشر من أبوخليفة — البيانات محفوظة على GitHub من غير قاعدة بيانات.</p>
 </main>
 
@@ -333,6 +365,7 @@
 <script src="assets/js/slides.js?v=4"></script>
 <script src="assets/js/app.js?v=2"></script>
 <script src="assets/js/owner.js?v=2"></script>
+<script src="assets/js/v2.js?v=1"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>

@@ -23,6 +23,13 @@
   const telHref = (p) => 'tel:+' + intl(p);
   const waHref = (p) => 'https://wa.me/' + intl(p);
 
+  function fmtDate(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+    if (!m) return String(v || '');
+    const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return Number(m[3]) + ' ' + months[Number(m[2]) - 1] + ' ' + m[1];
+  }
+
   function fmtPhone(p) {
     const d = String(p || '').replace(/\D/g, '');
     if (d.length === 11) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
@@ -100,6 +107,18 @@
     return acts;
   }
 
+  function dirHref(e) {
+    if (e.maps) return e.maps;
+    const q = [e.name, e.address, 'أبوخليفة'].filter(Boolean).join(' ');
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  }
+
+  function reportHref(e) {
+    const admin = String((S.settings && S.settings.phone1) || '01006792727').replace(/\D/g, '');
+    const txt = 'بلاغ عن بيانات في مباشر من أبوخليفة\n' + 'النشاط: ' + (e.name || '') + '\nالكود: ' + (e.id || '') + '\nاللي محتاج تصحيح: ';
+    return 'https://wa.me/' + intl(admin) + '?text=' + encodeURIComponent(txt);
+  }
+
   function entryHtml(e) {
     const cat = catOf(e.cat);
     const tag = e.spec || cat.name;
@@ -114,11 +133,12 @@
     }
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
-      '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span></div></div>' +
+      '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + '</div></div>' +
       (e.price ? '<div class="price">💰 ' + esc(e.price) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
+      (e.updated ? '<div class="meta">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</div>' : '') +
       strip +
       (acts ? '<div class="acts">' + acts + '</div>' : '') +
       '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
@@ -141,6 +161,11 @@
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
       (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
       (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
+      (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
+      '<div class="d-extra">' +
+        '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' +
+        '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
+      '</div>' +
       '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery;
     $('dir-modal').classList.add('open');
     document.body.classList.add('noscroll');

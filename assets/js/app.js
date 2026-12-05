@@ -49,6 +49,7 @@
       if (window.MBSlides) window.MBSlides.init(data.slides || [], s);
       initReveal();
       renderAds(data.ads || [], s);
+      if (window.MBV2) window.MBV2.init(s, data);
 
       if (window.MBDir) window.MBDir.init(s);
     })
@@ -62,14 +63,20 @@
     const box = document.getElementById('posts');
     const feat = document.getElementById('news-feature');
     const list = posts.slice().reverse();
+    list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
     if (!list.length) {
       const m = '<p class="muted">لسه مفيش أخبار.</p>';
       box.innerHTML = m; if (feat) feat.innerHTML = m; return;
     }
+    const srcLine = (p) => (p.source || p.editor)
+      ? '<span class="nb-src">' + (p.source ? 'المصدر: ' + escH(p.source) : '') +
+        (p.source && p.editor ? ' · ' : '') + (p.editor ? 'تحرير: ' + escH(p.editor) : '') + '</span>'
+      : '';
     const big = (p) => '<article class="news-big">' +
       (p.image ? '<div class="nb-img"><img src="' + escH(p.image) + '" alt=""></div>' : '') +
       '<div class="nb-body"><span class="nb-date">' + escH(p.date) + '</span>' +
-      '<h3>' + escH(p.title) + '</h3><p>' + escH(p.body).replace(/\n/g, '<br>') + '</p></div></article>';
+      (p.urgent ? '<span class="n-urgent">عاجل</span>' : '') +
+      '<h3>' + escH(p.title) + '</h3><p>' + escH(p.body).replace(/\n/g, '<br>') + '</p>' + srcLine(p) + '</div></article>';
     if (feat) feat.innerHTML = big(list[0]);
     box.innerHTML = big(list[0]) + (list.length > 1 ? '<h3 class="sub-h">أخبار سابقة</h3>' + list.slice(1).map((p) =>
       '<div class="post"><div class="date">' + escH(p.date) + '</div><h3>' + escH(p.title) + '</h3><p>' +
@@ -108,6 +115,10 @@
   function renderAds(ads, s) {
     const box = document.getElementById('ads');
     if (!box) return;
+    /* جديد: نعرض المقبول بس، ونشيل اللي انتهت مدته */
+    const today = new Date().toISOString().slice(0, 10);
+    ads = (ads || []).filter((a) => (a.state ? a.state === 'accepted' : true))
+      .filter((a) => !a.expires || String(a.expires) >= today);
     const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     if (!ads.length) {
       const num = String((s && s.phone1) || '').replace(/\D/g, '');
