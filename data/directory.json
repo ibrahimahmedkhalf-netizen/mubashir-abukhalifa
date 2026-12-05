@@ -533,6 +533,24 @@
       "updated": "2026-12-05"
     },
     {
+      "id": "other-3",
+      "cat": "other",
+      "spec": "خدمة أخرى",
+      "name": "مـ. عبدالرحمن محمود",
+      "address": "اون لاين",
+      "hours": "",
+      "phones": [
+        "01027144388"
+      ],
+      "whatsapp": "01027144388",
+      "site": "https://abdelrahman-abo-omar.vercel.app/",
+      "logo": "assets/uploads/other-3/logo.jpg",
+      "maps": "",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05"
+    },
+    {
       "id": "doctors-1",
       "cat": "doctors",
       "spec": "نفسية",
