@@ -128,6 +128,7 @@
         ((was.length > 1 || w.label) ? ' <bdi dir="ltr">' + esc(fmtPhone(w.num)) + '</bdi>' : '') + '</a>';
     });
     if (e.maps) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
+    if (e.site) acts += '<a class="site" href="' + esc(e.site) + '" target="_blank" rel="noopener">🌐 الموقع</a>';
     return acts;
   }
 
@@ -187,7 +188,7 @@
       (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
       (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
       '<div class="d-extra">' +
-        '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' +
+        ((e.maps || !e.site) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
       '</div>' +
       '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery;
@@ -206,6 +207,7 @@
     return '<div class="empty">' +
       '<div class="big">' + (S.q ? '🔍' : '📭') + '</div>' +
       '<h3>' + esc(what) + '</h3>' +
+      (cat && cat.hint ? '<p class="muted">' + esc(cat.hint) + '</p>' : '') +
       '<p>' + (S.q ? 'جرّب تكتب اسم تاني أو تختار قسم تاني.' : (S.cat === 'realestate' || S.cat === 'buysell' ? 'أعلن عن أول عقار أو سلعة، وبعد المراجعة هيظهر هنا برقمك وصورك.' : 'كن أول واحد يسجّل بياناته، وبعد المراجعة هتظهر هنا بصورتك وأرقامك.')) + '</p>' +
       '<button class="btn yellow" data-goto="tab-reg" style="margin-top:12px">➕ سجّل أو أعلن</button>' +
       '</div>';
