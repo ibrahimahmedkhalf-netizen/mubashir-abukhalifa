@@ -395,6 +395,30 @@
       ],
       "verified": true,
       "updated": "2026-12-05"
+    },
+    {
+      "id": "other-1",
+      "cat": "other",
+      "spec": "خدمة أخرى",
+      "name": "ستيب كيدز اريا",
+      "sub": "اول كيدز اريا في ابوخليفة، ترامبولين، حوض كور، العاب ذكاء، زحليقة، أنشطة ترفيهية",
+      "address": "ابوخليفة - الجباسات القديمة - شارع العمدة",
+      "hours": "كل يوم جمعة من ٢ لـ ٩ مساءً",
+      "phones": [
+        "01500149114"
+      ],
+      "whatsapp": "01500149114",
+      "maps": "",
+      "price": "",
+      "photos": [
+        "assets/uploads/other-1/p1.jpg",
+        "assets/uploads/other-1/p2.jpg",
+        "assets/uploads/other-1/p3.jpg",
+        "assets/uploads/other-1/p4.jpg",
+        "assets/uploads/other-1/p5.jpg"
+      ],
+      "verified": true,
+      "updated": "2026-12-05"
     }
   ],
   "subs": {
