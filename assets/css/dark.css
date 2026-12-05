@@ -272,3 +272,14 @@ p { text-wrap: pretty; }
   .mq::-webkit-scrollbar { display: none; }
   .mq-track { animation: none; }
 }
+
+/* سعر الدولار */
+.usd-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; margin-bottom: 12px; }
+.usd-head { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; font-size: .95rem; }
+.usd-ico { font-size: 1.15rem; }
+.usd-body { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.usd-num { display: flex; align-items: baseline; gap: 5px; }
+.usd-num b { font-size: 1.45rem; font-weight: 900; color: var(--yellow); font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+.usd-cur { font-size: .8rem; color: var(--muted); }
+.usd-time { font-size: .72rem; color: var(--muted); text-align: left; }
+.usd-card.stale .usd-num b, .usd-card.stale .usd-time { color: #ffb4a2; }
