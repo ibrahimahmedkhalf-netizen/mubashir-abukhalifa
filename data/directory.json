@@ -462,6 +462,25 @@
         "assets/uploads/doctors-1/p4.jpg",
         "assets/uploads/doctors-1/p5.jpg"
       ]
+    },
+    {
+      "id": "restaurants-1",
+      "cat": "restaurants",
+      "spec": "كافيه",
+      "name": "كافيتريا عمرو حمام",
+      "sub": "المسؤول: عمرو حمام",
+      "address": "ميدان الحمامه شارع الجباسات",
+      "hours": "من 7 صباحًا إلى 2 مساءً",
+      "phones": [
+        "01060261811",
+        "01098445009"
+      ],
+      "whatsapp": "01060261811",
+      "maps": "",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/restaurants-1/logo.jpg",
+      "photos": []
     }
   ],
   "subs": {
