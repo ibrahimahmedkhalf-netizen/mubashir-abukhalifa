@@ -791,6 +791,29 @@
       "photos": [
         "assets/uploads/restaurants-2/p1.jpg"
       ]
+    },
+    {
+      "id": "re-3",
+      "cat": "realestate",
+      "spec": "شقة للبيع",
+      "name": "العشري للعقارات",
+      "sub": "المسؤول: محمد سعيد العشري",
+      "fit": "contain",
+      "about": "مكتب عقارات - بيع - إيجار - أراضي وعقارات",
+      "address": "شارع القرية",
+      "hours": "مفتوح 24 ساعة",
+      "phones": [
+        "01012147383"
+      ],
+      "whatsapp": "",
+      "maps": "",
+      "price": "عند الاتصال",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/re-3/logo.jpg",
+      "photos": [
+        "assets/uploads/re-3/p1.jpg"
+      ]
     }
   ],
   "subs": {
