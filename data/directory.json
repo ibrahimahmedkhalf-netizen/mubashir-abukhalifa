@@ -768,6 +768,29 @@
       "updated": "2026-12-05",
       "logo": "assets/uploads/restaurants-1/logo.jpg",
       "photos": []
+    },
+    {
+      "id": "restaurants-2",
+      "cat": "restaurants",
+      "spec": "مطعم",
+      "name": "مشويات وكريبات عرندس",
+      "sub": "المسؤول: أحمد عرندس",
+      "fit": "contain",
+      "about": "وجبات سريعة. مشويات. مطبخ",
+      "address": "شارع القرية بجوار فرع فودافون",
+      "hours": "من 11 صباحًا حتى 3 فجرًا",
+      "phones": [
+        "01016184595"
+      ],
+      "whatsapp": "01092009294",
+      "maps": "",
+      "price": "",
+      "verified": true,
+      "updated": "2026-12-05",
+      "logo": "assets/uploads/restaurants-2/logo.jpg",
+      "photos": [
+        "assets/uploads/restaurants-2/p1.jpg"
+      ]
     }
   ],
   "subs": {
