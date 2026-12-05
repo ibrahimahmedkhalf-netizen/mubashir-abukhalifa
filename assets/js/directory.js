@@ -202,23 +202,44 @@
 
 
   /* ---------- شريط الإعلانات الأفقي في الرئيسية ---------- */
+  function homeAdsList() {
+    return (S.data.entries || []).slice().reverse().filter((e) => e.cat !== 'hospital');
+  }
+
+  function adCardHtml(e) {
+    const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
+    const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
+      : '<span class="ph">' + esc(catOf(e.cat).icon || (e.name || '?').trim().charAt(0)) + '</span>';
+    const tag = e.spec || catOf(e.cat).name;
+    const meta = e.price || e.address || e.hours || '';
+    return '<button class="ad-card" type="button" data-open="' + esc(e.id) + '">' +
+      '<span class="ad-thumb">' + thumb + '</span>' +
+      '<b class="ad-name">' + esc(e.name) + '</b>' +
+      '<span class="ad-tag">' + esc(tag) + '</span>' +
+      (meta ? '<span class="ad-meta">' + esc(meta) + '</span>' : '') +
+      '</button>';
+  }
+
   function renderHomeAds() {
     const row = $('home-ads');
     if (!row) return;
-    const list = (S.data.entries || []).slice().reverse().filter((e) => e.cat !== 'hospital');
-    row.innerHTML = list.map((e) => {
-      const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
-      const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
-        : '<span class="ph">' + esc(catOf(e.cat).icon || (e.name || '?').trim().charAt(0)) + '</span>';
-      const tag = e.spec || catOf(e.cat).name;
-      const meta = e.price || e.address || e.hours || '';
-      return '<button class="ad-card" type="button" data-open="' + esc(e.id) + '">' +
-        '<span class="ad-thumb">' + thumb + '</span>' +
-        '<b class="ad-name">' + esc(e.name) + '</b>' +
-        '<span class="ad-tag">' + esc(tag) + '</span>' +
-        (meta ? '<span class="ad-meta">' + esc(meta) + '</span>' : '') +
-        '</button>';
-    }).join('');
+    row.innerHTML = homeAdsList().map(adCardHtml).join('');
+  }
+
+  /* شريط الإعلانات المتحرك بعد الفيديوهات — نفس الإعلانات ونفس القواعد */
+  function renderAdsMarquee() {
+    const track = $('ads-mq-track');
+    if (!track) return;
+    const cards = homeAdsList().map(adCardHtml).join('');
+    if (!cards) { track.innerHTML = ''; return; }
+    track.innerHTML = '<div class="mq-group">' + cards + '</div>' +
+      '<div class="mq-group" aria-hidden="true">' + cards + '</div>';
+    const group = track.firstElementChild;
+    const w = group ? Math.round(group.getBoundingClientRect().width) : 0;
+    if (w > 40) {
+      /* سرعة ثابتة تقريباً 34 بكسل/ثانية مهما كان عدد الإعلانات */
+      track.style.animationDuration = Math.max(18, Math.round(w / 34)) + 's';
+    }
   }
 
   function renderCatGrid() {
@@ -388,6 +409,21 @@
       const b = ev.target.closest('[data-open]');
       if (b) openDetail(b.dataset.open);
     });
+    const mq = $('ads-marquee');
+    if (mq) {
+      const hold = () => mq.classList.add('paused');
+      const free = () => mq.classList.remove('paused');
+      mq.addEventListener('pointerdown', hold);
+      mq.addEventListener('pointerup', free);
+      mq.addEventListener('pointercancel', free);
+      mq.addEventListener('pointerleave', free);
+      mq.addEventListener('focusin', hold);
+      mq.addEventListener('focusout', free);
+      mq.addEventListener('click', (ev) => {
+        const b = ev.target.closest('[data-open]');
+        if (b) openDetail(b.dataset.open);
+      });
+    }
     $('dir-list').addEventListener('click', (ev) => {
       if (ev.target.closest('.acts a')) return;
       const b = ev.target.closest('[data-open]');
@@ -443,6 +479,7 @@
           renderHotlines();
           renderCatGrid();
           renderHomeAds();
+          renderAdsMarquee();
           fillSelects();
           loadDraft();
           syncSpec();

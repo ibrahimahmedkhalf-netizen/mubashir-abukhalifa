@@ -255,3 +255,20 @@ p { text-wrap: pretty; }
 .srv-more summary::after { content: " ▾"; }
 .srv-more[open] summary::after { content: " ▴"; }
 @media(max-width:340px){ .srv-grid a b { font-size: 1rem; } .srv-grid a span { font-size: .72rem; } }
+
+/* شريط الإعلانات المتحرك — بعد الفيديوهات (إضافة جديدة، مش بديل عن صف الإعلانات) */
+.ads-marquee { padding: 14px 0 10px; }
+.ads-marquee .sec-title { margin: 0 12px 10px; }
+.mq { position: relative; overflow: hidden; direction: ltr; padding: 2px 0 6px; min-height: 226px;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 16px, #000 calc(100% - 16px), rgba(0,0,0,0) 100%); }
+.mq-track { display: flex; direction: ltr; width: max-content; will-change: transform; animation: mq-run 48s linear infinite; }
+.mq-track .mq-group { display: flex; gap: 10px; padding-right: 10px; }
+.mq-track .ad-card { flex: 0 0 150px; direction: rtl; }
+.mq.paused .mq-track, .mq:hover .mq-track { animation-play-state: paused; }
+@keyframes mq-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .mq { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mq::-webkit-scrollbar { display: none; }
+  .mq-track { animation: none; }
+}
