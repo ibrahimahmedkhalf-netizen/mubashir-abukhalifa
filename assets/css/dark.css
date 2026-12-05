@@ -21,7 +21,7 @@ a { color: #8db4ff; }
   background: linear-gradient(90deg, var(--red), var(--yellow), var(--blue), var(--yellow), var(--red)); background-size: 200% 100%; animation: flow 6s linear infinite; }
 .hero::before { content: ""; position: absolute; width: 320px; height: 320px; right: -90px; top: -140px; border-radius: 50%;
   background: radial-gradient(circle, rgba(246,197,20,.28), transparent 65%); animation: float 8s ease-in-out infinite; }
-.hero .logo { background: #0b1a40; box-shadow: 0 0 0 4px rgba(246,197,20,.2), 0 10px 30px rgba(0,0,0,.5); animation: pop .8s cubic-bezier(.2,1.4,.4,1) both; position: relative; }
+.hero .logo { background: transparent; box-shadow: 0 0 0 4px rgba(246,197,20,.2), 0 10px 30px rgba(0,0,0,.5); animation: pop .8s cubic-bezier(.2,1.4,.4,1) both; position: relative; }
 .hero h1 { font-family: "Cairo", sans-serif; font-weight: 900; font-size: 2.1rem; text-shadow: 0 4px 24px rgba(0,0,0,.45); position: relative; }
 .hero .tagline { position: relative; letter-spacing: .2px; }
 .hero .badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(229,40,45,.18); border: 1px solid rgba(229,40,45,.6); color: #ff9a9d; font-weight: 800; position: relative; }
