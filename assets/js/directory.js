@@ -42,7 +42,7 @@
     const x = ((S.data && S.data.subs) || {})[id];
     return x ? { label: x.label || 'النوع', all: 'الكل', items: x.items || [] } : null;
   }
-  const PRICED = { realestate: 1, buysell: 1 };
+  const PRICED = { propertyads: 1, buysell: 1 };
 
   function catOf(id) {
     return ((S.data && S.data.categories) || []).find((c) => c.id === id) || { id: id, name: id, icon: '' };
@@ -80,7 +80,7 @@
     if (S.cat !== 'all' && e.cat !== S.cat) return false;
     if (S.spec !== 'all' && subOf(S.cat) && e.spec !== S.spec) return false;
     if (!S.q) return true;
-    const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), e.price, (e.phones || []).join(' ')].join(' '));
+    const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), e.price, e.area, e.rooms, (e.phones || []).join(' ')].join(' '));
     return S.q.split(' ').every((w) => hay.indexOf(w) !== -1);
   }
 
@@ -144,6 +144,14 @@
     return 'https://wa.me/' + intl(admin) + '?text=' + encodeURIComponent(txt);
   }
 
+  /* بيانات الإعلان العقاري: المساحة وعدد الغرف (بتظهر بس لو موجودة) */
+  function adBits(e) {
+    const bits = [];
+    if (e.area) bits.push('📐 ' + e.area);
+    if (e.rooms) bits.push('🛏️ ' + (/[^\d\s]/.test(e.rooms) ? e.rooms : e.rooms + ' غرف'));
+    return bits.join(' · ');
+  }
+
   function entryHtml(e) {
     const cat = catOf(e.cat);
     const tag = e.spec || cat.name;
@@ -160,6 +168,7 @@
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
       '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + '</div></div>' +
       (e.price ? '<div class="price">💰 ' + esc(e.price) + '</div>' : '') +
+      (adBits(e) ? '<div class="meta">' + esc(adBits(e)) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
@@ -183,6 +192,7 @@
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
       (e.price ? '<p class="d-line price">💰 ' + esc(e.price) + '</p>' : '') +
+      (adBits(e) ? '<p class="d-line">' + esc(adBits(e)) + '</p>' : '') +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
       (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
@@ -308,13 +318,14 @@
     }
     S.draftSpec = '';
     $('reg-price-wrap').classList.toggle('hidden', !PRICED[cat]);
+    $('reg-ad-wrap').classList.toggle('hidden', !PRICED[cat]);
     const adLike = !!PRICED[cat];
     $('reg-name-label').textContent = adLike ? 'عنوان الإعلان' : 'اسم النشاط أو الدكتور';
     $('reg-name').placeholder = adLike ? 'مثال: شقة 120 متر للبيع في أبوخليفة' : 'مثال: صيدلية النور / د. محمد سعيد';
     $('reg-notes-label').textContent = adLike ? 'تفاصيل الإعلان (المساحة، الدور، الحالة...)' : 'ملاحظات (اختياري)';
   }
 
-  const FIELDS = ['reg-cat', 'reg-spec', 'reg-price', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-wa2', 'reg-map', 'reg-addr', 'reg-hours', 'reg-notes'];
+  const FIELDS = ['reg-cat', 'reg-spec', 'reg-price', 'reg-area', 'reg-rooms', 'reg-name', 'reg-owner', 'reg-phone1', 'reg-phone2', 'reg-wa2', 'reg-map', 'reg-addr', 'reg-hours', 'reg-notes'];
 
   function saveDraft() {
     const d = {};
@@ -338,6 +349,8 @@
       'القسم: ' + cat.name,
       (subOf($('reg-cat').value) ? subOf($('reg-cat').value).label : 'التخصص') + ': ' + ($('reg-spec').value || '-'),
       (PRICED[$('reg-cat').value] ? 'السعر: ' + ($('reg-price').value.trim() || 'عند الاتصال') : 'السعر: -'),
+      (PRICED[$('reg-cat').value] ? 'المساحة: ' + ($('reg-area').value.trim() || '-') : 'المساحة: -'),
+      (PRICED[$('reg-cat').value] ? 'عدد الغرف: ' + ($('reg-rooms').value.trim() || '-') : 'عدد الغرف: -'),
       'الاسم: ' + $('reg-name').value.trim(),
       'المسؤول: ' + ($('reg-owner').value.trim() || '-'),
       'موبايل: ' + $('reg-phone1').value.trim(),
