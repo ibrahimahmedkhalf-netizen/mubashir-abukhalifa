@@ -81,6 +81,7 @@
       $('login-card').classList.add('hidden');
       $('panel').classList.remove('hidden');
       fillSettings();
+      fillPromo();
       renderPostList();
       window.MB = { gh: gh, commitFile: commitFile, enc: b64encodeUnicode, dec: b64decodeUnicode };
       document.dispatchEvent(new Event('mb-login'));
@@ -113,6 +114,82 @@
       breaking: $('s-breaking').value.trim()
     });
   }
+
+  /* ---------- مساحة إعلان الرئيسية ---------- */
+  function fillPromo() {
+    const p = data.promo || {};
+    $('pr-title').value = p.title || '';
+    $('pr-link').value = p.link || '';
+    $('pr-start').value = p.start || '';
+    $('pr-end').value = p.end || '';
+    const pv = $('pr-prev');
+    const src = p.thumb || p.image || '';
+    if (src) { pv.src = src; pv.style.display = 'block'; } else { pv.removeAttribute('src'); pv.style.display = 'none'; }
+  }
+
+  function collectPromo() {
+    const p = data.promo || {};
+    let link = $('pr-link').value.trim();
+    if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+    data.promo = {
+      image: p.image || '',
+      thumb: p.thumb || '',
+      title: $('pr-title').value.trim(),
+      link: link,
+      start: $('pr-start').value || '',
+      end: $('pr-end').value || ''
+    };
+  }
+
+  /* نسخة عرض 480 بكسل (نفس طريقة باقي الموقع)، والأصل بيتحفظ زي ما هو */
+  function downscale(file, maxW) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const w = Math.min(maxW, img.naturalWidth);
+        const h = Math.max(1, Math.round(img.naturalHeight * w / img.naturalWidth));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('الصورة مش مقروءة')); };
+      img.src = url;
+    });
+  }
+
+  async function savePromoImage() {
+    const f = $('pr-image').files[0];
+    if (!f) return;
+    if (f.size > 2.5 * 1024 * 1024) throw new Error('صورة الإعلان كبيرة. خليها أقل من 2.5 ميجا.');
+    const id = String(Date.now());
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const orig = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(f);
+    });
+    const thumb = await downscale(f, 480);
+    const upath = 'assets/uploads/promo-' + id + '.' + ext;
+    const tpath = 'assets/thumbs/promo/promo-' + id + '.jpg';
+    await commitFile(upath, orig, 'admin: صورة إعلان الرئيسية');
+    await commitFile(tpath, thumb, 'admin: نسخة عرض إعلان الرئيسية');
+    data.promo = Object.assign({}, data.promo || {}, { image: upath, thumb: tpath });
+    $('pr-image').value = '';
+    fillPromo();
+  }
+
+  $('pr-clear').addEventListener('click', () => {
+    if (!confirm('تمسح إعلان الرئيسية؟')) return;
+    data.promo = {};
+    $('pr-image').value = '';
+    fillPromo();
+    $('save-status').textContent = 'اتمسح من الشاشة. دوس «حفظ كل التعديلات» عشان يتمسح من الموقع.';
+    $('save-status').className = 'status';
+  });
 
   /* ---------- المنشورات ---------- */
   function renderPostList() {
@@ -199,6 +276,8 @@
     const st = $('save-status');
     st.textContent = 'جاري الحفظ...'; st.className = 'status';
     try {
+      await savePromoImage();
+      collectPromo();
       collectSettings();
       const content = b64encodeUnicode(JSON.stringify(data, null, 2));
       const res = await commitFile(DATA_PATH, content, 'admin: تحديث بيانات التطبيق');

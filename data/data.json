@@ -83,5 +83,13 @@
       "goto": "tab-reg",
       "cta": "سجّل أو أعلن"
     }
-  ]
+  ],
+  "promo": {
+    "image": "",
+    "thumb": "",
+    "title": "",
+    "link": "",
+    "start": "",
+    "end": ""
+  }
 }

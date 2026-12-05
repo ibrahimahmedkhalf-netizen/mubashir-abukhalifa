@@ -24,6 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="مباشر أبوخليفة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="assets/css/v2.css?v=1">
+<link rel="stylesheet" href="assets/css/home-widgets.css?v=1">
 </head>
 <body>
 
@@ -48,6 +49,12 @@
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
     <div class="promo-week" data-promo="home">🎁 التسجيل مجاني ومفتوح لكل أهل أبوخليفة لفترة محدودة. <button type="button" class="promo-go" data-goto="tab-reg">سجّل دلوقتي</button></div>
+    <section class="card promo-slot" id="promo-slot" hidden aria-label="مساحة إعلان">
+      <a class="ps-a" id="ps-a" href="#">
+        <img class="ps-img" id="ps-img" alt="" loading="lazy" decoding="async">
+        <span class="ps-txt"><b id="ps-title"></b><span class="ps-tag">إعلان</span></span>
+      </a>
+    </section>
     <div class="card home-ads" id="home-ads-card">
       <div class="sec-title"><h2>أحدث الإعلانات</h2><button class="link" data-goto="tab-dir">كل الإعلانات ‹</button></div>
       <div class="ads-row" id="home-ads"></div>
@@ -80,6 +87,12 @@
       <div class="mq" id="ads-marquee" role="region" aria-label="شريط إعلانات الأنشطة بيمشي زي القطر">
         <div class="mq-track" id="ads-mq-track"></div>
       </div>
+    </div>
+    <div class="card wx-card" id="wx-card" aria-live="polite">
+      <div class="wx-top"><span class="wx-h">الجو والأسعار</span><span class="wx-when" id="wx-when"></span></div>
+      <div class="wx-cities" id="wx-cities"><div class="wx-city"><b>إسماعيلية</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div><div class="wx-city"><b>القنطرة غرب</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div><div class="wx-city"><b>أبو خليفة</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div></div>
+      <div class="wx-prices" id="wx-prices"></div>
+      <p class="wx-src" id="wx-src">جاري تحميل الأسعار...</p>
     </div>
     <div class="card usd-card" id="usd-card" aria-live="polite">
       <div class="usd-head"><span class="usd-ico">💵</span><span class="usd-lbl">سعر الدولار اليوم<small class="usd-sub">سعر استرشادي</small></span></div>
@@ -393,7 +406,8 @@
 <script src="assets/js/promo.js?v=2"></script>
 <script src="assets/js/video.js?v=2"></script>
 <script src="assets/js/slides.js?v=4"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/home-widgets.js?v=1"></script>
+<script src="assets/js/app.js?v=4"></script>
 <script src="assets/js/owner.js?v=3"></script>
 <script src="assets/js/v2.js?v=1"></script>
 <script src="assets/js/rate.js?v=2"></script>

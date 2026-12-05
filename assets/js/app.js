@@ -50,6 +50,7 @@
       initReveal();
       renderAds(data.ads || [], s);
       if (window.MBV2) window.MBV2.init(s, data);
+      if (window.MBHome) window.MBHome.init(data);
 
       if (window.MBDir) window.MBDir.init(s);
     })
