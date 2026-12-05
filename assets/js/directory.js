@@ -209,7 +209,7 @@
   function adCardHtml(e) {
     const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
     const thumb = pic ? '<img src="' + esc(imgSrc(pic)) + '" alt="" loading="lazy">'
-      : '<span class="ph">' + esc(catOf(e.cat).icon || (e.name || '?').trim().charAt(0)) + '</span>';
+      : catIcon(catOf(e.cat), 'ph-ic');
     const tag = e.spec || catOf(e.cat).name;
     const meta = e.price || e.address || e.hours || '';
     return '<button class="ad-card" type="button" data-open="' + esc(e.id) + '">' +
@@ -242,12 +242,19 @@
     }
   }
 
+  function catIcon(c, cls) {
+    const ic = (c && c.icon) || '•';
+    const id = c && c.id ? String(c.id) : '';
+    if (!id) return '<span class="ic">' + esc(ic) + '</span>';
+    return '<span class="ic ' + (cls || '') + '"><img src="assets/img/cat/' + esc(id) + '.svg" alt="" width="28" height="28" loading="lazy"><i class="em">' + esc(ic) + '</i></span>';
+  }
+
   function renderCatGrid() {
     const grid = $('cat-grid');
     if (!grid) return;
     const tile = (c) => c.featured
-      ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '"><span class="ic">' + esc(c.icon || '•') + '</span><b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
-      : '<button class="cat-tile" data-cat="' + esc(c.id) + '"><span class="ic">' + esc(c.icon || '•') + '</span><b>' + esc(c.name) + '</b></button>';
+      ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '">' + catIcon(c, 'big-ic') + '<b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
+      : '<button class="cat-tile" data-cat="' + esc(c.id) + '">' + catIcon(c) + '<b>' + esc(c.name) + '</b></button>';
     const all = S.data.categories || [];
     grid.innerHTML = all.filter((c) => c.featured).map(tile).join('') + all.filter((c) => !c.featured).map(tile).join('');
   }
@@ -366,6 +373,15 @@
   }
 
   /* ---------- الأحداث ---------- */
+  /* لو صورة الأيقونة مش موجودة، بنرجّع الإيموجي بدالها */
+  document.addEventListener('error', (ev) => {
+    const t = ev.target;
+    if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ic')) {
+      t.style.display = 'none';
+      t.parentNode.classList.add('ic-fallback');
+    }
+  }, true);
+
   function bind() {
     $('dir-chips').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-cat]');

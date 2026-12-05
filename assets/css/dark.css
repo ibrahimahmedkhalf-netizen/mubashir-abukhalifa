@@ -283,3 +283,13 @@ p { text-wrap: pretty; }
 .usd-cur { font-size: .8rem; color: var(--muted); }
 .usd-time { font-size: .72rem; color: var(--muted); text-align: left; }
 .usd-card.stale .usd-num b, .usd-card.stale .usd-time { color: #ffb4a2; }
+
+/* أيقونات الأقسام: SVG ثابتة بتظهر زي بعضها على كل الأجهزة */
+.cat-tile .ic { line-height: 0; }
+.cat-tile .ic img { width: 28px; height: 28px; display: block; }
+.cat-tile.big .ic img { width: 42px; height: 42px; }
+.cat-tile .ic .em, .ad-thumb .ic .em { display: none; }
+.cat-tile .ic.ic-fallback .em, .ad-thumb .ic.ic-fallback .em { display: inline; font-size: 1.3rem; }
+.ad-thumb .ic { display: grid; place-items: center; line-height: 0; }
+.ad-thumb .ic img { width: 40px; height: 40px; object-fit: contain; }
+.sf-credit { text-align: center; color: var(--muted); font-size: .66rem; opacity: .75; margin-top: 6px; }
