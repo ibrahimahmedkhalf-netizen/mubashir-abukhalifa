@@ -184,6 +184,7 @@
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
       (e.price ? '<p class="d-line price">💰 ' + esc(e.price) + '</p>' : '') +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
+      (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
       (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
       (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
       (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
