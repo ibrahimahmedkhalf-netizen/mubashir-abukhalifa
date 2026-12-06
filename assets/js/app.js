@@ -4,10 +4,23 @@
 
   /* ---------- التبويبات ---------- */
   const tabButtons = document.querySelectorAll('.tabbar button');
+
+  /* كشف الكروت اللي في الشاشة: أي كارت جوه تبويب مخفي مش بيتحسب من
+     IntersectionObserver، فكان التبويب بيفتح فاضي والعناصر شفافة (opacity 0). */
+  function revealVisible() {
+    const vh = window.innerHeight || 800;
+    document.querySelectorAll('.rv:not(.in)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh * 0.98) el.classList.add('in');
+    });
+  }
+  MB.revealVisible = revealVisible;
+
   function goTab(id) {
     tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === id));
     window.scrollTo({ top: 0 });
+    revealVisible(); setTimeout(revealVisible, 120); setTimeout(revealVisible, 600);
     if (MB.mountFb) MB.mountFb();
   }
   tabButtons.forEach((btn) => btn.addEventListener('click', () => goTab(btn.dataset.tab)));
@@ -111,6 +124,16 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
     cards.forEach((c) => { c.classList.add('rv'); io.observe(c); });
   }
+
+  /* شبكة أمان: أي كارت ظاهر في الشاشة ولسه مخفي يظهر، سواء اتحقن بعد التحميل
+     أو التبويب بتاعه اتفتح بعدين. */
+  let rvTick = false;
+  window.addEventListener('scroll', () => {
+    if (rvTick) return;
+    rvTick = true;
+    requestAnimationFrame(() => { rvTick = false; revealVisible(); });
+  }, { passive: true });
+  setTimeout(revealVisible, 1200);
 
   /* ---------- مساحة الإعلانات ---------- */
   function renderAds(ads, s) {
