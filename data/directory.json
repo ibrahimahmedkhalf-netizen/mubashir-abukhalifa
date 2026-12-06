@@ -961,6 +961,21 @@
    "photos": [],
    "verified": true,
    "updated": "2026-12-06"
+  },
+  {
+   "id": "designers-1",
+   "cat": "designers",
+   "spec": "تصميم باترون بالكمبيوتر",
+   "name": "المهندس إبراهيم خلف",
+   "sub": "تصميم الباترون بالكمبيوتر باستخدام GERBER AccuMark",
+   "phones": [
+    "01006792727",
+    "01287796297"
+   ],
+   "whatsapp": "01006792727",
+   "email": "Ibrahim.ahmed.khalf@gmail.com",
+   "verified": true,
+   "updated": "2026-12-06"
   }
  ],
  "subs": {
