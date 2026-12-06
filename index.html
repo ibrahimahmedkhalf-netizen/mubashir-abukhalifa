@@ -44,17 +44,15 @@
 <link rel="stylesheet" href="assets/css/splash.css?v=2">
 <script>(function(){try{if(sessionStorage.getItem('mb_intro'))return;sessionStorage.setItem('mb_intro','1');document.documentElement.classList.add('mb-intro')}catch(e){document.documentElement.classList.add('mb-intro')}})();</script>
 <style>
-.inst-cta{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:14px 16px;border-radius:16px;text-decoration:none;
-  background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;font-weight:900;
-  border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(246,197,20,.30),inset 0 1px 0 rgba(255,255,255,.7);
-  transition:transform .12s ease,box-shadow .12s ease}
-.inst-cta:active{transform:translateY(1px);box-shadow:0 5px 14px rgba(246,197,20,.28),inset 0 1px 0 rgba(255,255,255,.7)}
-.inst-cta .ic{display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#241a00}
-.inst-cta .tx{flex:1;display:block;min-width:0}
-.inst-cta .tx b{display:block;font-size:1rem;line-height:1.3}
-.inst-cta .tx small{display:block;font-size:.75rem;font-weight:700;color:#5a4300;margin-top:2px}
-.inst-cta .ar{color:#7a5b00;font-weight:900;font-size:1.1rem;flex:0 0 auto}
-@media (max-width:360px){.inst-cta{padding:12px 13px;gap:10px}.inst-cta .tx b{font-size:.94rem}.inst-cta .tx small{font-size:.72rem}}
+.quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+.qp-tile{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px;border-radius:16px;text-decoration:none;font-weight:900;font-size:.95rem;line-height:1.15;transition:transform .12s ease,box-shadow .12s ease}
+.qp-tile b{font-weight:900;white-space:nowrap}
+.qp-tile:active{transform:translateY(1px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.qp-ic{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.qp-inst{background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 20px rgba(246,197,20,.26),inset 0 1px 0 rgba(255,255,255,.7)}
+.qp-grp{background:linear-gradient(180deg,#0b3a9c,#001233);color:#fff;border:1px solid rgba(255,210,74,.45);box-shadow:0 8px 20px rgba(0,18,51,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.qp-fb{width:22px;height:22px;border-radius:7px;background:#fff;color:#1877f2}
+@media (max-width:360px){.quick-pair{gap:8px}.qp-tile{min-height:48px;font-size:.85rem;gap:6px}.qp-fb{width:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -82,13 +80,18 @@
 
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
-    <a class="inst-cta" href="install.html" aria-label="حمّل التطبيق على موبايلك">
-      <span class="ic"><svg class="sv" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.4" width="12" height="19.2" rx="3"/><path d="M12 7.4v6.6"/><path d="M9.2 11.2 12 14l2.8-2.8"/></svg></span>
-      <span class="tx"><b>حمّل التطبيق على موبايلك</b><small>زي أي تطبيق — آيفون وأندرويد</small></span>
-      <span class="ar">‹</span>
-    </a>
+<div class="quick-pair">
+      <a class="qp-tile qp-inst" href="install.html" aria-label="حمّل التطبيق">
+        <span class="qp-ic"><svg class="sv" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.4" width="12" height="19.2" rx="3"/><path d="M12 7.4v6.6"/><path d="M9.2 11.2 12 14l2.8-2.8"/></svg></span>
+        <b>حمّل التطبيق</b>
+      </a>
+      <a class="qp-tile qp-grp grp-link" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener" aria-label="انضم لجروب القرية على فيسبوك">
+        <span class="qp-ic qp-fb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.1V14h2.4v7h3z"/></svg></span>
+        <b>جروب القرية</b>
+      </a>
+    </div>
     <a class="gal-link" href="gallery.html" style="display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border-radius:14px;text-decoration:none;background:linear-gradient(160deg,#001233,#0b3a9c);border:1px solid rgba(255,210,74,.35);color:#fff"><span style="font-size:1.25rem">🖼️</span><span style="flex:1"><b style="display:block;font-size:.95rem">صور أبوخليفة</b><span style="display:block;font-size:.76rem;color:#c8d6f5">مناظر من البلد ومن أهلها — شوف الجاليري</span></span><span style="color:#ffd24a;font-weight:800">‹</span></a>
-<a class="grp-link" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener" aria-label="انضم لجروب القرية على فيسبوك" style="display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border-radius:14px;text-decoration:none;background:linear-gradient(160deg,#0b3a9c,#1877f2);border:1px solid rgba(255,255,255,.4);color:#fff"><span style="font-size:1.25rem">👥</span><span style="flex:1"><b style="display:block;font-size:.95rem">انضم لجروب القرية</b><span style="display:block;font-size:.76rem;color:#dbe7ff">جروب مباشر من أبوخليفة على فيسبوك — كل أخبار البلد وأهلها</span></span><span style="color:#fff;font-weight:800">‹</span></a>
+
     <div class="promo-week" data-promo="home">🎁 التسجيل مجاني ومفتوح لكل أهل أبوخليفة لفترة محدودة. <button type="button" class="promo-go" data-goto="tab-reg">سجّل دلوقتي</button></div>
     <section class="card promo-slot" id="promo-slot" hidden aria-label="مساحة إعلان">
       <a class="ps-a" id="ps-a" href="#">
