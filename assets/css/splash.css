@@ -37,6 +37,9 @@ html.mb-intro #mb-splash{display:block}
     inset 0 0 18px 6px rgba(2,8,26,.45)}
 #mb-splash .sp-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 #mb-splash .sp-face.back{transform:rotateY(180deg);filter:brightness(.88) saturate(1.06)}
+/* ظل خفيف على حرف العملة: بيدّي العمق وبيخفي حدود الصورة */
+#mb-splash .sp-vig{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(2,8,26,0) 66%,rgba(2,8,26,.30) 86%,rgba(2,8,26,.55) 100%)}
 /* لمعة بتعدي على وش العملة */
 #mb-splash .sp-glint{position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%);
