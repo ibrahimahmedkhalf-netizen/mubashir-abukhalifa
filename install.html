@@ -42,6 +42,13 @@
   .pg a{color:#ffd75e}
   .pg a.inst-btn{color:#20160a;text-decoration:none}
   .pg b{color:#fff}
+.inst-fallback{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+  .if-lead{margin:0 0 6px;font-weight:800;font-size:.9rem;color:#fff}
+  .if-list{margin:0 0 10px;padding-inline-start:18px;font-size:.85rem;color:#cbd8f2;line-height:1.7}
+  .if-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .inst-btn.alt{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);padding:10px 16px;font-size:.9rem;margin-top:0;cursor:pointer;font-family:inherit;box-shadow:none}
+  .if-note{margin:8px 0 0;font-size:.8rem;color:#b9c8ea}
+  .if-note.ok{color:#8fe3a6}
   .inst-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;font-weight:800;border:0;text-decoration:none;padding:13px 24px;border-radius:12px;margin-top:8px;font-family:inherit;font-size:.95rem;cursor:pointer}
   .inst-tip{background:rgba(255,215,94,.10);border:1px solid rgba(255,215,94,.35);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.8;color:#ffe9a8;margin-top:10px}
   .inst-os{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:6px}
@@ -69,6 +76,19 @@
     </ul>
     <button class="inst-btn" id="inst-now" hidden type="button">📲 ثبّت دلوقتي</button>
     <p id="inst-hint" style="margin-top:10px;font-size:.85rem;color:#b9c8ea">لو الزرار اللي فوق مش ظاهر، كمّل بالخطوات اللي تحت حسب نوع موبايلك.</p>
+
+    <div class="inst-fallback">
+      <p class="if-lead">الزرار مش ظاهر؟ في سببين بس:</p>
+      <ul class="if-list">
+        <li>التطبيق <b>متثبت عندك خلاص</b> — بص على شاشة موبايلك هتلاقي أيقونة «مباشر أبوخليفة».</li>
+        <li>إنت فاتح الصفحة <b>من جوه واتساب أو فيسبوك</b>، والمتصفحات دي مش بتسمح بالتثبيت.</li>
+      </ul>
+      <div class="if-actions">
+        <button class="inst-btn alt" id="copy-link" type="button">📋 انسخ اللينك</button>
+        <a class="inst-btn alt" href="index.html">🌐 افتح المنصة</a>
+      </div>
+      <p class="if-note" id="copy-note">بعد ما تنسخه، افتحه في <b>كروم</b> أو <b>سفاري</b> — مش جوه واتساب.</p>
+    </div>
   </section>
 
   <section>
@@ -121,6 +141,26 @@
     window.__mbInstall=null;
   });
   window.addEventListener('appinstalled', function(){ btn.hidden=true; hint.textContent='تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'; });
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById('copy-link'), n=document.getElementById('copy-note');
+  if(!b) return;
+  var L='https://is.gd/abokhalifa';
+  function done(){ if(n){ n.innerHTML='تم النسخ ✅ افتحه في <b>كروم</b> أو <b>سفاري</b> والصقه في شريط العنوان.'; n.classList.add('ok'); } }
+  function fallback(){
+    try{
+      var t=document.createElement('textarea'); t.value=L; t.setAttribute('readonly','');
+      t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); document.body.removeChild(t); done();
+    }catch(e){ if(n){ n.textContent='اللينك: is.gd/abokhalifa — اكتبه في كروم أو سفاري.'; } }
+  }
+  b.addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(L).then(done, fallback); }
+    else { fallback(); }
+  });
 })();
 </script>
 </body>
