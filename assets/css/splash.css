@@ -5,7 +5,7 @@ html.mb-intro #mb-splash{display:block}
 #mb-splash.out{opacity:0;pointer-events:none;transition:opacity .32s ease}
 
 /* البابين */
-#mb-splash .sp-door{position:absolute;top:0;bottom:0;width:calc(50% + 1px);background:linear-gradient(160deg,#00082a 0%,#00123a 45%,#0b2f7c 100%);will-change:transform;transition:transform .8s cubic-bezier(.72,.02,.24,1) .12s}
+#mb-splash .sp-door{position:absolute;top:0;bottom:0;width:calc(50% + 1px);background:linear-gradient(160deg,#00082a 0%,#00123a 45%,#0b2f7c 100%);will-change:transform;transition:transform .85s cubic-bezier(.4,0,.2,1) .1s}
 #mb-splash .sp-l{left:0}
 #mb-splash .sp-r{right:0;background:linear-gradient(200deg,#00082a 0%,#00123a 45%,#0b2f7c 100%)}
 #mb-splash.go .sp-l{transform:translateX(-101%)}
