@@ -49,8 +49,10 @@
   function hasEntries(id) {
     return ((S.data && S.data.entries) || []).some((e) => e.cat === id);
   }
+  /* أقسام طلب صاحب التطبيق إنها تفضل ظاهرة حتى وهي فاضية */
+  const ALWAYS_SHOWN = { personal: 1, cars: 1, salon: 1, accessories: 1 };
   function shownCats() {
-    return ((S.data && S.data.categories) || []).filter((c) => hasEntries(c.id));
+    return ((S.data && S.data.categories) || []).filter((c) => ALWAYS_SHOWN[c.id] || hasEntries(c.id));
   }
 
   function catOf(id) {

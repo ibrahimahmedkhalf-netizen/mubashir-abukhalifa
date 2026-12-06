@@ -1,5 +1,5 @@
-const V = 'mubashir-v44';
-const SHELL = ['./', 'index.html', 'assets/css/style.css?v=9', 'assets/css/dark.css?v=22', 'assets/js/directory.js?v=25', 'assets/css/home-widgets.css?v=1', 'assets/js/home-widgets.js?v=1', 'assets/js/store.js', 'assets/img/logo-round.png'];
+const V = 'mubashir-v45';
+const SHELL = ['./', 'index.html', 'assets/css/style.css?v=9', 'assets/css/dark.css?v=23', 'assets/js/directory.js?v=26', 'assets/css/home-widgets.css?v=1', 'assets/js/home-widgets.js?v=1', 'assets/js/store.js', 'assets/img/logo-round.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
