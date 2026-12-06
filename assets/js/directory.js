@@ -44,13 +44,22 @@
   }
   const PRICED = { propertyads: 1, buysell: 1 };
 
+  /* الأقسام اللي فيها نشاط بس هي اللي بتظهر في الشبكة وفي الشرائح.
+     القسم الفاضي بيفضل في البيانات وفي اختيارات التسجيل، وبيظهر لوحده أول ما ينزل فيه نشاط. */
+  function hasEntries(id) {
+    return ((S.data && S.data.entries) || []).some((e) => e.cat === id);
+  }
+  function shownCats() {
+    return ((S.data && S.data.categories) || []).filter((c) => hasEntries(c.id));
+  }
+
   function catOf(id) {
     return ((S.data && S.data.categories) || []).find((c) => c.id === id) || { id: id, name: id, icon: '' };
   }
 
   /* ---------- عرض الأقسام والتخصصات ---------- */
   function renderChips(scrollActive) {
-    const cats = [{ id: 'all', name: 'كل الأقسام' }].concat(S.data.categories || []);
+    const cats = [{ id: 'all', name: 'كل الأقسام' }].concat(shownCats());
     $('dir-chips').innerHTML = cats
       .map((c) => '<button class="chip' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '</button>')
       .join('');
@@ -306,11 +315,14 @@
   function renderCatGrid() {
     const grid = $('cat-grid');
     if (!grid) return;
-    const tile = (c) => c.featured
+    const tile = (c, wideLast) => c.featured
       ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '">' + catIcon(c, 'big-ic') + '<b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
-      : '<button class="cat-tile" data-cat="' + esc(c.id) + '">' + catIcon(c) + '<b>' + esc(c.name) + '</b></button>';
-    const all = S.data.categories || [];
-    grid.innerHTML = all.filter((c) => c.featured).map(tile).join('') + all.filter((c) => !c.featured).map(tile).join('');
+      : '<button class="cat-tile' + (wideLast ? ' wide-last' : '') + '" data-cat="' + esc(c.id) + '">' + catIcon(c) + '<b>' + esc(c.name) + '</b></button>';
+    const all = shownCats();
+    const ordered = all.filter((c) => c.featured).concat(all.filter((c) => !c.featured));
+    /* عدد الخلايا في الشبكة (القسم المميز بياخد خانتين). لو فردي، آخر قسم بياخد السطر كله. */
+    const cells = ordered.reduce((n, c) => n + (c.featured ? 2 : 1), 0);
+    grid.innerHTML = ordered.map((c, i) => tile(c, cells % 2 === 1 && i === ordered.length - 1)).join('');
   }
 
   /* ---------- التسجيل ---------- */

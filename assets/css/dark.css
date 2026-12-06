@@ -143,8 +143,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 .cat-tile.big b { font-size: 1.05rem; font-weight: 900; font-family: "Cairo", sans-serif; }
 .cat-tile.big small { color: #cfdcf7; font-size: .7rem; line-height: 1.5; margin-top: 3px; font-weight: 500; }
 /* لو عدد الأقسام فردي، آخر قسم بياخد السطر كله عشان الشبكة تفضل متساوية */
-.cat-grid .cat-tile:last-child:nth-child(odd) { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.cat-grid .cat-tile:last-child:nth-child(odd) .ic { margin: 0; }
+.cat-grid { align-items: start; }
+.cat-grid .cat-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cat-grid .cat-tile.big { align-items: flex-start; justify-content: flex-start; }
+.cat-grid .cat-tile.wide-last { grid-column: 1 / -1; flex-direction: row; gap: 10px; }
+.cat-grid .cat-tile.wide-last .ic { margin: 0; }
 .price { display: inline-block; margin-top: 8px; background: rgba(246,197,20,.14); border: 1px solid rgba(246,197,20,.5); color: var(--yellow);
   font-weight: 900; border-radius: 10px; padding: 3px 12px; font-size: .95rem; }
 p.d-line.price { display: inline-block; }
@@ -311,4 +314,34 @@ p { text-wrap: pretty; }
   .usd-card { flex-wrap: wrap; }
   .usd-body { width: 100%; align-items: flex-start; }
   .usd-time { max-width: 100%; text-align: right; }
+}
+
+/* ===== هيرو مضغوط + عنوان 3D بحركة هادية (CSS بس) ===== */
+.hero { padding: 12px 16px 40px; }
+.hero .logo { width: 62px; height: 62px; margin-bottom: 4px; border-width: 2px; }
+.hero h1 {
+  font-size: 1.62rem; line-height: 1.15; letter-spacing: 0;
+  color: #fff; -webkit-text-fill-color: #fff;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  text-shadow:
+    0 1px 0 #dbe7ff, 0 2px 0 #c2d4f5, 0 3px 0 #a8bfe9, 0 4px 0 #8fa8da,
+    0 5px 0 #7b94cb, 0 6px 0 #6a83bd, 0 8px 14px rgba(0,0,0,.55);
+  transform: perspective(700px) rotateX(0deg);
+  animation: hero3d 8s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hero3d {
+  0%, 100% { transform: perspective(700px) rotateX(0deg) translateY(0); }
+  50% { transform: perspective(700px) rotateX(7deg) translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; transform: none; } }
+.hero .tagline { font-size: .84rem; margin-top: 3px; }
+.hero .badge { font-size: .68rem; padding: 1px 9px; margin-top: 5px; }
+.hero .founder { font-size: .74rem; margin-top: 5px; }
+.hero .hero-search { margin: 9px auto 0; }
+@media (max-width: 359px) {
+  .hero { padding: 10px 14px 34px; }
+  .hero h1 { font-size: 1.42rem; }
+  .hero .logo { width: 54px; height: 54px; }
+  .hero .hero-search { margin-top: 7px; }
 }
