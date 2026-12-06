@@ -272,25 +272,6 @@
       ]
     },
     {
-      "id": "mobiles-1",
-      "cat": "shops",
-      "spec": "",
-      "name": "X1_STORE",
-      "sub": "",
-      "address": "الجباسات، بجوار يسري للبويات وامام سوبر ماركت التكية",
-      "hours": "من الساعة ١١ صباحا ل ٣ الفجر",
-      "phones": [
-        "01031365191"
-      ],
-      "whatsapp": "",
-      "maps": "",
-      "photos": [
-        "assets/uploads/mobiles-1/p1.jpg"
-      ],
-      "verified": true,
-      "updated": "2026-12-05"
-    },
-    {
       "id": "re-1",
       "cat": "propertyads",
       "spec": "شقة للإيجار",
