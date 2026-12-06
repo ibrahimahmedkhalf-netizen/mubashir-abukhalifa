@@ -668,7 +668,7 @@
   {
    "id": "other-3",
    "cat": "other",
-   "spec": "خدمة أخرى",
+   "spec": "مبرمج أونلاين",
    "name": "مـ. عبدالرحمن محمود",
    "address": "اون لاين",
    "hours": "",
@@ -681,7 +681,16 @@
    "maps": "",
    "price": "",
    "verified": true,
-   "updated": "2026-12-05"
+   "updated": "2026-12-06",
+   "about": "مرحبا، اسمي عبد الرحمن محمود\n\nأنا مطور واجهة أمامية\n\nمطور ويب شغوف بعالم البرمجة، أمتلك خبرة في بناء وتصميم مواقع الويب الحديثة. أحب تحويل الأفكار إلى تجارب رقمية مذهلة، وأحرص دائما على تحسين مهاراتي وتقديم أفضل الحلول التقنية.",
+   "photos": [
+    "assets/uploads/other-3/p1.jpg",
+    "assets/uploads/other-3/p2.jpg",
+    "assets/uploads/other-3/p3.jpg",
+    "assets/uploads/other-3/p4.jpg",
+    "assets/uploads/other-3/p5.jpg"
+   ],
+   "fit": "contain"
   },
   {
    "id": "other-4",
