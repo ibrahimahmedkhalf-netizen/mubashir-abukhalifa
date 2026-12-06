@@ -105,7 +105,7 @@
     const ph = '<span class="logo-ph">' + esc(letter) + '</span>';
     if (e.logo) {
       const logoSrc = cls === 'lg' ? imgSrc(e.logo) : thumbSrc(e.logo);
-      return '<span class="biz-logo ' + cls + '"><img src="' + esc(logoSrc) + '" data-full="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.onerror=null;this.src=this.dataset.full}else{this.parentNode.innerHTML=this.parentNode.dataset.ph}" data-x="1"></span>'
+      return ('<span class="biz-logo ' + cls + '"><img src="' + esc(logoSrc) + '" data-full="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.onerror=null;this.src=this.dataset.full}else{this.parentNode.innerHTML=this.parentNode.dataset.ph}" data-x="1"></span>')
         .replace('<span class="biz-logo ' + cls + '">', '<span class="biz-logo ' + cls + '" data-ph="' + esc(ph) + '">');
     }
     return '<span class="biz-logo ' + cls + '">' + ph + '</span>';
