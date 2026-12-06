@@ -231,5 +231,37 @@
     else L.push('الاتصال بـ GitHub شغال. لو الدخول فشل برضه، المشكلة في الرمز نفسه (الصلاحية أو المستودع).');
     show();
   });
-})();
 
+  /* ---------- مسودات محلية: في متصفح صاحب المشروع بس، مش بتروح للمستودع ---------- */
+  const DK = 'mb_admin_drafts';
+  function draftsRead() { try { return JSON.parse(localStorage.getItem(DK) || '[]'); } catch (e) { return []; } }
+  function draftsWrite(a) { try { localStorage.setItem(DK, JSON.stringify(a)); } catch (e) { st('المتصفح مش سامح بالتخزين المحلي.', 'err'); } }
+  function fillFrom(d) {
+    $('d-edit').value = '';
+    $('d-cat').value = d.cat || $('d-cat').value;
+    $('d-spec').value = d.spec || ''; $('d-name').value = d.name || ''; $('d-sub').value = d.sub || '';
+    $('d-price').value = d.price || ''; $('d-phones').value = (d.phones || []).join(', ');
+    $('d-wa').value = d.whatsapp || ''; $('d-addr').value = d.address || ''; $('d-maps').value = d.maps || '';
+    $('d-hours').value = d.hours || ''; $('d-state').value = ''; $('d-updated').value = d.savedAt ? String(d.savedAt).slice(0, 10) : '';
+    $('d-expires').value = ''; $('d-verified').checked = false;
+    $('d-cancel').classList.add('hidden'); $('d-approve').textContent = '✅ اعتماد ونشر في التطبيق';
+  }
+  function renderDrafts() {
+    const box = $('d-drafts'); if (!box) return;
+    const a = draftsRead();
+    if (!a.length) { box.innerHTML = '<p class="muted">مفيش مسودات محلية.</p>'; return; }
+    box.innerHTML = a.map((d, i) => '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #eadfc0"><b style="flex:1">' + (d.name || '(بدون اسم)') + '</b><span class="muted" style="font-size:.8rem">' + String(d.savedAt || '').slice(0, 10) + '</span><button class="btn yellow" type="button" data-dl="' + i + '">تحميل في النموذج</button><button class="btn gray" type="button" data-dd="' + i + '">حذف</button></div>').join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-dl]'), (b) => b.addEventListener('click', () => { const d = draftsRead()[+b.getAttribute('data-dl')]; if (!d) return; fillFrom(d); st('المسودة اتحملت في النموذج. راجعها وبعدين اعتمد.', 'ok'); }));
+    Array.prototype.forEach.call(box.querySelectorAll('[data-dd]'), (b) => b.addEventListener('click', () => { const a2 = draftsRead(); a2.splice(+b.getAttribute('data-dd'), 1); draftsWrite(a2); renderDrafts(); }));
+  }
+  function saveDraft() {
+    const name = $('d-name').value.trim();
+    if (name.length < 2) { st('اكتب الاسم الأول.', 'err'); return; }
+    const d = { cat: $('d-cat').value, spec: $('d-spec').value.trim(), name: name, sub: $('d-sub').value.trim(), address: $('d-addr').value.trim(), hours: $('d-hours').value.trim(), phones: $('d-phones').value.split(/[,،\s]+/).map(NUM).filter(Boolean), whatsapp: NUM($('d-wa').value), maps: $('d-maps').value.trim(), price: $('d-price').value.trim(), savedAt: new Date().toISOString() };
+    const a = draftsRead().filter((x) => x.name !== name);
+    a.push(d); draftsWrite(a); renderDrafts();
+    st('اتحفظت كمسودة محلية في المتصفح ده. مش هتتنشر لحد ما تعتمدها.', 'ok');
+  }
+  if ($('d-save-draft')) $('d-save-draft').addEventListener('click', saveDraft);
+  renderDrafts();
+})();
