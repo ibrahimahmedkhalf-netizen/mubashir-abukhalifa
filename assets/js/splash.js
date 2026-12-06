@@ -3,7 +3,7 @@
   var el = document.getElementById('mb-splash');
   if (!el || !document.documentElement.classList.contains('mb-intro')) return;
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hold = rm ? 700 : 900, gap = rm ? 260 : 300;
+  var hold = rm ? 900 : 1750, gap = rm ? 250 : 300;
   var done = false, t1, t2;
   function finish() {
     if (done) return;
