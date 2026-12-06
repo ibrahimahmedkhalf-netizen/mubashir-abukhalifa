@@ -933,54 +933,6 @@
     "assets/uploads/contracting-1/p14.jpg",
     "assets/uploads/contracting-1/p15.jpg"
    ]
-  },
-  {
-   "id": "labs-1",
-   "cat": "labs",
-   "spec": "",
-   "name": "معامل المختبر (مؤمنة كامل) — القنطرة غرب",
-   "sub": "معمل تحاليل وأشعة — فرع القنطرة غرب، والخط الساخن 19014",
-   "address": "شارع التحرير — قنطرة غرب، الإسماعيلية",
-   "hours": "",
-   "phones": [
-    "0643566793",
-    "01090011253"
-   ],
-   "whatsapp": "",
-   "maps": "",
-   "verified": false,
-   "updated": "2026-12-06",
-   "source": "https://www.140online.com/Company.aspx?CompanyId=C65184&a=156&c=64"
-  },
-  {
-   "id": "labs-2",
-   "cat": "labs",
-   "spec": "",
-   "name": "معامل البرج — قنطرة غرب",
-   "sub": "معمل تحاليل طبية",
-   "address": "15 شارع التحرير — قنطرة غرب، الإسماعيلية",
-   "hours": "",
-   "phones": [],
-   "whatsapp": "",
-   "maps": "",
-   "verified": false,
-   "updated": "2026-12-06",
-   "source": "https://yellowpages.com.eg/ar/profile/%D9%85%D8%B9%D8%A7%D9%85%D9%84-%D8%A7%D9%84%D8%A8%D8%B1%D8%AC/127362"
-  },
-  {
-   "id": "salon-1",
-   "cat": "salon",
-   "spec": "",
-   "name": "كوافير ذهبية — قنطرة غرب",
-   "sub": "كوافير ومركز تجميل",
-   "address": "شارع التحرير — قنطرة غرب، الإسماعيلية",
-   "hours": "",
-   "phones": [],
-   "whatsapp": "",
-   "maps": "",
-   "verified": false,
-   "updated": "2026-12-06",
-   "source": "https://yellowpages.com.eg/ar/profile/%D9%83%D9%88%D8%A7%D9%81%D9%8A%D8%B1-%D8%B0%D9%87%D8%A8%D9%8A%D8%A9/369952"
   }
  ],
  "subs": {
