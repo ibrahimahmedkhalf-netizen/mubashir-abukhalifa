@@ -942,6 +942,25 @@
     "assets/uploads/contracting-1/p14.jpg",
     "assets/uploads/contracting-1/p15.jpg"
    ]
+  },
+  {
+   "id": "friends-1",
+   "cat": "shops",
+   "spec": "موتوسيكلات وتروسيكلات",
+   "name": "معرض مؤسسه الاصدقاء لتجاره الموتوسيكلات والتروسيكلات",
+   "sub": "معرض موتوسيكلات وتروسيكلات — المسؤول: محمود عبد الفتاح",
+   "address": "شارع المعاهده بجوار مستودع الغاز",
+   "hours": "الساعه 10:00 صباحا الى الساعه 8:00 مساء",
+   "phones": [
+    "01013004429"
+   ],
+   "whatsapp": "",
+   "logo": "assets/uploads/friends-1/logo.jpg",
+   "maps": "",
+   "price": "",
+   "photos": [],
+   "verified": true,
+   "updated": "2026-12-06"
   }
  ],
  "subs": {
