@@ -337,7 +337,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; transform: none; } }
 
 /* ===== شبكة الأقسام: شكل مبهج ومنظم، صفوف متساوية ومن غير خلية وحيدة ===== */
-.cat-grid { gap: 8px; grid-auto-rows: 1fr; }
+.cat-grid { gap: 8px; align-items: stretch; }
 .cat-tile {
   position: relative; overflow: hidden; border-radius: 14px; padding: 9px 6px 8px;
   background: linear-gradient(160deg, rgba(59,120,255,.18), rgba(10,30,90,.62) 70%);
