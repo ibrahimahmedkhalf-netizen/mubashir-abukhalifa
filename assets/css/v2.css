@@ -269,3 +269,24 @@
   .mb-nav .nv-links button { font-size: .78rem; padding: 6px 9px; }
   .mb-nav .nv-search { width: 34px; height: 34px; font-size: .9rem; }
 }
+
+/* التقييمات */
+.rv-box{margin-top:14px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04)}
+.rv-box h4{margin:0 0 8px;font-size:.95rem;color:#ffd75e}
+.rv-stars{display:flex;gap:4px;direction:ltr;justify-content:flex-end}
+.rv-st{background:none;border:0;font-size:1.7rem;line-height:1;color:#4a5a80;cursor:pointer;padding:0 2px;transition:transform .12s,color .12s}
+.rv-st.on{color:#ffd75e;transform:scale(1.06)}
+.rv-text{width:100%;margin-top:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;padding:9px 10px;font:inherit;font-size:.86rem;resize:vertical}
+.rv-send{margin-top:8px;width:100%;background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;border:0;border-radius:11px;padding:11px;font-weight:800;font-size:.92rem;cursor:pointer}
+.rv-send:disabled{opacity:.55}
+.rv-note{margin:7px 0 0;font-size:.72rem;color:#a9bbdd;text-align:center}
+.rv-pub{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.rv-avg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem;color:#dfe7fb}
+.rv-avg b{font-size:1.15rem;color:#ffd75e}
+.rv-avg span{color:#ffd75e;letter-spacing:1px}
+.rv-avg i{font-style:normal;color:#a9bbdd;font-size:.76rem}
+.rv-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.rv-item{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}
+.rv-item .rv-s{color:#ffd75e;font-size:.8rem;letter-spacing:1px}
+.rv-item p{margin:4px 0 2px;font-size:.84rem;color:#e7eefb;line-height:1.6}
+.rv-item i{font-style:normal;font-size:.72rem;color:#8fa3c9}

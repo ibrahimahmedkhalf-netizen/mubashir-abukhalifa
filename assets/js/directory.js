@@ -216,7 +216,9 @@
         ((e.maps || !e.site) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
       '</div>' +
-      '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery;
+      '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery +
+      rvBox(e.id, e.name);
+    rvWire($('dir-modal-body'), e.id);
     $('dir-modal').classList.add('open');
     document.body.classList.add('noscroll');
   }
@@ -224,6 +226,70 @@
     $('dir-modal').classList.remove('open');
     $('dir-zoom').classList.remove('open');
     document.body.classList.remove('noscroll');
+  }
+
+
+  /* ---------- التقييمات: إرسال على واتساب، والنشر بعد الموافقة بس ---------- */
+  var WA_NUM = '201006792727';
+  var RV = null;
+  function rvLoad() {
+    if (RV) return Promise.resolve(RV);
+    return fetch('data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
+      .then(function (j) {
+        RV = {};
+        (j.reviews || []).forEach(function (r) { (RV[r.entry] = RV[r.entry] || []).push(r); });
+        return RV;
+      })
+      .catch(function () { RV = {}; return RV; });
+  }
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function starsTxt(n) { n = Math.round(n); return new Array(n + 1).join('★') + new Array(6 - n).join('☆'); }
+  function rvPublished(id) {
+    var list = (RV && RV[id]) || [];
+    if (!list.length) return '';
+    var sum = list.reduce(function (a, r) { return a + (+r.stars || 0); }, 0);
+    var avg = sum / list.length;
+    return '<div class="rv-pub"><div class="rv-avg"><b>' + arNum(avg.toFixed(1)) + '</b><span>' + starsTxt(avg) + '</span>' +
+      '<i>' + arNum(list.length) + ' تقييم منشور</i></div>' +
+      '<div class="rv-list">' + list.map(function (r) {
+        return '<div class="rv-item"><span class="rv-s">' + starsTxt(+r.stars || 0) + '</span>' +
+          (r.text ? '<p>' + esc(r.text) + '</p>' : '') +
+          (r.date ? '<i>' + esc(r.date) + '</i>' : '') + '</div>';
+      }).join('') + '</div></div>';
+  }
+  function rvBox(id, name) {
+    return '<div class="rv-box" data-rv="' + esc(id) + '" data-name="' + esc(name) + '">' +
+      '<h4>قيّم النشاط</h4>' +
+      '<div class="rv-stars" role="group" aria-label="اختر عدد النجوم">' +
+        [1,2,3,4,5].map(function (i) { return '<button type="button" class="rv-st" data-s="' + i + '" aria-label="' + arNum(i) + ' نجوم">★</button>'; }).join('') +
+      '</div>' +
+      '<textarea class="rv-text" maxlength="300" rows="2" placeholder="اكتب تعليقك (اختياري)"></textarea>' +
+      '<button type="button" class="rv-send">ابعت التقييم</button>' +
+      '<p class="rv-note">التقييم بيتراجع قبل النشر.</p>' +
+      '<div class="rv-slot"></div>' +
+    '</div>';
+  }
+  function rvWire(root, id) {
+    var box = root.querySelector('.rv-box[data-rv="' + id + '"]');
+    if (!box) return;
+    var sel = 0, btn = box.querySelector('.rv-send'), stars = [].slice.call(box.querySelectorAll('.rv-st'));
+    stars.forEach(function (b) {
+      b.addEventListener('click', function () {
+        sel = +b.dataset.s;
+        stars.forEach(function (x) { x.classList.toggle('on', +x.dataset.s <= sel); });
+      });
+    });
+    btn.addEventListener('click', function () {
+      if (!sel) { box.querySelector('.rv-note').textContent = 'اختار عدد النجوم الأول.'; return; }
+      var txt = (box.querySelector('.rv-text').value || '').trim().slice(0, 300);
+      var msg = 'تقييم: ' + box.dataset.name + ' — ' + sel + ' نجوم' + (txt ? ' — ' + txt : '');
+      window.open('https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      btn.disabled = true;
+      setTimeout(function () { btn.disabled = false; }, 1500);
+    });
+    var slot = box.querySelector('.rv-slot');
+    rvLoad().then(function () { slot.innerHTML = rvPublished(id); });
   }
 
   function emptyHtml() {
