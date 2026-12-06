@@ -316,15 +316,12 @@ p { text-wrap: pretty; }
   .usd-time { max-width: 100%; text-align: right; }
 }
 
-/* ===== عنوان الهيرو: 3D دهبي بإطار دهبي — من غير تغيير مقاسات الهيرو الأصلية ===== */
+/* ===== عنوان الهيرو: الشكل القديم زي ما كان، من غير إطار، بحركة هادية ===== */
 .hero h1 {
-  display: inline-block; padding: 5px 18px; border: 2px solid rgba(246,197,20,.9); border-radius: 16px;
-  background: none; -webkit-background-clip: border-box; background-clip: border-box;
-  color: #ffd84d; -webkit-text-fill-color: #ffd84d;
-  box-shadow: 0 0 0 3px rgba(246,197,20,.14), 0 10px 26px rgba(0,0,0,.45), inset 0 0 20px rgba(246,197,20,.10);
-  text-shadow:
-    0 1px 0 #e6ae00, 0 2px 0 #cf9b00, 0 3px 0 #b88a00, 0 4px 0 #a27900,
-    0 5px 0 #8d6900, 0 7px 12px rgba(0,0,0,.55), 0 0 22px rgba(246,197,20,.30);
+  background: linear-gradient(180deg, #fff 30%, #cfe0ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border: 0; padding: 0; border-radius: 0; box-shadow: none;
   transform: translateY(0) scale(1);
   animation: hero3d 7s ease-in-out infinite;
   will-change: transform;
