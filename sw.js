@@ -1,4 +1,4 @@
-const V = 'mubashir-v76';
+const V = 'mubashir-v77';
 const SHELL = ['./', 'index.html', 'assets/css/style.css?v=9', 'assets/css/dark.css?v=25', 'assets/js/directory.js?v=29', 'assets/js/app.js?v=5', 'assets/css/home-widgets.css?v=1', 'assets/js/home-widgets.js?v=1', 'assets/js/store.js?v=3', 'assets/img/logo-sky-round-256.webp', 'assets/img/logo-sky-512.webp', 'assets/img/logo-sky-round-256.png', 'assets/img/logo-sky-512.png', 'assets/icons/favicon-32.png', 'manifest.webmanifest', 'assets/css/splash.css?v=2', 'assets/js/splash.js?v=2', 'gallery.html', 'about.html', 'privacy.html', 'install.html', 'assets/audio/welcome.m4a', 'assets/audio/welcome-grand.mp3'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
