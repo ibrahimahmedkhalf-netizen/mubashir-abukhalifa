@@ -420,6 +420,10 @@
       $('reg-spec').innerHTML = '<option value="">اختار ' + esc(sub.label) + '</option>' +
         sub.items.map((x) => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('');
       if (sub.items.indexOf(prev) !== -1) $('reg-spec').value = prev;
+    } else {
+      /* القسم اللي مالوش قائمة أنواع: بنفضّي الاختيار القديم عشان ميتسربش
+         للتسجيل باسم نوع تابع لقسم تاني */
+      $('reg-spec').innerHTML = '<option value="">-</option>';
     }
     S.draftSpec = '';
     $('reg-price-wrap').classList.toggle('hidden', !PRICED[cat]);
