@@ -933,6 +933,24 @@
     "assets/uploads/contracting-1/p14.jpg",
     "assets/uploads/contracting-1/p15.jpg"
    ]
+  },
+  {
+   "id": "salon-1",
+   "cat": "salon",
+   "spec": "",
+   "name": "سنتر حور العين",
+   "sub": "تصفيف وعناية — المسؤول: اية محمد حفني",
+   "address": "شارع مستر مجدي المعداوي — شارع المدينة المنورة",
+   "hours": "من ١٢ ص لحد ٩ م",
+   "phones": [
+    "01021688657",
+    "01205293533"
+   ],
+   "whatsapp": "01021688657",
+   "maps": "",
+   "verified": false,
+   "state": "pending",
+   "updated": "2026-12-06"
   }
  ],
  "subs": {
