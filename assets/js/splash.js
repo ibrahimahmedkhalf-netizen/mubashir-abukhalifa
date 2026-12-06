@@ -1,51 +1,38 @@
-/* شاشة الفتح: العملة بتلف مدة الصوت، بعدها زووم والتطبيق يبان.
-   الصوت بيتجرب على الفور؛ لو المتصفح منعه، اللفة بتقصر على 3 ثواني والتطبيق بيفتح عادي،
-   والصوت بيتشغل على أول لمسة أو سكرول.
-   سقف مطلق 6.2 ثانية: ملف بطيء أو صوت واقع عمره ما بيحبس التطبيق. */
+/* شاشة الفتح: العملة بتلف 3 ثواني، بعدها زووم والتطبيق يبان.
+   بتشتغل مرة واحدة في الجلسة: أول فتح في الجلسة بس، وأي فتح بعده بيروح على التطبيق على طول.
+   الصوت بيتشغل على أول لمسة أو سكرول (المتصفحات بتمنع الصوت التلقائي).
+   سقف مطلق 3.4 ثانية: أي عطل أو بطء عمره ما بيحبس التطبيق. */
 (function () {
   var el = document.getElementById('mb-splash');
-  if (!el) return;
-
   var html = document.documentElement;
-  var SHORT = 3000;      /* لو الصوت متمنع أو فشل */
-  var CAP = 7000;        /* السقف المطلق */
+  if (!el || !html.classList.contains('mb-intro')) return;
+
+  var SPIN = 3000;       /* مدة اللفة */
+  var CAP = 3400;        /* السقف المطلق */
   var ZOOM = 700;        /* مدة الزووم نفسه */
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm) SPIN = 1200;
 
   var done = false, zoomTimer, killTimer, hardTimer;
-  var spinEnd = rm ? 1200 : SHORT;
 
-  /* ---------- الصوت ---------- */
+  /* ---------- الصوت: على أول لمسة أو سكرول ---------- */
   var au = document.getElementById('sp-voice');
   var armed = false, spoke = false;
-
-  function schedule() {
-    clearTimeout(zoomTimer);
-    zoomTimer = setTimeout(zoomOut, Math.max(400, spinEnd));
-  }
-
-  function extendToClip() {
-    if (done || rm) return;
-    var d = (au && au.duration && isFinite(au.duration)) ? au.duration * 1000 : 5800;
-    spinEnd = Math.min(CAP, Math.round(d) + 150);
-    schedule();
-  }
 
   function speak() {
     if (!au || spoke) return;
     try {
       au.currentTime = 0;
       var p = au.play();
-      if (p && typeof p.then === 'function') {
-        p.then(function () { spoke = true; extendToClip(); }).catch(function () { arm(); });
-      } else { spoke = true; extendToClip(); }
-    } catch (e) { arm(); }
+      if (p && typeof p.then === 'function') { p.then(function () { spoke = true; }).catch(function () {}); }
+      else { spoke = true; }
+    } catch (e) {}
   }
 
   function onGesture() { disarm(); speak(); }
 
   function arm() {
-    if (armed || spoke) return;
+    if (armed || !au) return;
     armed = true;
     ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'].forEach(function (t) {
       window.addEventListener(t, onGesture, { capture: true, passive: true });
@@ -77,13 +64,12 @@
   function skip() { if (!done) zoomOut(); }
 
   /* ---------- التشغيل ---------- */
-  /* رجوع بزر الرجوع: من غير شاشة فتح، التطبيق على طول */
   try {
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (nav && nav.type === 'back_forward') { skip(); return; }
   } catch (e) {}
 
-  /* أي لمسة بعد نص ثانية بتخطي اللفة وتشغل الصوت فورًا */
+  /* أي لمسة بعد نص ثانية بتخطي اللفة */
   setTimeout(function () {
     if (done) return;
     ['pointerdown', 'touchstart', 'click'].forEach(function (t) {
@@ -93,8 +79,7 @@
 
   window.addEventListener('pagehide', zoomOut);
 
-  speak();                  /* محاولة على الفور */
-  arm();                    /* ولو اتمنع: أول لمسة أو سكرول بيشغله */
-  schedule();               /* 3 ثواني، وبتتمدد لمدة المقطع لو الصوت اشتغل */
-  hardTimer = setTimeout(zoomOut, CAP + 400);   /* شبكة أمان */
+  arm();                                    /* الصوت جاهز لأول لمسة */
+  zoomTimer = setTimeout(zoomOut, SPIN);
+  hardTimer = setTimeout(zoomOut, CAP);     /* شبكة أمان */
 })();
