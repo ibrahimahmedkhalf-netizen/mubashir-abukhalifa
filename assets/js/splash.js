@@ -21,7 +21,7 @@
   el.addEventListener('click', skip);
   window.addEventListener('keydown', skip);
   window.addEventListener('pagehide', finish);
-  try { sessionStorage.setItem('mb_intro', '1'); } catch (e) {}
+  try { sessionStorage.setItem('mb_intro', String(Date.now())); } catch (e) {}
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { if (!done) el.classList.add('go'); });
   });
