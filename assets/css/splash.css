@@ -1,0 +1,34 @@
+/* شاشة الفتح: بابين كحلي بلمسة ذهبية بيتفتحوا من النص ويبان اللوجو في النص.
+   بتظهر مرة واحدة في الجلسة، والضغط في أي مكان بيتخطاها. */
+#mb-splash{position:fixed;inset:0;z-index:999999;display:none;overflow:hidden;background:transparent;contain:strict;touch-action:none;-webkit-tap-highlight-color:transparent}
+html.mb-intro #mb-splash{display:block}
+#mb-splash.out{opacity:0;pointer-events:none;transition:opacity .32s ease}
+
+/* البابين */
+#mb-splash .sp-door{position:absolute;top:0;bottom:0;width:calc(50% + 1px);background:linear-gradient(160deg,#00082a 0%,#00123a 45%,#0b2f7c 100%);will-change:transform;transition:transform .8s cubic-bezier(.72,.02,.24,1) .12s}
+#mb-splash .sp-l{left:0}
+#mb-splash .sp-r{right:0;background:linear-gradient(200deg,#00082a 0%,#00123a 45%,#0b2f7c 100%)}
+#mb-splash.go .sp-l{transform:translateX(-101%)}
+#mb-splash.go .sp-r{transform:translateX(101%)}
+#mb-splash .sp-seam{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(255,206,84,0) 0,rgba(255,206,84,.9) 18%,rgba(255,206,84,.5) 50%,rgba(255,206,84,.9) 82%,rgba(255,206,84,0) 100%);box-shadow:0 0 14px rgba(255,206,84,.4)}
+#mb-splash .sp-l .sp-seam{right:0}
+#mb-splash .sp-r .sp-seam{left:0}
+
+/* اللوجو في النص بهالة ذهبية ولمعة */
+#mb-splash .sp-center{position:absolute;left:50%;top:50%;width:min(64vw,300px);aspect-ratio:1/1;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:transform .9s cubic-bezier(.2,.72,.2,1) .1s,opacity .5s ease .1s}
+#mb-splash.go .sp-center{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+#mb-splash.out .sp-center{opacity:0;transform:translate(-50%,-50%) scale(1.14)}
+#mb-splash .sp-halo{position:absolute;inset:-38%;border-radius:50%;background:radial-gradient(circle,rgba(255,206,84,.42) 0%,rgba(255,206,84,.14) 42%,rgba(255,206,84,0) 70%);opacity:0;transition:opacity .7s ease .12s}
+#mb-splash.go .sp-halo{opacity:1}
+#mb-splash .sp-logo{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,25,.55)) drop-shadow(0 0 18px rgba(255,206,84,.32))}
+#mb-splash .sp-shine{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 62%);-webkit-mask:url("../img/logo-round.png") center/100% 100% no-repeat;mask:url("../img/logo-round.png") center/100% 100% no-repeat;transform:translateX(-140%);transition:transform .85s ease .38s;pointer-events:none}
+#mb-splash.go .sp-shine{transform:translateX(140%)}
+
+/* اللي مشغّل تقليل الحركة: تظهر ثابتة من غير حركة وتختفي بهدوء */
+@media (prefers-reduced-motion:reduce){
+  #mb-splash{transition:opacity .25s linear}
+  #mb-splash .sp-door,#mb-splash .sp-halo,#mb-splash .sp-shine{transition:none!important}
+  #mb-splash.go .sp-l,#mb-splash.go .sp-r{transform:none}
+  #mb-splash .sp-center,#mb-splash.go .sp-center{opacity:1;transform:translate(-50%,-50%) scale(1);transition:none!important}
+  #mb-splash.go .sp-shine{transform:none;opacity:0}
+}
