@@ -237,10 +237,19 @@
       '</div>';
   }
 
+  /* أرقام الخدمات المجانية والطوارئ بتظهر جوّه قسم الجهات والتعليم، تحت أنشطته */
+  const NUMBERS_CAT = 'gov';
+  function numbersHtml() {
+    const t = document.getElementById('tpl-numbers');
+    return t ? t.innerHTML : '';
+  }
+
   function renderList() {
     const items = ((S.data && S.data.entries) || []).filter(matches);
     $('dir-count').textContent = items.length ? items.length + ' نتيجة' : '';
-    $('dir-list').innerHTML = items.length ? items.map(entryHtml).join('') : emptyHtml();
+    let html = items.length ? items.map(entryHtml).join('') : emptyHtml();
+    if (S.cat === NUMBERS_CAT && !S.q) html += numbersHtml();
+    $('dir-list').innerHTML = html;
   }
 
   function renderHotlines() {
@@ -322,10 +331,7 @@
     const ordered = all.filter((c) => c.featured).concat(all.filter((c) => !c.featured));
     /* عدد الخلايا في الشبكة (القسم المميز بياخد خانتين). لو فردي، آخر قسم بياخد السطر كله. */
     const cells = ordered.reduce((n, c) => n + (c.featured ? 2 : 1), 0);
-    /* «أرقام الخدمات المجانية والطوارئ» بتقعد مع باقي الأقسام في الشبكة وتفتح لوحدها */
-    const numbers = '<button class="cat-tile num-tile wide-last" data-numbers="1">' +
-      catIcon({ id: 'numbers', icon: '☎️' }) + '<b>أرقام الخدمات المجانية والطوارئ</b></button>';
-    grid.innerHTML = ordered.map((c, i) => tile(c, cells % 2 === 1 && i === ordered.length - 1)).join('') + numbers;
+    grid.innerHTML = ordered.map((c, i) => tile(c, cells % 2 === 1 && i === ordered.length - 1)).join('');
   }
 
   /* ---------- التسجيل ---------- */
@@ -480,10 +486,6 @@
     const grid = $('cat-grid');
     if (grid) {
       grid.addEventListener('click', (ev) => {
-        if (ev.target.closest('[data-numbers]')) {
-          if (window.MB && window.MB.goTab) window.MB.goTab('tab-numbers');
-          return;
-        }
         const b = ev.target.closest('[data-cat]');
         if (!b) return;
         S.cat = b.dataset.cat;

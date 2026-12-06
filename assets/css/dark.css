@@ -139,7 +139,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 .cat-grid { grid-template-columns: repeat(4, 1fr); }
 .cat-tile.big { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; text-align: right; padding: 14px 12px; min-height: 104px;
   background: linear-gradient(145deg, rgba(246,197,20,.22), rgba(59,120,255,.28) 60%, rgba(10,30,90,.8)); border-color: rgba(246,197,20,.55); }
-.cat-tile.big .ic { font-size: 1.4rem; margin-bottom: 3px; }
+.cat-tile.big .ic { font-size: 2rem; margin-bottom: 4px; }
 .cat-tile.big b { font-size: 1.05rem; font-weight: 900; font-family: "Cairo", sans-serif; }
 .cat-tile.big small { color: #cfdcf7; font-size: .7rem; line-height: 1.5; margin-top: 3px; font-weight: 500; }
 /* لو عدد الأقسام فردي، آخر قسم بياخد السطر كله عشان الشبكة تفضل متساوية */
@@ -298,12 +298,12 @@ p { text-wrap: pretty; }
 
 /* أيقونات الأقسام: SVG ثابتة بتظهر زي بعضها على كل الأجهزة */
 .cat-tile .ic { line-height: 0; }
-.cat-tile .ic img { width: 22px; height: 22px; display: block; }
-.cat-tile.big .ic img { width: 30px; height: 30px; }
+.cat-tile .ic img { width: 28px; height: 28px; display: block; }
+.cat-tile.big .ic img { width: 42px; height: 42px; }
 .cat-tile .ic .em, .ad-thumb .ic .em { display: none; }
-.cat-tile .ic.ic-fallback .em, .ad-thumb .ic.ic-fallback .em { display: inline; font-size: 1rem; }
+.cat-tile .ic.ic-fallback .em, .ad-thumb .ic.ic-fallback .em { display: inline; font-size: 1.3rem; }
 .ad-thumb .ic { display: grid; place-items: center; line-height: 0; }
-.ad-thumb .ic img { width: 26px; height: 26px; object-fit: contain; }
+.ad-thumb .ic img { width: 40px; height: 40px; object-fit: contain; }
 .sf-credit { text-align: center; color: var(--muted); font-size: .66rem; opacity: .75; margin-top: 6px; }
 
 /* سعر الدولار: سطر توضيحي صغير تحت العنوان */
@@ -316,32 +316,22 @@ p { text-wrap: pretty; }
   .usd-time { max-width: 100%; text-align: right; }
 }
 
-/* ===== هيرو مضغوط + عنوان 3D بحركة هادية (CSS بس) ===== */
-.hero { padding: 12px 16px 40px; }
-.hero .logo { width: 62px; height: 62px; margin-bottom: 4px; border-width: 2px; }
+/* ===== عنوان الهيرو: 3D دهبي بإطار دهبي — من غير تغيير مقاسات الهيرو الأصلية ===== */
 .hero h1 {
-  font-size: 1.62rem; line-height: 1.15; letter-spacing: 0;
-  color: #fff; -webkit-text-fill-color: #fff;
+  display: inline-block; padding: 5px 18px; border: 2px solid rgba(246,197,20,.9); border-radius: 16px;
   background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #ffd84d; -webkit-text-fill-color: #ffd84d;
+  box-shadow: 0 0 0 3px rgba(246,197,20,.14), 0 10px 26px rgba(0,0,0,.45), inset 0 0 20px rgba(246,197,20,.10);
   text-shadow:
-    0 1px 0 #dbe7ff, 0 2px 0 #c2d4f5, 0 3px 0 #a8bfe9, 0 4px 0 #8fa8da,
-    0 5px 0 #7b94cb, 0 6px 0 #6a83bd, 0 8px 14px rgba(0,0,0,.55);
-  transform: perspective(700px) rotateX(0deg);
-  animation: hero3d 8s ease-in-out infinite;
+    0 1px 0 #e6ae00, 0 2px 0 #cf9b00, 0 3px 0 #b88a00, 0 4px 0 #a27900,
+    0 5px 0 #8d6900, 0 7px 12px rgba(0,0,0,.55), 0 0 22px rgba(246,197,20,.30);
+  transform: translateY(0) scale(1);
+  animation: hero3d 7s ease-in-out infinite;
   will-change: transform;
 }
+/* حركة هادية جداً: طلوع ونزول خفيف وتكبير بسيط — الاسم ظاهر وواضح طول الوقت، مفيش اختفاء ولا شفافية */
 @keyframes hero3d {
-  0%, 100% { transform: perspective(700px) rotateX(0deg) translateY(0); }
-  50% { transform: perspective(700px) rotateX(7deg) translateY(-2px); }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.012); }
 }
 @media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; transform: none; } }
-.hero .tagline { font-size: .84rem; margin-top: 3px; }
-.hero .badge { font-size: .68rem; padding: 1px 9px; margin-top: 5px; }
-.hero .founder { font-size: .74rem; margin-top: 5px; }
-.hero .hero-search { margin: 9px auto 0; }
-@media (max-width: 359px) {
-  .hero { padding: 10px 14px 34px; }
-  .hero h1 { font-size: 1.42rem; }
-  .hero .logo { width: 54px; height: 54px; }
-  .hero .hero-search { margin-top: 7px; }
-}
