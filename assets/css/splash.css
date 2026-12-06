@@ -1,55 +1,51 @@
-/* شاشة الفتح: بوابتين كحلي بمفصلات وتنور بيتفتحوا من النص بمظور حقيقي، واللوجو في النص.
-   بتظهر مرة في الجلسة، والضغط في أي مكان بيتخطاها، وبتحترم تقليل الحركة. */
-#mb-splash{position:fixed;inset:0;z-index:999999;display:none;overflow:hidden;background:transparent;contain:layout style;perspective:1500px;perspective-origin:50% 50%;touch-action:none;-webkit-tap-highlight-color:transparent}
+/* شاشة الفتح: اللوجو بيلف زي العملة 3 ثواني، وبعدها زووم على الشاشة والتطبيق يبان.
+   مش بوابة ومفيش أي ضغطة مطلوبة: بتقفل لوحدها بعد 3 ثواني مهما حصل.
+   بتظهر كل مرة يتفتح فيها التطبيق، وبتتحترم تقليل الحركة. */
+#mb-splash{position:fixed;inset:0;z-index:999999;display:none;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#0d2f74 0%,#061638 52%,#02091b 100%);
+  perspective:1000px;perspective-origin:50% 50%;touch-action:none;contain:layout style paint;
+  -webkit-tap-highlight-color:transparent}
 html.mb-intro #mb-splash{display:block}
-#mb-splash.out{opacity:0;pointer-events:none;transition:opacity .32s ease}
+#mb-splash.zoom{pointer-events:none}
 
-/* البوابتين: ضلفة بمفصلات على الحرف الخارجي */
-#mb-splash .sp-door{position:absolute;top:0;bottom:0;width:calc(50% + 1px);transform-style:preserve-3d;backface-visibility:hidden;
-  background:linear-gradient(100deg,#020c26 0%,#062051 34%,#0b2f7c 68%,#14459f 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,214,102,.14),inset -26px 0 40px -22px rgba(0,0,0,.85),0 0 60px rgba(0,0,10,.55);
-  transition:transform 1.7s cubic-bezier(.55,.02,.25,1) .15s,box-shadow 1.7s ease .15s}
-#mb-splash .sp-l{left:0;transform-origin:left center}
-#mb-splash .sp-r{right:0;transform-origin:right center;background:linear-gradient(260deg,#020c26 0%,#062051 34%,#0b2f7c 68%,#14459f 100%)}
-#mb-splash.go .sp-l{transform:rotateY(-104deg)}
-#mb-splash.go .sp-r{transform:rotateY(104deg)}
+/* المشهد اللي بيتعمله زووم في الآخر */
+#mb-splash .sp-zoom{position:absolute;inset:0;transform-origin:50% 50%;
+  transition:transform .62s cubic-bezier(.42,0,.68,1),opacity .62s ease}
+#mb-splash.zoom .sp-zoom{transform:scale(3.2);opacity:0}
 
-/* الحرف الداخلي: شريط ذهبي + حافة مضيئة + ظل على الضلفة */
-#mb-splash .sp-seam{position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(180deg,rgba(255,206,84,0) 0,rgba(255,206,84,.95) 16%,rgba(255,226,150,.55) 50%,rgba(255,206,84,.95) 84%,rgba(255,206,84,0) 100%);box-shadow:0 0 16px rgba(255,206,84,.55)}
-#mb-splash .sp-l .sp-seam{right:0}
-#mb-splash .sp-r .sp-seam{left:0}
-#mb-splash .sp-door::before{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,226,150,.16))}
-#mb-splash .sp-l::before{right:0}
-#mb-splash .sp-r::before{left:0;background:linear-gradient(270deg,rgba(255,255,255,0),rgba(255,226,150,.16))}
-/* نقش خفيف على الضلفة */
-#mb-splash .sp-door::after{content:"";position:absolute;inset:9% 8%;border:1px solid rgba(255,214,102,.13);border-radius:6px;pointer-events:none}
+/* العملة: وش ذهبي واللوجو عليه، وبتلف حوالين محورها الرأسي */
+#mb-splash .sp-stage{position:absolute;left:50%;top:50%;width:min(54vw,250px);aspect-ratio:1/1;
+  transform:translate(-50%,-50%);transform-style:preserve-3d}
+#mb-splash .sp-halo{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1/1;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(255,206,84,.42) 0%,rgba(255,206,84,.13) 45%,rgba(255,206,84,0) 72%);
+  animation:sp-halo 2.6s ease-in-out infinite}
+@keyframes sp-halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.09)}}
+#mb-splash .sp-coin{position:absolute;inset:0;transform-style:preserve-3d;animation:sp-coin 1.05s linear infinite;will-change:transform}
+@keyframes sp-coin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+#mb-splash .sp-face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at 36% 28%,#fffbe0 0%,#ffe98a 20%,#f6c514 50%,#c08f00 78%,#7d5b00 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.55),0 18px 44px rgba(0,0,12,.60),inset 0 0 30px rgba(110,72,0,.45)}
+#mb-splash .sp-face img{position:absolute;inset:11%;width:78%;height:78%;object-fit:cover;border-radius:50%;display:block;
+  box-shadow:0 3px 12px rgba(0,0,20,.45)}
+#mb-splash .sp-face.back{transform:rotateY(180deg);filter:brightness(.88) saturate(1.06)}
+/* لمعة بتعدي على وش العملة */
+#mb-splash .sp-glint{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%);
+  -webkit-mask:radial-gradient(circle,#000 62%,transparent 63%);mask:radial-gradient(circle,#000 62%,transparent 63%);
+  animation:sp-glint 1.05s linear infinite;mix-blend-mode:screen}
+@keyframes sp-glint{0%,100%{opacity:.15}45%{opacity:.85}70%{opacity:.2}}
 
-/* المفصلات */
-#mb-splash .sp-hinge{position:absolute;width:11px;height:54px;border-radius:3px;
-  background:linear-gradient(180deg,#f3dfa4 0%,#c9a44a 40%,#7a5c1c 70%,#e6cf92 100%);
-  box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 0 3px rgba(255,255,255,.5);opacity:.92}
-#mb-splash .sp-l .sp-hinge{left:2px}
-#mb-splash .sp-r .sp-hinge{right:2px}
-#mb-splash .sp-hinge.h1{top:9%}
-#mb-splash .sp-hinge.h2{top:calc(50% - 27px)}
-#mb-splash .sp-hinge.h3{bottom:9%}
+/* المحتوى اللي تحت: جاي من بعيد شوية وبيستقر مع الزووم */
+html.mb-intro .hero,html.mb-intro main.wrap{transform:scale(1.12);opacity:.4;transform-origin:50% 30%}
+html.sp-in .hero,html.sp-in main.wrap{animation:sp-page-in .62s cubic-bezier(.2,.72,.2,1) both}
+@keyframes sp-page-in{from{transform:scale(1.12);opacity:.4}to{transform:scale(1);opacity:1}}
 
-/* اللوجو في النص بهالة ذهبية ولمعة */
-#mb-splash .sp-center{position:absolute;left:50%;top:50%;width:min(64vw,300px);aspect-ratio:1/1;transform:translate(-50%,-50%) scale(.9);opacity:0;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.72,.2,1) .25s,opacity .7s ease .25s}
-#mb-splash.go .sp-center{opacity:1;transform:translate(-50%,-50%) scale(1.05);animation:sp-center-out .7s ease 1.85s forwards}
-@keyframes sp-center-out{from{opacity:1;transform:translate(-50%,-50%) scale(1.05)}to{opacity:0;transform:translate(-50%,-50%) scale(1.14)}}
-#mb-splash .sp-halo{position:absolute;inset:-38%;border-radius:50%;background:radial-gradient(circle,rgba(255,206,84,.42) 0%,rgba(255,206,84,.14) 42%,rgba(255,206,84,0) 70%);opacity:0;transition:opacity .8s ease .25s}
-#mb-splash.go .sp-halo{opacity:1}
-#mb-splash .sp-logo{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,25,.55)) drop-shadow(0 0 18px rgba(255,206,84,.32))}
-#mb-splash .sp-shine{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 62%);-webkit-mask:url("../img/logo-round.png") center/100% 100% no-repeat;mask:url("../img/logo-round.png") center/100% 100% no-repeat;transform:translateX(-140%);transition:transform 1s ease .8s;pointer-events:none}
-#mb-splash.go .sp-shine{transform:translateX(140%)}
-
-/* تقليل الحركة: ثابتة من غير أي حركة وتختفي بهدوء */
+/* تقليل الحركة: من غير لف ولا زووم، ثانية واحدة وبتقفل */
 @media (prefers-reduced-motion:reduce){
-  #mb-splash{transition:opacity .25s linear}
-  #mb-splash .sp-door,#mb-splash .sp-halo,#mb-splash .sp-shine{transition:none!important}
-  #mb-splash.go .sp-l,#mb-splash.go .sp-r{transform:none}
-  #mb-splash .sp-center,#mb-splash.go .sp-center{opacity:1;transform:translate(-50%,-50%) scale(1);transition:none!important;animation:none!important}
-  #mb-splash.go .sp-shine{transform:none;opacity:0}
+  #mb-splash .sp-coin{animation:none;transform:rotateY(0deg)}
+  #mb-splash .sp-glint,#mb-splash .sp-halo{animation:none}
+  #mb-splash .sp-zoom{transition:opacity .25s linear}
+  #mb-splash.zoom .sp-zoom{transform:none;opacity:0}
+  html.mb-intro .hero,html.mb-intro main.wrap{transform:none;opacity:1}
+  html.sp-in .hero,html.sp-in main.wrap{animation:none}
 }

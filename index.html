@@ -25,8 +25,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="assets/css/v2.css?v=2">
 <link rel="stylesheet" href="assets/css/home-widgets.css?v=1">
-<link rel="stylesheet" href="assets/css/splash.css?v=1">
-<script>(function(){try{var k=+(sessionStorage.getItem('mb_intro')||0);if(k&&Date.now()-k<1800000)return;document.documentElement.classList.add('mb-intro')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/splash.css?v=2">
+<script>document.documentElement.classList.add('mb-intro');</script>
 <style>
 .inst-cta{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:14px 16px;border-radius:16px;text-decoration:none;
   background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;font-weight:900;
@@ -42,8 +42,9 @@
 </style>
 </head>
 <body>
-<div id="mb-splash" aria-hidden="true"><div class="sp-door sp-l"><span class="sp-hinge h1"></span><span class="sp-hinge h2"></span><span class="sp-hinge h3"></span><span class="sp-seam"></span></div><div class="sp-door sp-r"><span class="sp-hinge h1"></span><span class="sp-hinge h2"></span><span class="sp-hinge h3"></span><span class="sp-seam"></span></div><div class="sp-center"><span class="sp-halo"></span><img class="sp-logo" src="assets/img/logo-round.png" width="384" height="384" alt="" decoding="async"><span class="sp-shine"></span></div></div>
-<script src="assets/js/splash.js?v=1"></script>
+<div id="mb-splash" aria-hidden="true"><div class="sp-zoom"><div class="sp-stage"><span class="sp-halo"></span><div class="sp-coin"><div class="sp-face"><img src="assets/img/logo-round.png" width="384" height="384" alt="" decoding="async"><span class="sp-glint"></span></div><div class="sp-face back"><img src="assets/img/logo-round.png" width="384" height="384" alt="" decoding="async"></div></div></div></div></div>
+<audio id="sp-voice" preload="auto" playsinline hidden><source src="assets/audio/welcome.m4a" type="audio/mp4"><source src="assets/audio/welcome.mp3" type="audio/mpeg"></audio>
+<script src="assets/js/splash.js?v=2"></script>
 
 <header class="hero">
   <img class="logo" src="assets/img/logo-round.png" width="384" height="384" fetchpriority="high" decoding="async" alt="لوجو مباشر من أبوخليفة">
