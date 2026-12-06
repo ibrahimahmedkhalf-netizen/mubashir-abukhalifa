@@ -9,7 +9,7 @@
   var html = document.documentElement;
   var SHORT = 3000;      /* لو الصوت متمنع أو فشل */
   var CAP = 7000;        /* السقف المطلق */
-  var ZOOM = 640;        /* مدة الزووم نفسه */
+  var ZOOM = 700;        /* مدة الزووم نفسه */
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var done = false, zoomTimer, killTimer, hardTimer;
