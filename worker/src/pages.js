@@ -113,7 +113,7 @@ export function gateScript() {
   async function api(path, opts) {
     opts = opts || {};
     var init = { method: opts.method || 'GET', headers: headers(opts.headers), credentials: 'same-origin' };
-    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    if (opts.body !== undefined) { init.body = JSON.stringify(opts.body); init.headers['Content-Type'] = 'application/json'; }
     var r = await fetch(API + path, init);
     var j = {};
     try { j = await r.json(); } catch (e) {}
