@@ -104,7 +104,7 @@
     if (!page) return;
     document.querySelectorAll('.fb-open').forEach((a) => { a.href = s.facebook || page; });
     document.querySelectorAll('.tab.active .fb-embed:not([data-on])').forEach((el) => {
-      const w = Math.max(280, Math.min(500, Math.floor(el.clientWidth || 340)));
+      const w = Math.max(180, Math.min(500, Math.floor(el.clientWidth || 340)));
       const h = parseInt(el.dataset.h || '560', 10);
       const src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(page) +
         '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lang=ar_AR';
