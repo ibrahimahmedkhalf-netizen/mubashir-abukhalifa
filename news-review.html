@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الأخبار — مباشر من أبوخليفة</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--deep:#050d26;--card:#0b1a40;--ink:#e6edfb;--muted:#9db0d4;--blue:#3b78ff;--gold:#f6c514;--red:#e5282d;--green:#22c55e;--line:rgba(120,160,255,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px 12px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header>div{flex:1;min-width:0;text-align:right}
+header img{flex:0 0 44px;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(246,197,20,.5)}
+h1{font-size:19px;margin:0;text-align:right}
+.sub{color:var(--muted);font-size:13px;margin:0;line-height:1.45}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:6px 0 4px}
+input,textarea{width:100%;background:#081533;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px}
+textarea{min-height:78px;resize:vertical}
+button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.b-main{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#221a00}
+.b-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.b-red{background:transparent;color:#ff8a8a;border:1px solid rgba(229,40,45,.5)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,rgba(246,197,20,0),var(--gold),rgba(229,40,45,.9))}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+.src{background:rgba(59,120,255,.16);color:#bcd2ff;border:1px solid rgba(59,120,255,.4);border-radius:999px;padding:2px 9px;font-weight:700}
+.badge{background:rgba(246,197,20,.14);color:#ffe08a;border:1px solid rgba(246,197,20,.45);border-radius:999px;padding:2px 9px;font-weight:700}
+.badge.red{background:rgba(229,40,45,.14);color:#ffb3b3;border-color:rgba(229,40,45,.45)}
+.card .logo{width:26px;height:26px;border-radius:50%;vertical-align:middle}
+.t{font-weight:800;font-size:16px;margin:2px 0 6px}
+.orig{font-size:12px;color:var(--muted);margin-bottom:8px}
+.byline{font-size:12px;color:#ffe08a;margin:8px 0 0}
+a.link{color:#8fb4ff;font-size:12px;word-break:break-all}
+.status{font-size:13px;color:var(--muted);margin-top:8px}
+.err{color:#ff9d9d}
+.ok{color:#9ef0b8}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/img/logo-sky-round-256.png" alt="مباشر من أبوخليفة">
+  <div><h1>مراجعة الأخبار</h1><div class="sub">الأخبار اللي مستنية موافقة إبراهيم — من غيرها مفيش حاجة بتنشر</div></div>
+</header>
+
+<div class="panel" id="login">
+  <label for="repo">المستودع (owner/repo)</label>
+  <input id="repo" placeholder="ibrahimahmedkhalf-netizen/mubashir-abukhalifa" dir="ltr">
+  <label for="token">رمز GitHub (Contents: Read and write)</label>
+  <input id="token" type="password" placeholder="github_pat_..." dir="ltr">
+  <div class="row">
+    <button class="b-main" id="load">تحميل قائمة المراجعة</button>
+    <button class="b-ghost" id="save">حفظ الدخول على الجهاز</button>
+  </div>
+  <div class="status" id="login-status"></div>
+</div>
+
+<div id="list"></div>
+<div class="status" id="status"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LS_REPO = 'mb_repo', LS_TOKEN = 'mb_token';
+const LOGO = 'assets/img/logo-sky-round-256.png';
+const BYLINE = 'بقلم إبراهيم خلف · مباشر من أبوخليفة';
+let repo = localStorage.getItem(LS_REPO) || 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa';
+let token = localStorage.getItem(LS_TOKEN) || '';
+let queue = [], published = [], shaQueue = null, shaNews = null;
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+$('repo').value = repo; $('token').value = token;
+
+const DEMO_ITEMS = [
+ {id:'d1', title:'[محذوف]', title_original:'[محذوف]',
+  body:'[محذوف]', source_name:'شبكة تواصل الإخبارية', published_at:'2026-12-07T08:40:00+02:00', reason:'مصدر غير معتمد', url:'#'},
+ {id:'d2', title:'[محذوف]', title_original:'[محذوف]',
+  body:'[محذوف]', source_name:'المصري اليوم', published_at:'2026-12-07T07:10:00+02:00', reason:'موضوع محجوز: وفيات وإصابات', url:'#'},
+ {id:'d3', title:'[محذوف]', title_original:'[محذوف]',
+  body:'', source_name:'اليوم السابع', published_at:'2026-12-07T06:05:00+02:00', reason:'موضوع محجوز: اعتقال وقضايا', url:'#',
+  also_reported_by:[{source_name:'فيتو'},{source_name:'جريدة الدستور'}]}
+];
+
+function fmt(iso){ try { return new Date(iso).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'}); } catch(e){ return iso||''; } }
+
+function gh(path, opts){
+  const url = 'https://api.github.com/repos/' + repo + (path ? '/' + path : '');
+  const h = { Authorization: 'token ' + token, Accept: 'application/vnd.github+json' };
+  if (opts && opts.body) h['Content-Type'] = 'application/json';
+  return fetch(url, Object.assign({ headers: h }, opts || {})).then(r => {
+    if (r.status === 401) throw new Error('الرمز مرفوض أو منتهي');
+    if (r.status === 404) throw new Error('الملف مش موجود في المستودع بعد');
+    if (!r.ok) throw new Error('GitHub رجّع ' + r.status);
+    return r.json();
+  });
+}
+function readJson(path){
+  return gh(path + '?ref=main').then(d => ({
+    sha: d.sha,
+    data: JSON.parse(decodeURIComponent(escape(atob((d.content||'').replace(/\s/g,'')))))
+  }));
+}
+function writeJson(path, data, sha, msg){
+  return gh(path, { method:'PUT', body: JSON.stringify({
+    message: msg, content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))), sha: sha, branch:'main'
+  })});
+}
+
+function card(it){
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML =
+    '<div class="meta"><img class="logo" src="'+LOGO+'" alt=""><span class="src">'+it.source_name+'</span>'+
+    '<span class="badge red">'+it.reason+'</span><span>'+fmt(it.published_at)+'</span></div>'+
+    '<div class="t" contenteditable="true">'+it.title+'</div>'+
+    ((it.title_original && it.title_original !== it.title) ? '<div class="orig">الأصل: '+it.title_original+'</div>' : '')+
+    (it.also_reported_by ? '<div class="orig">نُقل كذلك عن: '+it.also_reported_by.map(o=>o.source_name).join('، ')+'</div>' : '')+
+    '<textarea>'+it.body+'</textarea>'+
+    '<div class="byline">'+BYLINE+'</div>'+
+    '<div class="meta" style="margin-top:8px"><a class="link" href="'+(it.url||'#')+'" target="_blank" rel="noopener">المصدر: '+it.source_name+'</a></div>'+
+    '<div class="row"><button class="b-main">نشر</button><button class="b-ghost">تعديل وحفظ</button><button class="b-red">تجاهل</button></div>'+
+    '<div class="status"></div>';
+  const [btnPub, btnSave, btnSkip] = el.querySelectorAll('button');
+  const titleEl = el.querySelector('.t'), bodyEl = el.querySelector('textarea'), st = el.querySelector('.status');
+  btnPub.onclick = () => act(it, el, 'publish');
+  btnSave.onclick = () => act(it, el, 'save');
+  btnSkip.onclick = () => act(it, el, 'skip');
+  return el;
+}
+
+function render(){
+  const box = $('list'); box.innerHTML = '';
+  if (!queue.length){ box.innerHTML = '<div class="panel">مفيش أخبار مستنية المراجعة دلوقتي.</div>'; return; }
+  queue.forEach(it => box.appendChild(card(it)));
+}
+
+async function load(){
+  if (DEMO){ queue = DEMO_ITEMS.slice(); render(); $('login').style.display='none'; $('status').textContent='وضع المعاينة: بيانات تجريبية، مفيش أي كتابة على المستودع.'; return; }
+  if (!repo || !token){ $('login-status').textContent='اكتب المستودع والرمز.'; return; }
+  $('status').textContent = 'بيحمّل…';
+  try {
+    const q = await readJson('data/news_queue.json'); queue = q.data || []; shaQueue = q.sha;
+    const n = await readJson('data/news.json'); published = n.data || []; shaNews = n.sha;
+    render();
+    $('status').textContent = 'المستني: ' + queue.length + ' خبر';
+  } catch(e){ $('status').innerHTML = '<span class="err">'+e.message+'</span>'; }
+}
+
+async function act(it, el, mode){
+  const st = el.querySelector('.status');
+  if (DEMO){ st.textContent = 'معاينة بس — مفيش نشر.'; return; }
+  const titleEl = el.querySelector('.t'), bodyEl = el.querySelector('textarea');
+  try {
+    if (mode === 'skip'){
+      queue = queue.filter(x => x.id !== it.id);
+      const w = await writeJson('data/news_queue.json', queue, shaQueue, 'مراجعة: تجاهل خبر');
+      shaQueue = w.content.sha; render(); $('status').textContent='اتجاهل.';
+      return;
+    }
+    if (mode === 'save'){
+      it.title = titleEl.textContent.trim(); it.body = bodyEl.value;
+      const w = await writeJson('data/news_queue.json', queue, shaQueue, 'مراجعة: تعديل خبر');
+      shaQueue = w.content.sha; st.textContent='اتحفظ.';
+      return;
+    }
+    // publish
+    it.title = titleEl.textContent.trim(); it.body = bodyEl.value;
+    it.status = 'published'; it.byline = BYLINE; it.reviewed_at = new Date().toISOString();
+    const w1 = await writeJson('data/news.json', [it].concat(published), shaNews, 'نشر خبر بعد المراجعة');
+    shaNews = w1.content.sha; published = [it].concat(published);
+    queue = queue.filter(x => x.id !== it.id);
+    const w2 = await writeJson('data/news_queue.json', queue, shaQueue, 'مراجعة: نشر خبر');
+    shaQueue = w2.content.sha;
+    render(); $('status').textContent = 'اتنشر.';
+  } catch(e){ st.innerHTML = '<span class="err">'+e.message+'</span>'; }
+}
+
+$('load').onclick = () => { repo = $('repo').value.trim(); token = $('token').value.trim(); load(); };
+$('save').onclick = () => {
+  repo = $('repo').value.trim(); token = $('token').value.trim();
+  localStorage.setItem(LS_REPO, repo); localStorage.setItem(LS_TOKEN, token);
+  $('login-status').textContent = 'اتحفظ على الجهاز.';
+};
+if (DEMO) load(); else if (repo && token) load();
+</script>
+</body>
+</html>

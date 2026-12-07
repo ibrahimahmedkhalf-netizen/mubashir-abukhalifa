@@ -1,0 +1,36 @@
+name: news
+# سحب الأخبار من المصادر المعتمدة وتحديث ملفات الأخبار
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # كل 20 دقيقة
+  workflow_dispatch:          # تشغيل يدوي من تاب Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-pipeline
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: سحب وفلترة وتوزيع
+        run: python3 scripts/news_pipeline.py
+      - name: commit
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add data/news.json data/news_queue.json data/news_sources.json
+          if git diff --cached --quiet; then
+            echo "لا تغيير"
+          else
+            git commit -m "أخبار: تحديث تلقائي $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

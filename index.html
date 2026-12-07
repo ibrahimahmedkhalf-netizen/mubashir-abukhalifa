@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="assets/css/home-widgets.css?v=1">
 <link rel="stylesheet" href="assets/css/splash.css?v=2">
 <link rel="stylesheet" href="assets/css/joy.css?v=4">
+<link rel="stylesheet" href="assets/css/news-feed.css?v=1">
 <script>(function(){try{if(sessionStorage.getItem('mb_intro'))return;sessionStorage.setItem('mb_intro','1');document.documentElement.classList.add('mb-intro')}catch(e){document.documentElement.classList.add('mb-intro')}})();</script>
 <style>
 .quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
@@ -232,6 +233,7 @@
   <section id="tab-news" class="tab">
     <div class="card news-hero">
       <div class="sec-title"><span class="live-dot"></span><h2>آخر الأخبار</h2></div>
+      <div id="news-feed" data-limit="12"></div>
       <div id="posts"><p class="muted">جاري التحميل...</p></div>
     </div>
     <div class="card fbcard">
@@ -512,6 +514,7 @@
 <script src="assets/js/rate.js?v=3"></script>
 <script src="assets/js/secret.js?v=1"></script>
 <script src="assets/js/joy.js?v=2" defer></script>
+<script src="assets/js/news-feed.js?v=1" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
