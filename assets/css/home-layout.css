@@ -17,23 +17,26 @@
 #tab-home .muted { font-size: .86rem; line-height: 1.65; }
 
 /* ---------- 2) الترتيب ---------- */
+/* الترتيب المطلوب من صاحب المنصة: اختصارات سريعة ← إعلانات المحلات المتحركة (أول حاجة) ←
+   المساحة الإعلانية ← الأخبار ← الأقسام، وبعدهم باقي الكروت زي ما هي. */
 #tab-home > .j-quick { order: 5; }
-#tab-home > .quick-pair { order: 10; }
-#tab-home > .promo-week { order: 12; }
-#tab-home > #promo-slot { order: 13; }
-#tab-home > #cat-card { order: 20; }
-#tab-home > #wx-card { order: 30; }
-#tab-home > #usd-card { order: 31; }
-#tab-home > #home-ads-card { order: 40; }
-#tab-home > .news-hero { order: 50; }
-#tab-home > #vid-card { order: 60; }
-#tab-home > .gal-link { order: 62; }
-#tab-home > #slideshow { order: 63; }
-#tab-home > #ads-marquee-card { order: 70; }
-#tab-home > .fbcard { order: 74; }
-#tab-home > #ads-space-card { order: 76; }
-#tab-home > #about-card { order: 80; }
-#tab-home > #inst-card { order: 82; }
+#tab-home > #ads-marquee-card { order: 10; }
+#tab-home > #ads-space-card { order: 20; }
+#tab-home > #promo-slot { order: 21; }
+#tab-home > .news-hero { order: 30; }
+#tab-home > #cat-card { order: 40; }
+#tab-home > .quick-pair { order: 50; }
+#tab-home > .qp-sub { order: 51; }
+#tab-home > .promo-week { order: 52; }
+#tab-home > #home-ads-card { order: 60; }
+#tab-home > #vid-card { order: 70; }
+#tab-home > .gal-link { order: 72; }
+#tab-home > #slideshow { order: 73; }
+#tab-home > #wx-card { order: 74; }
+#tab-home > #usd-card { order: 75; }
+#tab-home > .fbcard { order: 80; }
+#tab-home > #about-card { order: 84; }
+#tab-home > #inst-card { order: 86; }
 
 /* ---------- 3) أول شاشة: اللوجو والبحث ---------- */
 .hero .logo { width: 88px; height: 88px; }
