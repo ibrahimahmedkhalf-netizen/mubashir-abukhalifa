@@ -46,4 +46,15 @@
   });
   mo.observe(grid, { childList: true });
   build();
+
+  /* كروت الدليل: لون ثابت لكل نشاط حسب نوع الـid */
+  var list = document.getElementById('dir-list');
+  function paint() {
+    if (!list) return;
+    list.querySelectorAll('.entry[data-id]').forEach(function (e) {
+      if (e.className.indexOf('jc-') > -1) return;
+      e.classList.add('jc-' + hue(String(e.dataset.id).replace(/-\d+$/, '')));
+    });
+  }
+  if (list) { new MutationObserver(function () { setTimeout(paint, 20); }).observe(list, { childList: true }); paint(); }
 })();
