@@ -199,3 +199,7 @@
 
 /* بطاقة الأقسام: متمتدش لارتفاع البطاقة الكبيرة اللي جنبها */
 .cat-grid .cat-tile.has-ph:not(.big) { align-self: start; }
+
+/* سطر التنبيه الثابت: مستقلة وغير تابعة لجهة حكومية أو حزبية */
+.j-disc { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--j-r-s); border-right: 4px solid rgb(var(--j-gold)); background: rgba(var(--j-blue), .14); color: #dbe6ff; font-size: .8rem; line-height: 1.7; }
+.site-footer .j-disc { background: none; padding: 4px 8px 0 0; color: #b8c8ee; }
