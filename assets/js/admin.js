@@ -14,6 +14,7 @@
       card.classList.remove('hidden');
     }
     const pnl = $('panel'); if (pnl) pnl.classList.add('hidden');
+    const lo = $('logout-btn'); if (lo) lo.style.display = 'none';
     return;
   }
 
