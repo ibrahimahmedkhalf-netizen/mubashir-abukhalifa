@@ -975,7 +975,11 @@
    "whatsapp": "01006792727",
    "email": "Ibrahim.ahmed.khalf@gmail.com",
    "verified": true,
-   "updated": "2026-12-06"
+   "updated": "2026-12-06",
+   "photos": [
+    "assets/uploads/designers-1/p1.jpg"
+   ],
+   "fit": "contain"
   }
  ],
  "subs": {

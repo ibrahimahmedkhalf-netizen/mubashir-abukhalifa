@@ -353,3 +353,10 @@ p { text-wrap: pretty; }
 @media (hover: hover) { .cat-tile:hover { border-color: rgba(246,197,20,.45); box-shadow: 0 6px 18px rgba(0,0,0,.38); } }
 @media (max-width: 359px) { .cat-tile b { font-size: .74rem; } .cat-grid { gap: 6px; } }
 
+
+/* إعلان صاحب المنصة جوه الشريط: صورته زي ما هي من غير قص */
+.mq-track { transition: opacity .2s linear; }
+.mq-track.mq-fade { opacity: 0; }
+.mq-track .ad-card.promo { text-decoration: none; border-color: rgba(246, 197, 20, .85); }
+.mq-track .ad-card.promo .ad-thumb { aspect-ratio: 4 / 5; background: #0b1226; }
+.mq-track .ad-card.promo .ad-thumb img { object-fit: contain; }

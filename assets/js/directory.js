@@ -368,18 +368,66 @@
     }
     if (!mqDone) { buildMarquee(track); }
   }
+  /* الإعلان المثبّت في الشريط: إعلان صاحب المنصة نفسه، صورته زي ما هي */
+  const PROMO = {
+    href: 'https://wa.me/201006792727',
+    img: 'assets/img/ads/pattern-ibrahim.jpg',
+    alt: 'إعلان: المهندس إبراهيم خلف لتصميم الباترون بالكمبيوتر باستخدام برنامج GERBER AccuMark — واتساب 01006792727'
+  };
+  const MQ_WINDOW = 6, MQ_STEP = 3, MQ_EVERY = 16000;
+  let mqTimer = null, mqOff = 0, mqAds = [];
+
+  function promoHtml() {
+    return '<a class="ad-card promo" href="' + PROMO.href + '" target="_blank" rel="noopener">' +
+      '<span class="ad-thumb"><img src="' + PROMO.img + '" alt="' + esc(PROMO.alt) + '" loading="lazy" decoding="async"></span>' +
+      '<b class="ad-name">المهندس إبراهيم خلف</b>' +
+      '<span class="ad-tag">تصميم باترون بالكمبيوتر</span>' +
+      '<span class="ad-meta">GERBER AccuMark · واتساب 01006792727</span>' +
+      '</a>';
+  }
+
+  function mqVisible(track) {
+    const box = track.closest('.ads-marquee') || track;
+    const r = box.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || 800);
+  }
+
+  function paintMarquee(track, first) {
+    const win = [];
+    const n = Math.min(MQ_WINDOW, mqAds.length);
+    for (let i = 0; i < n; i++) win.push(mqAds[(mqOff + i) % mqAds.length]);
+    const cards = promoHtml() + win.map(adCardHtml).join('');
+    const swap = () => {
+      track.innerHTML = '<div class="mq-group">' + cards + '</div>' +
+        '<div class="mq-group" aria-hidden="true">' + cards + '</div>';
+      const group = track.firstElementChild;
+      const w = group ? Math.round(group.getBoundingClientRect().width) : 0;
+      if (w > 40) {
+        /* سرعة ثابتة تقريباً 34 بكسل/ثانية مهما كان عدد الإعلانات */
+        track.style.animationDuration = Math.max(18, Math.round(w / 34)) + 's';
+      }
+      track.classList.remove('mq-fade');
+    };
+    if (first) { swap(); return; }
+    track.classList.add('mq-fade');
+    setTimeout(swap, 220);
+  }
+
   function buildMarquee(track) {
     mqDone = true;
-    const cards = homeAdsList().map(adCardHtml).join('');
-    if (!cards) { track.innerHTML = ''; return; }
-    track.innerHTML = '<div class="mq-group">' + cards + '</div>' +
-      '<div class="mq-group" aria-hidden="true">' + cards + '</div>';
-    const group = track.firstElementChild;
-    const w = group ? Math.round(group.getBoundingClientRect().width) : 0;
-    if (w > 40) {
-      /* سرعة ثابتة تقريباً 34 بكسل/ثانية مهما كان عدد الإعلانات */
-      track.style.animationDuration = Math.max(18, Math.round(w / 34)) + 's';
-    }
+    mqAds = homeAdsList();
+    mqOff = 0;
+    if (!mqAds.length) { track.innerHTML = ''; return; }
+    paintMarquee(track, true);
+    /* الشريط بيبدّل اللي بيعرضه كل شوية، عشان كل الأنشطة تعدي */
+    if (mqTimer) clearInterval(mqTimer);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || mqAds.length <= MQ_WINDOW) return;
+    mqTimer = setInterval(() => {
+      if (document.hidden || !mqVisible(track)) return;
+      mqOff = (mqOff + MQ_STEP) % mqAds.length;
+      paintMarquee(track, false);
+    }, MQ_EVERY);
   }
 
   function catIcon(c, cls) {
