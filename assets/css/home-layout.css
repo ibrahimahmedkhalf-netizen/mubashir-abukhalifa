@@ -39,7 +39,9 @@
 #tab-home > #inst-card { order: 86; }
 
 /* ---------- 3) أول شاشة: اللوجو والبحث ---------- */
-.hero .logo { width: 88px; height: 88px; }
+.hero .logo { width: 100px; height: 100px; filter: drop-shadow(0 6px 16px rgba(6, 18, 58, .45)); }
+.hero { padding-top: 12px; }
+@media (min-width: 900px) { .hero .logo { width: 112px; height: 112px; } }
 .hero h1 { font-size: clamp(1.45rem, 6.4vw, 1.85rem); line-height: 1.28; margin: 6px 0 2px; }
 .hero .tagline { font-size: .93rem; margin-top: 2px; }
 .hero .badge { margin: 7px 0 3px; }
