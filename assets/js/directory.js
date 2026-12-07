@@ -199,7 +199,9 @@
   /* لوجو النشاط كصورة أساسية (logoLead): بيتعرض كامل من غير قص على أرضية كحلي،
      وصور الشغل كلها تفضل تحته في نفس شريط المصغرات ونفس التكبير */
   function logoHero(e) {
-    return '<div class="g-mark">' +
+    /* اللوجو الشفاف (png): من غير ظل مستطيل حوالين الصورة، ظل ناعم على شكل الرسم نفسه */
+    const cut = /\.png(\?|$)/i.test(String(e.logo)) ? ' is-cut' : '';
+    return '<div class="g-mark' + cut + '">' +
       '<img src="' + esc(imgSrc(e.logo)) + '" data-full="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.onerror=null;this.src=this.dataset.full}">' +
       '</div>';
   }
