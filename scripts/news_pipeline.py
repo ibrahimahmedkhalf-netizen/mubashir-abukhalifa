@@ -43,6 +43,112 @@ REVIEW_TOPICS = [
     ("قرارات رسمية", r"قرار|قرارات|يوافق|اعتماد|تعيين|نقل وكيل|إحالة|لائحة|محضر|غرامة|إزالة|غلق|تحويل"),
 ]
 
+# --------------------------------------------------- بوابات النشر (قواعد إبراهيم)
+# النشر ممنوع افتراضيًا. مفيش خبر بينشر إلا لو data/news_settings.json
+# بيقول publish_enabled = true، والمصدر رسمي، واللينك مطابق للمصدر، ومفيش اسم شخص
+# ومفيش محتوى حزبي ومفيش رأي. أي سبب من دول بيحوّل الخبر للمراجعة.
+SETTINGS_DEFAULT = {
+    "publish_enabled": False,
+    "official_sources_only": True,
+    "require_source_link": True,
+    "block_party_content": True,
+    "named_individuals_review": True,
+    "allow_commentary": False,
+}
+
+SOURCE_DOMAINS = {
+    "اليوم السابع": "youm7.com", "بوابة الشروق": "shorouknews.com", "الشروق": "shorouknews.com",
+    "الوطن": "elwatannews.com", "فيتو": "vetogate.com", "جريدة الدستور": "dostor.org",
+    "الدستور": "dostor.org", "بوابة روز اليوسف": "rosaelyoussef.com",
+    "روز اليوسف": "rosaelyoussef.com", "المصري اليوم": "almasryalyoum.com",
+    "بوابة الأهرام": "gate.ahram.org.eg", "الأهرام": "ahram.org.eg",
+    "صدى البلد": "elbalad.news", "القاهرة 24": "cairo24.com", "مصراوي": "masrawy.com",
+    "مدى مصر": "madamasr.com", "بوابة أخبار اليوم": "akhbaralyoum.net",
+    "بوابة دار الهلال": "daralhilal.net", "الوفد": "elwatannews.com",
+}
+
+PARTY_RE = (r"حزب|أحزاب|احزاب|مستقبل وطن|التحالف الوطني|مرشح|مرشحة|انتخابات|انتخابية|"
+            r"حملة انتخابية|أمانة الحزب|الحرية والعدالة|الإخوان المسلمين|جماعة الإخوان|"
+            r"مظاهرة|اعتصام|تظاهر|بيان حزبي")
+
+PERSON_HINT_RE = (r"الأستاذ/|الاستاذ/|الأستاذة/|الاستاذة/|(?<![\u0621-\u064A])(?:أ|د|م)\.|الدكتور|الدكتورة|"
+                  r"المهندس|المهندسة|اللواء|المستشار|الطالب|الطالبة|المواطن|المواطنة|"
+                  r"يدعى|المدعو|المتهم|المجني عليه")
+
+ROLE_WORDS = {"محافظ", "وكيل", "رئيس", "مدير", "وزير", "محافظة", "مديرية", "إدارة", "ادارة",
+              "جامعة", "شركة", "نادي", "فريق", "مستشفى", "هيئة", "مصلحة", "وزارة", "مجلس",
+              "الرعاية", "كهرباء", "مياه", "صرف", "تعليم", "صحة", "تموين", "أوقاف", "اوقاف"}
+
+OPINION_WORDS = ["للأسف", "مأساة", "فضيحة", "كارثة", "صادم", "مذهل", "رائع", "بكل أسف",
+                 "يستحق", "تهاون", "فشل", "ساحق", "مؤسف", "غير مبرر"]
+
+
+def read_settings(data_dir="data"):
+    st = dict(SETTINGS_DEFAULT)
+    try:
+        with open(os.path.join(data_dir, "news_settings.json"), encoding="utf-8") as f:
+            st.update(json.load(f))
+    except Exception:
+        pass
+    return st
+
+
+def read_allowlist(data_dir="data"):
+    try:
+        with open(os.path.join(data_dir, "news_people_allowlist.json"), encoding="utf-8") as f:
+            return [x for x in json.load(f).get("people", []) if x]
+    except Exception:
+        return []
+
+
+def looks_like_person_name(title):
+    t = (title or "").strip()
+    if re.search(PERSON_HINT_RE, t):
+        return True
+    m = re.match(r"^([\u0621-\u064A]+(?:\s+[\u0621-\u064A]+){1,2})\s*[:：]", t)
+    if m:
+        first = m.group(1).split()[0]
+        if first not in ROLE_WORDS:
+            return True
+    return False
+
+
+def publish_gates(it, title, body, st, allowlist):
+    """قائمة أسباب المنع. لو رجعت فاضية يبقى الخبر ينفع ينشر."""
+    reasons = []
+    if not st.get("publish_enabled"):
+        reasons.append("النشر متوقف — كل حاجة للمراجعة")
+    if st.get("official_sources_only") and it.get("source_tier") != "official":
+        reasons.append("مصدر صحفي — النشر للمصادر الرسمية بس")
+    if st.get("require_source_link"):
+        url = it.get("url") or ""
+        if not url:
+            reasons.append("مفيش لينك مصدر")
+        elif it.get("url_kind") != "direct":
+            reasons.append("لينك الخبر بيمر على جوجل نيوز")
+        else:
+            dom = urllib.parse.urlparse(url).netloc.replace("www.", "").lower()
+            want = SOURCE_DOMAINS.get(it.get("source_name", ""))
+            if want and dom != want:
+                reasons.append("لينك المصدر مش مطابق لاسم المصدر")
+    if st.get("block_party_content") and re.search(PARTY_RE, (title or "") + " " + (body or "")):
+        reasons.append("محتوى حزبي أو سياسي")
+    if st.get("named_individuals_review") and looks_like_person_name(title):
+        if not any(n in title for n in allowlist):
+            reasons.append("اسم شخص — محتاج موافقة على الخبر ده")
+    if not st.get("allow_commentary"):
+        orig = it.get("title_original") or ""
+        added = [w for w in OPINION_WORDS if w in title and w not in orig]
+        if added:
+            reasons.append("صياغة فيها رأي: " + "، ".join(added))
+    r = review_reason(title, body)
+    if r:
+        reasons.append("موضوع محجوز: " + r)
+    if it.get("source_name") not in APPROVED and it.get("source_tier") != "official":
+        reasons.append("مصدر غير معتمد")
+    return reasons
+
+
 # كلمات دالة على تطور جديد في خبر قديم
 DEVELOPMENT = r"ارتفاع|انخفاض|جديد|جديدة|قرار|افتتاح|غلق|وفاة|إصابة|تطور|أول|أخير|اليوم|غدا|غدًا|توقف|عودة|إطلاق|توقيع|اعتماد"
 
@@ -336,6 +442,8 @@ def collect(fetched, log):
 
 # ------------------------------------------------------------------ المعالجة
 def process(items, published, queue, now, max_age_days=4):
+    SETTINGS = read_settings()
+    ALLOWLIST = read_allowlist()
     stats = dict(fetched=len(items), no_place=0, old=0, dup=0, auto=0, review=0, fallback=0)
     seen_url, seen_title = set(), set()
     pub_tokens = [(p.get("title", ""), p.get("published_at", ""), tokens(p.get("title", ""))) for p in published]
@@ -401,14 +509,8 @@ def process(items, published, queue, now, max_age_days=4):
                    time_guessed=it.get("time_guessed", False),
                    rewrite=how, logo="assets/img/logo-sky-round-256.png")
 
-        reason = None
-        r = review_reason(title, body)
-        if it["source_name"] not in APPROVED and it["source_tier"] != "official":
-            reason = "مصدر غير معتمد" + (" + موضوع محجوز: " + r if r else "")
-        elif r:
-            reason = "موضوع محجوز: " + r
-        elif it["url_kind"] != "direct":
-            reason = "لينك الخبر بيمر على جوجل نيوز"
+        gates = publish_gates(it, title, body, SETTINGS, ALLOWLIST)
+        reason = " + ".join(gates) if gates else None
         if reason:
             rec["status"] = "pending"; rec["reason"] = reason
             review.append(rec)

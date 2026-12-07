@@ -88,6 +88,21 @@ let token = localStorage.getItem(LS_TOKEN) || '';
 let pages = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+let PUBLISH_OK = false;
+fetch('data/news_settings.json?t=' + Date.now()).then(r => r.json()).then(st => {
+  PUBLISH_OK = !!st.publish_enabled;
+  const b = $('publish');
+  if (!PUBLISH_OK) {
+    b.disabled = true;
+    b.textContent = 'النشر متوقف';
+    b.style.opacity = '.5';
+    b.style.cursor = 'not-allowed';
+    b.title = 'النشر متوقف — كل خبر بيتحفظ في المراجعة لحد ما إبراهيم يوافق';
+  }
+}).catch(() => {
+  $('publish').disabled = true;
+  $('publish').textContent = 'النشر متوقف';
+}).finally(() => {});
 fetch('data/news_pages.json?t=' + Date.now()).then(r => r.json()).then(d => {
   pages = d.pages || [];
   $('page').innerHTML = pages.map((p, i) => '<option value="' + i + '">' + esc(p.name) + '</option>').join('');
@@ -155,6 +170,10 @@ const writeJson = (p, data, sha, msg) => gh(p, { method: 'PUT', body: JSON.strin
 
 async function submit(mode) {
   const st = $('status');
+  if (mode === 'publish' && !PUBLISH_OK) {
+    st.innerHTML = '<span class="err">النشر متوقف حاليًا. الخبر بيتحفظ في المراجعة.</span>';
+    return;
+  }
   if (!token) { st.innerHTML = '<span class="err">افتح لوحة الأدمن مرة واحدة الأول عشان الرمز يتسجل على الجهاز.</span>'; return; }
   const p = selectedPage();
   const title = $('title').value.trim();

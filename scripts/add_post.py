@@ -24,6 +24,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE_REASON = "خبر من صفحة رسمية — محتاج مراجعة"
 
 
+def publish_allowed():
+    """النشر مقفول افتراضيًا: لازم data/news_settings.json يقول publish_enabled = true."""
+    try:
+        with open(os.path.join(ROOT, "data", "news_settings.json"), encoding="utf-8") as f:
+            return bool(json.load(f).get("publish_enabled"))
+    except Exception:
+        return False
+
+
 def load(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -127,6 +136,10 @@ def main():
     ap.add_argument("--publish", action="store_true", help="نشر مباشر بدل الحفظ في المراجعة")
     a = ap.parse_args()
 
+    publish = a.publish and publish_allowed()
+    if a.publish and not publish:
+        print("النشر متوقف في data/news_settings.json — الخبر بيتحفظ في المراجعة بدل النشر.")
+
     if a.batch:
         with open(a.batch, encoding="utf-8") as f:
             rows = json.load(f)
@@ -146,7 +159,7 @@ def main():
         if not items:
             print("مفيش أخبار جديدة — كل اللي في الملف موجود عندنا بالفعل.")
             return
-        path = write(items, a.publish)
+        path = write(items, publish)
         print("%d خبر اتحفظوا في %s" % (len(items), os.path.basename(path)))
         for it in items:
             print(" - %s | %s" % (it["source_name"], it["title"]))
@@ -163,8 +176,8 @@ def main():
     if skipped:
         print("الخبر ده موجود عندنا بالفعل — مكرر. اتخطى.")
         return
-    path = write(keep, a.publish)
-    print("%s: %s" % ("اتنشر" if a.publish else "اتحفظ في المراجعة", item["title"]))
+    path = write(keep, publish)
+    print("%s: %s" % ("اتنشر" if publish else "اتحفظ في المراجعة", item["title"]))
     print("المصدر: %s | %s" % (item["source_name"], item["published_at"]))
 
 
