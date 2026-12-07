@@ -154,6 +154,34 @@
       <button class="btn gray hidden" id="cancel-edit">إلغاء التعديل</button>
     </div>
 
+    <!-- المرحلة ١: السجل (تعديلات + طلبات شيل) -->
+    <div class="card" id="log-card">
+      <h2>السجل: التعديلات وطلبات الشيل</h2>
+      <div class="notice">كل تعديل بيتنفذ بيتسجل بتاريخه وبموافقة صاحبه، وكل طلب شيل بيتسجل بتاريخ استحقاق 3 أيام عمل. السجل بيضيف بس، ومفيش حاجة بتتمسح منه. الملفين: <code dir="ltr">data/change_log.json</code> و <code dir="ltr">data/removal_requests.json</code>.</div>
+
+      <h3 style="margin:12px 0 6px">1) تسجيل تعديل اتنفذ</h3>
+      <div class="field"><label for="lg-entry">النشاط (الرقم أو الاسم)</label><input id="lg-entry" placeholder="مثال: textiles-1 — أم عمرو حمام"></div>
+      <div class="field"><label for="lg-change">اللي اتغير</label><input id="lg-change" placeholder="مثال: تعديل رقم الموبايل + إضافة صورة"></div>
+      <div class="field"><label for="lg-msg">نص الرسالة اللي وصلت</label><textarea id="lg-msg" rows="3" placeholder="الصق نص الرسالة زي ما وصلت"></textarea></div>
+      <div class="field"><label for="lg-ok">الموافقة</label><input id="lg-ok" placeholder="مثال: موافق — مكالمة تأكيد على رقم النشاط"></div>
+      <div class="field"><label for="lg-date">تاريخ التنفيذ</label><input id="lg-date" type="date"></div>
+      <button class="btn" id="lg-add-change" type="button">أضف في السجل</button>
+      <p class="status" id="lg-change-status"></p>
+
+      <h3 style="margin:18px 0 6px">2) تسجيل طلب شيل</h3>
+      <div class="field"><label for="lg-rentry">النشاط (الرقم أو الاسم)</label><input id="lg-rentry" placeholder="مثال: textiles-1 — أم عمرو حمام"></div>
+      <div class="field"><label for="lg-rnote">ملاحظة (من غير أرقام ولا بيانات شخصية)</label><input id="lg-rnote" placeholder="مثال: طلب على واتساب — شيل البيانات خالص"></div>
+      <div class="field"><label for="lg-rdate">تاريخ الطلب</label><input id="lg-rdate" type="date"></div>
+      <p class="muted" id="lg-due-hint">الاستحقاق بيتحسب لوحده: 3 أيام عمل (الجمعة والسبت مش أيام عمل).</p>
+      <button class="btn yellow" id="lg-add-remove" type="button">سجّل الطلب</button>
+      <p class="status" id="lg-remove-status"></p>
+
+      <h3 style="margin:18px 0 6px">3) الطلبات المفتوحة</h3>
+      <div id="lg-open-list"><p class="muted">لسه مفيش بيانات محمّلة.</p></div>
+      <button class="btn gray small" id="lg-refresh" type="button" style="margin-top:8px">تحديث السجل</button>
+      <p class="muted" style="margin-top:10px">الفحص اليومي 9 الصبح: الصفحة دي بتوري المستحق أول ما تفتحها، وفيه فحص تلقائي على GitHub بيبعت تنبيه بالعدد (من غير تفاصيل) لو فيه طلب مستحق.</p>
+    </div>
+
     <div class="card">
       <h2>حفظ ونشر</h2>
       <p class="muted">الحفظ بيعمل Commit على GitHub والتعديلات بتظهر على الموقع خلال دقيقة.</p>
@@ -168,6 +196,7 @@
 <script src="assets/js/admin.js?v=7"></script>
 <script src="assets/js/admin-dir.js?v=5"></script>
 <script src="assets/js/admin-reviews.js?v=1"></script>
+<script src="assets/js/admin-log.js?v=1"></script>
 <script>/* دخول تلقائي لو الرمز محفوظ على الموبايل ده */try{if(localStorage.getItem("mb_token")&&localStorage.getItem("mb_repo")&&!location.hash)setTimeout(function(){document.getElementById("login-btn").click()},300)}catch(e){}</script>
 </body>
 </html>
