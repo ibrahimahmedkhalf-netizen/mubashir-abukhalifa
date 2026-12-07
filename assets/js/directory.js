@@ -192,14 +192,23 @@
       '<img src="' + esc(thumbSrc(p)) + '" data-full="' + esc(imgSrc(p)) + '" alt="' + esc(e.name + ' — صورة ' + (i + 1)) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">' +
       '</button>';
   }
+  /* لوجو النشاط كصورة أساسية (logoLead): بيتعرض كامل من غير قص على أرضية كحلي،
+     وصور الشغل كلها تفضل تحته في نفس شريط المصغرات ونفس التكبير */
+  function logoHero(e) {
+    return '<div class="g-mark">' +
+      '<img src="' + esc(imgSrc(e.logo)) + '" data-full="' + esc(imgSrc(e.logo)) + '" alt="' + esc('لوجو ' + e.name) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.onerror=null;this.src=this.dataset.full}">' +
+      '</div>';
+  }
   function galleryHtml(e) {
     const photos = (e.photos || []).filter(Boolean);
-    if (!photos.length) return '';
-    const lead = galBtn(e, photos[0], 0, 'g-lead', 'تكبير صورة ' + e.name);
-    const strip = photos.length > 1
+    const logoFirst = !!(e.logoLead && e.logo);
+    if (!photos.length && !logoFirst) return '';
+    const lead = logoFirst ? logoHero(e) : galBtn(e, photos[0], 0, 'g-lead', 'تكبير صورة ' + e.name);
+    const showStrip = photos.length > 1 || (logoFirst && photos.length === 1);
+    const strip = showStrip
       ? '<div class="g-strip">' + photos.map((p, i) => galBtn(e, p, i, 'g-t', 'صورة ' + (i + 1) + ' من ' + photos.length)).join('') + '</div>'
       : '';
-    return '<div class="g-gal">' + lead + strip + '</div>';
+    return '<div class="g-gal' + (logoFirst ? ' has-mark' : '') + '">' + lead + strip + '</div>';
   }
 
   /* عرض الصور ملء الشاشة: صور النشاط كلها، تنقّل بالسهم أو الأزرار، ويتقفل بالضغط أو Esc */

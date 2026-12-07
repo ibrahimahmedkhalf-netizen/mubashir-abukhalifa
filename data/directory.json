@@ -1022,6 +1022,7 @@
    "verified": true,
    "updated": "2026-12-07",
    "logo": "assets/uploads/shops-1/logo.jpg",
+   "logoLead": true,
    "photos": [
     "assets/uploads/shops-1/p1.jpg",
     "assets/uploads/shops-1/p2.jpg",
