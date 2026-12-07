@@ -151,7 +151,8 @@
   });
 
   /* وضع النسخ: من غير تسجيل دخول ومن غير api.github.com */
-  $('manual-btn').addEventListener('click', async () => {
+  var mbManual = $('manual-btn');
+  if (mbManual) mbManual.addEventListener('click', async () => {
     manual = true;
     $('rev-card').classList.remove('hidden');
     $('r-manual-note').classList.remove('hidden');

@@ -1,0 +1,9 @@
+PASS  D01  admin.html: بيفتح اللوحة لوحده والجلسة موجودة
+PASS  D02  admin.html: كل قراءة/كتابة بتمر على MBGate مش GitHub
+PASS  D03  admin.html: زرار الخروج بينهي الجلسة
+PASS  D04  news-post.html: الحفظ في المراجعة بيكتب على البوابة
+PASS  D05  news-review.html: بيحمّل قائمة المراجعة من البوابة
+PASS  D06  admin.html: الدخول بكلمة المرور لما مفيش جلسة
+PASS  D07  مفيش أي نداء مباشر لـ api.github.com من أي صفحة
+
+7 اختبار DOM · نجح: 7 · فشل: 0

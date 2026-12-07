@@ -48,7 +48,7 @@ a.link{color:#8fb4ff;font-size:12px;word-break:break-all}
   <div><h1>مراجعة الأخبار</h1><div class="sub">الأخبار اللي مستنية موافقة إبراهيم — من غيرها مفيش حاجة بتنشر</div></div>
 </header>
 
-<div class="panel" id="login">
+<div class="panel" id="login" style="display:none">
   <label for="repo">المستودع (owner/repo)</label>
   <input id="repo" placeholder="ibrahimahmedkhalf-netizen/mubashir-abukhalifa" dir="ltr">
   <label for="token">رمز GitHub (Contents: Read and write)</label>
@@ -56,7 +56,6 @@ a.link{color:#8fb4ff;font-size:12px;word-break:break-all}
   <div class="row">
     <button class="b-main" id="load">تحميل قائمة المراجعة</button>
     <button class="b-ghost" id="save">حفظ الدخول على الجهاز</button>
-    <button class="b-ghost" id="logout" type="button">مسح الرمز من الجهاز</button>
   </div>
   <div class="status" id="login-status"></div>
 </div>
@@ -66,31 +65,30 @@ a.link{color:#8fb4ff;font-size:12px;word-break:break-all}
 
 <script>
 const $ = (id) => document.getElementById(id);
-const LS_REPO = 'mb_repo', LS_TOKEN = 'mb_token';
 const LOGO = 'assets/img/logo-sky-round-256.png?v=3';
 const BYLINE = 'بقلم إبراهيم خلف · مباشر من أبوخليفة';
-let repo = localStorage.getItem(LS_REPO) || 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa';
-let token = localStorage.getItem(LS_TOKEN) || '';
 let queue = [], published = [], shaQueue = null, shaNews = null;
 const DEMO = new URLSearchParams(location.search).has('demo');
 
-$('repo').value = repo;
-if (token) $('login-status').textContent = 'فيه رمز محفوظ على الجهاز. اضغط «تحميل قائمة المراجعة» عشان تستخدمه، أو اكتب رمز تاني.';
 
 const DEMO_ITEMS = [];
 
 function fmt(iso){ try { return new Date(iso).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'}); } catch(e){ return iso||''; } }
 
 function gh(path, opts){
-  const url = 'https://api.github.com/repos/' + repo + (path ? '/' + path : '');
-  const h = { Authorization: 'token ' + token, Accept: 'application/vnd.github+json' };
-  if (opts && opts.body) h['Content-Type'] = 'application/json';
-  return fetch(url, Object.assign({ headers: h }, opts || {})).then(r => {
-    if (r.status === 401) throw new Error('الرمز مرفوض أو منتهي');
-    if (r.status === 404) throw new Error('الملف مش موجود في المستودع بعد');
-    if (!r.ok) throw new Error('GitHub رجّع ' + r.status);
-    return r.json();
-  });
+  const gate = window.MBGate;
+  if (!window.__MB_GATE__ || !gate) throw new Error('الصفحة دي مش محمية. افتحها من بوابة الحماية.');
+  const method = (opts && opts.method) || 'GET';
+  const clean = String(path || '').replace(/^contents\//, '').split('?')[0];
+  if (!clean) return gate.repo();
+  if (method === 'PUT') {
+    let b = (opts && opts.body) || {};
+    if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+    const msg = b.message || ('admin: تحديث ' + clean);
+    if (/^assets\//.test(clean)) return gate.upload(clean, b.content, msg, b.sha);
+    return gate.writeFile(clean, b.content, b.sha, msg);
+  }
+  return gate.readFile(clean);
 }
 function readJson(path){
   return gh(path + '?ref=main').then(d => ({
@@ -103,7 +101,6 @@ function writeJson(path, data, sha, msg){
     message: msg, content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))), sha: sha, branch:'main'
   })});
 }
-
 function card(it){
   const el = document.createElement('div');
   el.className = 'card';
@@ -134,7 +131,7 @@ function render(){
 
 async function load(){
   if (DEMO){ queue = DEMO_ITEMS.slice(); render(); $('login').style.display='none'; $('status').textContent='وضع المعاينة: بيانات تجريبية، مفيش أي كتابة على المستودع.'; return; }
-  if (!repo || !token){ $('login-status').textContent='اكتب المستودع والرمز.'; return; }
+  if (!window.__MB_GATE__ || !window.MBGate){ $('status').innerHTML='<span class="err">الصفحة دي مش محمية. افتحها من بوابة الحماية.</span>'; return; }
   $('status').textContent = 'بيحمّل…';
   try {
     const q = await readJson('data/news_queue.json'); queue = q.data || []; shaQueue = q.sha;
@@ -173,20 +170,9 @@ async function act(it, el, mode){
   } catch(e){ st.innerHTML = '<span class="err">'+e.message+'</span>'; }
 }
 
-$('load').onclick = () => { repo = $('repo').value.trim(); token = $('token').value.trim(); load(); };
-$('save').onclick = () => {
-  repo = $('repo').value.trim(); token = $('token').value.trim();
-  localStorage.setItem(LS_REPO, repo); localStorage.setItem(LS_TOKEN, token);
-  $('login-status').textContent = 'اتحفظ على الجهاز.';
-};
-const logoutBtn = document.getElementById('logout');
-if (logoutBtn) logoutBtn.onclick = () => {
-  if (!confirm('هيتشال الرمز والمستودع من الجهاز ده. متأكد؟')) return;
-  try { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_REPO); } catch (e) {}
-  token = ''; $('token').value = '';
-  $('login-status').textContent = 'اتمسح من الجهاز.';
-};
-if (DEMO) load();
+$('load').onclick = () => { load(); };
+$('save').onclick = () => { $('login-status').textContent = 'مش محتاج تحفظ حاجة: الدخول بقى من بوابة الحماية.'; };
+if (DEMO) load(); else load();
 </script>
 </body>
 </html>

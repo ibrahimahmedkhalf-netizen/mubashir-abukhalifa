@@ -186,7 +186,8 @@
   $('d-cancel').addEventListener('click', () => { reset(); st(''); });
 
   /* وضع النسخ: من غير تسجيل دخول ومن غير api.github.com */
-  $('manual-btn').addEventListener('click', async () => {
+  var mbManual = $('manual-btn');
+  if (mbManual) mbManual.addEventListener('click', async () => {
     manual = true; $('dir-card').classList.remove('hidden'); $('d-manual-note').classList.remove('hidden');
     try { await loadDir(); fillCats(); render(); $('dir-card').scrollIntoView(); } catch (e) { $('d-list').innerHTML = '<p class="status err">تعذر تحميل الأنشطة: ' + e.message + '</p>'; }
   });

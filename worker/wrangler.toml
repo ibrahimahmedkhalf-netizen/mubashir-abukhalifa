@@ -1,0 +1,20 @@
+# بوابة مباشر من أبوخليفة — Cloudflare Worker
+# كل الأسرار بتتحط بـ `wrangler secret put` أو من لوحة Cloudflare. مفيش ولا سر مكتوب هنا.
+name = "mb-gate"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+
+[vars]
+REPO_OWNER = "ibrahimahmedkhalf-netizen"
+REPO_NAME = "mubashir-abukhalifa"
+REPO_BRANCH = "main"
+PAGES_BASE = "https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa"
+
+# الأسرار المطلوبة (مش هنا): GITHUB_TOKEN · SESSION_SECRET · ADMIN_PASSWORD_HASH
+# KV للجلسات وحد المحاولات:
+#   wrangler kv namespace create MB_KV
+#   وحط الـid تحت
+
+[[kv_namespaces]]
+binding = "MB_KV"
+id = "REPLACE_WITH_KV_ID"

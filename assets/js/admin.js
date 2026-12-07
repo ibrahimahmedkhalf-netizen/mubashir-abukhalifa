@@ -2,44 +2,39 @@
 (function () {
   'use strict';
 
-  const LS_REPO = 'mb_repo', LS_TOKEN = 'mb_token';
   const DATA_PATH = 'data/data.json';
   const $ = (id) => document.getElementById(id);
 
-  let repo = localStorage.getItem(LS_REPO) || '';
-  let token = localStorage.getItem(LS_TOKEN) || '';
+  /* البوابة بتحقن window.MBGate في كل صفحة إدارة. من غيرها الصفحة دي مش محمية → بنقفلها. */
+  const gate = window.MBGate;
+  if (!window.__MB_GATE__ || !gate) {
+    const card = $('login-card');
+    if (card) {
+      card.innerHTML = '<h2>الصفحة دي مش محمية</h2><div class="notice">لوحة الإدارة بقت بتفتح من بوابة الحماية بس. افتح اللينك الجديد اللي وصلك، أو اسأل إبراهيم عليه.</div>';
+      card.classList.remove('hidden');
+    }
+    const pnl = $('panel'); if (pnl) pnl.classList.add('hidden');
+    return;
+  }
+
   let data = null;
   let dataSha = null;
 
-  if (repo) $('repo').value = repo;
-  /* الرمز المحفوظ مش بيتكتب في الخانة تاني، والخانة بتفضل فاضية */
-  const savedNote = $('saved-note');
-  if (savedNote && token) savedNote.hidden = false;
-
-  /* ---------- GitHub API ---------- */
+  /* ---------- القراءة والكتابة: عن طريق بوابة الحماية بس ----------
+     نفس الشكل القديم (contents/<path>) عشان admin-dir.js و admin-log.js و admin-reviews.js
+     تفضل شغالة زي ما هي من غير أي تعديل. */
   async function gh(path, opts) {
-    let res;
     const method = (opts && opts.method) || 'GET';
-    const url = 'https://api.github.com/repos/' + repo + (path ? '/' + path : '');
-    const hdr = (scheme) => { const h = { Authorization: scheme + ' ' + token, Accept: 'application/vnd.github+json' }; if (opts && opts.body) h['Content-Type'] = 'application/json'; return h; };
-    const mk = (scheme) => { const i = { method: method, headers: hdr(scheme) }; if (opts && opts.body) i.body = JSON.stringify(opts.body); return i; };
-    const where = ' [' + method + ' ' + (path || 'repo') + ']';
-    try {
-      res = await fetch(url, mk('Bearer'));
-    } catch (netErr) {
-      try {
-        res = await fetch(url, mk('token'));
-      } catch (netErr2) {
-        throw new Error('[شبكة] الطلب ماوصلش لـ GitHub خالص (' + (netErr2 && netErr2.message || 'network') + ')' + where + '. اضغط "اختبار الاتصال" أو استخدم وضع النسخ.');
-      }
+    let p = String(path || '').replace(/^contents\//, '').split('?')[0];
+    if (!p) return gate.repo();
+    if (method === 'PUT') {
+      let b = (opts && opts.body) || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      const msg = b.message || ('admin: تحديث ' + p);
+      if (/^assets\//.test(p)) return gate.upload(p, b.content, msg, b.sha);
+      return gate.writeFile(p, b.content, b.sha, msg);
     }
-    const json = await res.json().catch(() => ({}));
-    const m = json.message ? ' (GitHub: ' + json.message + ')' : '';
-    if (res.status === 401) throw new Error('[401 الرمز] الرمز غير صحيح أو منتهي أو اتنسخ ناقص. طوله ' + token.length + ' حرف. اعمل رمز جديد وانسخه كامل' + m + where);
-    if (res.status === 404) throw new Error('[404 مستودع/صلاحية] GitHub مش لاقي المستودع "' + repo + '" بالرمز ده. غالبا الرمز متعمل على حساب أو مستودع تاني، أو اسم المستودع غلط' + m + where);
-    if (res.status === 403) throw new Error('[403 صلاحية] الرمز مالوش صلاحية Contents: Read and write، أو في حد أقصى للطلبات' + m + where);
-    if (!res.ok) throw new Error('[' + res.status + '] ' + (json.message || 'GitHub error') + where);
-    return json;
+    return gate.readFile(p);
   }
 
   function b64encodeUnicode(str) {
@@ -50,58 +45,57 @@
   }
 
   async function commitFile(path, base64Content, message) {
+    if (/^assets\//.test(path)) return gate.upload(path, base64Content, message);
     let sha;
     try {
       const cur = await gh('contents/' + path);
       sha = cur.sha;
     } catch (e) { sha = undefined; /* ملف جديد */ }
-    const body = { message: message, content: base64Content };
-    if (sha) body.sha = sha;
-    return gh('contents/' + path, { method: 'PUT', body: body });
+    return gate.writeFile(path, base64Content, sha, message);
   }
 
   /* ---------- الدخول ---------- */
+  function enter(file) {
+    data = JSON.parse(b64decodeUnicode(file.content));
+    dataSha = file.sha;
+    $('login-card').classList.add('hidden');
+    $('panel').classList.remove('hidden');
+    fillSettings();
+    fillPromo();
+    renderPostList();
+    window.MB = { gh: gh, commitFile: commitFile, enc: b64encodeUnicode, dec: b64decodeUnicode };
+    document.dispatchEvent(new Event('mb-login'));
+  }
+
   $('login-btn').addEventListener('click', async () => {
-    repo = $('repo').value.trim();
-    /* لو الخانة فاضية بنستخدم الرمز المحفوظ على الجهاز، بضغطة صريحة من المستخدم */
-    const raw = $('token').value.trim() || token;
-    token = String(raw).replace(/[^A-Za-z0-9_]/g, '');
-    if (/^(AQ\.|AIza)/.test(raw)) { const st0 = $('login-status'); st0.textContent = 'ده مفتاح Gemini مش رمز GitHub. رمز GitHub بيبدأ بـ github_pat_ أو ghp_ أو gho_.'; st0.className = 'status err'; return; }
-    if (!/^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(token)) { const st1 = $('login-status'); st1.textContent = 'الرمز شكله مش رمز GitHub (لازم يبدأ بـ github_pat_ أو ghp_ أو gho_). الطول اللي وصلنا: ' + token.length; st1.className = 'status err'; return; }
-    repo = repo.replace(/^https?:\/\/github\.com\//i, '').replace(/[^A-Za-z0-9_.\/-]/g, '').replace(/\.git$/, '').replace(/\/+$/, '');
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { repo = 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa'; $('repo').value = repo; }
     const st = $('login-status');
-    if (!repo || !token) { st.textContent = 'اكتب المستودع والرمز.'; st.className = 'status err'; return; }
+    const pwEl = $('password');
+    const pw = pwEl ? pwEl.value : '';
+    if (!pw) { st.textContent = 'اكتب كلمة مرور الإدارة.'; st.className = 'status err'; return; }
     st.textContent = 'جاري التحقق...'; st.className = 'status';
     try {
-      await gh('');
-      st.textContent = 'المستودع تمام، بقرأ الملف...';
-      const file = await gh('contents/' + DATA_PATH);
-      data = JSON.parse(b64decodeUnicode(file.content));
-      dataSha = file.sha;
-      localStorage.setItem(LS_REPO, repo);
-      localStorage.setItem(LS_TOKEN, token);
-      $('login-card').classList.add('hidden');
-      $('panel').classList.remove('hidden');
-      fillSettings();
-      fillPromo();
-      renderPostList();
-      window.MB = { gh: gh, commitFile: commitFile, enc: b64encodeUnicode, dec: b64decodeUnicode };
-      document.dispatchEvent(new Event('mb-login'));
+      await gate.login(pw);
+      if (pwEl) pwEl.value = '';
+      st.textContent = 'تمام، بقرأ البيانات...';
+      enter(await gh('contents/' + DATA_PATH));
     } catch (e) {
       st.textContent = 'فشل الدخول: ' + e.message;
       st.className = 'status err';
     }
   });
 
-  /* ---------- خروج: مسح الرمز والمستودع من الجهاز ---------- */
-  const logoutBtn = $('logout-btn');
-  if (logoutBtn) logoutBtn.addEventListener('click', () => {
-    if (!confirm('هيتشال الرمز والمستودع من الجهاز ده، وهتحتاج تكتبهم تاني المرة الجاية. متأكد؟')) return;
-    try { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_REPO); } catch (e) {}
-    token = '';
-    location.reload();
-  });
+  /* الجلسة موجودة أصلاً (الصفحة بتيجي من البوابة) → بنحمّل البيانات على طول */
+  (async () => {
+    const s = await gate.ready;
+    if (!s) return;
+    try {
+      enter(await gh('contents/' + DATA_PATH));
+    } catch (e) {
+      const st = $('login-status');
+      if (st) { st.textContent = 'تعذر تحميل البيانات: ' + e.message; st.className = 'status err'; }
+      $('login-card').classList.remove('hidden');
+    }
+  })();
 
   /* ---------- الإعدادات ---------- */
   function fillSettings() {
@@ -301,4 +295,14 @@
       st.className = 'status err';
     }
   });
+
+  /* ---------- الخروج ---------- */
+  const outBtn = $('logout-btn');
+  if (outBtn) {
+    outBtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (confirm('تخرج من لوحة الإدارة؟')) gate.logout();
+    });
+  }
 })();
+
