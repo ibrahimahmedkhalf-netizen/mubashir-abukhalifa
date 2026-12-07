@@ -10,7 +10,9 @@ export function b64FromBuf(buf) {
   return btoa(s);
 }
 export function bufFromB64(b64) {
-  const bin = atob(String(b64).replace(/\s/g, ''));
+  let bin;
+  try { bin = atob(String(b64).replace(/\s/g, '')); }
+  catch { throw new HttpError(400, 'bad_base64', 'المحتوى مش بصيغة صحيحة'); }
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
