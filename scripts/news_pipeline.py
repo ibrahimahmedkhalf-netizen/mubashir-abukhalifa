@@ -451,7 +451,7 @@ def process(items, published, queue, now, max_age_days=4):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--out", default=".")
+    ap.add_argument("--out", default="data")
     ap.add_argument("--keep", type=int, default=200)
     a = ap.parse_args()
     now = datetime.now(CAIRO)
