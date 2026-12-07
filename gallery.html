@@ -31,6 +31,11 @@
   .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   @media(min-width:620px){.gal-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
   @media(min-width:1000px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
+  .gal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .gal-chip{font-family:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#dfe7fb;
+    border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:700;cursor:pointer}
+  .gal-chip.on{background:linear-gradient(180deg,#ffd75e,#f2b705);border-color:rgba(255,215,94,.7);color:#20160a}
+  .gal-chip:focus-visible{outline:2px solid #ffd24a;outline-offset:2px}
   .gal-item{margin:0;border-radius:14px;overflow:hidden;background:#0b1c44;border:1px solid rgba(255,255,255,.10);cursor:pointer;position:relative}
   .gal-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#0b1c44}
   .gal-item figcaption{position:absolute;inset:auto 0 0 0;padding:16px 9px 7px;font-size:.74rem;color:#fff;font-weight:700;
@@ -68,6 +73,7 @@
 </div>
 
 <div class="gal-wrap">
+  <div class="gal-chips" id="gal-chips" role="group" aria-label="الألبومات"></div>
   <div class="gal-grid" id="gal-grid"></div>
 
   <section class="share" id="share">
@@ -107,29 +113,76 @@
     ["09-community","مع بعض هنجملها"],
     ["10-brand-aerial","هوية المنصة على منظر القرية"],
     ["11-brand-round","اللوجو الدائري"],
-    ["12-brand-shield","درع المنصة"]
+    ["12-brand-shield","درع المنصة"],
+    ["ism-01-sca-building","مبنى هيئة قناة السويس","ismailia"],
+    ["ism-02-garden-villa","فيلا بطوب أحمر وسط الجنينة","ismailia"],
+    ["ism-03-white-building","مبنى أبيض وسط الجنينة","ismailia"],
+    ["ism-04-evening-garden","جنينة وقت المغرب","ismailia"],
+    ["ism-05-palm-street","شارع النخل","ismailia"],
+    ["ism-06-palm-square","ميدان النخل","ismailia"],
+    ["ism-07-wooden-kiosk","الكشك الخشبي وقت المغرب","ismailia"],
+    ["ism-08-corniche-rays","الكورنيش وأشعة الشمس","ismailia"],
+    ["ism-09-bank-sunset","ضفة القناة وقت الغروب","ismailia"],
+    ["ism-10-far-bank","الضفة التانية وقت الغروب","ismailia"],
+    ["ism-11-fishing-boat","مركب صيد في نص القناة","ismailia"],
+    ["ism-12-canal-boat","مركب في القناة وقت الغروب","ismailia"],
+    ["ism-13-sunset-rower","مركب صغير في وش الغروب","ismailia"],
+    ["ism-14-golden-sunset","غروب على مية القناة","ismailia"],
+    ["ism-15-sun-over-water","الشمس بتغيب على المية","ismailia"],
+    ["ism-16-reeds-bank","البوص على طرف المية","ismailia"]
   ];
+  var ALBUMS = [
+    ["all","كل الصور"],
+    ["abukhalifa","صور أبوخليفة"],
+    ["ismailia","الإسماعيلية وجمالها"]
+  ];
+  function albumOf(p){ return p[2] || 'abukhalifa'; }
   var grid = document.getElementById('gal-grid');
-  var frag = document.createDocumentFragment();
-  PICS.forEach(function(p, i){
-    var fig = document.createElement('figure');
-    fig.className = 'gal-item';
-    fig.tabIndex = 0;
-    fig.setAttribute('role','button');
-    fig.setAttribute('aria-label','افتح صورة: ' + p[1]);
-    fig.dataset.i = i;
-    var img = document.createElement('img');
-    img.src = 'assets/gallery/thumbs/' + p[0] + '.jpg';
-    img.alt = p[1];
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.width = 480; img.height = 480;
-    var cap = document.createElement('figcaption');
-    cap.textContent = p[1];
-    fig.appendChild(img); fig.appendChild(cap);
-    frag.appendChild(fig);
+  var chips = document.getElementById('gal-chips');
+  var view = [], curAlbum = 'all';
+
+  function render(){
+    view = [];
+    PICS.forEach(function(p, i){ if (curAlbum === 'all' || albumOf(p) === curAlbum) view.push(i); });
+    grid.textContent = '';
+    var frag = document.createDocumentFragment();
+    view.forEach(function(pi, k){
+      var p = PICS[pi];
+      var fig = document.createElement('figure');
+      fig.className = 'gal-item';
+      fig.tabIndex = 0;
+      fig.setAttribute('role','button');
+      fig.setAttribute('aria-label','افتح صورة: ' + p[1]);
+      fig.dataset.i = k;
+      var img = document.createElement('img');
+      img.src = 'assets/gallery/thumbs/' + p[0] + '.jpg';
+      img.alt = p[1];
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 480; img.height = 480;
+      var cap = document.createElement('figcaption');
+      cap.textContent = p[1];
+      fig.appendChild(img); fig.appendChild(cap);
+      frag.appendChild(fig);
+    });
+    grid.appendChild(frag);
+  }
+
+  ALBUMS.forEach(function(a, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gal-chip' + (i === 0 ? ' on' : '');
+    b.dataset.album = a[0];
+    b.textContent = a[1];
+    chips.appendChild(b);
   });
-  grid.appendChild(frag);
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.gal-chip'); if (!b) return;
+    curAlbum = b.dataset.album;
+    Array.prototype.forEach.call(chips.children, function(c){ c.classList.toggle('on', c === b); });
+    render();
+  });
+  render();
 
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'),
       lbCap = document.getElementById('lb-cap'), lbCount = document.getElementById('lb-count'),
@@ -137,12 +190,13 @@
   var cur = 0, ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function num(n){ return String(n).split('').map(function(c){ return ar[+c]; }).join(''); }
   function show(i){
-    cur = (i + PICS.length) % PICS.length;
-    var p = PICS[cur];
+    if (!view.length) return;
+    cur = (i + view.length) % view.length;
+    var p = PICS[view[cur]];
     lbImg.src = 'assets/gallery/' + p[0] + '.jpg';
     lbImg.alt = p[1];
     lbCap.textContent = p[1];
-    lbCount.textContent = num(cur + 1) + ' / ' + num(PICS.length);
+    lbCount.textContent = num(cur + 1) + ' / ' + num(view.length);
   }
   function open(i){ show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
   function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
