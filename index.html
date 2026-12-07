@@ -94,6 +94,7 @@
 .visit-hint{margin-top:6px;font-size:11.5px;line-height:1.6;color:#9db0d4}
 </style>
 <link rel="stylesheet" href="assets/css/home-layout.css?v=5">
+<link rel="stylesheet" href="assets/css/home2.css?v=1">
 </head>
 <body>
 <audio id="sp-voice" preload="auto" playsinline hidden><source src="assets/audio/welcome.m4a" type="audio/mp4"><source src="assets/audio/welcome.mp3" type="audio/mpeg"></audio>
@@ -104,10 +105,11 @@
   <h1 id="site-title">مباشر من أبوخليفة</h1>
   <div class="tagline" id="site-tagline"></div>
   <div class="tagline-fix">كل اللي بتدور عليه في منطقتك.. بين إيديك!</div>
+  <div class="h2-welcome">أهلًا بيك — اختار منطقتك وابدأ من الاختصارات.</div>
   <div class="badge"><i></i>مباشر</div>
   <div class="founder">مؤسس المشروع ومقدّمه: <b>إبراهيم خلف</b></div>
   <form class="hero-search" id="hero-search" role="search" autocomplete="off">
-    <input id="hero-q" type="search" placeholder="دوّر على نشاط أو خدمة أو دكتور..." aria-label="بحث في دليل الخدمات">
+    <input id="hero-q" type="search" placeholder="بتدور على إيه؟ محل، دكتور، خدمة أو منتج؟" aria-label="بحث في دليل الخدمات">
     <button type="submit" aria-label="ابحث">🔍</button>
   </form>
 </header>
@@ -120,6 +122,7 @@
 
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
+    <div id="h2-home" class="h2-wrap" aria-label="الرئيسية: اختيار المنطقة والاختصارات"></div>
 <div class="quick-pair">
       <a class="qp-tile qp-inst" href="https://github.com/ibrahimahmedkhalf-netizen/mubashir-app/releases/download/v1.0.0/mubashir-app-1.0.0.apk" download="mubashir-app-1.0.0.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق — نزّل تطبيق أندرويد">
         <span class="qp-ic"><svg class="sv" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.8"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.2 17.4v1.1A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.5-2.5v-1.1"/></svg></span>
@@ -572,6 +575,8 @@
 <script src="assets/js/joy.js?v=3" defer></script>
 <script src="assets/js/news-feed.js?v=3" defer></script>
 <script src="assets/js/news-mount.js?v=1" defer></script>
+<script src="assets/js/search-log.js?v=1" defer></script>
+<script src="assets/js/home2.js?v=1" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
