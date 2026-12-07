@@ -1069,23 +1069,6 @@
       "updated": "2026-12-07",
       "logo": "assets/uploads/hair-1/logo.jpg",
       "fit": "contain"
-    },
-    {
-      "id": "realestate-mxdqcz93",
-      "cat": "realestate",
-      "spec": "",
-      "name": "نشاط فحص مؤقت — بعد التعديل",
-      "sub": "المالك: فحص آلي",
-      "address": "عنوان تجريبي للفحص",
-      "hours": "من 9 لـ5",
-      "phones": [
-        "01000000000"
-      ],
-      "whatsapp": "",
-      "maps": "",
-      "price": "123",
-      "updated": "2026-12-07",
-      "logo": "realestate-mxdqcz93/logo.jpg"
     }
   ],
   "subs": {
