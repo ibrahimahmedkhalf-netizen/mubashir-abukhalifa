@@ -1020,7 +1020,15 @@
    "whatsapp": "01023003041",
    "maps": "",
    "verified": true,
-   "updated": "2026-12-07"
+   "updated": "2026-12-07",
+   "logo": "assets/uploads/shops-1/logo.jpg",
+   "photos": [
+    "assets/uploads/shops-1/p1.jpg",
+    "assets/uploads/shops-1/p2.jpg",
+    "assets/uploads/shops-1/p3.jpg",
+    "assets/uploads/shops-1/p4.jpg",
+    "assets/uploads/shops-1/p5.jpg"
+   ]
   }
  ],
  "subs": {
