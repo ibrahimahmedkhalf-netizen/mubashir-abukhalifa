@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خبر من بوست — مباشر من أبوخليفة</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--deep:#050d26;--card:#0b1a40;--ink:#e6edfb;--muted:#9db0d4;--blue:#3b78ff;--gold:#f6c514;--red:#e5282d;--green:#22c55e;--line:rgba(120,160,255,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px 12px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header>div{flex:1;min-width:0;text-align:right}
+header img{flex:0 0 44px;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(246,197,20,.5)}
+h1{font-size:19px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin:0;line-height:1.45}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input,textarea,select{width:100%;background:#081533;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px}
+textarea{min-height:110px;resize:vertical}
+button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.b-main{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#221a00}
+.b-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.status{font-size:13px;color:var(--muted);margin-top:8px}
+.err{color:#ff9d9d}.ok{color:#9ef0b8}
+.nf-card{background:linear-gradient(165deg,rgba(11,26,64,.96),rgba(5,13,38,.98));border:1px solid rgba(120,160,255,.18);border-radius:16px;padding:12px;position:relative;overflow:hidden}
+.nf-card::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,rgba(246,197,20,0),#f6c514,rgba(229,40,45,.9))}
+.nf-top{display:flex;align-items:center;gap:8px;font-size:12px;color:#9db0d4;margin-bottom:6px}
+.nf-logo{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(246,197,20,.45)}
+.nf-b{background:rgba(34,197,94,.16);color:#a7f3c3;border:1px solid rgba(34,197,94,.5);border-radius:999px;padding:1px 8px;font-weight:700}
+.nf-time{margin-inline-start:auto}
+.nf-title{margin:2px 0 6px;font-size:17px;line-height:1.5}
+.nf-body{margin:0 0 8px;font-size:14px;color:#c3d0e8}
+.nf-img{width:100%;border-radius:12px;margin:0 0 8px;display:block}
+.nf-byline{font-size:12px;color:#ffe08a;margin-bottom:4px}
+.nf-src{font-size:12px;color:#8fb4ff;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/img/logo-sky-round-256.png" alt="مباشر من أبوخليفة">
+  <div><h1>خبر من بوست</h1><div class="sub">الصفحات الرسمية بس: الوحدات المحلية، الإدارة التعليمية، ومدارس أبوخليفة</div></div>
+</header>
+
+<div class="panel">
+  <label for="page">الصفحة</label>
+  <select id="page"></select>
+  <label for="pagefree" id="freelab" style="display:none">اسم الصفحة</label>
+  <input id="pagefree" placeholder="اكتب اسم الصفحة" style="display:none">
+
+  <label for="posturl">لينك البوست (اختياري)</label>
+  <input id="posturl" dir="ltr" placeholder="https://www.facebook.com/...">
+
+  <label for="raw">نص البوست زي ما هو</label>
+  <textarea id="raw" placeholder="الصق نص البوست هنا"></textarea>
+
+  <div class="row"><button class="b-ghost" id="tidy">تجهيز أولي (تنضيف، مش صياغة)</button></div>
+
+  <label for="title">العنوان بعد الصياغة</label>
+  <input id="title" placeholder="عنوان خبري واضح">
+  <label for="body">النص بعد الصياغة (اختياري)</label>
+  <textarea id="body" placeholder="النص النهائي بأسلوب خبري"></textarea>
+
+  <label for="img">صورة (اختياري)</label>
+  <input id="img" type="file" accept="image/*">
+
+  <div class="row">
+    <button class="b-main" id="publish">نشر الآن</button>
+    <button class="b-ghost" id="queue">حفظ في المراجعة</button>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<h1 style="font-size:16px;margin:0 0 8px">المعاينة</h1>
+<div id="preview"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LS_REPO = 'mb_repo', LS_TOKEN = 'mb_token';
+const BYLINE = 'بقلم إبراهيم خلف · مباشر من أبوخليفة';
+const LOGO = 'assets/img/logo-sky-round-256.png';
+let repo = localStorage.getItem(LS_REPO) || 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa';
+let token = localStorage.getItem(LS_TOKEN) || '';
+let pages = [];
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+fetch('data/news_pages.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  pages = d.pages || [];
+  $('page').innerHTML = pages.map((p, i) => '<option value="' + i + '">' + esc(p.name) + '</option>').join('');
+  toggleFree(); preview();
+}).catch(() => { $('status').textContent = 'مش لاقي data/news_pages.json'; });
+
+function selectedPage() {
+  const p = pages[+$('page').value] || pages[0] || { name: 'صفحة رسمية', place: 'abukhalifa', kind: 'local_unit' };
+  const free = $('pagefree').value.trim();
+  return Object.assign({}, p, { name: (p.free_text && free) ? free : p.name });
+}
+function toggleFree() {
+  const p = pages[+$('page').value] || {};
+  const on = !!p.free_text;
+  $('pagefree').style.display = on ? 'block' : 'none';
+  $('freelab').style.display = on ? 'block' : 'none';
+}
+function tidy(text) {
+  return text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
+             .replace(/#[^\s#]+/g, ' ')
+             .replace(/^(بسم الله الرحمن الرحيم|السلام عليكم ورحمة الله وبركاته|السلام عليكم|بسم الله)\s*/u, '')
+             .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+$('tidy').onclick = () => {
+  const t = tidy($('raw').value);
+  const first = (t.split(/[.،\n]/)[0] || '').trim();
+  if (!$('title').value.trim()) $('title').value = first.slice(0, 110);
+  const rest = t.slice(first.length).replace(/^[.،\s]+/, '').trim();
+  if (!$('body').value.trim()) $('body').value = rest;
+  preview();
+  $('status').textContent = 'اتنضف. راجع العنوان والصياغة قبل النشر — التنضيف مش بيكتب كلام جديد.';
+};
+
+function preview() {
+  const p = selectedPage();
+  const title = $('title').value.trim() || '(العنوان هيتكتب هنا)';
+  const body = $('body').value.trim();
+  const f = $('img').files[0];
+  $('preview').innerHTML =
+    '<article class="nf-card">' +
+    (f ? '<img class="nf-img" id="pvimg" alt="">' : '') +
+    '<div class="nf-top"><img class="nf-logo" src="' + LOGO + '">' +
+    '<span class="nf-b">من الصفحة الرسمية</span><span class="nf-time">الآن</span></div>' +
+    '<h3 class="nf-title">' + esc(title) + '</h3>' +
+    (body ? '<p class="nf-body">' + esc(body) + '</p>' : '') +
+    '<div class="nf-byline">' + BYLINE + '</div>' +
+    '<a class="nf-src" href="' + esc($('posturl').value || '#') + '" target="_blank" rel="noopener">المصدر: ' + esc(p.name) + '</a></article>';
+  if (f) $('pvimg').src = URL.createObjectURL(f);
+}
+['page','pagefree','title','body','posturl','raw'].forEach(id => $(id).addEventListener('input', () => { if (id === 'page') toggleFree(); preview(); }));
+$('img').addEventListener('change', preview);
+
+function gh(path, opts) {
+  const url = 'https://api.github.com/repos/' + repo + (path ? '/' + path : '');
+  const h = { Authorization: 'token ' + token, Accept: 'application/vnd.github+json' };
+  if (opts && opts.body) h['Content-Type'] = 'application/json';
+  return fetch(url, Object.assign({ headers: h }, opts || {})).then(r => {
+    if (r.status === 401) throw new Error('الرمز مرفوض أو منتهي');
+    if (!r.ok) throw new Error('GitHub رجّع ' + r.status);
+    return r.json();
+  });
+}
+const readJson = (p) => gh(p + '?ref=main').then(d => ({ sha: d.sha, data: JSON.parse(decodeURIComponent(escape(atob((d.content || '').replace(/\s/g, ''))))) }));
+const writeJson = (p, data, sha, msg) => gh(p, { method: 'PUT', body: JSON.stringify({ message: msg, content: btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 1)))), sha, branch: 'main' }) });
+
+async function submit(mode) {
+  const st = $('status');
+  if (!token) { st.innerHTML = '<span class="err">افتح لوحة الأدمن مرة واحدة الأول عشان الرمز يتسجل على الجهاز.</span>'; return; }
+  const p = selectedPage();
+  const title = $('title').value.trim();
+  const raw = $('raw').value.trim();
+  if (!title) { st.innerHTML = '<span class="err">اكتب العنوان الأول.</span>'; return; }
+  if (!raw) { st.innerHTML = '<span class="err">الصق نص البوست عشان يفضل محفوظ كأصل الخبر.</span>'; return; }
+  st.textContent = 'بيحفظ…';
+  try {
+    const id = 'post-' + Date.now().toString(36);
+    let image = '';
+    const f = $('img').files[0];
+    if (f) {
+      const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+      const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(f); });
+      await gh('assets/img/news/' + id + '.' + ext, { method: 'PUT', body: JSON.stringify({ message: 'صورة خبر: ' + title.slice(0, 50), content: b64, branch: 'main' }) });
+      image = 'assets/img/news/' + id + '.' + ext;
+    }
+    const item = {
+      id, title, body: $('body').value.trim(), raw_text: raw, image,
+      source_name: p.name, source_kind: 'facebook_page', source_tier: 'official_page',
+      url: $('posturl').value.trim(), url_kind: 'facebook',
+      published_at: new Date().toISOString(), fetched_at: new Date().toISOString(),
+      place: p.place || 'abukhalifa', status: mode === 'publish' ? 'published' : 'pending',
+      badge: 'official', byline: BYLINE, logo: LOGO, via: 'post-form'
+    };
+    if (mode === 'publish') {
+      const n = await readJson('data/news.json');
+      await writeJson('data/news.json', [item].concat(n.data || []), n.sha, 'خبر من الصفحة الرسمية: ' + title.slice(0, 60));
+      st.innerHTML = '<span class="ok">اتنشر.</span>';
+    } else {
+      const q = await readJson('data/news_queue.json');
+      item.reason = 'خبر من صفحة رسمية — محتاج مراجعة';
+      await writeJson('data/news_queue.json', [item].concat(q.data || []), q.sha, 'مراجعة: خبر من صفحة رسمية');
+      st.innerHTML = '<span class="ok">اتحفظ في المراجعة.</span>';
+    }
+    $('raw').value = ''; $('title').value = ''; $('body').value = ''; $('posturl').value = ''; $('img').value = '';
+    preview();
+  } catch (e) { st.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+}
+$('publish').onclick = () => submit('publish');
+$('queue').onclick = () => submit('queue');
+preview();
+</script>
+</body>
+</html>
