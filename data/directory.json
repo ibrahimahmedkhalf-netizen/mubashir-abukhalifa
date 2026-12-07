@@ -980,6 +980,30 @@
     "assets/uploads/designers-1/p1.jpg"
    ],
    "fit": "contain"
+  },
+  {
+   "id": "textiles-1",
+   "cat": "shops",
+   "spec": "مفروشات",
+   "name": "أم عمرو حمام",
+   "sub": "للملابس والمفروشات",
+   "about": "كل احتياجات بيتك وأسرتك في مكان واحد — تشكيلة متنوعة من البطاطين والدفايات، جميع أنواع السجاد، ملابس رجالي، ملابس حريمي، ملابس أطفال، أطقم سراير كاملة، وجميع مفروشات العرايس وتجهيزات البيت.",
+   "fit": "contain",
+   "address": "أمام الوحدة الصحية – أبوخليفة",
+   "hours": "",
+   "phones": [
+    "01065738456",
+    "01204546239"
+   ],
+   "whatsapp": "01065738456 - 01204546239",
+   "maps": "",
+   "price": "",
+   "verified": true,
+   "updated": "2026-12-07",
+   "logo": "assets/uploads/textiles-1/logo.jpg",
+   "photos": [
+    "assets/uploads/textiles-1/p1.jpg"
+   ]
   }
  ],
  "subs": {
