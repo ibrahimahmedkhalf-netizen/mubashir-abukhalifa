@@ -1,9 +1,8 @@
 /* فتح لوحة التحكم بالضغط 7 مرات على اسم «إبراهيم خلف» — من غير أي إشارة على الشاشة */
 (function () {
   var NEED = 7, WIN = 2500, taps = [];
-  /* بوابة الحماية. بعد نشر الوركر حط الرابط هنا: https://<name>.<account>.workers.dev/admin/
-     لو فاضي، الضغط بيفتح admin.html العادي (اللي بقى معطّل بعد الحماية). */
-  var GATE_URL = '';
+  /* بوابة الحماية على Cloudflare Workers. الضغط ٧ مرات على اسم المؤسس بيفتح البوابة دي. */
+  var GATE_URL = 'https://mb-gate.mubashir-abukhalifa.workers.dev/admin/';
   function bind() {
     var el = document.querySelector('.hero .founder b');
     if (!el) return;
