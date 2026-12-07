@@ -63,11 +63,9 @@
 
 /* ظهور ناعم للكروت */
 @keyframes j-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
-.cat-grid .cat-tile { animation: j-pop .45s ease both; }
-.cat-grid .cat-tile:nth-child(3n+2) { animation-delay: .05s; } .cat-grid .cat-tile:nth-child(3n) { animation-delay: .1s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn.yellow.wide::after, .cat-grid .cat-tile { animation: none; }
+  .btn.yellow.wide::after { animation: none; }
   .ss-slide.on .ss-img { transform: none; }
   .j-quick-row { scroll-behavior: auto; }
 }
@@ -91,7 +89,6 @@
 .entry .more { color: rgb(var(--j-gold)); font-weight: 800; }
 .entry.jc-0 { --jc: var(--j-blue) } .entry.jc-1 { --jc: var(--j-teal) } .entry.jc-2 { --jc: var(--j-orange) } .entry.jc-3 { --jc: var(--j-pink) }
 .entry.jc-4 { --jc: var(--j-green) } .entry.jc-5 { --jc: var(--j-purple) } .entry.jc-6 { --jc: var(--j-sky) } .entry.jc-7 { --jc: var(--j-red) } .entry.jc-8 { --jc: var(--j-gold) }
-.entry { animation: j-pop .4s ease both; }
 
 .modal .sheet { border-top: 4px solid rgb(var(--j-gold)); box-shadow: 0 -10px 40px rgba(var(--j-blue), .35); }
 .d-head .tag { background: rgba(var(--j-blue), .3); color: #fff; }
@@ -129,4 +126,37 @@
 .inst-tip { border-right: 4px solid rgb(var(--j-green)); background: rgba(var(--j-green), .12); border-radius: 12px; }
 .warn { border-right: 4px solid rgb(var(--j-orange)); background: rgba(var(--j-orange), .12); border-radius: 12px; }
 .share, .pg .wa { border-radius: 14px; }
-@media (prefers-reduced-motion: reduce) { .entry { animation: none; } }
+
+
+/* ===== بطاقات الأقسام بالصور (3D خفيف): صورة مربعة بحواف مدورة وظل، والاسم تحتها ===== */
+.cat-grid .cat-tile.has-ph { padding: 6px 6px 8px; gap: 6px; justify-content: flex-start; background: linear-gradient(180deg, rgba(var(--jc, var(--j-blue)), .22), rgba(10, 26, 72, .88)); }
+.cat-grid .cat-tile.has-ph .ic { display: none; }
+.cat-tile .ph { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; position: relative; flex: none;
+  background: rgba(var(--jc, var(--j-blue)), .35);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .45), 0 0 0 2px rgba(var(--jc, var(--j-blue)), .8), inset 0 -18px 22px -14px rgba(0, 0, 0, .55);
+  transform: translateZ(0); transition: transform .25s cubic-bezier(.2, 1.4, .4, 1), box-shadow .25s; }
+.cat-tile .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .28), transparent 38%); pointer-events: none; }
+.cat-tile .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cat-tile.big .ph.ph-big { aspect-ratio: 3 / 2; }
+.cat-tile.has-ph b { align-self: stretch; text-align: center; background: rgba(5, 13, 38, .55); border-radius: 10px; padding: 5px 4px; }
+.cat-tile.big.has-ph b { text-align: right; }
+.cat-tile.big.has-ph small { align-self: stretch; }
+.cat-tile:active .ph { transform: scale(.96); }
+@media (hover: hover) { .cat-tile:hover .ph { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 22px rgba(0, 0, 0, .5), 0 0 0 2px rgb(var(--jc, var(--j-blue))), inset 0 -18px 22px -14px rgba(0, 0, 0, .55); } }
+.j-q .j-qi.j-qp { background: none; padding: 0; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, .4), 0 0 0 2px rgb(var(--jc)); }
+.j-q .j-qp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .cat-tile .ph { transition: none; } }
+.cat-grid .cat-tile.has-ph:not(.big) b { -webkit-line-clamp: 2; font-size: .76rem; line-height: 1.35; min-height: 0; display: -webkit-box; }
+@media (max-width: 359px) { .cat-grid .cat-tile.has-ph:not(.big) b { font-size: .68rem; } }
+
+/* شاشات صغيرة (320 لـ 359): عمودين بس، البطاقة الكبيرة بعرض كامل، الأسماء ظاهرة كاملة */
+@media (max-width: 359px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-grid .cat-tile.big { grid-column: 1 / -1; }
+  .cat-grid .cat-tile.wide-last { grid-column: 1 / -1; }
+  .cat-grid .cat-tile.has-ph:not(.big) b { font-size: .8rem; -webkit-line-clamp: 3; min-height: 0; }
+}
+.cat-grid .cat-tile { min-width: 0; }
+.cat-grid .cat-tile.has-ph b { overflow-wrap: anywhere; }
+/* الأسماء تظهر كاملة دايمًا من غير قص */
+.cat-grid .cat-tile.has-ph b, .cat-grid .cat-tile.has-ph:not(.big) b { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; max-height: none; height: auto; }
