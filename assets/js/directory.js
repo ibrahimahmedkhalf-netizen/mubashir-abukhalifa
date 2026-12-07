@@ -23,6 +23,21 @@
   const telHref = (p) => 'tel:+' + intl(p);
   const waHref = (p) => 'https://wa.me/' + intl(p);
 
+  /* أرقام التليفون: بنحوّل الأرقام العربي (٠١٢) لأرقام إنجليزي ونشيل أي حاجة مش رقم،
+     عشان اللي بيكتب من كيبورد عربي يتقبل والرقم يوصل لإبراهيم بالأرقام اللي يتصل بيها */
+  const toLatinDigits = (v) => String(v == null ? '' : v)
+    .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+  function localPhone(v) {
+    let d = toLatinDigits(v).replace(/\D/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.indexOf('20') === 0 && d.length >= 11) d = '0' + d.slice(2);
+    return d;
+  }
+  const isMobile = (d) => /^01[0125]\d{8}$/.test(d);
+  const isLandline = (d) => /^0[2-9]\d{7,8}$/.test(d);
+  const isPhone = (d) => isMobile(d) || isLandline(d);
+
   function fmtDate(v) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
     if (!m) return String(v || '');
@@ -511,9 +526,9 @@
       (PRICED[$('reg-cat').value] ? 'عدد الغرف: ' + ($('reg-rooms').value.trim() || '-') : 'عدد الغرف: -'),
       'الاسم: ' + $('reg-name').value.trim(),
       'المسؤول: ' + ($('reg-owner').value.trim() || '-'),
-      'موبايل: ' + $('reg-phone1').value.trim(),
-      'رقم تاني: ' + ($('reg-phone2').value.trim() || '-'),
-      'واتساب النشاط: ' + ($('reg-wa2').value.trim() || '-'),
+      'موبايل: ' + (localPhone($('reg-phone1').value) || $('reg-phone1').value.trim()),
+      'رقم تاني: ' + (localPhone($('reg-phone2').value) || '-'),
+      'واتساب النشاط: ' + (localPhone($('reg-wa2').value) || '-'),
       'العنوان: ' + $('reg-addr').value.trim(),
       'لوكيشن: ' + ($('reg-map').value.trim() || '-'),
       'المواعيد: ' + ($('reg-hours').value.trim() || '-'),
@@ -523,52 +538,90 @@
     return lines.join('\n');
   }
 
+  /* تمييز الحقل اللي فيه المشكلة والذهاب إليه، مع رسالة عربي تحته */
+  function clearBad() {
+    document.querySelectorAll('#tab-reg .bad').forEach((b) => b.classList.remove('bad'));
+    document.querySelectorAll('#tab-reg .reg-fail').forEach((m) => m.remove());
+    document.querySelectorAll('#tab-reg [aria-invalid="true"]').forEach((e) => e.removeAttribute('aria-invalid'));
+  }
+  function clearBadFor(el) {
+    if (!el) return;
+    const box = el.closest('.field, .check');
+    if (box) {
+      box.classList.remove('bad');
+      const m = box.nextElementSibling;
+      if (m && m.classList.contains('reg-fail')) m.remove();
+    }
+    el.removeAttribute('aria-invalid');
+    if (!document.querySelector('#tab-reg .bad')) $('reg-err').textContent = '';
+  }
+  /* الرسالة بتتحط تحت الحقل نفسه، والشاشة بتروح له، عشان الزائر يشوف المشكلة فين */
+  function fail(id, msg) {
+    $('reg-err').textContent = msg;
+    const el = $(id);
+    if (!el) return false;
+    el.setAttribute('aria-invalid', 'true');
+    const box = el.closest('.field, .check');
+    if (box) {
+      box.classList.add('bad');
+      let m = box.nextElementSibling;
+      if (!m || !m.classList.contains('reg-fail')) {
+        m = document.createElement('small');
+        m.className = 'reg-fail';
+        box.insertAdjacentElement('afterend', m);
+      }
+      m.textContent = msg;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (el.tagName !== 'SELECT' && el.type !== 'checkbox') {
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    }
+    return false;
+  }
+
   function validate() {
+    clearBad();
     const err = $('reg-err');
     err.textContent = '';
-    if (!$('reg-cat').value) { err.textContent = 'اختار نوع النشاط الأول.'; return false; }
+    if (!$('reg-cat').value) return fail('reg-cat', 'اختار نوع النشاط الأول.');
     const sb = subOf($('reg-cat').value);
-    if (sb && !$('reg-spec').value) { err.textContent = 'اختار ' + sb.label + '.'; return false; }
-    if ($('reg-name').value.trim().length < 3) { err.textContent = 'اكتب اسم النشاط أو عنوان الإعلان.'; return false; }
-    const p = $('reg-phone1').value.replace(/\D/g, '');
-    if (p.length < 8) { err.textContent = 'اكتب رقم موبايل صح (11 رقم).'; return false; }
-    if ($('reg-addr').value.trim().length < 3) { err.textContent = 'اكتب العنوان.'; return false; }
-    if (!$('reg-ok').checked) { err.textContent = 'لازم توافق على ظهور بياناتك في التطبيق.'; return false; }
+    if (sb && !$('reg-spec').value) return fail('reg-spec', 'اختار ' + sb.label + '.');
+    if ($('reg-name').value.trim().length < 3) return fail('reg-name', 'اكتب اسم النشاط أو عنوان الإعلان.');
+    if (!isPhone(localPhone($('reg-phone1').value))) return fail('reg-phone1', 'اكتب رقم موبايل صح (11 رقم)، أو رقم أرضي مع كود المحافظة.');
+    if ($('reg-phone2').value.trim() && !isPhone(localPhone($('reg-phone2').value))) return fail('reg-phone2', 'الرقم التاني مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
+    if ($('reg-wa2').value.trim() && !isPhone(localPhone($('reg-wa2').value))) return fail('reg-wa2', 'رقم واتساب النشاط مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
+    if ($('reg-addr').value.trim().length < 3) return fail('reg-addr', 'اكتب العنوان.');
+    if (!$('reg-ok').checked) return fail('reg-ok', 'لازم توافق على ظهور بياناتك في التطبيق.');
     return true;
+  }
+
+  /* رسالة التسجيل بتروح على واتساب إبراهيم برقمه الدولي (مصر 20) */
+  function waUrl(msg) {
+    const owner = String((S.settings && S.settings.phone1) || '01006792727').replace(/\D/g, '');
+    return 'https://wa.me/' + intl(owner) + '?text=' + encodeURIComponent(msg);
+  }
+
+  /* بنعيد بناء الرسالة والرابط من القيم الحالية، عشان اللي يعدّل بياناته
+     بعد المراجعة يتبعت آخر نسخة، مش نسخة قديمة */
+  function refreshSend() {
+    const msg = buildMessage();
+    $('reg-preview').textContent = msg;
+    $('reg-wa').href = waUrl(msg);
+    saveDraft();
+    return msg;
+  }
+  function refreshIfOpen() {
+    const card = $('reg-send-card');
+    if (card && !card.classList.contains('hidden')) refreshSend();
   }
 
   function review() {
     if (!validate()) return;
-    const msg = buildMessage();
-    const owner = String((S.settings && S.settings.phone1) || '01006792727').replace(/\D/g, '');
-    $('reg-preview').textContent = msg;
-    $('reg-wa').href = 'https://wa.me/' + intl(owner) + '?text=' + encodeURIComponent(msg);
-    $('reg-mail').href = 'mailto:' + ((S.settings && S.settings.email) || '') +
-      '?subject=' + encodeURIComponent('تسجيل نشاط في مباشر من أبوخليفة') +
-      '&body=' + encodeURIComponent(msg);
+    refreshSend();
     $('reg-send-card').classList.remove('hidden');
     $('reg-after').classList.add('hidden');
     $('reg-status').textContent = '';
-    saveDraft();
     $('reg-send-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function copyMsg() {
-    const msg = $('reg-preview').textContent;
-    const done = () => { $('reg-status').textContent = 'اتنسخت. الصقها في أي مكان تحبه.'; };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(done).catch(fallback);
-    } else { fallback(); }
-    function fallback() {
-      const ta = document.createElement('textarea');
-      ta.value = msg;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { $('reg-status').textContent = 'مش قادر ينسخ. اختار الكلام بإيدك وانسخه.'; }
-      document.body.removeChild(ta);
-    }
   }
 
   /* ---------- الأحداث ---------- */
@@ -668,11 +721,16 @@
         m.textContent = 'تم تحديد الموقع. تأكد إنك واقف في المحل.'; saveDraft();
       }, () => { m.textContent = 'ماقدرناش نحدد الموقع. اسمح بالموقع أو الصق رابط الخريطة.'; }, { enableHighAccuracy: true, timeout: 12000 });
     });
-    $('reg-wa').addEventListener('click', () => { setTimeout(() => { const a = $('reg-after'); a.classList.remove('hidden'); a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400); });
-    $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); });
-    FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', saveDraft); });
+    /* الإرسال على واتساب بس: قبل ما نفتح واتساب بنتأكد إن مفيش حقل ناقص */
+    $('reg-wa').addEventListener('click', (ev) => {
+      if (!validate()) { ev.preventDefault(); return; }
+      refreshSend();
+      setTimeout(() => { const a = $('reg-after'); a.classList.remove('hidden'); a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
+    });
+    $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); refreshIfOpen(); });
+    FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', () => { clearBadFor(el); saveDraft(); refreshIfOpen(); }); });
+    ['reg-pics', 'reg-ok'].forEach((id) => { const el = $(id); if (el) el.addEventListener('change', () => { clearBadFor(el); refreshIfOpen(); }); });
     $('reg-review').addEventListener('click', review);
-    $('reg-copy').addEventListener('click', copyMsg);
   }
 
   window.MBDir = {

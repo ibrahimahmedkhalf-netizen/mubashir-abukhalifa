@@ -64,6 +64,10 @@
 .gal-tx span{display:block;font-size:.76rem;color:#c8d6f5;line-height:1.5;margin-top:1px}
 .gal-ar{flex:0 0 auto;color:#ffd24a;font-weight:900;font-size:1.1rem;line-height:1}
 @media (max-width:360px){.gal-link{gap:9px;padding:10px 11px}.gal-ic{width:34px;height:34px;border-radius:11px}.gal-ic svg{width:22px;height:22px}.gal-tx span{font-size:.72rem}.gal-tx b{font-size:.9rem}}
+/* صفحة التسجيل: تمييز الحقل اللي فيه مشكلة */
+#tab-reg .bad input, #tab-reg .bad select, #tab-reg .bad textarea{border-color:#e0384a !important;box-shadow:0 0 0 3px rgba(224,56,74,.22) !important}
+#tab-reg .bad label, #tab-reg .check.bad span{color:#ff8f9c}
+#tab-reg .reg-fail{display:block;margin:-4px 0 12px;color:#ff8f9c;font-size:.8rem;font-weight:700;line-height:1.7}
 </style>
 </head>
 <body>
@@ -367,19 +371,17 @@
         <input type="checkbox" id="reg-ok">
         <span>أنا صاحب النشاط أو الإعلان وموافق إن بياناتي وأرقامي تظهر في مباشر من أبوخليفة.</span>
       </label>
-      <p class="status err" id="reg-err"></p>
+      <p class="status err" id="reg-err" role="alert" aria-live="polite"></p>
       <button class="btn wide" id="reg-review">مراجعة البيانات</button>
     </div>
 
     <div class="card hidden" id="reg-send-card">
       <h2>خطوة أخيرة: ابعت التسجيل</h2>
-      <p class="muted">شوف البيانات، وبعدين اختار طريقة الإرسال. لو عندك صور، ابعتها على واتساب الإدارة بعد الرسالة.</p>
+      <p class="muted">شوف البيانات، وبعدين ابعتهم على واتساب. لو عندك صور، ابعتها على واتساب الإدارة بعد الرسالة.</p>
       <div class="preview" id="reg-preview"></div>
       <div class="send-note">📲 مهم: لما تضغط الزرار هيفتح واتساب والرسالة جاهزة. <b>لازم تضغط زرار الإرسال ➤ جوه واتساب</b> عشان طلبك يوصل لإبراهيم.</div>
       <a class="btn green wide" id="reg-wa" target="_blank" rel="noopener">📲 ابعت على واتساب</a>
-      <div class="send-after hidden" id="reg-after" role="alert">⚠️ اتأكد إنك ضغطت <b>إرسال ➤</b> في واتساب. لو ماضغطتش، طلبك <b>ماوصلش</b>. بعد ما يوصل، ابعت اللوجو والصور على واتساب الإدارة (حتى لو بعت التسجيل بالإيميل).</div>
-      <a class="btn wide" id="reg-mail" style="margin-top:8px">✉️ ابعت على الإيميل</a>
-      <button class="btn gray wide" id="reg-copy" style="margin-top:8px">📋 انسخ البيانات</button>
+      <div class="send-after hidden" id="reg-after" role="alert">⚠️ اتأكد إنك ضغطت <b>إرسال ➤</b> في واتساب. لو ماضغطتش، طلبك <b>ماوصلش</b>. بعد ما يوصل، ابعت اللوجو والصور على واتساب الإدارة.</div>
       <p class="status" id="reg-status"></p>
     </div>
   </section>
@@ -507,7 +509,7 @@
 <div id="dir-modal" class="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" data-close aria-label="إغلاق">✕</button><div id="dir-modal-body"></div></div></div>
 <div id="dir-zoom" class="zoom"><img id="dir-zoom-img" alt=""></div>
 <script src="assets/js/store.js?v=3"></script>
-<script src="assets/js/directory.js?v=32"></script>
+<script src="assets/js/directory.js?v=33"></script>
 <script src="assets/js/promo.js?v=2"></script>
 <script src="assets/js/video.js?v=2"></script>
 <script src="assets/js/slides.js?v=4"></script>
