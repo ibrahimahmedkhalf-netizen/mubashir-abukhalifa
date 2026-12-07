@@ -30,8 +30,7 @@ PAGE_URL_RE = re.compile(r"^https://(www\.|m\.)?facebook\.com/qaryetabokhalifa/(
 REEL_RE = re.compile(r"^https://(www\.)?facebook\.com/reel/\d+/?$", re.I)
 ACCUSATION_WORDS = [
     "اتهام", "متهم", "سرق", "حرامي", "فساد", "مرتشي", "رشوة", "نصب", "نصاب",
-    "تحرش", "قتل", "جريمة", "بلطجة", "تهديد", "شكوى", "بيشتكي", "خان", "كذب",
-    "مخالف", "مخالفة", "غرامة", "قضية", "محضر", "بلاغ",
+    "تحرش", "قتل", "جريمة", "بلطجة", "خان", "كذب", "مزور", "مزيفة",
 ]
 NEWS = "data/news.json"
 LOG = "data/news_log.json"
