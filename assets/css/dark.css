@@ -97,6 +97,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(246,197,20,.
 .biz-logo { background: #0b1a40; border-color: rgba(246,197,20,.35); }
 .biz-logo .logo-ph { background: linear-gradient(145deg, #1c3d96, #0b1f5e); color: var(--yellow); }
 .thumbs .th { background: #0b1a40; }
+.g-lead, .g-t { background: #0b1a40; }
 .empty { background: rgba(255,255,255,.03); border-color: rgba(120,160,255,.3); }
 .empty h3 { color: #fff; }
 .empty .big .ic { display: block; line-height: 0; margin-bottom: 6px; }

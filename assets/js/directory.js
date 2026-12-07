@@ -184,18 +184,82 @@
     return bits.join(' · ');
   }
 
+  /* ---------- معرض صور النشاط: صورة كبيرة + شريط مصغرات + عرض ملء الشاشة ----------
+     نفس الشكل لكل الأنشطة اللي عندها صور. النشاط اللي ماعندهوش صور مابيعرضش أي إطار. */
+  function galBtn(e, p, i, cls, label) {
+    const fit = e.fit === 'contain' ? ' fit-contain' : '';
+    return '<button class="' + cls + fit + '" type="button" data-gal="' + i + '" data-full="' + esc(imgSrc(p)) + '" aria-label="' + esc(label) + '">' +
+      '<img src="' + esc(thumbSrc(p)) + '" data-full="' + esc(imgSrc(p)) + '" alt="' + esc(e.name + ' — صورة ' + (i + 1)) + '" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">' +
+      '</button>';
+  }
+  function galleryHtml(e) {
+    const photos = (e.photos || []).filter(Boolean);
+    if (!photos.length) return '';
+    const lead = galBtn(e, photos[0], 0, 'g-lead', 'تكبير صورة ' + e.name);
+    const strip = photos.length > 1
+      ? '<div class="g-strip">' + photos.map((p, i) => galBtn(e, p, i, 'g-t', 'صورة ' + (i + 1) + ' من ' + photos.length)).join('') + '</div>'
+      : '';
+    return '<div class="g-gal">' + lead + strip + '</div>';
+  }
+
+  /* عرض الصور ملء الشاشة: صور النشاط كلها، تنقّل بالسهم أو الأزرار، ويتقفل بالضغط أو Esc */
+  var Z = null;
+  function zoomBuild() {
+    const box = $('dir-zoom');
+    if (!box || box.dataset.built) return box;
+    box.innerHTML = '<img id="dir-zoom-img" alt="">' +
+      '<button class="z-btn z-prev" type="button" aria-label="الصورة السابقة">‹</button>' +
+      '<button class="z-btn z-next" type="button" aria-label="الصورة اللي بعدها">›</button>' +
+      '<span class="z-count" id="dir-zoom-count"></span>' +
+      '<button class="z-btn z-x" type="button" aria-label="قفل الصورة">✕</button>';
+    box.dataset.built = '1';
+    box.addEventListener('click', function (ev) {
+      if (ev.target.closest('.z-prev')) { zoomStep(-1); return; }
+      if (ev.target.closest('.z-next')) { zoomStep(1); return; }
+      zoomClose();
+    });
+    return box;
+  }
+  function zoomPaint() {
+    if (!Z) return;
+    const img = $('dir-zoom-img');
+    if (img) img.src = Z.srcs[Z.i];
+    const cnt = $('dir-zoom-count');
+    if (cnt) cnt.textContent = Z.srcs.length > 1 ? (Z.i + 1) + ' من ' + Z.srcs.length : '';
+    const box = $('dir-zoom');
+    if (box) {
+      const nav = box.querySelectorAll('.z-prev, .z-next');
+      for (let i = 0; i < nav.length; i++) nav[i].style.display = Z.srcs.length > 1 ? '' : 'none';
+    }
+  }
+  function zoomOpen(srcs, i) {
+    const list = (srcs || []).filter(Boolean);
+    if (!list.length) return;
+    Z = { srcs: list, i: Math.max(0, Math.min(i || 0, list.length - 1)) };
+    const box = zoomBuild();
+    if (!box) return;
+    zoomPaint();
+    box.classList.add('open');
+    document.body.classList.add('noscroll');
+  }
+  function zoomStep(d) {
+    if (!Z) return;
+    Z.i = (Z.i + d + Z.srcs.length) % Z.srcs.length;
+    zoomPaint();
+  }
+  function zoomClose() {
+    const box = $('dir-zoom');
+    if (box) box.classList.remove('open');
+    const m = $('dir-modal');
+    if (!m || !m.classList.contains('open')) document.body.classList.remove('noscroll');
+    Z = null;
+  }
+
   function entryHtml(e) {
     const cat = catOf(e.cat);
     const tag = e.spec || cat.name;
-    const photos = (e.photos || []).filter(Boolean);
     const acts = actsHtml(e);
-    let strip = '';
-    if (photos.length) {
-      strip = '<div class="thumbs">' + photos.slice(0, 3).map((p, i) => {
-        const more = i === 2 && photos.length > 3 ? '<em>+' + (photos.length - 3) + '</em>' : '';
-        return '<span class="th' + (e.fit === 'contain' ? ' fit-contain' : '') + '"><img src="' + esc(thumbSrc(p)) + '" data-full="' + esc(imgSrc(p)) + '" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">' + more + '</span>';
-      }).join('') + '</div>';
-    }
+    const gal = galleryHtml(e);
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
       '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + '</div></div>' +
@@ -205,7 +269,7 @@
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
       (e.updated ? '<div class="meta">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</div>' : '') +
-      strip +
+      gal +
       (acts ? '<div class="acts">' + acts + '</div>' : '') +
       '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
       '</div>';
@@ -718,12 +782,43 @@
       const b = ev.target.closest('[data-open]');
       if (b) openDetail(b.dataset.open);
     });
+    document.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.g-gal [data-gal]');
+      if (!b) return;
+      const box = b.closest('.g-gal');
+      if (!box) return;
+      ev.preventDefault();
+      const items = box.querySelectorAll('[data-gal]');
+      const srcs = [];
+      const seen = {};
+      for (let i = 0; i < items.length; i++) {
+        const k = items[i].getAttribute('data-gal');
+        if (seen[k]) continue;
+        seen[k] = 1;
+        srcs.push(items[i].getAttribute('data-full'));
+      }
+      zoomOpen(srcs, parseInt(b.getAttribute('data-gal'), 10) || 0);
+    });
+    document.addEventListener('keydown', (ev) => {
+      const box = $('dir-zoom');
+      if (!box || !box.classList.contains('open')) return;
+      if (ev.key === 'Escape') { zoomClose(); return; }
+      if (ev.key === 'ArrowLeft') { zoomStep(1); return; }
+      if (ev.key === 'ArrowRight') { zoomStep(-1); }
+    });
     $('dir-modal').addEventListener('click', (ev) => {
       const z = ev.target.closest('[data-zoom]');
-      if (z) { $('dir-zoom-img').src = z.dataset.zoom; $('dir-zoom').classList.add('open'); return; }
+      if (z) {
+        const g = z.closest('.gallery');
+        const items = g ? g.querySelectorAll('[data-zoom]') : [z];
+        const srcs = [];
+        let idx = 0;
+        for (let i = 0; i < items.length; i++) { srcs.push(items[i].getAttribute('data-zoom')); if (items[i] === z) idx = i; }
+        zoomOpen(srcs, idx);
+        return;
+      }
       if (ev.target.closest('[data-close]') || ev.target === $('dir-modal')) closeDetail();
     });
-    $('dir-zoom').addEventListener('click', () => $('dir-zoom').classList.remove('open'));
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDetail(); });
 
     document.addEventListener('click', (ev) => {
