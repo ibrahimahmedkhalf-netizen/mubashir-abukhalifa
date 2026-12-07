@@ -87,6 +87,11 @@
 .visit-box.on{display:flex}
 .visit-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(47,107,255,.16);border:1px solid #2f6bff;color:#dbe6ff;font-size:13.5px;font-weight:800;line-height:1.6}
 .visit-pill b{color:#ffd75e;font-size:15px;font-weight:900}
+/* عداد الأشخاص: لون وشكل مختلفين عن عداد الزيارات عشان يبان الفرق */
+.people-pill{background:linear-gradient(135deg,#0f8a53,#0a5c38);border:1px solid #2fbf74;color:#eafff4;box-shadow:0 6px 18px rgba(34,197,94,.22)}
+.people-pill b{color:#fff;font-size:15.5px}
+.people-pill .pp-ic{font-size:14px}
+.visit-hint{margin-top:6px;font-size:11.5px;line-height:1.6;color:#9db0d4}
 </style>
 <link rel="stylesheet" href="assets/css/home-layout.css?v=3">
 </head>
@@ -527,7 +532,11 @@
     <div class="sf-credit" style="margin-top:6px">اللينك المختصر: <a href="https://is.gd/abokhalifa" target="_blank" rel="noopener" style="color:#ffd75e;text-decoration:none;direction:ltr;display:inline-block">is.gd/abokhalifa</a></div>
     <div class="sf-credit" style="margin-top:6px">جروب القرية على فيسبوك: <a href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener" style="color:#ffd75e;text-decoration:none">انضم من هنا</a></div>
     <div class="sf-credit" style="margin-top:6px"><a href="about.html" style="color:#ffd75e;text-decoration:none">عن المنصة</a> · <a href="install.html" style="color:#ffd75e;text-decoration:none">تثبيت المنصة</a> · <a href="privacy.html" style="color:#ffd75e;text-decoration:none">سياسة الخصوصية</a> · <a href="gallery.html" style="color:#ffd75e;text-decoration:none">صور أبوخليفة</a></div>
-    <div class="visit-box" id="visit-box"><span class="visit-pill">👣 عدد زوار المنصة: <b id="visit-count">—</b></span></div>
+    <div class="visit-box" id="visit-box">
+      <span class="visit-pill">👣 عدد زوار المنصة: <b id="visit-count">—</b></span>
+      <span class="visit-pill people-pill" id="people-box" title="كل جهاز أو متصفح بيتحسب مرة واحدة بس"><span class="pp-ic">👥</span> عدد الأشخاص: <b id="people-count">—</b></span>
+    </div>
+    <div class="visit-hint" id="visit-hint" style="display:none">الزيارات بتتعد كل مرة تدخل، والأشخاص كل جهاز بيتحسب مرة واحدة.</div>
   </footer>
 
   <p class="footer-note">مباشر من أبوخليفة — البيانات محفوظة على GitHub من غير قاعدة بيانات.</p>
@@ -548,6 +557,7 @@
 <script src="assets/js/store.js?v=3"></script>
 <script src="assets/js/directory.js?v=37"></script>
 <script src="assets/js/counter.js?v=1" defer></script>
+<script src="assets/js/people.js?v=1" defer></script>
 <script src="assets/js/promo.js?v=2"></script>
 <script src="assets/js/video.js?v=2"></script>
 <script src="assets/js/slides.js?v=4"></script>
