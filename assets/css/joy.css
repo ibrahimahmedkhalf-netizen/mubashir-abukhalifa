@@ -196,3 +196,6 @@
 .btn.yellow, .chip.on { box-shadow: 0 4px 12px rgba(var(--j-gold), .4); }
 /* إيقاع المسافات: نفس البُعد بين الكروت */
 .entry { margin-bottom: var(--j-s3); }
+
+/* بطاقة الأقسام: متمتدش لارتفاع البطاقة الكبيرة اللي جنبها */
+.cat-grid .cat-tile.has-ph:not(.big) { align-self: start; }
