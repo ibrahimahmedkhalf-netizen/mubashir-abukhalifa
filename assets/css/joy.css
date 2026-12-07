@@ -160,3 +160,39 @@
 .cat-grid .cat-tile.has-ph b { overflow-wrap: anywhere; }
 /* الأسماء تظهر كاملة دايمًا من غير قص */
 .cat-grid .cat-tile.has-ph b, .cat-grid .cat-tile.has-ph:not(.big) b { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; max-height: none; height: auto; }
+
+/* ===== طبقة التناسق (v10): مقياس واحد للزوايا والظلال والمسافات ومنطق واحد للألوان =====
+   زوايا: --j-r-s 10 للعناصر الصغيرة، --j-r-m 14 للأزرار والصور الداخلية، --j-r-l 20 للكروت والأقسام والنافذة، كبسولة للشيبس.
+   ظلال: --j-sh-1 خفيف للكروت، --j-sh-2 للعناصر البارزة (الصور والأزرار)، --j-sh-3 للنافذة السفلية.
+   مسافات: 4 / 8 / 12 / 16. حافة اللون: شريط علوي 4px بلون القسم (--jc) على البطاقة والكارت، وشريط ذهبي-أحمر على العناوين. */
+:root {
+  --j-r-s: 10px; --j-r-m: 14px; --j-r-l: 20px; --j-r: 20px;
+  --j-sh-1: 0 3px 12px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
+  --j-sh-2: 0 8px 18px rgba(0, 0, 0, .42);
+  --j-sh-3: 0 -10px 40px rgba(var(--j-blue), .35);
+  --j-s1: 4px; --j-s2: 8px; --j-s3: 12px; --j-s4: 16px;
+}
+/* كروت وأقسام وبطاقات الدليل ونافذة التفاصيل: نفس الزاوية الكبيرة ونفس الظل */
+.card, .cat-grid .cat-tile, .entry, .inst-os { border-radius: var(--j-r-l); box-shadow: var(--j-sh-1); }
+.modal .sheet { border-radius: var(--j-r-l) var(--j-r-l) 0 0; box-shadow: var(--j-sh-3); }
+/* العناصر الداخلية: زاوية متوسطة وظل بارز */
+.cat-tile .ph { border-radius: var(--j-r-m); box-shadow: var(--j-sh-2), 0 0 0 2px rgba(var(--jc, var(--j-blue)), .8), inset 0 -18px 22px -14px rgba(0, 0, 0, .55); }
+.btn, .inst-btn, .share, .pg .wa, .entry .acts a, .d-acts a { border-radius: var(--j-r-m); }
+.d-about, .inst-tip, .warn { border-radius: var(--j-r-m); }
+.cat-tile.has-ph b { border-radius: var(--j-r-s); }
+.chip, .entry .tag, .d-head .tag, .pg-back { border-radius: 999px; }
+/* حافة اللون: نفس الشريط العلوي 4px على بطاقات الأقسام وكروت الدليل */
+.cat-grid .cat-tile::before { height: 4px; right: 0; left: 0; border-radius: 0; background: linear-gradient(90deg, rgb(var(--jc, var(--j-blue))), rgb(var(--j-gold)), rgb(var(--jc, var(--j-blue)))); }
+.cat-grid .cat-tile { overflow: hidden; }
+.cat-grid .cat-tile.has-ph { padding-top: 10px; }
+.entry { padding-top: var(--j-s4); }
+/* نافذة التفاصيل: الشريط العلوي بنفس منطق الكروت (لون القسم ثم دهبي) */
+.modal .sheet { border-top: 4px solid rgb(var(--j-gold)); }
+/* التابات: الحالة النشطة دهبي بنفس الشريط، والأيقونة نفس الحجم */
+.tabbar { border-radius: var(--j-r-l) var(--j-r-l) 0 0; }
+.tabbar button.active::after { height: 4px; left: 22%; right: 22%; }
+/* الأزرار: نفس الظل البارز */
+.btn { box-shadow: 0 6px 16px rgba(0, 72, 216, .38); }
+.btn.yellow, .chip.on { box-shadow: 0 4px 12px rgba(var(--j-gold), .4); }
+/* إيقاع المسافات: نفس البُعد بين الكروت */
+.entry { margin-bottom: var(--j-s3); }
