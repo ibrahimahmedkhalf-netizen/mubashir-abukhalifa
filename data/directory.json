@@ -1042,6 +1042,23 @@
     "assets/uploads/shops-1/p4.jpg",
     "assets/uploads/shops-1/p5.jpg"
    ]
+  },
+  {
+   "id": "hair-1",
+   "cat": "hair",
+   "spec": "",
+   "name": "معلجات الشعر والبشره",
+   "sub": "المسؤول: سماح سعيد — الاتصال قبل ماتيجي المكان",
+   "address": "الجبسات خلف المخبز فوق فهد الحلاق",
+   "hours": "من 9ص ل6م",
+   "phones": [
+    "01000487017"
+   ],
+   "whatsapp": "01000487017",
+   "maps": "",
+   "photos": [],
+   "verified": true,
+   "updated": "2026-12-07"
   }
  ],
  "subs": {
