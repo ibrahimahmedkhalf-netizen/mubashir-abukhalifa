@@ -319,7 +319,7 @@ button { font-family: inherit; cursor: pointer; }
 .zoom .z-prev { right: 14px; top: 50%; transform: translateY(-50%); }
 .zoom .z-next { left: 14px; top: 50%; transform: translateY(-50%); }
 .zoom .z-x { top: 14px; left: 14px; font-size: 1rem; }
-.zoom .z-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #fff;
+.zoom .z-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #fff; direction: ltr;
   font-size: .85rem; background: rgba(0,0,0,.5); padding: 3px 12px; border-radius: 20px; }
 .entry .more { display: block; width: 100%; margin-top: 10px; background: none; border: 0; border-top: 1px solid #eef1f6;
   padding: 9px 0 0; font-family: inherit; font-size: .82rem; font-weight: 700; color: var(--blue); cursor: pointer; text-align: center; }

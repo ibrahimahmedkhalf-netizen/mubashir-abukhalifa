@@ -225,7 +225,7 @@
     const img = $('dir-zoom-img');
     if (img) img.src = Z.srcs[Z.i];
     const cnt = $('dir-zoom-count');
-    if (cnt) cnt.textContent = Z.srcs.length > 1 ? (Z.i + 1) + ' من ' + Z.srcs.length : '';
+    if (cnt) cnt.textContent = Z.srcs.length > 1 ? (Z.i + 1) + ' / ' + Z.srcs.length : '';
     const box = $('dir-zoom');
     if (box) {
       const nav = box.querySelectorAll('.z-prev, .z-next');
