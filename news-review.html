@@ -72,15 +72,7 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 
 $('repo').value = repo; $('token').value = token;
 
-const DEMO_ITEMS = [
- {id:'d1', title:'[محذوف]', title_original:'[محذوف]',
-  body:'[محذوف]', source_name:'شبكة تواصل الإخبارية', published_at:'2026-12-07T08:40:00+02:00', reason:'مصدر غير معتمد', url:'#'},
- {id:'d2', title:'[محذوف]', title_original:'[محذوف]',
-  body:'[محذوف]', source_name:'المصري اليوم', published_at:'2026-12-07T07:10:00+02:00', reason:'موضوع محجوز: وفيات وإصابات', url:'#'},
- {id:'d3', title:'[محذوف]', title_original:'[محذوف]',
-  body:'', source_name:'اليوم السابع', published_at:'2026-12-07T06:05:00+02:00', reason:'موضوع محجوز: اعتقال وقضايا', url:'#',
-  also_reported_by:[{source_name:'فيتو'},{source_name:'جريدة الدستور'}]}
-];
+const DEMO_ITEMS = [];
 
 function fmt(iso){ try { return new Date(iso).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'}); } catch(e){ return iso||''; } }
 
