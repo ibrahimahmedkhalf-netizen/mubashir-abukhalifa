@@ -360,4 +360,7 @@ p { text-wrap: pretty; }
 .mq-track.mq-fade { opacity: 0; }
 .mq-track .ad-card.promo { text-decoration: none; border-color: rgba(246, 197, 20, .85); }
 .mq-track .ad-card.promo .ad-thumb { aspect-ratio: 4 / 5; background: #0b1226; }
+/* كروت الشريط المتحرك كلها نفس الطول: الصورة هي اللي بتتمدد، مفيش فراغ تحت الكلام */
+.mq-track .ad-card .ad-thumb { flex: 1 1 auto; aspect-ratio: auto; min-height: 132px; }
+.mq-track .ad-card.promo .ad-thumb { flex: 1 1 auto; aspect-ratio: auto; min-height: 132px; }
 .mq-track .ad-card.promo .ad-thumb img { object-fit: contain; }

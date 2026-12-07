@@ -64,8 +64,12 @@
 
   /* الأقسام اللي فيها نشاط بس هي اللي بتظهر في الشبكة وفي الشرائح.
      القسم الفاضي بيفضل في البيانات وفي اختيارات التسجيل، وبيظهر لوحده أول ما ينزل فيه نشاط. */
+  /* النشاط ممكن يبقى في أكتر من قسم: cat هو القسم الأساسي، وcats أقسام إضافية (زي محلات الأقمشة) */
+  function inCat(e, id) {
+    return !!e && (e.cat === id || (Array.isArray(e.cats) && e.cats.indexOf(id) !== -1));
+  }
   function hasEntries(id) {
-    return ((S.data && S.data.entries) || []).some((e) => e.cat === id);
+    return ((S.data && S.data.entries) || []).some((e) => inCat(e, id));
   }
   /* أقسام طلب صاحب التطبيق إنها تفضل ظاهرة حتى وهي فاضية */
   const ALWAYS_SHOWN = { personal: 1, cars: 1, salon: 1, accessories: 1 };
@@ -106,7 +110,7 @@
 
   /* ---------- عرض النتائج ---------- */
   function matches(e) {
-    if (S.cat !== 'all' && e.cat !== S.cat) return false;
+    if (S.cat !== 'all' && !inCat(e, S.cat)) return false;
     if (S.spec !== 'all' && subOf(S.cat) && e.spec !== S.spec) return false;
     if (!S.q) return true;
     const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), e.price, e.area, e.rooms, (e.phones || []).join(' ')].join(' '));

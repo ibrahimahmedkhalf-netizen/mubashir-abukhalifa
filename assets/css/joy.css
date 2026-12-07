@@ -17,10 +17,18 @@
 }
 .cat-grid .cat-tile::before { content: ""; position: absolute; top: 0; right: 14%; left: 14%; height: 3px; border-radius: 0 0 4px 4px;
   background: linear-gradient(90deg, rgba(var(--jc), 0), rgb(var(--jc)), rgba(var(--jc), 0)); }
-.cat-grid .cat-tile .ic { background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .20), rgba(var(--jc), .30) 70%);
-  border: 1px solid rgba(var(--jc), .5); border-radius: 50%; padding: 6px; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
-.cat-grid .cat-tile .ic img { width: 30px; height: 30px; }
-.cat-grid .cat-tile.big .ic img { width: 44px; height: 44px; }
+/* أيقونة القسم: دايرة ملوّنة كبيرة بحلقة دهبي ولمعة، بدل أيقونة صغيرة باهتة */
+.cat-grid .cat-tile .ic { width: 56px; height: 56px; margin: 0 auto 6px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, .38), rgba(var(--jc), .62) 72%);
+  border: 2px solid rgba(var(--j-gold, 246, 197, 20), .62); border-radius: 50%; padding: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.cat-grid .cat-tile .ic img { width: 32px; height: 32px; }
+.cat-grid .cat-tile.big .ic { width: 66px; height: 66px; margin: 0 0 8px; }
+.cat-grid .cat-tile.big .ic img { width: 42px; height: 42px; }
+@keyframes ic-pop { 0% { transform: scale(.72); opacity: 0 } 60% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
+.cat-grid .cat-tile .ic { animation: ic-pop .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+@media (prefers-reduced-motion: reduce) { .cat-grid .cat-tile .ic { animation: none } }
 .cat-grid .cat-tile:active .ic { transform: scale(1.18) rotate(-6deg); }
 @media (hover: hover) { .cat-grid .cat-tile:hover .ic { transform: scale(1.12) rotate(-5deg); } }
 .cat-grid .cat-tile.big { border-color: rgba(var(--j-gold), .8); background: linear-gradient(160deg, rgba(var(--j-gold), .26), rgba(10, 26, 72, .8) 75%); }
