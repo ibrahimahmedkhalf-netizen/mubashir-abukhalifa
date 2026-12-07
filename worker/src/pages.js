@@ -13,7 +13,7 @@ export function htmlHeaders(ct = 'text/html; charset=utf-8') {
 }
 
 export function loginPageHtml(pagesBase) {
-  const logo = pagesBase + '/assets/img/logo-sky-round-256.png';
+  const logo = pagesBase + '/assets/img/logo-primary-256.png';
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>

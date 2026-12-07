@@ -2,7 +2,7 @@
    كل خبر بيظهر بلوجو «مباشر من أبوخليفة» + التوقيع + اسم المصدر الأصلي ولينكه.
    إضافة بس: مش بيلمس أي حاجة موجودة. الاستخدام: <div id="news-feed"></div> + السكربت. */
 (function () {
-  var LOGO = 'assets/img/logo-sky-round-256.png';
+  var LOGO = 'assets/img/logo-primary-256.png';
   var BOX = document.getElementById('news-feed');
   if (!BOX) return;
   var LIMIT = parseInt(BOX.getAttribute('data-limit') || '12', 10);

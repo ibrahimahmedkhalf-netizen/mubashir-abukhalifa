@@ -43,7 +43,7 @@
       return '<button type="button" data-tab="' + n.tab + '">' + n.label + '</button>';
     }).join('');
     bar.innerHTML =
-      '<a class="nv-brand" href="#"><picture style="display:contents"><source srcset="assets/img/logo-sky-round-256.webp" type="image/webp"><img src="assets/img/logo-sky-round-256.png" alt=""></picture><span>مباشر من أبوخليفة</span></a>' +
+      '<a class="nv-brand" href="#"><picture style="display:contents"><source srcset="assets/img/logo-primary-256.webp" type="image/webp"><img src="assets/img/logo-primary-256.png" alt=""></picture><span>مباشر من أبوخليفة</span></a>' +
       '<div class="nv-links">' + links + '</div>' +
       '<button class="nv-search" type="button" aria-label="بحث">🔍</button>';
     document.body.appendChild(bar);

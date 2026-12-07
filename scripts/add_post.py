@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 CAIRO = timezone(timedelta(hours=2))
 BYLINE = "بقلم إبراهيم خلف · مباشر من أبوخليفة"
-LOGO = "assets/img/logo-sky-round-256.png"
+LOGO = "assets/img/logo-primary-256.png"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE_REASON = "خبر من صفحة رسمية — محتاج مراجعة"
 
