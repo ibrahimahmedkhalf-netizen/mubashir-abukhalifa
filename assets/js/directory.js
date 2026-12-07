@@ -215,6 +215,7 @@
       '<div class="d-extra">' +
         ((e.maps || !e.site) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
+        '<a class="rep" href="remove.html">🗑️ شيل بياناتي</a>' +
       '</div>' +
       '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery +
       rvBox(e.id, e.name);
