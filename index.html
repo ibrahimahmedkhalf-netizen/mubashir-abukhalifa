@@ -67,6 +67,24 @@
 #tab-reg .bad label, #tab-reg .check.bad span{color:#ff8f9c}
 #tab-reg .reg-fail{display:block;margin:-4px 0 12px;color:#ff8f9c;font-size:.8rem;font-weight:700;line-height:1.7}
 #tab-reg .reg-done{margin:10px 0 0;padding:12px;border-radius:12px;background:rgba(34,197,94,.14);border:1px solid #178a4c;color:#c9f7da;font-size:14px;font-weight:800;line-height:1.8;text-align:center}
+/* حالة الطلب: لسه ما اتبعتش / اتبعت */
+#tab-reg .reg-state{margin:12px 0 10px;padding:14px;border-radius:14px;background:rgba(224,56,74,.15);border:1px solid #e0384a;color:#ffd6d6;font-size:14px;line-height:1.9;text-align:right}
+#tab-reg .reg-state.ok{background:rgba(34,197,94,.14);border-color:#178a4c;color:#c9f7da}
+#tab-reg .reg-state.hidden{display:none}
+#tab-reg .rs-title{font-size:15.5px;font-weight:900;margin:0 0 8px;color:#fff;line-height:1.7}
+#tab-reg .rs-steps{margin:0;padding:0 20px 0 0;font-weight:600}
+#tab-reg .rs-steps li{margin:0 0 7px}
+#tab-reg .rs-steps li:last-child{margin-bottom:0}
+#tab-reg .rs-steps b,#tab-reg .rs-title b{color:#fff}
+#tab-reg .rs-sub{margin:8px 0 0;font-weight:600}
+#tab-reg #reg-sent{margin-top:10px;background:#0e2a1d;border:1px solid #2f9e63;color:#9ff0c0;font-weight:800}
+#tab-reg #reg-sent.hidden{display:none}
+#tab-reg #reg-wa{margin-top:4px}
+/* عداد الزوار */
+.visit-box{display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap}
+.visit-box.on{display:flex}
+.visit-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(47,107,255,.16);border:1px solid #2f6bff;color:#dbe6ff;font-size:13.5px;font-weight:800;line-height:1.6}
+.visit-pill b{color:#ffd75e;font-size:15px;font-weight:900}
 </style>
 <link rel="stylesheet" href="assets/css/home-layout.css?v=2">
 </head>
@@ -378,9 +396,24 @@
       <h2>خطوة أخيرة: ابعت التسجيل</h2>
       <p class="muted">شوف البيانات، وبعدين ابعتهم على واتساب. لو عندك صور، ابعتها على واتساب الإدارة بعد الرسالة.</p>
       <div class="preview" id="reg-preview"></div>
-      <div class="send-note">📲 مهم: لما تضغط الزرار هيفتح واتساب والرسالة جاهزة. <b>لازم تضغط زرار الإرسال ➤ جوه واتساب</b> عشان طلبك يوصل لإبراهيم.</div>
+      <div class="send-note">📲 لما تضغط الزرار الأخضر هيفتح واتساب والرسالة جاهزة. <b>الطلب مايتسجلش غير لما تضغط زرار الإرسال ➤ جوه واتساب.</b></div>
+
+      <div class="reg-state" id="reg-after" role="status" aria-live="polite">
+        <div class="rs-title">🔴 طلبك <b>لسه ما اتبعتش</b> — ماوصلناش حاجة لحد دلوقتي.</div>
+        <ol class="rs-steps">
+          <li>اضغط زرار <b>«📲 ابعت على واتساب»</b> اللي تحت.</li>
+          <li>جوه واتساب اضغط زرار الإرسال <b>➤</b> (السهم اللي جنب خانة الكتابة).</li>
+          <li>ارجع للصفحة دي واضغط <b>«✅ بعت الرسالة»</b> عشان نتأكد إنها وصلت.</li>
+        </ol>
+      </div>
+
       <a class="btn green wide" id="reg-wa" target="_blank" rel="noopener">📲 ابعت على واتساب</a>
-      <div class="send-after hidden" id="reg-after" role="alert">⚠️ اتأكد إنك ضغطت <b>إرسال ➤</b> في واتساب. لو ماضغطتش، طلبك <b>ماوصلش</b>. بعد ما يوصل، ابعت اللوجو والصور على واتساب الإدارة.</div>
+      <button type="button" class="btn wide" id="reg-sent">✅ بعت الرسالة على واتساب</button>
+
+      <div class="reg-state ok hidden" id="reg-after-sent" role="status" aria-live="polite">
+        <div class="rs-title">✅ تمام — طلبك اتبعت على واتساب.</div>
+        <p class="rs-sub">لو عندك لوجو أو صور، ابعتها على واتساب الإدارة بعد الرسالة، واكتب اسم النشاط معاها عشان نربطها بيك.</p>
+      </div>
       <p class="reg-done hidden" id="reg-done" role="status">✅ هنراجع البيانات وهنكلمك.</p>
       <p class="status" id="reg-status"></p>
     </div>
@@ -491,6 +524,7 @@
     <div class="sf-credit" style="margin-top:6px">اللينك المختصر: <a href="https://is.gd/abokhalifa" target="_blank" rel="noopener" style="color:#ffd75e;text-decoration:none;direction:ltr;display:inline-block">is.gd/abokhalifa</a></div>
     <div class="sf-credit" style="margin-top:6px">جروب القرية على فيسبوك: <a href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener" style="color:#ffd75e;text-decoration:none">انضم من هنا</a></div>
     <div class="sf-credit" style="margin-top:6px"><a href="about.html" style="color:#ffd75e;text-decoration:none">عن المنصة</a> · <a href="install.html" style="color:#ffd75e;text-decoration:none">تثبيت المنصة</a> · <a href="privacy.html" style="color:#ffd75e;text-decoration:none">سياسة الخصوصية</a> · <a href="gallery.html" style="color:#ffd75e;text-decoration:none">صور أبوخليفة</a></div>
+    <div class="visit-box" id="visit-box"><span class="visit-pill">👣 عدد زوار المنصة: <b id="visit-count">—</b></span></div>
   </footer>
 
   <p class="footer-note">مباشر من أبوخليفة — البيانات محفوظة على GitHub من غير قاعدة بيانات.</p>
@@ -509,7 +543,8 @@
 <div id="dir-modal" class="modal" role="dialog" aria-modal="true"><div class="sheet"><button class="x" data-close aria-label="إغلاق">✕</button><div id="dir-modal-body"></div></div></div>
 <div id="dir-zoom" class="zoom"><img id="dir-zoom-img" alt=""></div>
 <script src="assets/js/store.js?v=3"></script>
-<script src="assets/js/directory.js?v=35"></script>
+<script src="assets/js/directory.js?v=36"></script>
+<script src="assets/js/counter.js?v=1" defer></script>
 <script src="assets/js/promo.js?v=2"></script>
 <script src="assets/js/video.js?v=2"></script>
 <script src="assets/js/slides.js?v=4"></script>

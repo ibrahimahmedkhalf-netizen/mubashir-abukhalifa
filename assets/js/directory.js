@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const S = { data: null, settings: {}, cat: 'all', spec: 'all', q: '' };
+  const S = { data: null, settings: {}, cat: 'all', spec: 'all', q: '', regSent: false };
   const $ = (id) => document.getElementById(id);
 
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -506,6 +506,7 @@
   function saveDraft() {
     const d = {};
     FIELDS.forEach((f) => { d[f] = $(f).value; });
+    d._sent = !!S.regSent;
     try { localStorage.setItem('mb_reg_draft', JSON.stringify(d)); } catch (e) {}
   }
 
@@ -514,6 +515,7 @@
       const d = JSON.parse(localStorage.getItem('mb_reg_draft') || '{}');
       FIELDS.forEach((f) => { if (d[f]) $(f).value = d[f]; });
       S.draftSpec = d['reg-spec'] || '';
+      S.regSent = !!d._sent;
     } catch (e) {}
   }
 
@@ -620,12 +622,25 @@
     if (card && !card.classList.contains('hidden')) refreshSend();
   }
 
+  /* حالة الطلب: لسه ما اتبعتش (وده الوضع الافتراضي) أو اتبعت لما يأكد إنه ضغط إرسال جوه واتساب */
+  function setState(state) {
+    const sent = state === 'sent';
+    S.regSent = sent;
+    const wait = $('reg-after');
+    const done = $('reg-after-sent');
+    const btn = $('reg-sent');
+    if (wait) wait.classList.toggle('hidden', sent);
+    if (done) done.classList.toggle('hidden', !sent);
+    if (btn) btn.classList.toggle('hidden', sent);
+    const green = $('reg-done');
+    if (green) green.classList.toggle('hidden', !sent);
+  }
+
   function review() {
     if (!validate()) return;
     refreshSend();
     $('reg-send-card').classList.remove('hidden');
-    $('reg-after').classList.add('hidden');
-    $('reg-done').classList.add('hidden');
+    setState(S.regSent ? 'sent' : 'wait');
     $('reg-status').textContent = '';
     $('reg-send-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -727,20 +742,25 @@
         m.textContent = 'تم تحديد الموقع. تأكد إنك واقف في المحل.'; saveDraft();
       }, () => { m.textContent = 'ماقدرناش نحدد الموقع. اسمح بالموقع أو الصق رابط الخريطة.'; }, { enableHighAccuracy: true, timeout: 12000 });
     });
-    /* الإرسال على واتساب بس: قبل ما نفتح واتساب بنتأكد إن مفيش حقل ناقص */
+    /* الإرسال على واتساب بس: قبل ما نفتح واتساب بنتأكد إن مفيش حقل ناقص.
+       الصفحة بتفضل تقول «لسه ما اتبعتش» لحد ما هو يأكد إنه ضغط إرسال جوه واتساب */
     $('reg-wa').addEventListener('click', (ev) => {
       if (!validate()) { ev.preventDefault(); return; }
       refreshSend();
+      setState('wait');
       setTimeout(() => {
-        const a = $('reg-after');
-        a.classList.remove('hidden');
-        /* الطلب بيوصل بعد ما يدوس إرسال جوه واتساب، وده اللي بيحصل بعدها */
-        $('reg-done').classList.remove('hidden');
-        a.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 400);
+        const box = $('reg-after');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 350);
+    });
+    $('reg-sent').addEventListener('click', () => {
+      setState('sent');
+      saveDraft();
+      const d = $('reg-done');
+      if (d) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); refreshIfOpen(); });
-    FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', () => { clearBadFor(el); saveDraft(); refreshIfOpen(); }); });
+    FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', () => { clearBadFor(el); if (S.regSent) setState('wait'); saveDraft(); refreshIfOpen(); }); });
     ['reg-pics', 'reg-ok'].forEach((id) => { const el = $(id); if (el) el.addEventListener('change', () => { clearBadFor(el); refreshIfOpen(); }); });
     $('reg-review').addEventListener('click', review);
   }
