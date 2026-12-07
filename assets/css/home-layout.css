@@ -116,3 +116,10 @@
   /* الهيدر: البحث في نص الشاشة بعرض معقول */
   .hero .hero-search { max-width: 640px; margin-inline: auto; }
 }
+
+/* 12) شريط الاختصارات على الشاشات الكبيرة: يتوزّع كامل في صف واحد في النص بدل ما يقطع */
+@media (min-width: 1000px) {
+  #tab-home .j-quick { -webkit-mask-image: none; mask-image: none; }
+  #tab-home .j-quick-row { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 14px; padding-inline: 0; }
+  #tab-home .j-q { flex: 0 0 76px; }
+}
