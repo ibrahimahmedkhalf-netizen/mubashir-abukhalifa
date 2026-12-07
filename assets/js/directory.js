@@ -20,7 +20,8 @@
     if (d.charAt(0) === '0') d = '20' + d.slice(1);
     return d;
   }
-  const telHref = (p) => 'tel:+' + intl(p);
+  /* أرقام الخدمات القصيرة (إسعاف 123، مطافئ 180…) بتتطلب زي ما هي من غير كود دولة */
+  const telHref = (p) => { const n = String(p || '').replace(/\D/g, ''); if (!n) return 'tel:'; return 'tel:' + (n.length <= 5 ? n : '+' + intl(p)); };
   const waHref = (p) => 'https://wa.me/' + intl(p);
 
   /* أرقام التليفون: بنحوّل الأرقام العربي (٠١٢) لأرقام إنجليزي ونشيل أي حاجة مش رقم،

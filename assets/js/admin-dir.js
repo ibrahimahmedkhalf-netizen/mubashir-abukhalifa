@@ -199,7 +199,7 @@
   });
 
   /* اختبار الاتصال */
-  $('diag-btn').addEventListener('click', async () => {
+  if ($('diag-btn')) $('diag-btn').addEventListener('click', async () => {
     const out = $('diag-out'); const L = [];
     const show = () => { out.textContent = L.join('\n'); };
     const t = async (label, url, init) => {

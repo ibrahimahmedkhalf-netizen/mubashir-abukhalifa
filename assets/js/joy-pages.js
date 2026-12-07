@@ -34,7 +34,8 @@
   function digits(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
   function intl(p) { var n = digits(p); return n && n.charAt(0) === '0' ? '2' + n : n; }
   function wa(num, text) { return 'https://wa.me/' + intl(num) + (text ? '?text=' + encodeURIComponent(text) : ''); }
-  function tel(p) { return 'tel:+2' + digits(p); }
+  /* أرقام الخدمات القصيرة (إسعاف 123، مطافئ 180…) بتتطلب زي ما هي من غير كود دولة */
+  function tel(p) { var n = digits(p); if (!n) return 'tel:'; return 'tel:' + (n.length <= 5 ? n : '+2' + n); }
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase()
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
