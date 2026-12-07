@@ -56,6 +56,7 @@ a.link{color:#8fb4ff;font-size:12px;word-break:break-all}
   <div class="row">
     <button class="b-main" id="load">تحميل قائمة المراجعة</button>
     <button class="b-ghost" id="save">حفظ الدخول على الجهاز</button>
+    <button class="b-ghost" id="logout" type="button">مسح الرمز من الجهاز</button>
   </div>
   <div class="status" id="login-status"></div>
 </div>
@@ -73,7 +74,8 @@ let token = localStorage.getItem(LS_TOKEN) || '';
 let queue = [], published = [], shaQueue = null, shaNews = null;
 const DEMO = new URLSearchParams(location.search).has('demo');
 
-$('repo').value = repo; $('token').value = token;
+$('repo').value = repo;
+if (token) $('login-status').textContent = 'فيه رمز محفوظ على الجهاز. اضغط «تحميل قائمة المراجعة» عشان تستخدمه، أو اكتب رمز تاني.';
 
 const DEMO_ITEMS = [];
 
@@ -177,7 +179,14 @@ $('save').onclick = () => {
   localStorage.setItem(LS_REPO, repo); localStorage.setItem(LS_TOKEN, token);
   $('login-status').textContent = 'اتحفظ على الجهاز.';
 };
-if (DEMO) load(); else if (repo && token) load();
+const logoutBtn = document.getElementById('logout');
+if (logoutBtn) logoutBtn.onclick = () => {
+  if (!confirm('هيتشال الرمز والمستودع من الجهاز ده. متأكد؟')) return;
+  try { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_REPO); } catch (e) {}
+  token = ''; $('token').value = '';
+  $('login-status').textContent = 'اتمسح من الجهاز.';
+};
+if (DEMO) load();
 </script>
 </body>
 </html>

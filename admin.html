@@ -38,8 +38,10 @@
       <label for="token">رمز الوصول</label>
       <input id="token" type="password" placeholder="github_pat_..." dir="ltr">
     </div>
+    <p class="notice" id="saved-note" hidden>فيه رمز محفوظ على الجهاز ده من مرة فاتت. سيب خانة الرمز فاضية واضغط «دخول» وهيستخدمه، أو اكتب رمز جديد.</p>
     <button class="btn" id="login-btn">دخول وتحميل البيانات</button>
     <p class="status" id="login-status"></p>
+    <button class="btn gray" id="logout-btn" type="button" style="margin-top:8px">🚪 خروج ومسح الرمز من الجهاز</button>
     <button class="btn gray" id="diag-btn" type="button" style="margin-top:8px">🔎 اختبار الاتصال (لو الدخول مش شغال)</button>
     <pre class="status" id="diag-out" dir="rtl" style="white-space:pre-wrap"></pre>
     <button class="btn yellow" id="manual-btn" type="button" style="margin-top:8px">الاتصال مش شغال؟ استخدم وضع النسخ</button>
@@ -193,10 +195,9 @@
 </main>
 
 <script src="assets/js/store.js?v=3"></script>
-<script src="assets/js/admin.js?v=7"></script>
+<script src="assets/js/admin.js?v=8"></script>
 <script src="assets/js/admin-dir.js?v=5"></script>
 <script src="assets/js/admin-reviews.js?v=1"></script>
 <script src="assets/js/admin-log.js?v=1"></script>
-<script>/* دخول تلقائي لو الرمز محفوظ على الموبايل ده */try{if(localStorage.getItem("mb_token")&&localStorage.getItem("mb_repo")&&!location.hash)setTimeout(function(){document.getElementById("login-btn").click()},300)}catch(e){}</script>
 </body>
 </html>

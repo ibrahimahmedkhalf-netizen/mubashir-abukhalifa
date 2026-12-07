@@ -44,6 +44,7 @@ button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:10px 14px
 <header>
   <img src="assets/img/logo-sky-round-256.png?v=3" alt="مباشر من أبوخليفة">
   <div><h1>خبر من بوست</h1><div class="sub">الصفحات الرسمية بس: الوحدات المحلية، الإدارة التعليمية، ومدارس أبوخليفة</div></div>
+  <button class="b-ghost" id="logout" type="button" style="font-size:12px;padding:6px 10px">مسح الرمز من الجهاز</button>
 </header>
 
 <div class="panel">
@@ -215,6 +216,14 @@ async function submit(mode) {
 }
 $('publish').onclick = () => submit('publish');
 $('queue').onclick = () => submit('queue');
+const logoutBtn = document.getElementById('logout');
+if (logoutBtn) logoutBtn.onclick = () => {
+  if (!confirm('هيتشال الرمز والمستودع من الجهاز ده. متأكد؟')) return;
+  try { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_REPO); } catch (e) {}
+  token = '';
+  logoutBtn.textContent = 'اتمسح من الجهاز';
+  logoutBtn.disabled = true;
+};
 preview();
 </script>
 </body>

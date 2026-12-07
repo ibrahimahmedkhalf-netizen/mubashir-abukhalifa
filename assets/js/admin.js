@@ -12,7 +12,9 @@
   let dataSha = null;
 
   if (repo) $('repo').value = repo;
-  $('token').value = token;
+  /* الرمز المحفوظ مش بيتكتب في الخانة تاني، والخانة بتفضل فاضية */
+  const savedNote = $('saved-note');
+  if (savedNote && token) savedNote.hidden = false;
 
   /* ---------- GitHub API ---------- */
   async function gh(path, opts) {
@@ -61,8 +63,9 @@
   /* ---------- الدخول ---------- */
   $('login-btn').addEventListener('click', async () => {
     repo = $('repo').value.trim();
-    token = $('token').value.replace(/[^A-Za-z0-9_]/g, '');
-    const raw = $('token').value.trim();
+    /* لو الخانة فاضية بنستخدم الرمز المحفوظ على الجهاز، بضغطة صريحة من المستخدم */
+    const raw = $('token').value.trim() || token;
+    token = String(raw).replace(/[^A-Za-z0-9_]/g, '');
     if (/^(AQ\.|AIza)/.test(raw)) { const st0 = $('login-status'); st0.textContent = 'ده مفتاح Gemini مش رمز GitHub. رمز GitHub بيبدأ بـ github_pat_ أو ghp_ أو gho_.'; st0.className = 'status err'; return; }
     if (!/^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(token)) { const st1 = $('login-status'); st1.textContent = 'الرمز شكله مش رمز GitHub (لازم يبدأ بـ github_pat_ أو ghp_ أو gho_). الطول اللي وصلنا: ' + token.length; st1.className = 'status err'; return; }
     repo = repo.replace(/^https?:\/\/github\.com\//i, '').replace(/[^A-Za-z0-9_.\/-]/g, '').replace(/\.git$/, '').replace(/\/+$/, '');
@@ -89,6 +92,15 @@
       st.textContent = 'فشل الدخول: ' + e.message;
       st.className = 'status err';
     }
+  });
+
+  /* ---------- خروج: مسح الرمز والمستودع من الجهاز ---------- */
+  const logoutBtn = $('logout-btn');
+  if (logoutBtn) logoutBtn.addEventListener('click', () => {
+    if (!confirm('هيتشال الرمز والمستودع من الجهاز ده، وهتحتاج تكتبهم تاني المرة الجاية. متأكد؟')) return;
+    try { localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_REPO); } catch (e) {}
+    token = '';
+    location.reload();
   });
 
   /* ---------- الإعدادات ---------- */
