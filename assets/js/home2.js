@@ -172,10 +172,7 @@
       '<button type="button" data-go="tab-reg">أضف نشاطك</button></div>';
 
     var on = root.querySelector('.h2-area.on');
-    if (on && on.parentNode) {
-      var box = on.parentNode;
-      box.scrollLeft = Math.max(0, on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2);
-    }
+    if (on) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
   }
 
   function onClick(ev) {
