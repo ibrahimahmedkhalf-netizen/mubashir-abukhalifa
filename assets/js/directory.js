@@ -625,6 +625,7 @@
     refreshSend();
     $('reg-send-card').classList.remove('hidden');
     $('reg-after').classList.add('hidden');
+    $('reg-done').classList.add('hidden');
     $('reg-status').textContent = '';
     $('reg-send-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -730,7 +731,13 @@
     $('reg-wa').addEventListener('click', (ev) => {
       if (!validate()) { ev.preventDefault(); return; }
       refreshSend();
-      setTimeout(() => { const a = $('reg-after'); a.classList.remove('hidden'); a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 400);
+      setTimeout(() => {
+        const a = $('reg-after');
+        a.classList.remove('hidden');
+        /* الطلب بيوصل بعد ما يدوس إرسال جوه واتساب، وده اللي بيحصل بعدها */
+        $('reg-done').classList.remove('hidden');
+        a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 400);
     });
     $('reg-cat').addEventListener('change', () => { syncSpec(); saveDraft(); refreshIfOpen(); });
     FIELDS.forEach((f) => { const el = $(f); if (el) el.addEventListener('input', () => { clearBadFor(el); saveDraft(); refreshIfOpen(); }); });
