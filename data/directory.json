@@ -1049,16 +1049,26 @@
    "spec": "",
    "name": "معلجات الشعر والبشره",
    "sub": "المسؤول: سماح سعيد — الاتصال قبل ماتيجي المكان",
-   "address": "الجبسات خلف المخبز فوق فهد الحلاق",
+   "address": "قرية أبوخليفة (الجبسات) - جوار زيزو للمجمدات - خلف المخبز, محافظة الإسماعيلية - مدينة القنطرة غرب",
    "hours": "من 9ص ل6م",
    "phones": [
     "01000487017"
    ],
    "whatsapp": "01000487017",
    "maps": "",
-   "photos": [],
+   "photos": [
+    "assets/uploads/hair-1/p1.jpg",
+    "assets/uploads/hair-1/p2.jpg",
+    "assets/uploads/hair-1/p3.jpg",
+    "assets/uploads/hair-1/p4.jpg",
+    "assets/uploads/hair-1/p5.jpg",
+    "assets/uploads/hair-1/p6.jpg",
+    "assets/uploads/hair-1/p7.jpg"
+   ],
    "verified": true,
-   "updated": "2026-12-07"
+   "updated": "2026-12-07",
+   "logo": "assets/uploads/hair-1/logo.jpg",
+   "fit": "contain"
   }
  ],
  "subs": {

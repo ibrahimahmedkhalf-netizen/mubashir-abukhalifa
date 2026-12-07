@@ -875,6 +875,25 @@
     $('reg-review').addEventListener('click', review);
   }
 
+  /* لينك مباشر لنشاط واحد: ?shop=<id>#dir بيفتح تبويب الأقسام على كارت النشاط ونافذة التفاصيل.
+     اللي بيدخل من غير البارامتر ده مابيتغيرش عنده أي حاجة. */
+  function deepLink() {
+    let id = '';
+    try { id = String(new URLSearchParams(location.search).get('shop') || '').replace(/[^\w\-]/g, ''); } catch (e) { id = ''; }
+    if (!id) return;
+    const e = ((S.data && S.data.entries) || []).find((x) => x.id === id);
+    if (!e) return;
+    if (window.MB && window.MB.goTab) window.MB.goTab('tab-dir');
+    S.cat = 'all'; S.spec = 'all'; S.q = '';
+    if ($('dir-q')) $('dir-q').value = '';
+    renderChips(); renderList();
+    setTimeout(() => {
+      const card = document.querySelector('#dir-list .entry[data-id="' + id + '"]');
+      if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: 'center' }); } catch (err) {} }
+      openDetail(id);
+    }, 220);
+  }
+
   window.MBDir = {
     init(settings) {
       S.settings = settings || {};
@@ -899,6 +918,7 @@
           loadDraft();
           syncSpec();
           bind();
+          deepLink();
         })
         .catch(() => {
           $('dir-list').innerHTML = '<p class="muted">حصلت مشكلة في تحميل الأقسام. جرّب تحديث الصفحة.</p>';
