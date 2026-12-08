@@ -712,31 +712,6 @@
    "updated": "2026-12-05"
   },
   {
-   "id": "other-2",
-   "cat": "other",
-   "spec": "خدمة أخرى",
-   "name": "سيمز للكمبيوتر",
-   "sub": "المسؤول: عادل حفنى",
-   "address": "عادل حفنى - اوسط طريق القرية الجباسات القديمة-ابوخليفة",
-   "hours": "من 9 صباحًا حتى 6 مساءً",
-   "phones": [
-    "01280410440"
-   ],
-   "whatsapp": "النشاط: 01003749501",
-   "logo": "assets/uploads/other-2/logo.jpg",
-   "maps": "",
-   "price": "",
-   "photos": [
-    "assets/uploads/other-2/p1.jpg",
-    "assets/uploads/other-2/p2.jpg",
-    "assets/uploads/other-2/p3.jpg",
-    "assets/uploads/other-2/p4.jpg"
-   ],
-   "verified": true,
-   "updated": "2026-12-05",
-   "hidden": true
-  },
-  {
    "id": "other-3",
    "cat": "other",
    "spec": "مبرمج أونلاين",
