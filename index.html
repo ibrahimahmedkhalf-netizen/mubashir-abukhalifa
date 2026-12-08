@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="assets/css/home-widgets.css?v=1">
 <link rel="stylesheet" href="assets/css/joy.css?v=13">
 <link rel="stylesheet" href="assets/css/news-feed.css?v=3">
+<link rel="stylesheet" href="assets/css/page-news.css?v=1">
 <style>
 .quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
 .qp-tile{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px;border-radius:16px;text-decoration:none;font-weight:900;font-size:.95rem;line-height:1.15;transition:transform .12s ease,box-shadow .12s ease}
@@ -234,6 +235,7 @@
           <div class="sec-title"><span class="live-dot"></span><h2>الأخبار</h2><button class="link" data-goto="tab-news">كل الأخبار ‹</button></div>
 
         <div id="news-feature"><p class="muted">جاري التحميل...</p></div>
+        <div id="pn-home-list" class="pn-list"></div>
         </div>
 
     <div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="صور مباشر من أبوخليفة">
@@ -244,7 +246,7 @@
     <div class="card fbcard">
           <div class="sec-title"><span class="fb-ico">f</span><h2>من صفحتنا على فيسبوك</h2></div>
           <p class="muted">بوستات الصفحة بتظهر هنا لوحدها أول بأول، من غير ما تنشر مرتين.</p>
-          <div class="fb-embed" data-h="560"></div>
+          <div class="fb-embed" data-on="1" data-h="560"></div>
           <a class="btn wide fb-open" href="https://www.facebook.com/qaryetabokhalifa" target="_blank" rel="noopener">📘 تابعنا على فيسبوك</a>
         </div>
 
@@ -274,7 +276,7 @@
     <div class="card fbcard">
       <div class="sec-title"><span class="fb-ico">f</span><h2>بوستات الصفحة على فيسبوك</h2></div>
       <p class="muted">بوستات صفحتنا الرسمية على فيسبوك بتظهر هنا أوتوماتيك.</p>
-      <div class="fb-embed" data-h="900"></div>
+      <div class="fb-embed" data-on="1" data-h="900"></div>
       <a class="btn wide fb-open" href="https://www.facebook.com/qaryetabokhalifa" target="_blank" rel="noopener">📘 تابعنا على فيسبوك</a>
       <p class="j-disc">منصة مستقلة غير تابعة لأي جهة حكومية أو حزبية.</p>
     </div>
@@ -575,7 +577,7 @@
 <script src="assets/js/secret.js?v=2"></script>
 <script src="assets/js/joy.js?v=4" defer></script>
 <script src="assets/js/news-feed.js?v=3" defer></script>
-<script src="assets/js/news-mount.js?v=1" defer></script>
+<script src="assets/js/page-news.js?v=1" defer></script>
 <script src="assets/js/search-log.js?v=1" defer></script>
 <script src="assets/js/home2.js?v=2" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
