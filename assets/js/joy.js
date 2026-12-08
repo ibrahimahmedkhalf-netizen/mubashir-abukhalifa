@@ -18,7 +18,23 @@
   }
   function phHtml(id, big) {
     var p = PH && PH[id]; if (!p) return '';
-    return '<span class="ph' + (big ? ' ph-big' : '') + '"><img src="' + p.file + '" width="' + p.w + '" height="' + p.h + '" alt="" loading="lazy" decoding="async" onerror="var t=this.closest(\'.has-ph\');if(t)t.classList.remove(\'has-ph\');this.parentNode.remove()"></span>';
+    return '<span class="ph' + (big ? ' ph-big' : '') + '"><img data-lz="' + p.file + '" width="' + p.w + '" height="' + p.h + '" alt="" decoding="async" onerror="var t=this.closest(\'.has-ph\');if(t)t.classList.remove(\'has-ph\');this.parentNode.remove()"></span>';
+  }
+  /* صور الأقسام بتتحمّل لما تقرب من الشاشة، مش كلها مع فتح الصفحة */
+  var io = null;
+  function lazyImg(im) {
+    var src = im.getAttribute('data-lz');
+    if (!src) return;
+    if (!('IntersectionObserver' in window)) { im.src = src; im.removeAttribute('data-lz'); return; }
+    if (!io) io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, s2 = el.getAttribute('data-lz');
+        if (s2) { el.src = s2; el.removeAttribute('data-lz'); }
+        io.unobserve(el);
+      });
+    }, { rootMargin: '300px 0px' });
+    io.observe(im);
   }
   function applyPhotos(tiles) {
     tiles.forEach(function (t) {
@@ -27,6 +43,8 @@
       if (!h) return;
       t.classList.add('has-ph');
       t.insertAdjacentHTML('afterbegin', h);
+      var im = t.querySelector('.ph img[data-lz]');
+      if (im) lazyImg(im);
     });
   }
 

@@ -142,6 +142,14 @@
   setTimeout(revealVisible, 1200);
 
   /* ---------- مساحة الإعلانات ---------- */
+  /* صورة الإعلان: نستخدم المصغّر لو موجود، ولو مش موجود نرجع للأصل */
+  function adImg(src) {
+    const full = String(src || '');
+    const thumb = full.replace('assets/uploads/', 'assets/thumbs/');
+    const fb = escH(full).replace(/'/g, '\\x27');
+    return '<img src="' + escH(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'">';
+  }
+
   function renderAds(ads, s) {
     const box = document.getElementById('ads');
     if (!box) return;
@@ -159,7 +167,7 @@
     }
     box.innerHTML = ads.map((a) => (
       '<div class="ad">' +
-      (a.image ? '<img src="' + esc(a.image) + '" alt="">' : '') +
+      (a.image ? adImg(a.image) : '') +
       '<div class="ad-body">' +
       '<h3>' + esc(a.title) + '</h3>' +
       '<p>' + esc(a.text).replace(/\n/g, '<br>') + '</p>' +

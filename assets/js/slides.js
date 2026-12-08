@@ -10,7 +10,7 @@
     const stage = document.getElementById('ss-stage');
     stage.innerHTML = list.map((s, i) => {
       const img = s.image
-        ? '<div class="ss-bg" data-bg="' + esc(s.image) + '"></div><img class="ss-img" src="' + esc(s.image) + '" alt="' + esc(s.title || '') + '"' + (i === 0 ? '' : ' loading="lazy"') + '>'
+        ? '<div class="ss-bg" data-bg="' + esc(s.image) + '"></div><img class="ss-img" ' + (i === 0 ? 'src="' + esc(s.image) + '"' : 'data-src="' + esc(s.image) + '"') + ' alt="' + esc(s.title || '') + '>'
         : '<div class="ss-brand"><i></i><i></i><i></i></div>';
       const cta = s.goto ? '<button class="ss-cta" data-goto="' + esc(s.goto) + '">' + esc(s.cta || 'اعرف أكتر') + '</button>' : '';
       const hasCap = !!(s.title || s.caption || s.goto);
@@ -24,7 +24,7 @@
     const els = document.querySelectorAll('#ss-stage .ss-slide');
     const dots = document.querySelectorAll('#ss-dots button');
     cur = (i + n) % n;
-    [cur, (cur + 1) % n].forEach((k) => { const b = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] .ss-bg'); if (b && b.dataset.bg) { b.style.backgroundImage = 'url(' + b.dataset.bg + ')'; b.dataset.bg = ''; } const im = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] img'); if (im) im.loading = 'eager'; });
+    [cur, (cur + 1) % n].forEach((k) => { const b = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] .ss-bg'); if (b && b.dataset.bg) { b.style.backgroundImage = 'url(' + b.dataset.bg + ')'; b.dataset.bg = ''; } const im = document.querySelector('#ss-stage .ss-slide[data-i="' + k + '"] img'); if (im) { if (!im.getAttribute('src') && im.dataset.src) im.src = im.dataset.src; im.loading = 'eager'; } });
     els.forEach((el, k) => { const on = k === cur; el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); });
     dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.classList.remove('run'); });
     void document.getElementById('ss-dots').offsetWidth;
