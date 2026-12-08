@@ -34,7 +34,7 @@
   var MED_CATS = ['health', 'labs', 'pharmacy'];
   var SHOP_CATS = ['shops', 'market', 'textiles', 'fashion', 'accessories', 'mobiles', 'other', 'build', 'designers'];
 
-  var state = { area: 'all' };
+  var state = { area: (window.MB_AREA ? window.MB_AREA.get() : 'all') };
   var CATS = [], ENTRIES = [], NEWS = [];
 
   function esc(s) {
@@ -61,6 +61,7 @@
       .replace(/\s+/g, ' ');
   }
   function areaOf(e) {
+    if (window.MB_AREA && window.MB_AREA.of) return window.MB_AREA.of(e);
     var t = norm(((e && e.address) || '') + ' ' + ((e && e.name) || ''));
     if (/ابو ?خليفه|الجبسات|الجباسات/.test(t)) return 'abu';
     if (/القنطره ?غرب/.test(t)) return 'qantara';
@@ -205,8 +206,13 @@
     var areaLabel = (AREAS.filter(function (a) { return a.id === state.area; })[0] || AREAS[0]).label;
     var where = state.area === 'all' ? '' : ' في ' + areaLabel;
 
+    var areaNow = (AREAS.filter(function (a) { return a.id === state.area; })[0] || AREAS[0]).label;
+    var cntNow = list().length;
     root.innerHTML =
       renderAreas() +
+      '<p class="h2-sum">' + (state.area === 'all'
+        ? 'بتشوف كل الأنشطة: <b>' + cntNow + ' نشاط</b>'
+        : 'بتشوف <b>' + cntNow + ' نشاط</b> في ' + esc(areaNow)) + '</p>' +
       renderShortcuts();
 
     if (!more) return;
@@ -234,6 +240,8 @@
     var target = b.getAttribute('data-go');
     if (b.hasAttribute('data-sc')) {
       var cats = (b.getAttribute('data-sc') || '').split(',');
+      var scLbl = b.getAttribute('aria-label') || '';
+      if (window.MB && MB.dirQuick) { MB.dirQuick(cats, scLbl); return; }
       goTab('tab-dir');
       setTimeout(function () {
         var chip = document.querySelector('#dir-chips [data-cat="' + cats[0] + '"]');
@@ -259,9 +267,15 @@
       NEWS = res[1] || [];
       root.addEventListener('click', onClick);
       if (more) more.addEventListener('click', onClick);
+      if (window.MB_AREA && state.area !== 'all') { try { MB_AREA.set(state.area); } catch (e) {} }
       render();
     });
   }
+
+  document.addEventListener('mb:area', function () {
+    if (window.MB_AREA) state.area = MB_AREA.get();
+    if (ENTRIES.length) render();
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

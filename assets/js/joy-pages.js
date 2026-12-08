@@ -120,7 +120,7 @@
     if (ph.length) acts += '<a class="jp-btn sm ghost" href="' + tel(ph[0]) + '">اتصل ' + esc(ph[0]) + '</a>';
     acts += '<a class="jp-btn sm ghost" href="index.html#dir">الدليل</a>';
     var line = [e.sub, e.address, e.hours].filter(Boolean).map(esc).join(' · ');
-    return '<article class="jp-card jc-' + hue(String(e.id).replace(/-\d+$/, '')) + '" style="--jc:var(--j-' + ['blue', 'teal', 'orange', 'pink', 'green', 'purple', 'sky', 'red', 'gold'][hue(String(e.id).replace(/-\d+$/, ''))] + ')">' +
+    return '<article data-id="' + esc(e.id) + '" class="jp-card jc-' + hue(String(e.id).replace(/-\d+$/, '')) + '" style="--jc:var(--j-' + ['blue', 'teal', 'orange', 'pink', 'green', 'purple', 'sky', 'red', 'gold'][hue(String(e.id).replace(/-\d+$/, ''))] + ')">' +
       '<span class="jp-tag">' + esc(e.spec || c.name) + '</span>' +
       '<h3>' + esc(e.name) + '</h3>' +
       (line ? '<p>' + line + '</p>' : '') +
@@ -139,13 +139,16 @@
     }
     var tokens = nq.split(' ').filter(Boolean), out = [];
     (d.entries || []).forEach(function (e) {
+      if (window.MB_AREA && !MB_AREA.match(e)) return;
       var hay = norm([e.name, e.sub, e.spec, e.about, e.address, e.hours, catOf(d, e.cat).name, (e.phones || []).join(' '), e.whatsapp, e.price, e.area, e.rooms].join(' '));
       if (!tokens.every(function (t) { return hay.indexOf(t) > -1; })) return;
       var nn = norm(e.name);
       out.push({ e: e, s: nn.indexOf(nq) === 0 ? 0 : (nn.indexOf(nq) > -1 ? 1 : 2) });
     });
     out.sort(function (a, b) { return a.s - b.s || String(a.e.name).localeCompare(String(b.e.name), 'ar'); });
-    if (info) info.textContent = out.length ? (out.length === 1 ? 'نتيجة واحدة' : out.length + ' نتيجة') : '';
+    var areaNow = (window.MB_AREA ? MB_AREA.get() : 'all');
+    var areaPre = (areaNow !== 'all' && window.MB_AREA) ? MB_AREA.label(areaNow) + ' — ' : '';
+    if (info) info.textContent = out.length ? (areaPre + (out.length === 1 ? 'نتيجة واحدة' : out.length + ' نتيجة')) : '';
     host.innerHTML = out.length
       ? out.slice(0, 80).map(function (x) { return entryCard(d, x.e); }).join('')
       : '<p class="jp-hint">مفيش نشاط بالاسم ده في الدليل.<br>لو انت صاحب النشاط، <a href="index.html#reg" style="color:#ffd75e">سجّله من هنا</a> وممكن نضيفه في نفس اليوم.</p>';
@@ -303,6 +306,11 @@
       if (host) host.innerHTML = '<p class="jp-hint">مش قادرين نجيب البيانات دلوقتي. جرّب تحدّث الصفحة، أو <a href="index.html" style="color:#ffd75e">ارجع للرئيسية</a>.</p>';
     });
   }
+
+  document.addEventListener('mb:area', function () {
+    var q = document.getElementById('jp-q');
+    if (q) q.dispatchEvent(new Event('input', { bubbles: true }));
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1,0 +1,40 @@
+/* share.css — ستايل زرار المشاركة والقائمة البديلة. إضافة بس: مابيغيّرش أي ستايل موجود. */
+
+.shr-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:28px;height:28px;border-radius:9px;background:rgba(6,22,74,.74);border:1px solid rgba(255,255,255,.2);color:#ffd85c;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+.shr-btn:hover{background:rgba(10,63,194,.88)}
+.shr-btn:active{transform:scale(.94)}
+.shr-btn:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+.shr-btn svg{display:block}
+
+/* الزرار بالمقاس الكامل جوه كروت النشاط والأخبار */
+.shr-btn.shr-inline{width:auto;height:auto;min-height:34px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:rgba(246,197,20,.14);border-color:rgba(246,197,20,.4);color:#ffd85c;margin-top:8px}
+.shr-btn.shr-inline:hover{background:rgba(246,197,20,.24)}
+.shr-btn.shr-inline span{line-height:1}
+
+/* كارت النشاط في الرئيسية: الزرار فوق صورة الكارت */
+a.h2-card{position:relative}
+a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(3,10,32,.8)}
+
+/* بند الخبر في الرئيسية */
+.h2-nitem .shr-btn{margin-inline-start:auto;flex:0 0 auto}
+
+/* زرار مشاركة التطبيق في الهيدر */
+.shr-app{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:8px 14px;border-radius:12px;background:rgba(246,197,20,.12);border:1px solid rgba(246,197,20,.42);color:#ffd85c;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.shr-app:hover{background:rgba(246,197,20,.22)}
+.shr-app:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+
+/* القائمة البديلة */
+.shr-back{position:fixed;inset:0;background:rgba(2,6,20,.62);z-index:9998}
+.shr-menu{position:fixed;z-index:9999;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,92vw);background:#071a4a;border:1px solid rgba(246,197,20,.35);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:12px;display:flex;flex-direction:column;gap:8px}
+.shr-mh{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:14px;padding:0 4px 2px}
+.shr-x{background:none;border:0;color:#9db0d4;font:inherit;font-size:16px;cursor:pointer;padding:2px 6px}
+.shr-mi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.shr-mi:hover{background:rgba(255,255,255,.12)}
+.shr-wa{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.45);color:#c8ffd8}
+.shr-tg{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.45);color:#cdefff}
+.shr-cp.on{background:rgba(246,197,20,.22);border-color:rgba(246,197,20,.6);color:#ffe27a}
+.shr-url{font-size:11px;color:#9db0d4;text-align:center;word-break:break-all;padding:2px 4px 0;direction:ltr}
+
+/* الخبر اللي اتفتح من لينك مشاركة */
+.shr-flash{animation:shrFlash 2.2s ease-out 1}
+@keyframes shrFlash{0%{box-shadow:0 0 0 0 rgba(246,197,20,.7)}100%{box-shadow:0 0 0 14px rgba(246,197,20,0)}}

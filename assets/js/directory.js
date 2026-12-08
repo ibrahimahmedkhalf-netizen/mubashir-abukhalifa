@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const S = { data: null, settings: {}, cat: 'all', spec: 'all', q: '', regSent: false };
+  const S = { data: null, settings: {}, cat: 'all', spec: 'all', q: '', quick: [], quickLabel: '', regSent: false };
   const $ = (id) => document.getElementById(id);
 
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -111,6 +111,8 @@
 
   /* ---------- عرض النتائج ---------- */
   function matches(e) {
+    if (window.MB_AREA && !MB_AREA.match(e)) return false;
+    if (S.quick && S.quick.length && !S.quick.some((c) => inCat(e, c))) return false;
     if (S.cat !== 'all' && !inCat(e, S.cat)) return false;
     if (S.spec !== 'all' && subOf(S.cat) && e.spec !== S.spec) return false;
     if (!S.q) return true;
@@ -411,9 +413,45 @@
     return t ? t.innerHTML : '';
   }
 
+  /* سطر بيوضّح الفلتر الشغال دلوقتي (منطقة / تصنيف) وعدد اللي ظاهر */
+  function filterNote(items) {
+    let note = document.getElementById('dir-filter-note');
+    if (!note) {
+      const list = $('dir-list');
+      if (!list || !list.parentNode) return;
+      note = document.createElement('p');
+      note.id = 'dir-filter-note';
+      note.className = 'area-note';
+      list.parentNode.insertBefore(note, list);
+    }
+    const bits = [];
+    if (window.MB_AREA && MB_AREA.get() !== 'all') bits.push('المنطقة: <b>' + esc(MB_AREA.label(MB_AREA.get())) + '</b>');
+    if (S.quick && S.quick.length) bits.push('التصنيف: <b>' + esc(S.quickLabel || '') + '</b>');
+    if (!bits.length) { note.style.display = 'none'; note.innerHTML = ''; return; }
+    note.style.display = '';
+    note.innerHTML = bits.join(' · ') + ' — <b>' + items.length + '</b> نشاط' +
+      (S.quick && S.quick.length ? ' <button type="button" class="area-x" data-clear-quick="1">✕ شيل التصنيف</button>' : '');
+  }
+
+  window.MB = window.MB || {};
+  MB.renderDir = function () { try { renderList(); } catch (e) {} };
+  /* فتح تبويب الأقسام على تصنيف كامل (الاختصارات الثمانية في الرئيسية) */
+  MB.dirQuick = function (cats, label) {
+    S.quick = (cats || []).filter(Boolean);
+    S.quickLabel = label || '';
+    S.cat = 'all';
+    S.spec = 'all';
+    S.q = '';
+    const q = $('dir-q');
+    if (q) q.value = '';
+    if (window.MB && MB.goTab) MB.goTab('tab-dir');
+    if (S.data) { renderChips(false); renderList(); }
+  };
+
   function renderList() {
     const items = ((S.data && S.data.entries) || []).filter(matches);
     $('dir-count').textContent = items.length ? items.length + ' نتيجة' : '';
+    filterNote(items);
     let html = items.length ? items.map(entryHtml).join('') : emptyHtml();
     if (S.cat === NUMBERS_CAT && !S.q) html += numbersHtml();
     $('dir-list').innerHTML = html;
@@ -736,11 +774,22 @@
   }, true);
 
   function bind() {
+    document.addEventListener('click', (ev) => {
+      const c = ev.target.closest('[data-clear-quick]');
+      if (!c) return;
+      S.quick = [];
+      S.quickLabel = '';
+      renderList();
+    });
+    document.addEventListener('mb:area', () => { try { renderList(); } catch (e) {} });
+
     $('dir-chips').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-cat]');
       if (!b) return;
       S.cat = b.dataset.cat;
       S.spec = 'all';
+      S.quick = [];
+      S.quickLabel = '';
       renderChips(true);
       renderList();
     });
@@ -755,6 +804,8 @@
 
     $('dir-q').addEventListener('input', (ev) => {
       S.q = norm(ev.target.value);
+      S.quick = [];
+      S.quickLabel = '';
       renderList();
     });
 
@@ -766,6 +817,8 @@
         S.cat = b.dataset.cat;
         S.spec = 'all';
         S.q = '';
+        S.quick = [];
+        S.quickLabel = '';
         $('dir-q').value = '';
         if (window.MB && window.MB.goTab) window.MB.goTab('tab-dir');
         renderChips(true);
