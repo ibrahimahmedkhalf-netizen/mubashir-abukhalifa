@@ -1,0 +1,104 @@
+{
+ "صدى البلد": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 20,
+  "ok": true
+ },
+ "القاهرة 24": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 30,
+  "ok": true
+ },
+ "فيتو": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 30,
+  "ok": true
+ },
+ "اليوم السابع": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 20,
+  "ok": true
+ },
+ "مصراوي": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 10,
+  "ok": true
+ },
+ "Google News: الإسماعيلية when:1d": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 53,
+  "ok": true
+ },
+ "Google News: \"القنطرة غرب\" OR \"مركز القنطرة\" OR أبوخل": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 6,
+  "ok": true
+ },
+ "Google News: (الإسماعيلية OR القنطرة) (مياه OR كهرباء": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 48,
+  "ok": true
+ },
+ "Bing News: \"القنطرة غرب\"": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:gate.ahram.org.eg الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:almasryalyoum.com الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:shorouknews.com الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:akhbarelyom.com الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:elwatannews.com الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:dostor.org الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ },
+ "Bing News: site:rosaelyoussef.com الإسماعيلية": {
+  "last_run": "2026-12-07T09:28:03.766625+02:00",
+  "status": "ok",
+  "items": 12,
+  "ok": true
+ }
+}

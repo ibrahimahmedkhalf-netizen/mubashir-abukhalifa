@@ -1,0 +1,9 @@
+{
+ "publish_enabled": false,
+ "official_sources_only": true,
+ "require_source_link": true,
+ "block_party_content": true,
+ "named_individuals_review": true,
+ "allow_commentary": false,
+ "note": "النشر متوقف بناءً على طلب إبراهيم (7 ديسمبر 2026، 9:47 ص) لأنه مش مرخص. مفيش أي خبر بينشر تلقائيًا. أي نشر محتاج موافقته على الخبر نفسه، وبعد كده publish_enabled = true من اللي بيشغّل النشر."
+}

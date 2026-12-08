@@ -1,0 +1,37 @@
+/* home-widgets.css — مساحة إعلان الرئيسية + كارت الجو والأسعار. ملف جديد، مفيش قاعدة قديمة اتغيرت. */
+
+/* ===== مساحة الإعلان (فوق «أحدث الإعلانات») ===== */
+.promo-slot { padding: 0; overflow: hidden; margin-bottom: 12px; }
+.promo-slot[hidden] { display: none !important; }
+.ps-a { display: block; color: inherit; text-decoration: none; }
+.ps-img { width: 100%; max-height: 240px; object-fit: contain; background: rgba(255,255,255,.03); }
+.ps-txt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line, rgba(120,160,255,.14)); }
+.ps-txt b { font-size: .96rem; font-weight: 800; color: #fff; line-height: 1.4; }
+.ps-tag { flex: 0 0 auto; font-size: .62rem; font-weight: 800; color: #cfe0ff; background: rgba(59,120,255,.22); border: 1px solid rgba(59,120,255,.45); border-radius: 999px; padding: 2px 8px; }
+
+/* ===== الجو والأسعار ===== */
+.wx-card { padding: 12px 14px; margin-bottom: 12px; }
+.wx-card[hidden] { display: none !important; }
+.wx-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.wx-h { font-weight: 800; color: #fff; font-size: .95rem; }
+.wx-when { font-size: .68rem; color: var(--muted); }
+.wx-cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wx-city { background: rgba(255,255,255,.045); border: 1px solid var(--line, rgba(120,160,255,.14)); border-radius: 12px; padding: 7px 4px 8px; text-align: center; }
+.wx-city b { display: block; font-size: .72rem; font-weight: 700; color: #cfe0ff; }
+.wx-t { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 1px; }
+.wx-t i { font-style: normal; font-size: 1rem; line-height: 1; }
+.wx-t span { font-size: 1.12rem; font-weight: 900; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.wx-c { display: block; font-size: .58rem; color: var(--muted); margin-top: 1px; min-height: 12px; }
+.wx-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.wx-p { background: rgba(255,255,255,.045); border: 1px solid var(--line, rgba(120,160,255,.14)); border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wx-p b { font-size: .78rem; font-weight: 700; color: #cfe0ff; }
+.wx-p span { font-size: .98rem; font-weight: 900; color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wx-p small { font-size: .58rem; font-weight: 600; color: var(--muted); }
+.wx-src { font-size: .6rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.wx-src a { color: #8db4ff; }
+.wx-note { font-size: .66rem; color: #ffb4a2; margin-top: 6px; }
+@media (max-width: 359px) {
+  .wx-prices { grid-template-columns: 1fr; }
+  .wx-city b { font-size: .66rem; }
+  .wx-t span { font-size: 1rem; }
+}

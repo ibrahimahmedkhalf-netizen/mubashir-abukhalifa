@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>لوحة الأدمن — مباشر من أبوخليفة</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/icons/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body>
+
+<header class="admin-head">
+  <a href="index.html" style="display:inline-block;margin:6px 0;font-size:14px">← رجوع للتطبيق</a>
+<a href="news-review.html" style="display:inline-block;margin:6px 12px;font-size:14px">📰 مراجعة الأخبار</a>
+<a href="all-sections.html" style="display:inline-block;margin:6px 12px;font-size:14px">🗂️ كل الأقسام</a>
+<a href="#" id="logout-btn" style="display:inline-block;margin:6px 12px;font-size:14px">🚪 خروج</a>
+  <h1>لوحة الأدمن — مباشر من أبوخليفة</h1>
+  <div class="muted" style="color:#c9d6e8">البيانات بتتخزن كملفات في مستودع GitHub. الكتابة كلها بتعدي من بوابة الحماية على Cloudflare — مفيش أي رمز في المتصفح.</div>
+</header>
+
+<main class="wrap" style="margin-top:16px">
+
+  <!-- الدخول -->
+  <div class="card" id="login-card">
+    <h2>الدخول</h2>
+    <div class="notice">
+      الدخول بكلمة مرور الإدارة. رمز GitHub بقى محفوظ على الخادم (Cloudflare) ومش بينزل على أي جهاز.
+    </div>
+    <div class="field">
+      <label for="password">كلمة مرور الإدارة</label>
+      <input id="password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••••••">
+    </div>
+    <button class="btn" id="login-btn">دخول وتحميل البيانات</button>
+    <p class="status" id="login-status"></p>
+    <!-- عناصر قديمة مخفية: admin-dir.js لسه بيستخدمها في وضع النسخ، ومش بتظهر للمستخدم -->
+    <div hidden style="display:none">
+      <input id="repo" dir="ltr">
+      <input id="token" type="password" dir="ltr">
+      <button class="btn gray" id="diag-btn" type="button">اختبار</button>
+      <pre id="diag-out"></pre>
+      <button class="btn yellow" id="manual-btn" type="button">نسخ</button>
+    </div>
+  </div>
+
+    <div class="card hidden" id="dir-card">
+      <h2>الأنشطة والإعلانات (الموافقة والإخفاء والمسح)</h2>
+      <div class="notice">اللي بيظهر في التطبيق هو اللي إنت توافق عليه هنا بس. أي تسجيل بيجيلك على واتساب مش بيظهر لحد ما تعتمده.</div>
+      <div class="notice hidden" id="d-manual-note">⚠️ وضع النسخ: مفيش اتصال بـ GitHub. الصور مش بتترفع هنا (ابعتها على واتساب). كل تغيير بيطلع ملف جاهز تنسخه وتلصقه في محرر GitHub.</div>
+      <h3 style="margin:12px 0 6px">1) اعتماد تسجيل جديد</h3>
+      <div class="field"><label for="d-paste">الصق رسالة التسجيل من واتساب</label>
+        <textarea id="d-paste" rows="6" placeholder="الصق الرسالة هنا ثم اضغط تحليل"></textarea></div>
+      <button class="btn gray" id="d-parse" type="button">تحليل الرسالة</button>
+      <div id="d-form" style="margin-top:12px">
+        <div class="field"><label>القسم</label><select id="d-cat"></select></div>
+        <div class="field"><label>التخصص أو النوع</label><input id="d-spec"></div>
+        <div class="field"><label>الاسم</label><input id="d-name"></div>
+        <div class="field"><label>وصف قصير (المالك، تفاصيل)</label><input id="d-sub"></div>
+        <div class="field"><label>السعر (للإعلانات)</label><input id="d-price"></div>
+        <div class="field"><label>أرقام الموبايل (افصل بينهم بفاصلة)</label><input id="d-phones" dir="ltr"></div>
+        <div class="field"><label>واتساب النشاط</label><input id="d-wa" dir="ltr"></div>
+        <div class="field"><label>العنوان</label><input id="d-addr"></div>
+        <div class="field"><label>رابط اللوكيشن</label><input id="d-maps" dir="ltr"></div>
+        <div class="field"><label>المواعيد</label><input id="d-hours"></div>
+        <div class="field"><label>حالة الإعلان / النشاط</label><select id="d-state"><option value="">بدون حالة (يظهر زي ما هو)</option><option value="accepted">مقبول ومنشور</option><option value="pending">معلّق (مش بيظهر)</option><option value="rejected">مرفوض (مش بيظهر)</option><option value="expired">منتهي (مش بيظهر)</option></select></div>
+        <div class="field"><label>تاريخ آخر تحديث (اختياري)</label><input id="d-updated" type="date"></div>
+        <div class="field"><label>تاريخ انتهاء الإعلان (اختياري)</label><input id="d-expires" type="date"></div>
+        <label class="check"><input type="checkbox" id="d-verified"><span>موثّق ومعتمد (بتظهر له شارة «معتمد»)</span></label>
+        <div class="field"><label>لوجو (اختياري)</label><input id="d-logo" type="file" accept="image/*"></div>
+        <div class="field"><label>صور (اختياري، لحد 6)</label><input id="d-photos" type="file" accept="image/*" multiple></div>
+        <input type="hidden" id="d-edit">
+        <button class="btn green" id="d-approve" type="button">✅ اعتماد ونشر في التطبيق</button>
+        <button class="btn gray hidden" id="d-cancel" type="button">إلغاء التعديل</button>
+        <p class="status" id="d-status"></p>
+        <div class="card" id="drafts-card" style="margin:12px 0 0;background:#fff7e6;border:1px solid #f0c66b">
+          <h3 style="margin:0 0 6px">مسودات محلية (مش منشورة — بتتحفظ في المتصفح ده بس)</h3>
+          <p class="muted" style="margin:0 0 8px">المسودة مش بتترفع على الموقع ولا على GitHub. لما تجهز حمّلها في النموذج واضغط اعتماد ونشر.</p>
+          <button class="btn yellow" id="d-save-draft" type="button">💾 حفظ النموذج كمسودة محلية</button>
+          <div id="d-drafts" style="margin-top:8px"><p class="muted">مفيش مسودات محلية.</p></div>
+        </div>
+        <div id="d-out" class="hidden"><label>الملف الجاهز (انسخه كله)</label><textarea id="d-out-text" rows="6" dir="ltr" readonly></textarea><button class="btn yellow" id="d-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="d-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
+      </div>
+      <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
+      <h3 style="margin:0 0 6px">2) المنشور حاليًا</h3>
+      <div id="d-list"><p class="muted">جاري التحميل...</p></div>
+    </div>
+
+    <div class="card hidden" id="rev-card">
+      <h2>التقييمات (مراجعة قبل النشر)</h2>
+      <div class="notice">التقييمات بتيجي على واتساب من الزوار. اللي بتعتمده هنا بس هو اللي بيظهر في صفحة النشاط، وبعد كده تقدر تمسحه في أي وقت.</div>
+      <div class="notice hidden" id="r-manual-note">⚠️ وضع النسخ: مفيش اتصال بـ GitHub. كل تقييم بتعتمده بيطلع ملف جاهز تنسخه وتلصقه في محرر GitHub.</div>
+      <h3 style="margin:12px 0 6px">1) اعتماد تقييم جديد</h3>
+      <div class="field"><label for="r-paste">الصق رسالة التقييم من واتساب (اختياري)</label>
+        <textarea id="r-paste" rows="3" placeholder="تقييم: ملوك الحواوشي — 5 نجوم — الخدمة حلوة والأكل نضيف"></textarea></div>
+      <button class="btn gray" id="r-parse" type="button">تحليل الرسالة</button>
+      <div class="field" style="margin-top:12px"><label for="r-entry">النشاط</label><select id="r-entry"></select></div>
+      <div class="field"><label for="r-stars">عدد النجوم</label><select id="r-stars"><option value="5">٥ نجوم</option><option value="4">٤ نجوم</option><option value="3">٣ نجوم</option><option value="2">٢ نجوم</option><option value="1">نجمة واحدة</option></select></div>
+      <div class="field"><label for="r-text">التعليق (اختياري، لحد ٣٠٠ حرف)</label><textarea id="r-text" rows="3" maxlength="300"></textarea></div>
+      <div class="field"><label for="r-date">التاريخ (اختياري)</label><input id="r-date" type="date"></div>
+      <button class="btn green" id="r-add" type="button">✅ اعتماد ونشر التقييم</button>
+      <p class="status" id="r-status"></p>
+      <div id="r-out" class="hidden"><label>الملف الجاهز (انسخه كله)</label><textarea id="r-out-text" rows="8" dir="ltr" readonly style="width:100%;box-sizing:border-box;margin-bottom:8px"></textarea><button class="btn yellow" id="r-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="r-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
+      <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
+      <h3 style="margin:0 0 6px">2) التقييمات المنشورة</h3>
+      <div id="r-list"><p class="muted">جاري التحميل...</p></div>
+    </div>
+
+
+
+  <!-- لوحة التحكم -->
+  <div id="panel" class="hidden">
+
+    <div class="card">
+      <h2>إعدادات التطبيق</h2>
+      <div class="field"><label>اسم التطبيق</label><input id="s-title"></div>
+      <div class="field"><label>الجملة التعريفية</label><input id="s-tagline"></div>
+      <div class="field"><label>عن التطبيق</label><textarea id="s-about"></textarea></div>
+      <div class="field"><label>رقم التليفون الأول</label><input id="s-phone1" dir="ltr"></div>
+      <div class="field"><label>رقم التليفون التاني</label><input id="s-phone2" dir="ltr"></div>
+      <div class="field"><label>الإيميل</label><input id="s-email" dir="ltr"></div>
+      <div class="field"><label>شريط الأخبار العاجلة (يظهر فوق كل الصفحات)</label><textarea id="s-breaking" rows="2" placeholder="اكتب الخبر العاجل هنا. سيبها فاضية لو مفيش عاجل، والشريط هيختفي لوحده."></textarea></div>
+      <p class="muted" style="margin:-4px 0 8px">الشريط بيظهر أول ما تكتب أي كلمة هنا وتضغط حفظ، وبيختفي تاني لو مسحت النص.</p>
+    </div>
+
+    <div class="card">
+      <h2>مساحة إعلان الرئيسية</h2>
+      <div class="notice">الإعلان ده بيظهر في الرئيسية فوق «أحدث الإعلانات» طول المدة اللي تحددها. سيب التواريخ فاضية لو عايزه يظهر على طول. لو مفيش صورة ولا عنوان، المساحة بتختفي خالص من الرئيسية.</div>
+      <div class="field"><label>صورة الإعلان (صورة عريضة أفضل)</label><input id="pr-image" type="file" accept="image/*"></div>
+      <div class="field"><label>العنوان</label><input id="pr-title" placeholder="مثال: الباش مهندس ديزين — تشطيبات وديكور"></div>
+      <div class="field"><label>اللينك (اختياري)</label><input id="pr-link" type="url" dir="ltr" placeholder="https://..."></div>
+      <div class="field"><label>يبدأ من (اختياري)</label><input id="pr-start" type="date"></div>
+      <div class="field"><label>ينتهي في (اختياري)</label><input id="pr-end" type="date"></div>
+      <img id="pr-prev" alt="" style="max-width:100%;border-radius:10px;margin:6px 0;display:none">
+      <button class="btn gray" id="pr-clear" type="button">مسح الإعلان من الرئيسية</button>
+      <p class="muted" style="margin-top:6px">بعد ما تدوس «حفظ كل التعديلات»، الإعلان بيظهر على الموقع في خلال دقيقة.</p>
+    </div>
+
+    <div class="card">
+      <h2>المنشورات</h2>
+      <div id="post-list"></div>
+      <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
+      <div class="field"><label>عنوان المنشور</label><input id="p-title"></div>
+      <div class="field"><label>نص المنشور</label><textarea id="p-body"></textarea></div>
+      <div class="field"><label>التاريخ</label><input id="p-date" type="date"></div>
+      <div class="field"><label>المصدر (اختياري)</label><input id="p-source" placeholder="مثال: إدارة مباشر من أبوخليفة"></div>
+      <div class="field"><label>المحرر (اختياري)</label><input id="p-editor" placeholder="مثال: إبراهيم خلف"></div>
+      <label class="check"><input type="checkbox" id="p-urgent"><span>خبر عاجل (بتظهر له شارة عاجل)</span></label>
+      <label class="check"><input type="checkbox" id="p-pinned"><span>تثبيت الخبر في الأول</span></label>
+      <div class="field"><label>صورة (اختياري)</label><input id="p-image" type="file" accept="image/*"></div>
+      <input type="hidden" id="p-id">
+      <button class="btn yellow" id="add-post">إضافة / تحديث المنشور</button>
+      <button class="btn gray hidden" id="cancel-edit">إلغاء التعديل</button>
+    </div>
+
+    <!-- المرحلة ١: السجل (تعديلات + طلبات شيل) -->
+    <div class="card" id="log-card">
+      <h2>السجل: التعديلات وطلبات الشيل</h2>
+      <div class="notice">كل تعديل بيتنفذ بيتسجل بتاريخه وبموافقة صاحبه، وكل طلب شيل بيتسجل بتاريخ استحقاق 3 أيام عمل. السجل بيضيف بس، ومفيش حاجة بتتمسح منه. الملفين: <code dir="ltr">data/change_log.json</code> و <code dir="ltr">data/removal_requests.json</code>.</div>
+
+      <h3 style="margin:12px 0 6px">1) تسجيل تعديل اتنفذ</h3>
+      <div class="field"><label for="lg-entry">النشاط (الرقم أو الاسم)</label><input id="lg-entry" placeholder="مثال: textiles-1 — أم عمرو حمام"></div>
+      <div class="field"><label for="lg-change">اللي اتغير</label><input id="lg-change" placeholder="مثال: تعديل رقم الموبايل + إضافة صورة"></div>
+      <div class="field"><label for="lg-msg">نص الرسالة اللي وصلت</label><textarea id="lg-msg" rows="3" placeholder="الصق نص الرسالة زي ما وصلت"></textarea></div>
+      <div class="field"><label for="lg-ok">الموافقة</label><input id="lg-ok" placeholder="مثال: موافق — مكالمة تأكيد على رقم النشاط"></div>
+      <div class="field"><label for="lg-date">تاريخ التنفيذ</label><input id="lg-date" type="date"></div>
+      <button class="btn" id="lg-add-change" type="button">أضف في السجل</button>
+      <p class="status" id="lg-change-status"></p>
+
+      <h3 style="margin:18px 0 6px">2) تسجيل طلب شيل</h3>
+      <div class="field"><label for="lg-rentry">النشاط (الرقم أو الاسم)</label><input id="lg-rentry" placeholder="مثال: textiles-1 — أم عمرو حمام"></div>
+      <div class="field"><label for="lg-rnote">ملاحظة (من غير أرقام ولا بيانات شخصية)</label><input id="lg-rnote" placeholder="مثال: طلب على واتساب — شيل البيانات خالص"></div>
+      <div class="field"><label for="lg-rdate">تاريخ الطلب</label><input id="lg-rdate" type="date"></div>
+      <p class="muted" id="lg-due-hint">الاستحقاق بيتحسب لوحده: 3 أيام عمل (الجمعة والسبت مش أيام عمل).</p>
+      <button class="btn yellow" id="lg-add-remove" type="button">سجّل الطلب</button>
+      <p class="status" id="lg-remove-status"></p>
+
+      <h3 style="margin:18px 0 6px">3) الطلبات المفتوحة</h3>
+      <div id="lg-open-list"><p class="muted">لسه مفيش بيانات محمّلة.</p></div>
+      <button class="btn gray small" id="lg-refresh" type="button" style="margin-top:8px">تحديث السجل</button>
+      <p class="muted" style="margin-top:10px">الفحص اليومي 9 الصبح: الصفحة دي بتوري المستحق أول ما تفتحها، وفيه فحص تلقائي على GitHub بيبعت تنبيه بالعدد (من غير تفاصيل) لو فيه طلب مستحق.</p>
+    </div>
+
+    <div class="card">
+      <h2>حفظ ونشر</h2>
+      <p class="muted">الحفظ بيعمل Commit على GitHub والتعديلات بتظهر على الموقع خلال دقيقة.</p>
+      <button class="btn green" id="save-all">حفظ كل التعديلات على GitHub</button>
+      <p class="status" id="save-status"></p>
+    </div>
+
+  </div>
+</main>
+
+<script src="assets/js/store.js?v=3"></script>
+<script src="assets/js/admin.js?v=9"></script>
+<script src="assets/js/admin-dir.js?v=6"></script>
+<script src="assets/js/admin-reviews.js?v=1"></script>
+<script src="assets/js/admin-log.js?v=1"></script>
+</body>
+</html>

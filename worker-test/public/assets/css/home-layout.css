@@ -1,0 +1,144 @@
+/* home-layout.css — ترتيب شاشة الرئيسية: هرمية واضحة، مسافات متساوية، وكروت بنفس الإيقاع.
+   إضافة فوق style/v2/dark/joy — مفيش أي محتوى أو وظيفة بتتغير، الترتيب والشكل بس.
+   القاعدة: الأول حاجة الزائر محتاجها (الأقسام والبحث)، وبعدها الأدوات، وبعدها الإعلانات والأخبار،
+   وبعدها الصور والفيديو، وآخر حاجة التعريف والتثبيت. */
+
+/* ---------- 1) إيقاع رأسي واحد ---------- */
+#tab-home.active { display: flex; flex-direction: column; gap: 14px; }
+#tab-home > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+#tab-home > .card,
+#tab-home > section.card { padding: 15px 14px; border-radius: 18px; }
+
+/* العناوين: نفس المقاس والوزن في كل الكروت */
+#tab-home .sec-title { margin-bottom: 10px; align-items: center; }
+#tab-home .card > h2,
+#tab-home .sec-title h2 { font-size: 1.12rem; line-height: 1.4; margin: 0 0 10px; }
+#tab-home .sec-title h2 { margin-bottom: 0; }
+#tab-home .muted { font-size: .86rem; line-height: 1.65; }
+
+/* ---------- 2) الترتيب ---------- */
+/* الترتيب المطلوب من صاحب المنصة: اختصارات سريعة ← إعلانات المحلات المتحركة (أول حاجة) ←
+   المساحة الإعلانية ← الأخبار ← الأقسام، وبعدهم باقي الكروت زي ما هي. */
+#tab-home > .j-quick { order: 5; }
+#tab-home > #ads-marquee-card { order: 10; }
+#tab-home > #ads-space-card { order: 20; }
+#tab-home > #promo-slot { order: 21; }
+#tab-home > .news-hero { order: 30; }
+#tab-home > #cat-card { order: 40; }
+#tab-home > .quick-pair { order: 50; }
+#tab-home > .qp-sub { order: 51; }
+#tab-home > .promo-week { order: 52; }
+#tab-home > #home-ads-card { order: 60; }
+#tab-home > #vid-card { order: 70; }
+#tab-home > .gal-link { order: 72; }
+#tab-home > #slideshow { order: 73; }
+#tab-home > #wx-card { order: 74; }
+#tab-home > #usd-card { order: 75; }
+#tab-home > .fbcard { order: 80; }
+#tab-home > #about-card { order: 84; }
+#tab-home > #inst-card { order: 86; }
+
+/* ---------- 3) أول شاشة: اللوجو والبحث ---------- */
+.hero .logo { width: 100px; height: 100px; filter: drop-shadow(0 6px 16px rgba(6, 18, 58, .45)); }
+.hero { padding-top: 12px; }
+@media (min-width: 900px) { .hero .logo { width: 112px; height: 112px; } }
+.hero h1 { font-size: clamp(1.45rem, 6.4vw, 1.85rem); line-height: 1.28; margin: 6px 0 2px; }
+.hero .tagline { font-size: .93rem; margin-top: 2px; }
+.hero .badge { margin: 7px 0 3px; }
+.hero .founder { font-size: .8rem; opacity: .9; margin-bottom: 8px; }
+.hero .hero-search input { height: 50px; border-radius: 15px; font-size: .98rem; }
+.hero .hero-search button { height: 50px; }
+
+/* ---------- 4) الاختصارات السريعة: أهدى شوية ---------- */
+#tab-home > .quick-pair { gap: 10px; }
+#tab-home > .quick-pair .qp-tile { min-height: 48px; border-radius: 14px; font-size: .9rem; }
+
+/* ---------- 5) الأقسام: قلب الصفحة ---------- */
+#cat-card .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+#cat-card .cat-tile.big { grid-column: 1 / -1; }
+#cat-card .cat-tile { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+#cat-card .cat-tile b { font-size: .72rem; line-height: 1.3; }
+#cat-card > .btn.yellow.wide { margin-top: 12px !important; }
+
+@media (min-width: 430px) {
+  #cat-card .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* شاشات صغيرة جدًا: عمودين، والقسم الكبير بعرض كامل */
+@media (max-width: 359px) {
+  #cat-card .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 6) أدوات سريعة: الجو والدولار ---------- */
+#tab-home > #wx-card { padding: 12px 14px; }
+#tab-home > #usd-card { padding: 12px 14px; }
+#tab-home > #usd-card .usd-num b { font-size: 1.4rem; }
+
+/* ---------- 7) الإعلانات ---------- */
+#home-ads-card .ads-row { gap: 10px; }
+#home-ads-card .sec-title { margin-bottom: 8px; }
+
+/* ---------- 8) الأخبار والفيديو والصور ---------- */
+#tab-home > .news-hero { padding: 15px 14px; }
+#tab-home > #vid-card { border-radius: 18px; overflow: hidden; }
+#tab-home > #slideshow { border-radius: 18px; overflow: hidden; }
+#tab-home > .gal-link { border-radius: 16px; }
+
+/* ---------- 9) آخر الصفحة: التعريف والتثبيت ---------- */
+#tab-home > #about-card,
+#tab-home > #inst-card { padding: 15px 14px; }
+
+/* ---------- 10) شاشة أوسع: عمودين للأدوات بدل عمود واحد ---------- */
+@media (min-width: 720px) {
+  #tab-home.active { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  #tab-home > * { grid-column: 1 / -1; }
+  #tab-home > #wx-card { grid-column: 1 / 2; }
+  #tab-home > #usd-card { grid-column: 2 / 3; }
+  #tab-home > #home-ads-card,
+  #tab-home > .news-hero { grid-column: 1 / -1; }
+  #cat-card .cat-tile.big { grid-column: span 2; align-self: start; }
+}
+
+/* ---------- 11) لابتوب وشاشات كبيرة: نستخدم العرض بدل عمود ضيق في النص ---------- */
+@media (min-width: 1000px) {
+  /* الصفحة كلها بتوسع على الرئيسية بس — باقي التبويبات زي ما هي */
+  .wrap:has(#tab-home.active) { max-width: 1080px; }
+  #tab-home.active { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  #tab-home > * { grid-column: 1 / -1; }
+  #tab-home > #wx-card { grid-column: span 6; }
+  #tab-home > #usd-card { grid-column: span 6; }
+  #tab-home > #vid-card { max-width: 660px; justify-self: center; width: 100%; }
+  #tab-home > #about-card p,
+  #tab-home .news-hero p { max-width: 72ch; }
+
+  /* الأقسام: 6 أعمدة على العرض الكبير */
+  #cat-card .cat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  #cat-card .cat-tile { min-height: 92px; }
+  #cat-card .cat-tile.big { grid-column: span 2; align-self: start; }
+
+  /* الإعلانات: صف أوسع */
+  #home-ads-card .ads-row { gap: 12px; }
+
+  /* الهيدر: البحث في نص الشاشة بعرض معقول */
+  .hero .hero-search { max-width: 640px; margin-inline: auto; }
+}
+
+/* 12) شريط الاختصارات على الشاشات الكبيرة: يتوزّع كامل في صف واحد في النص بدل ما يقطع */
+@media (min-width: 1000px) {
+  #tab-home .j-quick { -webkit-mask-image: none; mask-image: none; }
+  #tab-home .j-quick-row { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 14px; padding-inline: 0; }
+  #tab-home .j-q { flex: 0 0 76px; }
+}
+
+/* سطر النطاق تحت اسم المنصة + الشعار الثابت تحته */
+.hero .tagline { font-size: .95rem; line-height: 1.65; }
+.hero .tagline-fix { margin: 5px 0 0; font-size: .92rem; font-weight: 800; color: #ffd24a; line-height: 1.6; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+@media (max-width: 359px) { .hero .tagline-fix { font-size: .84rem } }
+
+/* D4 — سطح المكتب: محتوى الهيدر والتاب بار يتمركز على عرض المحتوى (١٠٨٠)
+   بدل ما يتمدد على عرض الشاشة كله. الخلفية تفضل بكامل العرض زي ما هي،
+   والموبايل مش بيتأثر لأن كله جوه media query. */
+@media (min-width: 900px) {
+  .hero { padding-inline: max(24px, calc((100% - 1080px) / 2)); }
+  .tabbar { justify-content: center; }
+  .tabbar button { flex: 0 1 150px; }
+}

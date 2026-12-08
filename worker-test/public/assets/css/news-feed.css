@@ -1,0 +1,18 @@
+/* news-feed.css — كروت الأخبار. إضافة بس. */
+#news-feed{display:grid;gap:12px}
+.nf-card{background:linear-gradient(165deg,rgba(11,26,64,.96),rgba(5,13,38,.98));border:1px solid rgba(120,160,255,.18);border-radius:16px;padding:12px;position:relative;overflow:hidden}
+.nf-card::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,rgba(246,197,20,0),#f6c514,rgba(229,40,45,.9))}
+.nf-top{display:flex;align-items:center;gap:8px;font-size:12px;color:#9db0d4;margin-bottom:6px}
+.nf-logo{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(246,197,20,.45)}
+.nf-b{background:rgba(246,197,20,.14);color:#ffe08a;border:1px solid rgba(246,197,20,.45);border-radius:999px;padding:1px 8px;font-weight:700}
+.nf-b.nf-ok{background:rgba(34,197,94,.16);color:#a7f3c3;border-color:rgba(34,197,94,.5)}
+.nf-time{margin-inline-start:auto}
+.nf-title{margin:2px 0 6px;font-size:17px;line-height:1.5;color:#e6edfb}
+.nf-body{margin:0 0 8px;font-size:14px;color:#c3d0e8}
+.nf-byline{font-size:12px;color:#ffe08a;margin-bottom:4px}
+.nf-src{font-size:12px;color:#8fb4ff;text-decoration:none;word-break:break-word}
+.nf-others{font-size:11px;color:#9db0d4;margin-top:4px}
+.nf-empty{background:rgba(11,26,64,.9);border:1px dashed rgba(120,160,255,.3);border-radius:14px;padding:16px;text-align:center;color:#9db0d4;font-size:14px}
+
+.nf-b.nf-off{background:rgba(59,120,255,.18);color:#cfe0ff;border-color:rgba(59,120,255,.55)}
+.nf-img{width:100%;border-radius:12px;margin:0 0 8px;display:block;object-fit:cover;max-height:260px}

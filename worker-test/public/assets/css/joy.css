@@ -1,0 +1,213 @@
+/* joy.css — الشكل المبهج: ألوان وأيقونات وحركة خفيفة. إضافة فوق الأنماط الحالية، من غير حذف أي حاجة.
+   الألوان من الهوية (ملكي، كحلي، أبيض، أحمر، دهبي) + ألوان مساعدة للأيقونات والكروت بس، مش للنص. */
+:root {
+  --j-blue: 47,107,255; --j-sky: 56,189,248; --j-teal: 20,184,166; --j-green: 34,197,94;
+  --j-gold: 246,197,20; --j-orange: 251,146,60; --j-red: 239,68,68; --j-pink: 236,72,153; --j-purple: 139,92,246;
+  --j-r: 16px;
+}
+/* لون لكل قسم: بيتحدد من JS حسب اسم القسم، ثابت لنفس القسم */
+.cat-grid .cat-tile.jc-0, .j-q.jc-0 { --jc: var(--j-blue) } .cat-grid .cat-tile.jc-1, .j-q.jc-1 { --jc: var(--j-teal) } .cat-grid .cat-tile.jc-2, .j-q.jc-2 { --jc: var(--j-orange) } .cat-grid .cat-tile.jc-3, .j-q.jc-3 { --jc: var(--j-pink) }
+.cat-grid .cat-tile.jc-4, .j-q.jc-4 { --jc: var(--j-green) } .cat-grid .cat-tile.jc-5, .j-q.jc-5 { --jc: var(--j-purple) } .cat-grid .cat-tile.jc-6, .j-q.jc-6 { --jc: var(--j-sky) } .cat-grid .cat-tile.jc-7, .j-q.jc-7 { --jc: var(--j-red) } .cat-grid .cat-tile.jc-8, .j-q.jc-8 { --jc: var(--j-gold) }
+
+/* شبكة الأقسام */
+.cat-grid .cat-tile {
+  background: linear-gradient(160deg, rgba(var(--jc, var(--j-blue)), .30), rgba(10, 26, 72, .78) 72%);
+  border-color: rgba(var(--jc, var(--j-blue)), .55);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.cat-grid .cat-tile::before { content: ""; position: absolute; top: 0; right: 14%; left: 14%; height: 3px; border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, rgba(var(--jc), 0), rgb(var(--jc)), rgba(var(--jc), 0)); }
+/* أيقونة القسم: دايرة ملوّنة كبيرة بحلقة دهبي ولمعة، بدل أيقونة صغيرة باهتة */
+.cat-grid .cat-tile .ic { width: 56px; height: 56px; margin: 0 auto 6px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, .38), rgba(var(--jc), .62) 72%);
+  border: 2px solid rgba(var(--j-gold, 246, 197, 20), .62); border-radius: 50%; padding: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.cat-grid .cat-tile .ic img { width: 32px; height: 32px; }
+.cat-grid .cat-tile.big .ic { width: 66px; height: 66px; margin: 0 0 8px; }
+.cat-grid .cat-tile.big .ic img { width: 42px; height: 42px; }
+@keyframes ic-pop { 0% { transform: scale(.72); opacity: 0 } 60% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
+.cat-grid .cat-tile .ic { animation: ic-pop .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+@media (prefers-reduced-motion: reduce) { .cat-grid .cat-tile .ic { animation: none } }
+.cat-grid .cat-tile:active .ic { transform: scale(1.18) rotate(-6deg); }
+@media (hover: hover) { .cat-grid .cat-tile:hover .ic { transform: scale(1.12) rotate(-5deg); } }
+.cat-grid .cat-tile.big { border-color: rgba(var(--j-gold), .8); background: linear-gradient(160deg, rgba(var(--j-gold), .26), rgba(10, 26, 72, .8) 75%); }
+
+/* عناوين الكروت: شريط ملوّن بدل الخط الواحد */
+.card h2, .sec-title h2 { border-right: 5px solid; border-image: linear-gradient(180deg, rgb(var(--j-gold)), rgb(var(--j-red))) 1; padding-right: 10px; }
+
+/* الأزرار: لمعة خفيفة على زر التسجيل الكبير */
+.btn.yellow.wide { position: relative; overflow: hidden; }
+.btn.yellow.wide::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); animation: j-shine 4.5s ease-in-out infinite; }
+@keyframes j-shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+
+/* شريط الاختصارات السريع (سلايدر أيقونات ملوّنة، نفس الأقسام) */
+.j-quick { padding: 12px 0 10px; overflow: hidden; }
+.j-quick .sec-title { margin: 0 14px 10px; }
+.j-quick-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  padding: 4px 14px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.j-quick-row::-webkit-scrollbar { display: none; }
+.j-q { flex: 0 0 72px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: none; border: 0; color: #fff; font: inherit; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.j-q .j-qi { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .45), rgba(var(--jc), .95) 62%);
+  box-shadow: 0 6px 14px rgba(var(--jc), .45), inset 0 -3px 0 rgba(0, 0, 0, .12); transition: transform .2s cubic-bezier(.2, 1.6, .4, 1); }
+.j-q .j-qi img { width: 32px; height: 32px; display: block; }
+.j-q .j-qi .em { display: none; }
+.j-q .j-qi .ic-fallback .em, .j-q .j-qi .em.show { display: inline; font-size: 1.5rem; }
+.j-q:active .j-qi { transform: scale(.9); }
+.j-q b { font-size: .72rem; font-weight: 800; line-height: 1.25; text-align: center; max-width: 72px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.j-quick { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+
+/* السلايدر: تكبير بطيء خفيف على الصورة الظاهرة */
+.ss-slide .ss-img { transition: transform 7s ease-out; }
+.ss-slide.on .ss-img { transform: scale(1.06); }
+
+/* التابات: لمعة تحت الأيقونة النشطة */
+.tabbar button.active span { filter: drop-shadow(0 2px 6px rgba(var(--j-gold), .6)); }
+
+/* ظهور ناعم للكروت */
+@keyframes j-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.yellow.wide::after { animation: none; }
+  .ss-slide.on .ss-img { transform: none; }
+  .j-quick-row { scroll-behavior: auto; }
+}
+
+/* أيقونات التابات الملوّنة */
+.tabbar button span { line-height: 0; }
+.tabbar .tbi { display: block; margin: 0 auto; filter: saturate(.85) brightness(.9); transition: filter .2s; }
+.tabbar button.active .tbi { filter: none; }
+
+/* ===== الدفعة التانية: كروت الدليل، تفاصيل النشاط، باقي التابات والصفحات ===== */
+.entry { --jc: var(--j-blue); border-top: 0; position: relative; overflow: hidden;
+  background: linear-gradient(165deg, rgba(var(--jc), .20), rgba(12, 28, 76, .9) 62%);
+  border: 1px solid rgba(var(--jc), .45); }
+.entry::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px;
+  background: linear-gradient(90deg, rgb(var(--jc)), rgb(var(--j-gold)), rgb(var(--jc))); }
+.entry .biz-logo { border-color: rgba(var(--jc), .7); box-shadow: 0 0 0 3px rgba(var(--jc), .18); }
+.entry .tag { background: rgba(var(--jc), .25); color: #fff; border: 1px solid rgba(var(--jc), .5); }
+.entry .acts a, .d-acts a { border-radius: 12px; transition: transform .15s; }
+.entry .acts a:active, .d-acts a:active { transform: scale(.95); }
+.entry .acts a.call, .d-acts a.call { background: linear-gradient(180deg, #22c55e, #15803d); }
+.entry .more { color: rgb(var(--j-gold)); font-weight: 800; }
+.entry.jc-0 { --jc: var(--j-blue) } .entry.jc-1 { --jc: var(--j-teal) } .entry.jc-2 { --jc: var(--j-orange) } .entry.jc-3 { --jc: var(--j-pink) }
+.entry.jc-4 { --jc: var(--j-green) } .entry.jc-5 { --jc: var(--j-purple) } .entry.jc-6 { --jc: var(--j-sky) } .entry.jc-7 { --jc: var(--j-red) } .entry.jc-8 { --jc: var(--j-gold) }
+
+.modal .sheet { border-top: 4px solid rgb(var(--j-gold)); box-shadow: 0 -10px 40px rgba(var(--j-blue), .35); }
+.d-head .tag { background: rgba(var(--j-blue), .3); color: #fff; }
+.d-about { border-right: 4px solid rgb(var(--j-gold)); background: rgba(var(--j-blue), .12); border-radius: 12px; padding: 10px 12px; }
+.d-line.price { color: rgb(var(--j-gold)); font-weight: 800; }
+
+/* الفلاتر والشيبس */
+.chip { border-radius: 999px; }
+.chip.on { box-shadow: 0 3px 10px rgba(var(--j-gold), .4); }
+
+/* التابات التانية: كل تاب لون عنوان مختلف */
+#tab-news .card h2, #tab-news .sec-title h2 { border-image: linear-gradient(180deg, rgb(var(--j-red)), rgb(var(--j-orange))) 1; }
+#tab-reg .card { border-top: 3px solid rgb(var(--j-green)); }
+#tab-reg .card h2 { border-image: linear-gradient(180deg, rgb(var(--j-green)), rgb(var(--j-teal))) 1; }
+#tab-studio .card { border-top: 3px solid rgb(var(--j-purple)); }
+#tab-studio .card h2 { border-image: linear-gradient(180deg, rgb(var(--j-purple)), rgb(var(--j-pink))) 1; }
+#tab-ai .card { border-top: 3px solid rgb(var(--j-sky)); }
+#tab-ai .card h2 { border-image: linear-gradient(180deg, rgb(var(--j-sky)), rgb(var(--j-blue))) 1; }
+#tab-contact .card { border-top: 3px solid rgb(var(--j-orange)); }
+#tab-contact .card h2 { border-image: linear-gradient(180deg, rgb(var(--j-orange)), rgb(var(--j-gold))) 1; }
+#tab-dir > .card:first-child h2 { border-image: linear-gradient(180deg, rgb(var(--j-blue)), rgb(var(--j-sky))) 1; }
+.field input:focus, .field select:focus, .field textarea:focus, input:focus, textarea:focus, select:focus { outline: 0; border-color: rgb(var(--j-gold)); box-shadow: 0 0 0 3px rgba(var(--j-gold), .25); }
+.btn { border-radius: 14px; }
+
+/* أرقام الطوارئ */
+.hot, .hotline, .num-tile { transition: transform .15s; }
+
+/* الصفحات الفرعية: عن المنصة، المعرض، التثبيت، الخصوصية، 404 */
+.pg-head { background: linear-gradient(135deg, rgba(var(--j-blue), .55), rgba(12, 28, 76, .9)); border-bottom: 4px solid; border-image: linear-gradient(90deg, rgb(var(--j-red)), rgb(var(--j-gold)), rgb(var(--j-blue))) 1; }
+.pg-back { border-radius: 999px; }
+.pg h2 { border-right: 5px solid; border-image: linear-gradient(180deg, rgb(var(--j-gold)), rgb(var(--j-red))) 1; padding-right: 10px; }
+.inst-os { border: 1px solid rgba(var(--j-sky), .45); background: linear-gradient(160deg, rgba(var(--j-sky), .18), rgba(12, 28, 76, .85)); border-radius: 16px; }
+.inst-btn { background: linear-gradient(180deg, #ffd84a, #f0b800); color: #06123a; border-radius: 14px; box-shadow: 0 6px 16px rgba(var(--j-gold), .35); }
+.inst-btn.alt { background: linear-gradient(180deg, #3b78ff, #0048d8); color: #fff; box-shadow: 0 6px 16px rgba(var(--j-blue), .4); }
+.inst-tip { border-right: 4px solid rgb(var(--j-green)); background: rgba(var(--j-green), .12); border-radius: 12px; }
+.warn { border-right: 4px solid rgb(var(--j-orange)); background: rgba(var(--j-orange), .12); border-radius: 12px; }
+.share, .pg .wa { border-radius: 14px; }
+
+
+/* ===== بطاقات الأقسام بالصور (3D خفيف): صورة مربعة بحواف مدورة وظل، والاسم تحتها ===== */
+.cat-grid .cat-tile.has-ph { padding: 6px 6px 8px; gap: 6px; justify-content: flex-start; background: linear-gradient(180deg, rgba(var(--jc, var(--j-blue)), .22), rgba(10, 26, 72, .88)); }
+.cat-grid .cat-tile.has-ph .ic { display: none; }
+.cat-tile .ph { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; position: relative; flex: none;
+  background: rgba(var(--jc, var(--j-blue)), .35);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .45), 0 0 0 2px rgba(var(--jc, var(--j-blue)), .8), inset 0 -18px 22px -14px rgba(0, 0, 0, .55);
+  transform: translateZ(0); transition: transform .25s cubic-bezier(.2, 1.4, .4, 1), box-shadow .25s; }
+.cat-tile .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255, 255, 255, .28), transparent 38%); pointer-events: none; }
+.cat-tile .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cat-tile.big .ph.ph-big { aspect-ratio: 3 / 2; }
+.cat-tile.has-ph b { align-self: stretch; text-align: center; background: rgba(5, 13, 38, .55); border-radius: 10px; padding: 5px 4px; }
+.cat-tile.big.has-ph b { text-align: right; }
+.cat-tile.big.has-ph small { align-self: stretch; }
+.cat-tile:active .ph { transform: scale(.96); }
+@media (hover: hover) { .cat-tile:hover .ph { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 22px rgba(0, 0, 0, .5), 0 0 0 2px rgb(var(--jc, var(--j-blue))), inset 0 -18px 22px -14px rgba(0, 0, 0, .55); } }
+.j-q .j-qi.j-qp { background: none; padding: 0; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, .4), 0 0 0 2px rgb(var(--jc)); }
+.j-q .j-qp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .cat-tile .ph { transition: none; } }
+.cat-grid .cat-tile.has-ph:not(.big) b { -webkit-line-clamp: 2; font-size: .76rem; line-height: 1.35; min-height: 0; display: -webkit-box; }
+@media (max-width: 359px) { .cat-grid .cat-tile.has-ph:not(.big) b { font-size: .68rem; } }
+
+/* شاشات صغيرة (320 لـ 359): عمودين بس، البطاقة الكبيرة بعرض كامل، الأسماء ظاهرة كاملة */
+@media (max-width: 359px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-grid .cat-tile.big { grid-column: 1 / -1; }
+  .cat-grid .cat-tile.wide-last { grid-column: 1 / -1; }
+  .cat-grid .cat-tile.has-ph:not(.big) b { font-size: .8rem; -webkit-line-clamp: 3; min-height: 0; }
+}
+.cat-grid .cat-tile { min-width: 0; }
+.cat-grid .cat-tile.has-ph b { overflow-wrap: anywhere; }
+/* الأسماء تظهر كاملة دايمًا من غير قص */
+.cat-grid .cat-tile.has-ph b, .cat-grid .cat-tile.has-ph:not(.big) b { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; max-height: none; height: auto; }
+
+/* ===== طبقة التناسق (v10): مقياس واحد للزوايا والظلال والمسافات ومنطق واحد للألوان =====
+   زوايا: --j-r-s 10 للعناصر الصغيرة، --j-r-m 14 للأزرار والصور الداخلية، --j-r-l 20 للكروت والأقسام والنافذة، كبسولة للشيبس.
+   ظلال: --j-sh-1 خفيف للكروت، --j-sh-2 للعناصر البارزة (الصور والأزرار)، --j-sh-3 للنافذة السفلية.
+   مسافات: 4 / 8 / 12 / 16. حافة اللون: شريط علوي 4px بلون القسم (--jc) على البطاقة والكارت، وشريط ذهبي-أحمر على العناوين. */
+:root {
+  --j-r-s: 10px; --j-r-m: 14px; --j-r-l: 20px; --j-r: 20px;
+  --j-sh-1: 0 3px 12px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
+  --j-sh-2: 0 8px 18px rgba(0, 0, 0, .42);
+  --j-sh-3: 0 -10px 40px rgba(var(--j-blue), .35);
+  --j-s1: 4px; --j-s2: 8px; --j-s3: 12px; --j-s4: 16px;
+}
+/* كروت وأقسام وبطاقات الدليل ونافذة التفاصيل: نفس الزاوية الكبيرة ونفس الظل */
+.card, .cat-grid .cat-tile, .entry, .inst-os { border-radius: var(--j-r-l); box-shadow: var(--j-sh-1); }
+.modal .sheet { border-radius: var(--j-r-l) var(--j-r-l) 0 0; box-shadow: var(--j-sh-3); }
+/* العناصر الداخلية: زاوية متوسطة وظل بارز */
+.cat-tile .ph { border-radius: var(--j-r-m); box-shadow: var(--j-sh-2), 0 0 0 2px rgba(var(--jc, var(--j-blue)), .8), inset 0 -18px 22px -14px rgba(0, 0, 0, .55); }
+.btn, .inst-btn, .share, .pg .wa, .entry .acts a, .d-acts a { border-radius: var(--j-r-m); }
+.d-about, .inst-tip, .warn { border-radius: var(--j-r-m); }
+.cat-tile.has-ph b { border-radius: var(--j-r-s); }
+.chip, .entry .tag, .d-head .tag, .pg-back { border-radius: 999px; }
+/* حافة اللون: نفس الشريط العلوي 4px على بطاقات الأقسام وكروت الدليل */
+.cat-grid .cat-tile::before { height: 4px; right: 0; left: 0; border-radius: 0; background: linear-gradient(90deg, rgb(var(--jc, var(--j-blue))), rgb(var(--j-gold)), rgb(var(--jc, var(--j-blue)))); }
+.cat-grid .cat-tile { overflow: hidden; }
+.cat-grid .cat-tile.has-ph { padding-top: 10px; }
+.entry { padding-top: var(--j-s4); }
+/* نافذة التفاصيل: الشريط العلوي بنفس منطق الكروت (لون القسم ثم دهبي) */
+.modal .sheet { border-top: 4px solid rgb(var(--j-gold)); }
+/* التابات: الحالة النشطة دهبي بنفس الشريط، والأيقونة نفس الحجم */
+.tabbar { border-radius: var(--j-r-l) var(--j-r-l) 0 0; }
+.tabbar button.active::after { height: 4px; left: 22%; right: 22%; }
+/* الأزرار: نفس الظل البارز */
+.btn { box-shadow: 0 6px 16px rgba(0, 72, 216, .38); }
+.btn.yellow, .chip.on { box-shadow: 0 4px 12px rgba(var(--j-gold), .4); }
+/* إيقاع المسافات: نفس البُعد بين الكروت */
+.entry { margin-bottom: var(--j-s3); }
+
+/* بطاقة الأقسام: متمتدش لارتفاع البطاقة الكبيرة اللي جنبها */
+.cat-grid .cat-tile.has-ph:not(.big) { align-self: start; }
+
+/* سطر التنبيه الثابت: مستقلة وغير تابعة لجهة حكومية أو حزبية */
+.j-disc { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--j-r-s); border-right: 4px solid rgb(var(--j-gold)); background: rgba(var(--j-blue), .14); color: #dbe6ff; font-size: .8rem; line-height: 1.7; }
+.site-footer .j-disc { background: none; padding: 4px 8px 0 0; color: #b8c8ee; }

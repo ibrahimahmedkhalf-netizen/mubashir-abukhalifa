@@ -1,0 +1,26 @@
+name = "mb-test"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+
+# المحتوى التجريبي بقى جوّه الوركر نفسه (Static Assets) — مفيش مستودع عام ولا فرع ولا توكن.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[kv_namespaces]]
+binding = "TEST_RL"
+id = "c9635d4e5de64ec2a7bfc1b32c8c67ea"
+
+# كائن مخصص لكل رابط دخول (SQLite-backed: ده المسموح على الخطة المجانية)
+[[durable_objects.bindings]]
+name = "RV_GATE"
+class_name = "ReviewToken"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ReviewToken"]
+
+# تحديث سعر الدولار من البنك المركزي المصري كل ٦ ساعات
+[triggers]
+crons = ["0 */6 * * *"]

@@ -1,0 +1,292 @@
+/* v2.css — إضافات المرحلة 2 و3. كل حاجة هنا جديدة، ومفيش أي قاعدة قديمة اتغيرت. */
+
+/* ===== بحث في الواجهة ===== */
+.hero .hero-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 420px);
+  margin: 16px auto 0;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  padding: 6px 8px 6px 6px;
+  backdrop-filter: blur(6px);
+}
+.hero .hero-search input,
+.hero .hero-search input:focus {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font: inherit;
+  font-size: .95rem;
+  padding: 8px 12px;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.hero .hero-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.hero .hero-search input::placeholder { color: rgba(255, 255, 255, .68); }
+.hero .hero-search button {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--yellow, #f6c514);
+  color: #10203f;
+  font-size: 1.05rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ===== شريط الأخبار العاجلة ===== */
+.ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  background: linear-gradient(90deg, rgba(229, 40, 45, .18), rgba(229, 40, 45, .06));
+  border: 1px solid rgba(229, 40, 45, .45);
+  border-radius: 14px;
+  padding: 9px 12px;
+  overflow: hidden;
+}
+.ticker[hidden] { display: none; }
+.ticker .tk-lbl {
+  flex: 0 0 auto;
+  background: var(--red, #e5282d);
+  color: #fff;
+  font-weight: 800;
+  font-size: .78rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: .3px;
+}
+.ticker .tk-track {
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #ffd9da;
+  font-weight: 700;
+  font-size: .92rem;
+}
+.ticker .tk-track span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: tk-scroll 18s linear infinite;
+}
+@keyframes tk-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker .tk-track span { animation: none; padding-left: 0; white-space: normal; }
+}
+
+/* ===== شريط تنقّل بيظهر مع النزول ===== */
+.mb-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(5, 13, 38, .94);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(12px);
+  transform: translateY(-110%);
+  transition: transform .22s ease;
+}
+.mb-nav.on { transform: translateY(0); }
+.mb-nav .nv-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  color: #fff;
+  font-weight: 800;
+  font-size: .82rem;
+  text-decoration: none;
+  padding-left: 4px;
+}
+.mb-nav .nv-brand img {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--yellow, #f6c514);
+  display: block;
+}
+.mb-nav .nv-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  scrollbar-width: none;
+}
+.mb-nav .nv-links::-webkit-scrollbar { display: none; }
+.mb-nav .nv-links button {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #cfe0ff;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mb-nav .nv-links button.on {
+  background: var(--yellow, #f6c514);
+  border-color: var(--yellow, #f6c514);
+  color: #10203f;
+}
+.mb-nav .nv-search {
+  flex: 0 0 auto;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ===== علامات جديدة على الكروت ===== */
+.v-badge {
+  display: inline-block;
+  margin-right: 6px;
+  background: rgba(34, 197, 94, .16);
+  border: 1px solid rgba(34, 197, 94, .55);
+  color: #86efac;
+  font-size: .68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.n-urgent {
+  display: inline-block;
+  background: var(--red, #e5282d);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.nb-src {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted, #9fb3e0);
+  font-size: .8rem;
+}
+
+/* ===== أزرار إضافية في نافذة التفاصيل ===== */
+.d-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.d-extra a {
+  flex: 1 1 auto;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .88rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .06);
+  color: #dbe6ff;
+}
+.d-extra a.rep { border-color: rgba(246, 197, 20, .45); color: #ffe27a; }
+
+/* ===== تذييل ===== */
+.site-footer {
+  margin: 26px 0 8px;
+  padding: 22px 18px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20, 40, 96, .72), rgba(10, 24, 66, .86));
+  border: 1px solid rgba(255, 255, 255, .08);
+  color: #cfdcf5;
+  font-size: .88rem;
+  line-height: 1.8;
+}
+.site-footer h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+  border-right: 3px solid var(--yellow, #f6c514);
+  padding-right: 8px;
+}
+.site-footer .sf-grid {
+  display: grid;
+  gap: 16px;
+}
+.site-footer .sf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.site-footer .sf-links button,
+.site-footer .sf-links a {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #dbe6ff;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.site-footer .sf-bottom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  text-align: center;
+  color: #93a8ce;
+  font-size: .8rem;
+}
+@media (min-width: 620px) {
+  .site-footer .sf-grid { grid-template-columns: 1.4fr 1fr; }
+}
+
+@media (max-width: 430px) {
+  .mb-nav { gap: 4px; padding: 7px 8px; }
+  .mb-nav .nv-brand span { display: none; }
+  .mb-nav .nv-links button { font-size: .78rem; padding: 6px 9px; }
+  .mb-nav .nv-search { width: 34px; height: 34px; font-size: .9rem; }
+}
+
+/* التقييمات */
+.rv-box{margin-top:14px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04)}
+.rv-box h4{margin:0 0 8px;font-size:.95rem;color:#ffd75e}
+.rv-stars{display:flex;gap:4px;direction:ltr;justify-content:flex-end}
+.rv-st{background:none;border:0;font-size:1.7rem;line-height:1;color:#4a5a80;cursor:pointer;padding:0 2px;transition:transform .12s,color .12s}
+.rv-st.on{color:#ffd75e;transform:scale(1.06)}
+.rv-text{width:100%;margin-top:8px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;padding:9px 10px;font:inherit;font-size:.86rem;resize:vertical}
+.rv-send{margin-top:8px;width:100%;background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;border:0;border-radius:11px;padding:11px;font-weight:800;font-size:.92rem;cursor:pointer}
+.rv-send:disabled{opacity:.55}
+.rv-note{margin:7px 0 0;font-size:.72rem;color:#a9bbdd;text-align:center}
+.rv-pub{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.rv-avg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem;color:#dfe7fb}
+.rv-avg b{font-size:1.15rem;color:#ffd75e}
+.rv-avg span{color:#ffd75e;letter-spacing:1px}
+.rv-avg i{font-style:normal;color:#a9bbdd;font-size:.76rem}
+.rv-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.rv-item{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}
+.rv-item .rv-s{color:#ffd75e;font-size:.8rem;letter-spacing:1px}
+.rv-item p{margin:4px 0 2px;font-size:.84rem;color:#e7eefb;line-height:1.6}
+.rv-item i{font-style:normal;font-size:.72rem;color:#8fa3c9}
