@@ -1334,6 +1334,34 @@
     "assets/uploads/schools-2/p3.jpg",
     "assets/uploads/schools-2/p4.jpg"
    ]
+  },
+  {
+   "id": "other-7",
+   "cat": "other",
+   "spec": "خدمة أخرى",
+   "name": "كيدز زون",
+   "logo": "assets/uploads/other-7/logo.jpg",
+   "sub": "ألعاب ترفيه واستضافة",
+   "address": "أبوخليفة — جمب فرع فودافون",
+   "hours": "من 12 الظهر حتى 10 مساء",
+   "phones": [
+    "01050990612"
+   ],
+   "whatsapp": "",
+   "maps": "",
+   "price": "",
+   "photos": [
+    "assets/uploads/other-7/p1.jpg",
+    "assets/uploads/other-7/p2.jpg",
+    "assets/uploads/other-7/p3.jpg",
+    "assets/uploads/other-7/p4.jpg",
+    "assets/uploads/other-7/p5.jpg",
+    "assets/uploads/other-7/p6.jpg",
+    "assets/uploads/other-7/p7.jpg"
+   ],
+   "verified": true,
+   "updated": "2026-12-09",
+   "about": "المسؤول: وليد زكا\nاول كيدز اريا حقيقيه في ابو خليفه — العاب ترفيه، استضافه، العاب حركيه، العاب واقع افتراضي VR، العاب تنشيط عقلك"
   }
  ],
  "subs": {
