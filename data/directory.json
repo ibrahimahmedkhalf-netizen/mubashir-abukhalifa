@@ -1309,6 +1309,31 @@
     "assets/uploads/shops-2/p6.jpg"
    ],
    "logo": "assets/uploads/shops-2/logo-square.png"
+  },
+  {
+   "id": "schools-2",
+   "cat": "gov",
+   "spec": "تعليم",
+   "name": "أسس ابنك صح",
+   "logo": "assets/uploads/schools-2/logo.jpg",
+   "sub": "المسؤول: مس دعاء حندق",
+   "about": "تأسيس الأطفال في الحساب واللغة العربية — المستوى الثاني",
+   "address": "أبوخليفة — القرية، خلف المعهد الديني",
+   "hours": "من 12 الظهر حتى 5 العصر",
+   "phones": [
+    "01065598097"
+   ],
+   "whatsapp": "01065598097",
+   "maps": "https://www.google.com/maps?q=30.757088,32.248238",
+   "price": "",
+   "verified": true,
+   "updated": "2026-12-08",
+   "photos": [
+    "assets/uploads/schools-2/p1.jpg",
+    "assets/uploads/schools-2/p2.jpg",
+    "assets/uploads/schools-2/p3.jpg",
+    "assets/uploads/schools-2/p4.jpg"
+   ]
   }
  ],
  "subs": {
