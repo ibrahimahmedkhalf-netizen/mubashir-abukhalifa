@@ -1092,6 +1092,26 @@
    "photos": [
     "assets/uploads/makeup-1/logo.jpg"
    ]
+  },
+  {
+   "id": "lawyers-1",
+   "cat": "lawyers",
+   "spec": "مكتب محاماة",
+   "name": "مكتب نبيل الكيلاني للمحاماة والاستشارات القانونية",
+   "sub": "مكتب محاماة واستشارات قانونية — نبيل الكيلاني",
+   "address": "أول ش الجباسات أمام عشماوي للمبيدات",
+   "hours": "",
+   "phones": [
+    "01090589920",
+    "01026685427"
+   ],
+   "whatsapp": "01090589920",
+   "maps": "",
+   "verified": false,
+   "updated": "2026-12-08",
+   "photos": [
+    "assets/uploads/lawyers-1/logo.jpg"
+   ]
   }
  ],
  "subs": {
