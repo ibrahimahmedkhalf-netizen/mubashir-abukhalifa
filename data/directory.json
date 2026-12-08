@@ -1282,6 +1282,32 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-08"
+  },
+  {
+   "id": "shops-2",
+   "cat": "shops",
+   "spec": "ملابس حريمي",
+   "name": "النسر براند",
+   "sub": "المسؤول: مدام نسرين منصور",
+   "about": "ملابس حريمي وأطفال — خروج وبيتي وداخلي",
+   "address": "ميدان الحمامة",
+   "hours": "من 9 صباحًا حتى 11 مساءً طوال الأسبوع",
+   "phones": [
+    "01027762530"
+   ],
+   "whatsapp": "01027762530",
+   "maps": "",
+   "price": "",
+   "verified": true,
+   "updated": "2026-12-08",
+   "photos": [
+    "assets/uploads/shops-2/p1.jpg",
+    "assets/uploads/shops-2/p2.jpg",
+    "assets/uploads/shops-2/p3.jpg",
+    "assets/uploads/shops-2/p4.jpg",
+    "assets/uploads/shops-2/p5.jpg",
+    "assets/uploads/shops-2/p6.jpg"
+   ]
   }
  ],
  "subs": {
