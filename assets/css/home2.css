@@ -77,8 +77,9 @@
 .h2-fb .h2-svg{width:44px;height:44px;opacity:.85;filter:brightness(1.5)}
 .h2-im .h2-fb .h2-svg{width:46px;height:46px}
 
-/* ترتيب الرئيسية: الاختصارات والمنطقة ← إعلانات متحركة ← أحدث ما اتضاف وباقي البلوكات.
-   (home-layout.css بتحط order لبلوكات الصفحة، فبنحدد ترتيب بلوكاتنا صراحةً) */
+/* ترتيب الرئيسية: إعلانات متحركة ← الاختصارات والمنطقة والأقسام ← أحدث ما اتضاف وباقي البلوكات.
+   (home-layout.css بتحط order لبلوكات الصفحة، فبنحدد ترتيب بلوكاتنا صراحةً)
+   طلب صاحب المنصة 8 ديسمبر 2026: الإعلانات المتحركة تيجي قبل الأقسام في أول عرض. */
+#tab-home > #ads-marquee-card { order: -1; }
 #tab-home > #h2-home { order: 0; }
-#tab-home > #ads-marquee-card { order: 1; }
 #tab-home > #h2-more { order: 2; }
