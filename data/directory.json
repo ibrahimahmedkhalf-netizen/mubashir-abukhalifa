@@ -1112,6 +1112,23 @@
    "photos": [
     "assets/uploads/lawyers-1/logo.jpg"
    ]
+  },
+  {
+   "id": "contracting-2",
+   "cat": "build",
+   "spec": "بلاط",
+   "name": "معرض العمدة لسيراميك وأدوات صحية",
+   "sub": "المسؤول: عماد حمدى",
+   "address": "شارع الجبسات القديم أمام عطارة ابو الفضل بجوار عمارة الشامى",
+   "hours": "9 صباحاً حتى 9 مساءً",
+   "phones": [
+    "01022181845"
+   ],
+   "whatsapp": "01022181845",
+   "maps": "",
+   "verified": false,
+   "updated": "2026-12-08",
+   "photos": []
   }
  ],
  "subs": {
