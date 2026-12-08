@@ -2,11 +2,11 @@
    ملف إضافي بالكامل: بيغيّر شكل الهيدر ويضيف بلوكات جديدة،
    ومابيشيلش أي عنصر ظاهر ومابيغيّرش أي بيانات. */
 
-/* ---------- خلفية من صور إسماعيلية اللي على المنصة ---------- */
-body.hv2{ --hv2-bg: url(../gallery/ism-09-bank-sunset.jpg) }
+/* ---------- خلفية زرقاء ملكي سادة (قرار إبراهيم) ---------- */
+body.hv2{ --hv2-royal: #0b3a9e; --hv2-royal-deep: #072a72 }
 body.hv2 .hero{
   position: relative;
-  background-color: #04102f;
+  background-color: #072a72;
   background-image: none;
   border-radius: 0 0 24px 24px;
   padding-top: 10px;
@@ -19,20 +19,24 @@ body.hv2 .hero::before{
   position: absolute; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
   width: auto !important; height: auto !important; max-width: none !important; max-height: none !important;
   border-radius: inherit !important; z-index: 0; pointer-events: none;
-  background: var(--hv2-bg) center 40% / cover no-repeat;
-  filter: saturate(1.18) contrast(1.08) brightness(1.02);
+  background:
+    radial-gradient(128% 78% at 50% 4%, #1657d0 0%, #0f43ab 34%, #0b3a9e 58%, #082e82 80%, #072a72 100%);
 }
 /* غطاء متدرج فوق الصورة */
 body.hv2 .hero::after{
   content: '' !important; display: block !important;
   position: absolute; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
-  width: auto !important; height: auto !important; border-radius: inherit !important;
-  z-index: 0; pointer-events: none;
+  width: auto !important; height: auto !important; max-height: none !important;
+  border-radius: inherit !important; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(112% 54% at 50% 5%, rgba(246,197,20,.14), rgba(246,197,20,0) 58%),
-    radial-gradient(130% 85% at 50% 44%, rgba(10,63,194,.24), rgba(10,63,194,0) 74%),
-    linear-gradient(180deg, rgba(4,16,47,.82) 0%, rgba(5,22,62,.68) 14%, rgba(5,24,70,.62) 30%, rgba(6,32,96,.50) 42%, rgba(6,30,88,.48) 52%, rgba(4,20,60,.74) 64%, rgba(3,14,40,.93) 78%, #02102a 88%);
+    radial-gradient(72% 34% at 50% 7%, rgba(255,226,120,.16), rgba(255,226,120,0) 62%),
+    radial-gradient(120% 60% at 50% 104%, rgba(3,10,34,.62), rgba(3,10,34,0) 62%),
+    linear-gradient(180deg, rgba(2,8,26,.30) 0%, rgba(2,8,26,0) 18%, rgba(2,8,26,0) 76%, rgba(2,8,26,.34) 100%);
 }
+/* dark.css بيحرّك الطبقات (float/flow) فبتعمل شريط فاتح فوق الهيدر — وقفنا الحركة */
+body.hv2 .hero::before,
+body.hv2 .hero::after{ animation: none !important; transform: none !important }
+
 body.hv2 .hero > *{ position: relative; z-index: 1 }
 
 body.hv2 .hero .tagline{ text-shadow: 0 2px 10px rgba(0,0,0,.75), 0 1px 2px rgba(0,0,0,.6) }
@@ -442,3 +446,14 @@ body.hv2 .hdr-ic-cta{ box-shadow: 0 10px 22px rgba(246,197,20,.22), var(--hv2-ha
 /* إيقاع أضيق شوية في أول الهيدر */
 body.hv2 .hero #site-title{ margin-top: 6px }
 body.hv2 .hero .logo{ margin-bottom: 2px }
+
+
+/* اللوجو فوق طبقات الخلفية (picture عندها display:contents فمش بتاخد الترتيب) */
+body.hv2 .hero picture,
+body.hv2 .hero .logo{ position: relative; z-index: 2 }
+
+/* الاسم على سطر واحد في كل المقاسات */
+body.hv2 .hero #site-title{
+  font-size: clamp(1.35rem, 5.4vw, 1.98rem);
+  white-space: nowrap; max-width: 100%;
+}
