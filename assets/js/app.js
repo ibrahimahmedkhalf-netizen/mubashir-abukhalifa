@@ -154,10 +154,12 @@
     box.innerHTML = ads.map((a) => (
       '<div class="ad">' +
       (a.image ? '<img src="' + esc(a.image) + '" alt="">' : '') +
+      '<div class="ad-body">' +
       '<h3>' + esc(a.title) + '</h3>' +
       '<p>' + esc(a.text).replace(/\n/g, '<br>') + '</p>' +
       (a.phone ? '<a class="btn green" href="tel:+' + esc(String(a.phone).replace(/\D/g, '').replace(/^0/, '20')) + '">اتصل</a>' : '') +
       (a.link ? '<a class="btn" href="' + esc(a.link) + '" target="_blank" rel="noopener">تفاصيل</a>' : '') +
+      '</div>' +
       '</div>'
     )).join('');
   }

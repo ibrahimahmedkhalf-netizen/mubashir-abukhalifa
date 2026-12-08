@@ -23,7 +23,8 @@
       "pinned": false
     }
   ],
-  "ads": [{"image": "assets/img/ads/poster-nabi.jpg", "title": "مباشر من أبوخليفة", "text": "امسح الكود وافتح المنصة.", "link": "https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa", "state": "accepted"}],
+  "ads": [{"image": "assets/img/ads/poster-nabi.jpg", "title": "مباشر من أبوخليفة", "text": "امسح الكود وافتح المنصة.", "link": "https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa", "state": "accepted"},
+          {"image": "assets/uploads/ads-3/logo.jpg", "title": "سيمز للكمبيوتر", "text": "دعاية وإعلان — عادل حفنى\nكروت ID و PVC، استيكرات وتغليف، دبابيس بادج 5 سم، شهادات تقدير ودروع.", "phone": "01280410440", "link": "https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/?shop=ads-3#dir", "state": "accepted"}],
   "slides": [
     {
       "image": "assets/img/slides/logo-s.jpg",

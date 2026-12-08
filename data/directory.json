@@ -698,7 +698,8 @@
     "assets/uploads/other-2/p4.jpg"
    ],
    "verified": true,
-   "updated": "2026-12-05"
+   "updated": "2026-12-05",
+   "hidden": true
   },
   {
    "id": "other-3",
@@ -1179,6 +1180,31 @@
    "photos": [
     "assets/uploads/lawyers-2/logo.jpg"
    ]
+  },
+  {
+   "id": "ads-3",
+   "cat": "ads",
+   "spec": "دعاية وإعلان",
+   "name": "سيمز للكمبيوتر",
+   "sub": "المسؤول: عادل حفنى",
+   "address": "عادل حفنى - اوسط طريق القرية الجباسات القديمة - ابوخليفة",
+   "hours": "9 صباحا حتى 6 مساء",
+   "phones": [
+    "01280410440"
+   ],
+   "whatsapp": "01003749501",
+   "logo": "assets/uploads/ads-3/logo.jpg",
+   "maps": "",
+   "price": "",
+   "photos": [
+    "assets/uploads/ads-3/p1.jpg",
+    "assets/uploads/ads-3/p2.jpg",
+    "assets/uploads/ads-3/p3.jpg",
+    "assets/uploads/ads-3/p4.jpg"
+   ],
+   "verified": true,
+   "updated": "2026-12-08",
+   "logoLead": true
   }
  ],
  "subs": {

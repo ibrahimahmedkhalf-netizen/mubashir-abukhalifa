@@ -35,3 +35,33 @@
   .wx-city b { font-size: .66rem; }
   .wx-t span { font-size: 1rem; }
 }
+
+/* ===== إعلانات «مساحة الإعلانات» على الشاشات الكبيرة =====
+   إضافة بس (مفيش قاعدة قديمة اتغيرت): صورة الإعلان تاخد ارتفاع محدود وتتعرض كاملة
+   من غير قص على خلفية كحلي هادية، عشان اسم الإعلان والنص والأزرار يبانوا تحتها من غير سكرول.
+   الموبايل (أقل من 720) زي ما هو بالحرف. */
+@media (min-width: 720px) {
+  #ads .ad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  #ads .ad img {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 45%;
+    max-height: 240px;
+    margin: 0;
+    object-fit: contain;
+    object-position: center;
+    background: rgba(11, 26, 64, .55);
+    border: 1px solid rgba(120, 160, 255, .14);
+    padding: 6px;
+  }
+  #ads .ad .ad-body {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 46ch;
+  }
+}

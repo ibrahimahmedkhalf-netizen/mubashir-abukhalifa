@@ -263,7 +263,8 @@
     ]).then(function (res) {
       var d = res[0] || {};
       CATS = d.categories || [];
-      ENTRIES = d.entries || d.items || [];
+      /* الإخفاء بيحترم علامة hidden زي الدليل: النشاط المخفي مبيظهرش في الرئيسية كمان */
+      ENTRIES = (d.entries || d.items || []).filter(function (e) { return !e.hidden; });
       NEWS = res[1] || [];
       root.addEventListener('click', onClick);
       if (more) more.addEventListener('click', onClick);
