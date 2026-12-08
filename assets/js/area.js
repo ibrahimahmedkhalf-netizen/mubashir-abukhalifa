@@ -177,6 +177,22 @@
     }, 60);
   }, false);
 
+  /* لو الرئيسية أعادت رسم نفسها بعد اختيار منطقة، نرجّع البلوك مكانه */
+  document.addEventListener('mb:area', function () {
+    setTimeout(ensureCats, 0);
+    setTimeout(ensureCats, 120);
+    setTimeout(ensureCats, 500);
+  }, false);
+  (function () {
+    var home = document.getElementById('h2-home');
+    if (!home || !window.MutationObserver) return;
+    var t = null;
+    new MutationObserver(function () {
+      if (t) clearTimeout(t);
+      t = setTimeout(function () { if (!document.getElementById('area-cats-home')) ensureCats(); }, 60);
+    }).observe(home, { childList: true });
+  })();
+
   window.MB_AREA = {
     AREAS: AREAS, of: of, label: label, get: get, set: set, match: match,
     paint: paint, counts: function () { return COUNTS; }
