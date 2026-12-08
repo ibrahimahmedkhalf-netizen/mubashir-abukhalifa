@@ -40,6 +40,9 @@ body.hv2 .hv2-cta{
   -webkit-tap-highlight-color: transparent;
 }
 body.hv2 .hv2-cta:active{ transform: translateY(1px) }
+/* شيل بيل «مباشر» الأحمر من الهيدر (طلب إبراهيم) */
+body.hv2 .hero .badge{ display: none !important }
+
 body.hv2 .hv2-cta svg{ width: 19px; height: 19px }
 
 /* ---------- الشريط العلوي ---------- */
