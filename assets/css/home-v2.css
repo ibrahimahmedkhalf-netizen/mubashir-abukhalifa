@@ -7,23 +7,32 @@ body.hv2{ --hv2-bg: url(../gallery/ism-09-bank-sunset.jpg) }
 body.hv2 .hero{
   position: relative;
   background-color: #04102f;
-  background-image:
-    radial-gradient(112% 54% at 50% 5%, rgba(246,197,20,.15), rgba(246,197,20,0) 58%),
-    radial-gradient(130% 85% at 50% 44%, rgba(10,63,194,.26), rgba(10,63,194,0) 74%),
-    linear-gradient(180deg, rgba(4,16,47,.88) 0%, rgba(5,22,62,.74) 14%, rgba(5,24,70,.66) 30%, rgba(6,32,96,.40) 46%, rgba(4,20,60,.62) 58%, rgba(3,14,40,.88) 72%, #02102a 84%),
-    linear-gradient(180deg, rgba(8,40,120,.22), rgba(8,40,120,.22)),
-    var(--hv2-bg);
-  background-position: 0 0, 0 0, 0 0, 0 0, center 42%;
-  background-size: auto, auto, auto, auto, cover;
-  background-repeat: no-repeat;
+  background-image: none;
   border-radius: 0 0 24px 24px;
   padding-top: 10px;
   border-bottom: 1px solid rgba(255,210,74,.72);
   box-shadow: 0 1px 0 rgba(255,210,74,.18), 0 14px 30px rgba(0,0,0,.35);
   clip-path: inset(0 0 0 0 round 0 0 24px 24px);
 }
-body.hv2 .hero::before,
-body.hv2 .hero::after{ content: none !important; display: none !important }
+body.hv2 .hero::before{
+  content: '' !important; display: block !important;
+  position: absolute; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: auto !important; height: auto !important; max-width: none !important; max-height: none !important;
+  border-radius: inherit !important; z-index: 0; pointer-events: none;
+  background: var(--hv2-bg) center 40% / cover no-repeat;
+  filter: saturate(1.18) contrast(1.08) brightness(1.02);
+}
+/* غطاء متدرج فوق الصورة */
+body.hv2 .hero::after{
+  content: '' !important; display: block !important;
+  position: absolute; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: auto !important; height: auto !important; border-radius: inherit !important;
+  z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(112% 54% at 50% 5%, rgba(246,197,20,.14), rgba(246,197,20,0) 58%),
+    radial-gradient(130% 85% at 50% 44%, rgba(10,63,194,.24), rgba(10,63,194,0) 74%),
+    linear-gradient(180deg, rgba(4,16,47,.82) 0%, rgba(5,22,62,.68) 14%, rgba(5,24,70,.62) 30%, rgba(6,32,96,.50) 42%, rgba(6,30,88,.48) 52%, rgba(4,20,60,.74) 64%, rgba(3,14,40,.93) 78%, #02102a 88%);
+}
 body.hv2 .hero > *{ position: relative; z-index: 1 }
 
 body.hv2 .hero .tagline{ text-shadow: 0 2px 10px rgba(0,0,0,.75), 0 1px 2px rgba(0,0,0,.6) }
@@ -350,3 +359,86 @@ body.hv2 .hero .founder{
   box-shadow: var(--hv2-depth), var(--hv2-hair);
 }
 body.hv2 .hv2-stat span{ font-size: .7rem; letter-spacing: 0 }
+
+
+/* ================= صقل بصري: هرمية، ذهبي موجّه، عمق هادي ================= */
+body.hv2{
+  --hv2-gap: 12px;
+  --hv2-sec: 18px;
+  --hv2-depth: 0 10px 22px rgba(0,0,0,.30);
+  --hv2-hair: inset 0 1px 0 rgba(255,255,255,.08);
+  --hv2-depth-gold: 0 8px 18px rgba(246,197,20,.20);
+  --hv2-hair-gold: inset 0 1px 0 rgba(255,255,255,.50);
+}
+
+/* الاسم هو السيد في الصفحة */
+body.hv2 .hero #site-title{ font-size: 1.98rem; letter-spacing: -.4px }
+body.hv2 .hero .tagline-fix{ font-size: .92rem; letter-spacing: .2px; margin-top: 10px }
+body.hv2 .hero #site-tagline{ font-size: .8rem; letter-spacing: .1px }
+
+/* الذهبي يوجّه العين: زرار واحد ممتلئ بس */
+body.hv2 .hv2-new-main{
+  background: linear-gradient(180deg, rgba(12,44,102,.92), rgba(5,18,50,.94));
+  color: #ffd24a; border-color: rgba(255,210,74,.38);
+  box-shadow: var(--hv2-depth), var(--hv2-hair);
+}
+body.hv2 .hdr-ic-cta{
+  background: linear-gradient(180deg, rgba(255,210,74,.18), rgba(255,210,74,.05));
+  color: #fff; border-color: rgba(255,210,74,.42);
+  box-shadow: var(--hv2-depth), var(--hv2-hair);
+}
+body.hv2 .hdr-ic-cta small{ color: #ffd24a }
+body.hv2 .hdr-ic-cta svg{ color: #ffd24a }
+
+/* إيقاع مسافات واحد */
+body.hv2 .hv2-four{ margin-top: var(--hv2-sec) }
+body.hv2 .hv2-new{ margin-top: var(--hv2-gap) }
+body.hv2 .hv2-stats{ margin-top: var(--hv2-gap) }
+body.hv2 .hdr-ic-row{ margin-top: var(--hv2-sec) }
+body.hv2 .h2-areas{ margin-top: var(--hv2-sec) }
+
+
+/* ================= لوحة الاسم: عمق ذهبي زي المرجع ================= */
+body.hv2 .hero #site-title{
+  background: linear-gradient(180deg, #3a86ff 0%, #1657d0 46%, #0a2f86 100%) !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #fff !important;
+  color: #fff !important;
+  border: 2px solid #f6c514;
+  border-radius: 18px;
+  padding: 10px 26px 11px;
+  box-shadow:
+    0 12px 26px rgba(0,0,0,.45),
+    inset 0 2px 0 rgba(255,255,255,.38),
+    inset 0 -16px 26px rgba(0,0,0,.26),
+    0 0 0 1px rgba(255,255,255,.10);
+  text-shadow: 0 2px 0 rgba(0,0,0,.30), 0 6px 14px rgba(0,0,0,.35);
+}
+
+/* ================= لمعة الزجاج على البلوكات ================= */
+body.hv2 .hv2-big,
+body.hv2 .hdr-ic,
+body.hv2 .hv2-stat{ position: relative; overflow: hidden }
+body.hv2 .hv2-big::after,
+body.hv2 .hdr-ic::after{
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.06) 44%, rgba(255,255,255,0) 64%);
+}
+body.hv2 .hv2-b1{ background: linear-gradient(180deg,#4d93ff,#0a3fb8) }
+body.hv2 .hv2-b2{ background: linear-gradient(180deg,#34cf66,#0f7233) }
+body.hv2 .hv2-b3{ background: linear-gradient(180deg,#9a6bff,#5222bb) }
+body.hv2 .hv2-b4{ background: linear-gradient(180deg,#3b8bff,#0f4ea8) }
+body.hv2 .hv2-big{ border-color: rgba(255,255,255,.34) }
+
+
+/* ظل ملوّن تحت الأزرار يديها عمق زي المرجع */
+body.hv2 .hv2-b1{ box-shadow: 0 10px 22px rgba(10,63,184,.38), var(--hv2-hair) }
+body.hv2 .hv2-b2{ box-shadow: 0 10px 22px rgba(15,114,51,.38), var(--hv2-hair) }
+body.hv2 .hv2-b3{ box-shadow: 0 10px 22px rgba(82,34,187,.38), var(--hv2-hair) }
+body.hv2 .hv2-b4{ box-shadow: 0 10px 22px rgba(15,78,168,.38), var(--hv2-hair) }
+body.hv2 .hdr-ic-cta{ box-shadow: 0 10px 22px rgba(246,197,20,.22), var(--hv2-hair) }
+
+/* إيقاع أضيق شوية في أول الهيدر */
+body.hv2 .hero #site-title{ margin-top: 6px }
+body.hv2 .hero .logo{ margin-bottom: 2px }
