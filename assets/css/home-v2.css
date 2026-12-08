@@ -246,3 +246,107 @@ body.hv2 .hv2-partner{
   border: 1px solid rgba(255,210,74,.55); white-space: nowrap;
 }
 body.hv2 .hv2-partner svg{ width: 13px; height: 13px; display: block }
+
+/* ================= نظام الشكل الموحّد للبلوكات =================
+   شبكة واحدة، مسافات واحدة، ونفس لغة الحواف والظل والخط الذهبي. */
+body.hv2{
+  --hv2-gap: 10px;
+  --hv2-r: 16px;
+  --hv2-pill: 999px;
+  --hv2-line: rgba(255,255,255,.14);
+  --hv2-line-gold: rgba(255,210,74,.50);
+  --hv2-depth: 0 6px 16px rgba(0,0,0,.28);
+  --hv2-hair: inset 0 1px 0 rgba(255,210,74,.18);
+  --hv2-depth-gold: 0 6px 16px rgba(246,197,20,.22);
+  --hv2-hair-gold: inset 0 1px 0 rgba(255,255,255,.55);
+  --hv2-ic: 22px;
+}
+
+/* الحاوية: كل البلوكات على نفس العرض ونفس المحور */
+body.hv2 .hv2-four,
+body.hv2 .hv2-new,
+body.hv2 .hv2-stats,
+body.hv2 .hv2-loc,
+body.hv2 .hdr-ic-row{
+  width: 100%; max-width: 440px; margin-inline: auto; box-sizing: border-box;
+}
+
+/* الصفوف: نفس الشبكة ونفس المسافة */
+body.hv2 .hv2-four{
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: var(--hv2-gap); margin-top: 14px;
+}
+body.hv2 .hv2-stats{
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: var(--hv2-gap); margin-top: var(--hv2-gap);
+}
+body.hv2 .hdr-ic-row{
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: var(--hv2-gap); padding: 0; margin: var(--hv2-gap) auto 0;
+}
+body.hv2 .h2-areas{
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--hv2-gap); overflow: visible;
+  margin: var(--hv2-gap) 10px 0; padding: 0;
+}
+
+/* الشكل: نفس الحواف ونفس الظل ونفس الخط الذهبي */
+body.hv2 .hv2-big,
+body.hv2 .hv2-stat,
+body.hv2 .hdr-ic,
+body.hv2 .hv2-loc,
+body.hv2 .hv2-new-main{
+  border-radius: var(--hv2-r);
+  border: 1px solid var(--hv2-line);
+  box-shadow: var(--hv2-depth), var(--hv2-hair);
+}
+body.hv2 .hv2-big{
+  height: 100%; min-height: 96px; padding: 12px 6px 10px; gap: 8px;
+  font-size: clamp(.62rem, 2.6vw, .72rem); line-height: 1.2;
+  border-color: rgba(255,255,255,.22);
+}
+body.hv2 .hv2-big svg,
+body.hv2 .hdr-ic svg{
+  width: var(--hv2-ic); height: var(--hv2-ic); flex: 0 0 auto; margin: 0 auto;
+}
+body.hv2 .hv2-big span,
+body.hv2 .hdr-ic small{
+  font-size: .72rem; font-weight: 800; line-height: 1.2; text-align: center;
+}
+body.hv2 .hv2-stat{
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 64px; padding: 8px 6px;
+}
+body.hv2 .hv2-loc{ min-height: 44px; padding: 10px 12px }
+body.hv2 .hdr-ic{ min-height: 74px; gap: 7px; padding: 10px 4px }
+
+/* العناصر الذهبية: نفس الحافة الذهبية ونفس الظل */
+body.hv2 .hv2-new-main,
+body.hv2 .hv2-cta,
+body.hv2 .hdr-ic-cta,
+body.hv2 .h2-area.on{
+  border: 1px solid var(--hv2-line-gold);
+  box-shadow: var(--hv2-depth-gold), var(--hv2-hair-gold);
+}
+body.hv2 .hv2-new-main{ border-radius: var(--hv2-r); min-height: 48px; padding: 12px 14px }
+body.hv2 .hv2-cta{ border-radius: var(--hv2-pill) }
+body.hv2 .hdr-ic-cta{ border-radius: var(--hv2-r) }
+
+/* شرائح المناطق: حبة موحّدة بدل صف بيسحب */
+body.hv2 .h2-area,
+body.hv2 .h2-areas .area-chip{
+  width: 100%; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 10px 8px; border-radius: var(--hv2-pill);
+  font-size: .8rem; font-weight: 800; white-space: nowrap;
+  border: 1px solid var(--hv2-line);
+  box-shadow: var(--hv2-depth), var(--hv2-hair);
+  background: rgba(255,255,255,.05); color: #e8eefc;
+}
+body.hv2 .h2-area small{ margin: 0; font-size: .72rem; font-weight: 900; color: #9db0d4 }
+body.hv2 .h2-area.on small{ color: #5a4600 }
+/* كارت المؤسس وخانة البحث على نفس لغة الحواف */
+body.hv2 .hero .founder{
+  border-radius: var(--hv2-r); border: 1px solid var(--hv2-line);
+  box-shadow: var(--hv2-depth), var(--hv2-hair);
+}
+body.hv2 .hv2-stat span{ font-size: .7rem; letter-spacing: 0 }
