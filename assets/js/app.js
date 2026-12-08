@@ -20,6 +20,12 @@
     tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === id));
     window.scrollTo({ top: 0 });
+    /* D8: الرابط يعكس التبويب المفتوح عشان يبقى قابل للمشاركة والرجوع،
+       من غير ما نلمس منطق الأنكور اللي فوق (بيقرا الهاش القديم قبل التحديث) */
+    try {
+      const slug = String(id || '').replace(/^tab-/, '');
+      if (slug && location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug);
+    } catch (e) { }
     revealVisible(); setTimeout(revealVisible, 120); setTimeout(revealVisible, 600);
     if (MB.mountFb) MB.mountFb();
   }

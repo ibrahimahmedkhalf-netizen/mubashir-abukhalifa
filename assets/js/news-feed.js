@@ -14,7 +14,7 @@
       if (mins < 1) return 'الآن';
       if (mins < 60) return 'قبل ' + mins + ' دقيقة';
       if (mins < 1440) return 'قبل ' + Math.round(mins / 60) + ' ساعة';
-      return d.toLocaleDateString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long' });
+      return d.toLocaleDateString('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long' });
     } catch (e) { return ''; }
   }
 

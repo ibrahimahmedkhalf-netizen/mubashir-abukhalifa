@@ -13,7 +13,7 @@ body {
 }
 h1, h2, h3 { font-family: "Cairo", "Tajawal", sans-serif; }
 a { color: #8db4ff; }
-.wrap { padding-bottom: 96px; }
+.wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
 /* الهيدر */
 .hero { background: linear-gradient(160deg, #020a24 0%, #06164a 45%, #0a3fc2 100%); border-bottom: 0; position: relative; overflow: hidden; padding-bottom: 62px; }

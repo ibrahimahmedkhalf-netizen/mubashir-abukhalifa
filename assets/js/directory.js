@@ -455,6 +455,16 @@
     let html = items.length ? items.map(entryHtml).join('') : emptyHtml();
     if (S.cat === NUMBERS_CAT && !S.q) html += numbersHtml();
     $('dir-list').innerHTML = html;
+    syncReset();
+  }
+
+  /* زرار إعادة الضبط: بيظهر بس لما يكون فيه فلتر شغّال */
+  function syncReset() {
+    const btn = $('dir-reset');
+    if (!btn) return;
+    const on = S.cat !== 'all' || S.spec !== 'all' || !!S.q || (S.quick && S.quick.length > 0);
+    btn.hidden = !on;
+    btn.style.display = on ? '' : 'none';
   }
 
   function renderHotlines() {
@@ -799,6 +809,14 @@
       if (!b) return;
       S.spec = b.dataset.spec;
       renderChips(true);
+      renderList();
+    });
+
+    const dirReset = $('dir-reset');
+    if (dirReset) dirReset.addEventListener('click', () => {
+      S.cat = 'all'; S.spec = 'all'; S.q = ''; S.quick = []; S.quickLabel = '';
+      const q = $('dir-q'); if (q) q.value = '';
+      renderChips(false);
       renderList();
     });
 

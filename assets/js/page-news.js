@@ -16,7 +16,7 @@
 
   function fmtDate(iso) {
     try {
-      return new Date(iso).toLocaleDateString('ar-EG', {
+      return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn', {
         timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric'
       });
     } catch (e) { return ''; }
