@@ -1,0 +1,231 @@
+/* home-v2.css — واجهة الرئيسية الجديدة (نسخة التجربة بس).
+   ملف إضافي بالكامل: بيغيّر شكل الهيدر ويضيف بلوكات جديدة،
+   ومابيشيلش أي عنصر ظاهر ومابيغيّرش أي بيانات. */
+
+/* ---------- خلفية من صور إسماعيلية اللي على المنصة ---------- */
+body.hv2 .hero{
+  background-image:
+    linear-gradient(180deg, rgba(3,12,40,.55) 0%, rgba(4,26,86,.52) 45%, rgba(2,10,34,.84) 100%),
+    url(../gallery/ism-05-palm-street.jpg);
+  background-size: cover, cover;
+  background-position: center top, center 42%;
+  background-repeat: no-repeat;
+  border-radius: 0 0 26px 26px;
+  padding-top: 10px;
+}
+
+/* ---------- الشريط العلوي ---------- */
+body.hv2 .hv2-top{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 0 0 6px; padding: 0 2px;
+}
+body.hv2 .hv2-top-r{ display: flex; gap: 8px }
+body.hv2 .hv2-tb{
+  width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+  border-radius: 13px; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(6,22,74,.55); color: #fff; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; position: relative;
+  backdrop-filter: blur(6px);
+}
+body.hv2 .hv2-tb:active{ transform: translateY(1px) }
+body.hv2 .hv2-tb svg{ width: 22px; height: 22px; display: block }
+body.hv2 .hv2-badge{
+  position: absolute; top: -6px; left: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #e8262b; color: #fff;
+  font-size: 11px; font-weight: 800; line-height: 1; border: 1.5px solid #fff;
+}
+
+/* ---------- اللوجو ---------- */
+body.hv2 .hero .logo{
+  width: 122px; height: 122px; border: 4px solid #ffd24a;
+  box-shadow: 0 0 0 5px rgba(255,210,74,.22), 0 14px 30px rgba(0,0,0,.5);
+  margin: 2px auto 12px;
+}
+
+/* ---------- الاسم في بانر ---------- */
+body.hv2 .hero #site-title{
+  /* لازم نلغي تدرّج النص من dark.css وإلا الاسم يختفي على البانر */
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #fff !important;
+  display: inline-block; color: #fff; font-size: clamp(1.9rem, 8.4vw, 2.35rem);
+  font-weight: 900; letter-spacing: -.4px; line-height: 1.25;
+  padding: 7px 20px; margin: 2px auto 8px;
+  background: linear-gradient(180deg, #1b6bff 0%, #0b3bb0 55%, #062a7a 100%);
+  border: 2px solid #ffd24a; border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow: 0 2px 10px rgba(0,0,0,.45);
+}
+
+/* ---------- سطر التعريف + الشريط الذهبي ---------- */
+body.hv2 #site-tagline{
+  color: #eaf1ff; font-weight: 700; font-size: .9rem; line-height: 1.6;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+body.hv2 #site-tagline::before,
+body.hv2 #site-tagline::after{
+  content: ""; display: block; width: 26px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ffd24a, transparent);
+}
+body.hv2 .hero .tagline-fix{
+  display: inline-block; margin: 8px auto 0; padding: 6px 16px;
+  background: linear-gradient(180deg, #ffe98a, #ffd24a 60%, #e8b000);
+  color: #241a00; font-weight: 900; font-size: .84rem; border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+body.hv2 .hero .h2-welcome{
+  color: #dfe9ff; font-size: .82rem; margin-top: 10px; opacity: .95;
+}
+
+/* ---------- خانة البحث ---------- */
+body.hv2 .hero #hero-search{
+  border-radius: 999px; overflow: hidden;
+  background: rgba(6,22,74,.62); border: 1.5px solid rgba(255,210,74,.6);
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+body.hv2 .hero #hero-search input{ background: transparent; color: #fff }
+body.hv2 .hero #hero-search input::placeholder{ color: #c9d8f7 }
+body.hv2 .hero #hero-search button{
+  background: linear-gradient(180deg, #ffe98a, #ffd24a 60%, #e8b000);
+  color: #241a00; border-radius: 999px;
+}
+
+/* ---------- شريط المؤسس ---------- */
+body.hv2 .hero .founder{
+  flex-direction: row; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(6,22,74,.55); border: 1px solid rgba(255,210,74,.42);
+  border-radius: 14px; padding: 9px 14px; margin: 12px auto 0; max-width: 330px;
+  text-align: right;
+}
+body.hv2 .hero .founder .fd-who{ display: flex; flex-direction: column; gap: 1px; align-items: flex-start }
+body.hv2 .hero .founder .fd-name{ font-size: 1rem }
+body.hv2 .hero .founder .fd-role{ font-size: .72rem; opacity: .8 }
+body.hv2 .hv2-fd-ic{
+  width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.12); color: #ffd24a;
+}
+
+/* ---------- الأربع زراير الكبار ---------- */
+body.hv2 .hv2-four{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin: 14px auto 0; max-width: 430px;
+}
+body.hv2 .hv2-big{
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;
+  min-height: 92px; padding: 10px 4px 8px; border-radius: 16px;
+  color: #fff; font: inherit; font-weight: 800; font-size: .68rem; line-height: 1.25;
+  text-align: center; text-decoration: none; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 8px 20px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.25);
+  -webkit-tap-highlight-color: transparent;
+}
+body.hv2 .hv2-big:active{ transform: translateY(1px) }
+body.hv2 .hv2-big svg{ width: 26px; height: 26px; display: block }
+body.hv2 .hv2-b1{ background: linear-gradient(180deg,#3b86ff,#0b46c4) }
+body.hv2 .hv2-b2{ background: linear-gradient(180deg,#2fbf5a,#128038) }
+body.hv2 .hv2-b3{ background: linear-gradient(180deg,#8b5cf6,#5b2bc4) }
+body.hv2 .hv2-b4{ background: linear-gradient(180deg,#2d7ff9,#1257b8) }
+
+/* ---------- كل جديد + المناطق ---------- */
+body.hv2 .hv2-new{ margin: 12px auto 0; max-width: 430px }
+body.hv2 .hv2-new-main{
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  padding: 11px 14px; border-radius: 14px; cursor: pointer; font: inherit;
+  font-weight: 900; font-size: .9rem; color: #241a00;
+  background: linear-gradient(180deg,#ffe98a,#ffd24a 58%,#e8b000);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 8px 20px rgba(246,197,20,.28), inset 0 1px 0 rgba(255,255,255,.7);
+  -webkit-tap-highlight-color: transparent;
+}
+body.hv2 .hv2-new-main:active{ transform: translateY(1px) }
+body.hv2 .hv2-new-main svg{ width: 20px; height: 20px }
+body.hv2 .hv2-areas{ display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px }
+body.hv2 .hv2-area{
+  padding: 9px 4px; border-radius: 13px; cursor: pointer; font: inherit;
+  font-weight: 800; font-size: .78rem; color: #fff; text-align: center;
+  background: rgba(6,22,74,.6); border: 1px solid rgba(255,255,255,.3);
+  -webkit-tap-highlight-color: transparent;
+}
+body.hv2 .hv2-area.on{
+  background: linear-gradient(180deg,#1b6bff,#0b3bb0);
+  border-color: #ffd24a; box-shadow: 0 6px 16px rgba(27,107,255,.4);
+}
+body.hv2 .hv2-area small{ display: block; font-size: .66rem; opacity: .85; font-weight: 700; margin-top: 2px }
+
+/* ---------- قائمة الشريط العلوي ---------- */
+body.hv2 .hv2-menu{
+  position: fixed; inset: 0; z-index: 9997; background: rgba(2,6,20,.66);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+body.hv2 .hv2-menu[hidden]{ display: none }
+body.hv2 .hv2-menu-box{
+  width: min(420px, 94vw); margin-bottom: calc(14px + env(safe-area-inset-bottom));
+  background: #071a4a; border: 1px solid rgba(255,210,74,.4); border-radius: 18px;
+  padding: 12px; display: grid; grid-template-columns: repeat(2,1fr); gap: 8px;
+}
+body.hv2 .hv2-menu-h{
+  grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font-size: .95rem; font-weight: 800; padding: 2px 6px 6px;
+}
+body.hv2 .hv2-menu-x{ background: none; border: 0; color: #9db0d4; font-size: 18px; cursor: pointer }
+body.hv2 .hv2-mi{
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 8px; border-radius: 12px; cursor: pointer; font: inherit;
+  font-size: .85rem; font-weight: 800; color: #fff;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18);
+}
+body.hv2 .hv2-mi:active{ background: rgba(255,255,255,.14) }
+
+@media (max-width: 350px){
+  body.hv2 .hv2-big{ font-size: .62rem; min-height: 86px }
+  body.hv2 .hv2-big svg{ width: 22px; height: 22px }
+  body.hv2 .hero #site-title{ font-size: 1.7rem; padding: 6px 14px }
+}
+
+/* ---------- بطاقات المعلومات ---------- */
+body.hv2 .hv2-stats{
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+  margin: 10px auto 0; max-width: 430px;
+}
+body.hv2 .hv2-stat{
+  padding: 9px 6px; border-radius: 14px; text-align: center; color: #fff;
+  background: rgba(6,22,74,.55); border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(6px);
+}
+body.hv2 .hv2-stat b{ display: block; font-size: 1.05rem; font-weight: 900; color: #ffd24a; line-height: 1.2 }
+body.hv2 .hv2-stat span{ display: block; font-size: .68rem; font-weight: 700; opacity: .9; margin-top: 2px }
+body.hv2 .hv2-loc{
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin: 8px auto 0; max-width: 430px; padding: 9px 12px; border-radius: 14px;
+  background: rgba(6,22,74,.55); border: 1px solid rgba(255,255,255,.22);
+  color: #eaf1ff; font-size: .78rem; font-weight: 800; text-align: center;
+}
+body.hv2 .hv2-loc svg{ width: 17px; height: 17px; color: #ffd24a; flex: 0 0 auto }
+
+/* ---------- شريط التنقل السفلي ---------- */
+body.hv2 .tabbar{
+  background: linear-gradient(180deg, rgba(6,22,74,.96), rgba(2,10,34,.99));
+  border-top: 1px solid rgba(255,210,74,.45);
+  box-shadow: 0 -10px 26px rgba(0,0,0,.45);
+  backdrop-filter: blur(10px);
+}
+body.hv2 .tabbar button{ color: #cddcff; font-weight: 800 }
+body.hv2 .tabbar button.active{ color: #ffd24a }
+body.hv2 .tabbar button.active span{
+  background: rgba(255,210,74,.14);
+  box-shadow: 0 0 0 1px rgba(255,210,74,.45), 0 6px 14px rgba(246,197,20,.22);
+  border-radius: 12px;
+}
+body.hv2 .hv2-pad{ height: 8px }
+
+/* شارة شريك التطوير جوه بطاقة المؤسس */
+body.hv2 .hero .founder{ flex-wrap: wrap }
+body.hv2 .hv2-partner{
+  display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto;
+  padding: 5px 10px; border-radius: 999px; font-size: .7rem; font-weight: 900;
+  color: #ffd24a; background: rgba(27,107,255,.22);
+  border: 1px solid rgba(255,210,74,.55); white-space: nowrap;
+}
+body.hv2 .hv2-partner svg{ width: 13px; height: 13px; display: block }
