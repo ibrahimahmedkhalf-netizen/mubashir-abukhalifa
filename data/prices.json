@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "gold": {
-    "k21": 5773,
-    "k24": 6598,
+    "k21": 5788,
+    "k24": 6615,
     "src": "رادار الذهب",
     "url": "https://goldradar.net/eg"
   },
@@ -11,13 +11,13 @@
     "consumer_low": 80,
     "consumer_high": 85,
     "src": "جريدة المال — بورصة الدواجن",
-    "url": "https://almalnews.com/2152057/"
+    "url": "https://almalnews.com/2152320/"
   },
   "usd": {
-    "buy": 53.869,
-    "sell": 54.0049,
+    "buy": 53.9854,
+    "sell": 54.1249,
     "src": "البنك المركزي المصري",
     "url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
-    "date": "2026-12-06"
+    "date": "2026-12-07"
   }
 }
