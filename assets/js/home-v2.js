@@ -234,12 +234,25 @@
     f.appendChild(b);
   }
 
+  /* ---------- زرار سجّل الآن مكان سطر الترحيب ---------- */
+  function cta(hero) {
+    var welcome = hero.querySelector('.h2-welcome');
+    var b = mk('button', 'hv2-cta',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>سجّل الآن</span>');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'سجّل نشاطك أو أضف بياناتك');
+    b.addEventListener('click', function () { go('tab-reg'); });
+    if (welcome && welcome.parentNode) welcome.parentNode.insertBefore(b, welcome.nextSibling);
+    else hero.appendChild(b);
+  }
+
   function boot() {
     doc.body.classList.add('hv2');
     var hero = doc.querySelector('header.hero');
     if (!hero) return;
     founderBar(hero);
     partnerBadge(hero);
+    cta(hero);
     topBar(hero);
     fourButtons(hero);
     newRow(hero);
