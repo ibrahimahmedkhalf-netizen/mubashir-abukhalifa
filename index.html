@@ -93,6 +93,25 @@
 .people-pill b{color:#fff;font-size:15.5px}
 .people-pill .pp-ic{font-size:14px}
 .visit-hint{margin-top:6px;font-size:11.5px;line-height:1.6;color:#9db0d4}
+
+/* ===== قسم فيديو المنصة (جولة في المنصة) — إضافة فقط ===== */
+.pt-card{margin:10px 0 0;padding:0;overflow:hidden;border-radius:18px;border:1px solid rgba(255,210,74,.34);background:radial-gradient(120% 165% at 100% 0%,rgba(255,210,74,.15),rgba(0,18,51,0) 62%),linear-gradient(160deg,#001233,#062a63 58%,#001233);box-shadow:0 10px 26px rgba(0,18,51,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.pt-head{padding:14px 14px 0}
+.pt-badge{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;color:#ffe9a8;background:rgba(255,210,74,.12);border:1px solid rgba(255,210,74,.34);border-radius:999px;padding:4px 10px;line-height:1.2}
+.pt-dot{width:7px;height:7px;border-radius:50%;background:#ffd24a;box-shadow:0 0 0 3px rgba(255,210,74,.18);animation:ptPulse 2s ease-in-out infinite}
+@keyframes ptPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.pt-card h2{margin:9px 0 0;font-size:1.08rem;font-weight:900;color:#fff;line-height:1.4}
+.pt-sub{margin:5px 0 0;font-size:.8rem;line-height:1.65;color:#c8d6f5}
+.pt-body{display:flex;flex-direction:column;align-items:center;padding:12px 14px 16px}
+.pt-frame{position:relative;width:min(100%,264px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000814;border:1px solid rgba(255,210,74,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.pt-video{display:block;width:100%;height:100%;object-fit:cover;background:#000814}
+.pt-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,8,20,.16),rgba(0,8,20,.64));color:#fff;font:inherit;padding:0}
+.pt-play-ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;padding-left:4px;background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;box-shadow:0 10px 24px rgba(246,197,20,.42),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .12s ease}
+.pt-play-tx{font-size:.84rem;font-weight:900;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pt-play:active .pt-play-ic{transform:scale(.96)}
+.pt-note{margin:10px 0 0;font-size:.71rem;line-height:1.6;color:#9db2dd;text-align:center;max-width:290px}
+.pt-card.is-playing .pt-play{display:none}
+@media (min-width:720px){.pt-body{padding:14px 16px 18px}.pt-frame{width:300px}.pt-sub{font-size:.84rem}}
 </style>
 <link rel="stylesheet" href="assets/css/home-layout.css?v=5">
 <link rel="stylesheet" href="assets/css/tagline-fit.css?v=1">
@@ -220,6 +239,37 @@
           </div>
           <div class="vid-dots" id="vid-dots"><button class="on" aria-label="الفيديو 1"></button><button aria-label="الفيديو 2"></button><button aria-label="الفيديو 3"></button><button aria-label="الفيديو 4"></button><button aria-label="الفيديو 5"></button><button aria-label="الفيديو 6"></button></div>
         </section>
+    <section class="card pt-card" id="platform-tour" aria-label="جولة في المنصة — فيديو تعريفي">
+      <div class="pt-head">
+        <span class="pt-badge"><span class="pt-dot" aria-hidden="true"></span> فيديو المنصة</span>
+        <h2>جولة في المنصة</h2>
+        <p class="pt-sub">شوف المنصة وهي شغالة: الأقسام، البحث، بيانات الأنشطة، وأرقام الطوارئ — ٤٣ ثانية.</p>
+      </div>
+      <div class="pt-body">
+        <div class="pt-frame">
+          <video class="pt-video" id="pt-video" width="1080" height="1920" poster="assets/video/platform-tour-poster.jpg" preload="none" playsinline webkit-playsinline controls data-src="assets/video/platform-tour.mp4?v=1" aria-label="فيديو جولة في المنصة"></video>
+          <button class="pt-play" id="pt-play" type="button" aria-label="شغّل فيديو جولة في المنصة">
+            <span class="pt-play-ic" aria-hidden="true">▶</span>
+            <span class="pt-play-tx">شغّل الفيديو</span>
+          </button>
+        </div>
+        <p class="pt-note">الفيديو مش بيشتغل لوحده — بيتحمّل بس لما تدوس تشغيل، عشان الصفحة تفضل سريعة.</p>
+      </div>
+    </section>
+    <script>
+    (function(){
+      var card=document.getElementById('platform-tour'),v=document.getElementById('pt-video'),b=document.getElementById('pt-play');
+      if(!card||!v||!b) return;
+      b.addEventListener('click',function(){
+        if(!v.getAttribute('src')) v.setAttribute('src',v.getAttribute('data-src'));
+        card.classList.add('is-playing');
+        v.setAttribute('controls','controls');
+        var p=v.play();
+        if(p&&p.catch) p.catch(function(){ card.classList.remove('is-playing'); });
+      });
+      v.addEventListener('ended',function(){ card.classList.remove('is-playing'); });
+    })();
+    </script>
     <div class="card ads-marquee" id="ads-marquee-card">
       <div class="sec-title"><h2>إعلانات متحركة</h2><button class="link" data-goto="tab-dir">كل الإعلانات ‹</button></div>
       <div class="mq" id="ads-marquee" role="region" aria-label="شريط إعلانات الأنشطة بيمشي زي القطر">
