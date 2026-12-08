@@ -75,7 +75,9 @@ body.hv2 .hero .tagline-fix{
   box-shadow: 0 6px 16px rgba(0,0,0,.35);
 }
 body.hv2 .hero .h2-welcome{
-  color: #dfe9ff; font-size: .82rem; margin-top: 10px; opacity: .95;
+  display: inline-block; color: #eef4ff; font-size: .82rem; margin-top: 10px;
+  background: rgba(3,12,40,.66); border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px; padding: 6px 14px; opacity: 1;
 }
 
 /* ---------- خانة البحث ---------- */
@@ -141,19 +143,6 @@ body.hv2 .hv2-new-main{
 }
 body.hv2 .hv2-new-main:active{ transform: translateY(1px) }
 body.hv2 .hv2-new-main svg{ width: 20px; height: 20px }
-body.hv2 .hv2-areas{ display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px }
-body.hv2 .hv2-area{
-  padding: 9px 4px; border-radius: 13px; cursor: pointer; font: inherit;
-  font-weight: 800; font-size: .78rem; color: #fff; text-align: center;
-  background: rgba(6,22,74,.6); border: 1px solid rgba(255,255,255,.3);
-  -webkit-tap-highlight-color: transparent;
-}
-body.hv2 .hv2-area.on{
-  background: linear-gradient(180deg,#1b6bff,#0b3bb0);
-  border-color: #ffd24a; box-shadow: 0 6px 16px rgba(27,107,255,.4);
-}
-body.hv2 .hv2-area small{ display: block; font-size: .66rem; opacity: .85; font-weight: 700; margin-top: 2px }
-
 /* ---------- قائمة الشريط العلوي ---------- */
 body.hv2 .hv2-menu{
   position: fixed; inset: 0; z-index: 9997; background: rgba(2,6,20,.66);

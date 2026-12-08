@@ -156,33 +156,7 @@
       } else { go('tab-news'); }
     });
 
-    var areas = mk('div', 'hv2-areas');
-    var list = [
-      ['abu', 'أبوخليفة'], ['qantara', 'القنطرة'], ['villages', 'الضواحي']
-    ];
-    var btns = {};
-    list.forEach(function (it) {
-      var b = mk('button', 'hv2-area', it[1]);
-      b.type = 'button';
-      b.dataset.area = it[0];
-      b.addEventListener('click', function () {
-        if (window.MB_AREA && window.MB_AREA.set) window.MB_AREA.set(it[0]);
-        Object.keys(btns).forEach(function (k) { btns[k].classList.toggle('on', k === it[0]); });
-        go('tab-dir');
-      });
-      btns[it[0]] = b;
-      areas.appendChild(b);
-    });
-    /* لو المستخدم مختار منطقة قبل كده، نعلّم عليها */
-    try {
-      if (window.MB_AREA && window.MB_AREA.get) {
-        var cur = window.MB_AREA.get();
-        if (btns[cur]) btns[cur].classList.add('on');
-      }
-    } catch (e) {}
-
     wrap.appendChild(main);
-    wrap.appendChild(areas);
 
     var four = hero.querySelector('.hv2-four');
     if (four && four.parentNode) four.parentNode.insertBefore(wrap, four.nextSibling);
