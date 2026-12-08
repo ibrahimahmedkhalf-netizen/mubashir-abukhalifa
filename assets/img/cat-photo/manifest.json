@@ -3,15 +3,16 @@
  "photos": {
   "realestate": {
    "file": "assets/img/cat-photo/realestate.webp",
-   "w": 288,
-   "h": 288,
-   "title": "Apartment building",
-   "creator": "DennisM2",
-   "source": "flickr",
-   "landing": "https://www.flickr.com/photos/14674348@N04/15380775232",
-   "original": "https://live.staticflickr.com/2941/15380775232_3983f76d77_b.jpg",
-   "license": "CC0",
-   "openverse_id": "216f4da2-61d5-49ff-ab72-e9c229154ec9"
+   "w": 512,
+   "h": 512,
+   "title": "Real Estate Agent handing House Keys",
+   "creator": "Kampus Production",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/8815915/",
+   "original": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "propertyads": {
    "file": "assets/img/cat-photo/propertyads.webp",
@@ -99,15 +100,16 @@
   },
   "build": {
    "file": "assets/img/cat-photo/build.webp",
-   "w": 288,
-   "h": 288,
-   "title": "2007.08 - 'View over the metro construction site' underground with the rolling work platform including building crane overhead; on the North side of Amsterdam; Dutch city photo + geotag, Fons Heijnsbroek, The Netherlands",
-   "creator": "Amsterdam free photos & pictures of the Dutch city",
-   "source": "flickr",
-   "landing": "https://www.flickr.com/photos/104736837@N03/10574456115",
-   "original": "https://live.staticflickr.com/3783/10574456115_22c5794a0b_b.jpg",
-   "license": "CC0",
-   "openverse_id": "ba58e5b3-67f0-40c0-bb08-e20077735f01"
+   "w": 512,
+   "h": 512,
+   "title": "Construction Worker at Building Site in Bright Safety Gear",
+   "creator": "Mohammed Alnaily",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/41195805/",
+   "original": "https://images.pexels.com/photos/41195805/pexels-photo-41195805.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "industry": {
    "file": "assets/img/cat-photo/industry.webp",
@@ -147,15 +149,16 @@
   },
   "hair": {
    "file": "assets/img/cat-photo/hair.webp",
-   "w": 288,
-   "h": 288,
-   "title": "الشعر — أدوات ومنتجات تصفيف",
-   "creator": null,
-   "source": "ai-generated",
-   "landing": "",
-   "original": "",
-   "license": "generated",
-   "note": "صورة مولّدة خصيصًا للمنصة — مفيش حقوق طرف تالت"
+   "w": 512,
+   "h": 512,
+   "title": "Barber Cutting Hair",
+   "creator": "Antoni Shkraba",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/4625627/",
+   "original": "https://images.pexels.com/photos/4625627/pexels-photo-4625627.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "agri": {
    "file": "assets/img/cat-photo/agri.webp",
@@ -195,15 +198,16 @@
   },
   "engineers": {
    "file": "assets/img/cat-photo/engineers.webp",
-   "w": 288,
-   "h": 288,
-   "title": "مهندسين — مخططات وخوذة موقع",
-   "creator": null,
-   "source": "ai-generated",
-   "landing": "",
-   "original": "",
-   "license": "generated",
-   "note": "صورة مولّدة خصيصًا للمنصة — مفيش حقوق طرف تالت"
+   "w": 512,
+   "h": 512,
+   "title": "Woman in Formal Coat Wearing Hard Hat and Blueprint",
+   "creator": "Thirdman",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/8469983/",
+   "original": "https://images.pexels.com/photos/8469983/pexels-photo-8469983.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "cars": {
    "file": "assets/img/cat-photo/cars.webp",
@@ -231,15 +235,16 @@
   },
   "lawyers": {
    "file": "assets/img/cat-photo/lawyers.webp",
-   "w": 288,
-   "h": 288,
-   "title": "Courtroom One Gavel",
-   "creator": "Joe Gratz",
-   "source": "flickr",
-   "landing": "https://www.flickr.com/photos/63126465@N00/117048243",
-   "original": "https://live.staticflickr.com/54/117048243_7cc6bb0b87_b.jpg",
-   "license": "CC0",
-   "openverse_id": "af35532e-1d85-407c-9b13-7d17fbfce967"
+   "w": 512,
+   "h": 512,
+   "title": "A Man in Gray Suit Jacket Writing on White Paper",
+   "creator": "RDNE Stock project",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/7841820/",
+   "original": "https://images.pexels.com/photos/7841820/pexels-photo-7841820.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "fashion": {
    "file": "assets/img/cat-photo/fashion.webp",
@@ -255,15 +260,16 @@
   },
   "buysell": {
    "file": "assets/img/cat-photo/buysell.webp",
-   "w": 288,
-   "h": 288,
-   "title": "بيع وشراء ومقايضة — حاجات مستعملة",
-   "creator": null,
-   "source": "ai-generated",
-   "landing": "",
-   "original": "",
-   "license": "generated",
-   "note": "صورة مولّدة خصيصًا للمنصة — مفيش حقوق طرف تالت"
+   "w": 512,
+   "h": 512,
+   "title": "People Standing by Stall with Used Clothes at Flea Market",
+   "creator": "Nicolas Santacruz",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/16048315/",
+   "original": "https://images.pexels.com/photos/16048315/pexels-photo-16048315.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "other": {
    "file": "assets/img/cat-photo/other.webp",
@@ -303,15 +309,16 @@
   },
   "market": {
    "file": "assets/img/cat-photo/market.webp",
-   "w": 288,
-   "h": 288,
-   "title": "ماركت — رفوف وخضار وفاكهة",
-   "creator": null,
-   "source": "ai-generated",
-   "landing": "",
-   "original": "",
-   "license": "generated",
-   "note": "صورة مولّدة خصيصًا للمنصة — مفيش حقوق طرف تالت"
+   "w": 512,
+   "h": 512,
+   "title": "Stall of Fresh Produce Vegetables on a Market",
+   "creator": "Marco Carmona",
+   "source": "pexels",
+   "landing": "https://www.pexels.com/photo/8827356/",
+   "original": "https://images.pexels.com/photos/8827356/pexels-photo-8827356.jpeg",
+   "license": "Pexels License",
+   "license_url": "https://www.pexels.com/license/",
+   "note": "مجاني للاستخدام التجاري بدون إلزام بنسبة — النسبة مذكورة هنا للأمانة"
   },
   "ads": {
    "file": "assets/img/cat-photo/ads.webp",

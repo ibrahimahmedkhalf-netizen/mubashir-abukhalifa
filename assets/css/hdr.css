@@ -1,0 +1,22 @@
+/* hdr.css — سطر المؤسس بخطين + مكان أيقونتين صغيرتين تحت خانة البحث.
+   ملف إضافي: مابيشيلش أي عنصر موجود، بس بيظبط شكلهم. */
+.founder{
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  margin:8px 0 10px;line-height:1.25;text-align:center
+}
+.founder .fd-name{font-weight:800;font-size:1.06rem;letter-spacing:.2px}
+.founder .fd-role{font-weight:300;font-size:.76rem;opacity:.72}
+
+.hdr-ic-row{
+  display:flex;justify-content:center;gap:10px;
+  margin:12px auto 4px;max-width:420px;padding:0 12px
+}
+.hdr-ic{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  width:84px;padding:8px 6px 7px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:inherit;cursor:default;user-select:none
+}
+.hdr-ic svg{width:18px;height:18px;display:block}
+.hdr-ic small{font-size:.64rem;font-weight:600;opacity:.85;line-height:1}
+@media (max-width:420px){ .hdr-ic{width:76px} .hdr-ic svg{width:17px;height:17px} }

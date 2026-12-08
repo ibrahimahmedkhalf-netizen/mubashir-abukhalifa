@@ -21,12 +21,12 @@
   ];
 
   var SHORTCUTS = [
-    { label: 'أطباء وعيادات', cats: ['health'] },
+    { label: 'مكاتب العقارات', cats: ['realestate', 'propertyads'] },
     { label: 'معامل تحاليل وأشعة', cats: ['labs'] },
     { label: 'صيدليات', cats: ['pharmacy'] },
     { label: 'محلات وتجارة', cats: ['shops', 'market', 'textiles', 'fashion', 'accessories', 'mobiles'] },
     { label: 'مطاعم وكافيهات', cats: ['food'] },
-    { label: 'عقارات وسمسرة', cats: ['realestate', 'propertyads'] },
+    { label: 'أطباء وعيادات', cats: ['health'] },
     { label: 'سيارات وصيانة', cats: ['cars', 'transport'] },
     { label: 'خدمات ومهن', cats: ['other', 'build', 'designers', 'engineers', 'lawyers'] }
   ];

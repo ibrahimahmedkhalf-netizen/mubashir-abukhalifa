@@ -60,6 +60,7 @@
       els[i].classList.toggle('on', on);
       els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    renderCats();
   }
   function fillCounts() {
     if (!COUNTS) return;
@@ -73,6 +74,75 @@
       }
     }
   }
+  /* ==== بلوك «أقسام المنطقة»: يبان أول ما تختار منطقة، وفيه كل قسم وعدد أنشطته ==== */
+  var CATS = {};
+  var BYAREA = null;
+
+  function buildIndex(d) {
+    CATS = {};
+    (d.categories || []).forEach(function (c) { CATS[c.id] = c.name; });
+    var m = { all: {}, abu: {}, qantara: {}, villages: {} };
+    (d.entries || []).forEach(function (e) {
+      var a = of(e), c = e.cat || 'other';
+      m.all[c] = (m.all[c] || 0) + 1;
+      m[a][c] = (m[a][c] || 0) + 1;
+    });
+    BYAREA = {};
+    Object.keys(m).forEach(function (a) {
+      BYAREA[a] = Object.keys(m[a]).map(function (c) { return { cat: c, count: m[a][c] }; })
+        .sort(function (x, y) { return y.count - x.count; });
+    });
+  }
+
+  function catsHtml() {
+    var a = get();
+    var rows = (BYAREA && BYAREA[a]) || [];
+    if (!rows.length) return '';
+    var total = 0;
+    for (var i = 0; i < rows.length; i++) total += rows[i].count;
+    var title = a === 'all' ? 'أقسام كل المنطقة' : 'أقسام ' + label(a);
+    var items = rows.map(function (r) {
+      var nm = CATS[r.cat] || r.cat;
+      return '<button type="button" class="ac-item" data-cat="' + r.cat + '" aria-label="' + nm + ' — ' + r.count + ' نشاط">' +
+        '<b>' + nm + '</b><small>' + r.count + '</small></button>';
+    }).join('');
+    return '<div class="ac-head"><h3>' + title + '</h3>' +
+      '<span class="ac-sum">' + rows.length + ' قسم · ' + total + ' نشاط</span></div>' +
+      '<div class="ac-grid">' + items + '</div>';
+  }
+
+  function renderCats() {
+    var html = catsHtml();
+    var ids = ['area-cats-home', 'area-cats-dir'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      if (el.innerHTML !== html) el.innerHTML = html;
+      el.hidden = !html;
+    }
+  }
+
+  function ensureCats() {
+    var list = document.getElementById('dir-list');
+    if (list && list.parentNode && !document.getElementById('area-cats-dir')) {
+      var d = document.createElement('div');
+      d.id = 'area-cats-dir';
+      d.className = 'area-cats';
+      list.parentNode.insertBefore(d, list);
+    }
+    var home = document.getElementById('h2-home');
+    if (home && !document.getElementById('area-cats-home')) {
+      var chip = home.querySelector('.h2-area[data-area]');
+      var anchor = chip ? chip.parentNode : home.lastElementChild;
+      var h = document.createElement('div');
+      h.id = 'area-cats-home';
+      h.className = 'area-cats';
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(h, anchor.nextSibling);
+      else home.appendChild(h);
+    }
+    renderCats();
+  }
+
   function mount() {
     if (document.querySelector('.area-row')) return;
     var row = document.createElement('div');
@@ -92,6 +162,21 @@
     set(b.getAttribute('data-area'));
   }, false);
 
+  /* ضغطة على قسم جوه بلوك «أقسام المنطقة»: تفتح نفس القسم في تبويب الأقسام */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.ac-item[data-cat]');
+    if (!b) return;
+    ev.preventDefault();
+    var id = b.getAttribute('data-cat');
+    if (window.MB && MB.goTab) { try { MB.goTab('tab-dir'); } catch (e) {} }
+    setTimeout(function () {
+      var chip = document.querySelector('#dir-chips .chip[data-cat="' + id + '"]');
+      if (chip) chip.click();
+      var q = document.getElementById('dir-q');
+      if (q) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
+    }, 60);
+  }, false);
+
   window.MB_AREA = {
     AREAS: AREAS, of: of, label: label, get: get, set: set, match: match,
     paint: paint, counts: function () { return COUNTS; }
@@ -107,6 +192,10 @@
         (d.entries || []).forEach(function (e) { c.all++; c[of(e)]++; });
         COUNTS = c;
         fillCounts();
+        buildIndex(d);
+        ensureCats();
+        setTimeout(ensureCats, 700);
+        setTimeout(ensureCats, 2200);
         try { document.dispatchEvent(new CustomEvent('mb:area-counts')); } catch (e) {}
       })
       .catch(function () {});
