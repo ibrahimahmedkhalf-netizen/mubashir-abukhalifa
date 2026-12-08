@@ -23,7 +23,7 @@
       "pinned": false
     }
   ],
-  "ads": [],
+  "ads": [{"image": "assets/img/ads/poster-nabi.jpg", "title": "مباشر من أبوخليفة", "text": "امسح الكود وافتح المنصة.", "link": "https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa", "state": "accepted"}],
   "slides": [
     {
       "image": "assets/img/slides/logo-s.jpg",
