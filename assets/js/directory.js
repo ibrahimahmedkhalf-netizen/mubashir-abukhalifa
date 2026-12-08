@@ -481,13 +481,15 @@
   }
 
   function adCardHtml(e) {
-    const pic = (e.photos || []).filter(Boolean)[0] || e.logo || '';
+    /* adImage: صورة الكارت في الإعلانات (زي لوجو النشاط) — بتتعرض كاملة من غير قص */
+    const pic = e.adImage || (e.photos || []).filter(Boolean)[0] || e.logo || '';
+    const mark = e.adImage ? ' is-mark' : '';
     const thumb = pic ? '<img src="' + esc(thumbSrc(pic)) + '" data-full="' + esc(imgSrc(pic)) + '" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">'
       : catIcon(catOf(e.cat), 'ph-ic');
     const tag = e.spec || catOf(e.cat).name;
     const meta = e.price || e.address || e.hours || '';
     return '<button class="ad-card" type="button" data-open="' + esc(e.id) + '">' +
-      '<span class="ad-thumb">' + thumb + '</span>' +
+      '<span class="ad-thumb' + mark + '">' + thumb + '</span>' +
       '<b class="ad-name">' + esc(e.name) + '</b>' +
       '<span class="ad-tag">' + esc(tag) + '</span>' +
       (meta ? '<span class="ad-meta">' + esc(meta) + '</span>' : '') +

@@ -364,3 +364,6 @@ p { text-wrap: pretty; }
 .mq-track .ad-card .ad-thumb { flex: 1 1 auto; aspect-ratio: auto; min-height: 132px; }
 .mq-track .ad-card.promo .ad-thumb { flex: 1 1 auto; aspect-ratio: auto; min-height: 132px; }
 .mq-track .ad-card.promo .ad-thumb img { object-fit: contain; }
+/* كارت إعلان بلوجو النشاط (adImage): الصورة تتعرض كاملة من غير قص على أرضية كحلي */
+.ad-thumb.is-mark { background: #0b1226; }
+.ad-thumb.is-mark img { object-fit: contain; }
