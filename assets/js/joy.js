@@ -37,29 +37,8 @@
     if (!PH) { loadPhotos(function () { build(); }); } else { applyPhotos(tiles); }
     var card = grid.closest('.card');
     if (!card) return;
-    var wrap = document.getElementById('j-quick');
-    if (!wrap) {
-      wrap = document.createElement('div');
-      wrap.className = 'card j-quick';
-      wrap.id = 'j-quick';
-      wrap.innerHTML = '<div class="sec-title"><h2>اختصارات سريعة</h2></div><div class="j-quick-row" id="j-quick-row"></div>';
-      card.parentNode.insertBefore(wrap, card);
-      row = wrap.querySelector('#j-quick-row');
-      row.addEventListener('click', function (ev) {
-        var b = ev.target.closest('[data-j]');
-        if (!b) return;
-        var t = grid.querySelector('.cat-tile[data-cat="' + b.dataset.j + '"]');
-        if (t) t.click();
-      });
-    }
-    row = row || document.getElementById('j-quick-row');
-    row.innerHTML = Array.prototype.map.call(tiles, function (t) {
-      var ic = t.querySelector('.ic'), nm = t.querySelector('b');
-      var cls = (ic && ic.className.indexOf('ic-fallback') > -1) ? ' ic-fallback' : '';
-      return '<button type="button" class="j-q jc-' + hue(t.dataset.cat) + '" data-j="' + t.dataset.cat + '">' +
-        '<span class="j-qi' + (PH && PH[t.dataset.cat] ? ' j-qp' : '') + '">' + (PH && PH[t.dataset.cat] ? '<img src="' + PH[t.dataset.cat].file + '" width="58" height="58" alt="" loading="lazy" decoding="async">' : '<span class="' + (ic ? ic.className.replace('big-ic', '') : '') + cls + '">' + (ic ? ic.innerHTML : '') + '</span>') + '</span>' +
-        '<b>' + (nm ? nm.textContent : '') + '</b></button>';
-    }).join('');
+    /* شيلنا بلوك «اختصارات سريعة» اللي كان تحت الكارد: كان تكرار لنفس الأقسام اللي في #cat-grid،
+       والاختصارات بقت في بلوك الرئيسية الجديدة فوق البحث. الأقسام كلها زي ما هي في #cat-grid. */
   }
 
   var busy = false;
