@@ -35,6 +35,62 @@ ACCUSATION_WORDS = [
 NEWS = "data/news.json"
 LOG = "data/news_log.json"
 QUEUE = "data/news_queue.json"
+SYNC_LOG = "NEWS-SYNC-LOG.md"
+
+# قاعدة إبراهيم (٨ ديسمبر ٢٠٢٦): أي بوست فيه اسم شخص كامل بيتحجز للمراجعة، مش بينشر تلقائيًا
+NAME_TITLES = ["المهندس", "المهندسة", "الدكتور", "الدكتورة", "اللواء", "الأستاذ", "الأستاذة",
+               "أ.ح", "الحاج", "الشيخ", "الكابتن", "العميد", "الرائد", "المحاسب", "المستشار", "الأنبا"]
+FIRST_NAMES = {"محمد", "أحمد", "محمود", "مصطفى", "إبراهيم", "ابراهيم", "كريم", "أشرف", "علي",
+               "حسن", "حسين", "السيد", "سيد", "عبدالله", "عبد", "طارق", "خالد", "يوسف", "عمرو",
+               "أيمن", "ايمن", "هشام", "وليد", "شريف", "رضا", "سامي", "جمال", "صابر", "فتحي",
+               "ناصر", "منى", "نادية", "جيهان", "لمياء", "عزة", "هدى", "سعاد", "فاطمة", "أمل",
+               "امل", "رانيا", "دعاء", "شيماء", "ضياء", "صلاح", "مدحت", "ياسر", "علاء", "عصام"}
+SITE_RE = re.compile(r"^https://ibrahimahmedkhalf-netizen\.github\.io/mubashir-abukhalifa/", re.I)
+ARABIC_TOKEN = re.compile(r"^[\u0621-\u064A]{2,}$")
+
+
+def looks_like_full_name(text):
+    """يرجّع الأسماء الكاملة اللي لقاها في النص (اسم شخص كامل = اسمين على الأقل)."""
+    toks = [t for t in re.split(r"\s+", text or "") if t]
+    clean = [re.sub(r"[^\u0621-\u064A\s]", "", t) for t in toks]
+    hits = []
+    for i, t in enumerate(clean):
+        if t in NAME_TITLES:
+            nxt = [x for x in clean[i + 1:i + 3] if ARABIC_TOKEN.match(x)]
+            if len(nxt) >= 2:
+                hits.append(" ".join([t] + nxt))
+        elif t in FIRST_NAMES:
+            nxt = [x for x in clean[i + 1:i + 3] if ARABIC_TOKEN.match(x)]
+            if len(nxt) == 2:
+                hits.append(" ".join([t] + nxt))
+    return sorted(set(hits))
+
+
+def snapshot(items):
+    return {n.get("id"): json.dumps(n, ensure_ascii=False, sort_keys=True) for n in items}
+
+
+def assert_additive(before, after_items):
+    """قاعدة إلزامية: ممنوع أي خبر قديم يتغير أو يختفي."""
+    after = snapshot(after_items)
+    missing = [k for k in before if k not in after]
+    changed = [k for k in before if k in after and after[k] != before[k]]
+    if missing or changed:
+        raise SystemExit("STOP: العملية كانت هتمسح أو تغيّر خبر موجود. مختفي: %s | متغير: %s" % (missing, changed))
+
+
+def log_run(added, held, total_before, total_after):
+    stamp = datetime.now(CAIRO).strftime("%Y-%m-%d %H:%M")
+    line = "- %s (القاهرة) — اتضاف %d · اتحجز للمراجعة %d · الفيد قبل %d وبعد %d · المصدر: %s\n" % (
+        stamp, added, held, total_before, total_after, PAGE)
+    if not os.path.exists(SYNC_LOG):
+        with open(SYNC_LOG, "w", encoding="utf-8") as f:
+            f.write("# سجل مزامنة أخبار صفحة مباشر من أبوخليفة\n\n"
+                    "كل تشغيل تلقائي بيتسجل هنا بسطر: التاريخ والوقت، عدد الأخبار اللي اتضافت، "
+                    "وعدد الفيد قبل وبعد. الملف ده إضافي بس — مفيش حاجة بتتشال منه.\n\n")
+    with open(SYNC_LOG, "a", encoding="utf-8") as f:
+        f.write(line)
+    print("اتسجل في %s: %s" % (SYNC_LOG, line.strip()))
 
 
 def load(path, default):
@@ -66,7 +122,8 @@ def check():
     if not isinstance(news, list):
         print("FAIL: data/news.json مش مصفوفة صالحة")
         return 1
-    bad = [n.get("id") for n in news if not own_post(n.get("url")) or not n.get("published_at")]
+    bad = [n.get("id") for n in news
+           if not (own_post(n.get("url")) or SITE_RE.match(n.get("url") or "")) or not n.get("published_at")]
     print("OK: %d خبر، JSON صالح" % len(news))
     if bad:
         print("FAIL: خبر بلينك أو تاريخ مش مظبوط: %s" % bad)
@@ -108,6 +165,13 @@ def add(inbox_path, dry_run=False):
             "published_at": when, "added_at": datetime.now(CAIRO).isoformat(timespec="seconds"),
             "status": "published", "also_reported_by": [],
         }
+        names = looks_like_full_name(title + " " + body)
+        if names:
+            rec["status"] = "pending"
+            rec["reason"] = "فيه اسم شخص كامل: " + "، ".join(names[:3])
+            queue.insert(0, rec)
+            held.append((pid, rec["reason"]))
+            continue
         hits = looks_accusatory(title + " " + body)
         if hits:
             rec["status"] = "pending"
@@ -120,19 +184,23 @@ def add(inbox_path, dry_run=False):
                     "added_at": rec["added_at"], "source": PAGE})
         added.append(pid)
     news.sort(key=lambda n: n.get("published_at") or "", reverse=True)
+    before = snapshot(load(NEWS, []))
+    assert_additive(before, news)
     if not dry_run:
         save(NEWS, news)
         save(LOG, log)
         save(QUEUE, queue)
         save(inbox_path, [])
-    print("اتضاف: %d | اتحجز للمراجعة: %d | اتجاهل: %d" % (len(added), len(held), len(skipped)))
+    print("الفيد قبل: %d | بعد: %d | اتضاف: %d | اتحجز للمراجعة: %d | اتجاهل: %d"
+          % (len(before), len(news), len(added), len(held), len(skipped)))
     for a in added:
         print("  + " + a)
     for h in held:
         print("  ! مراجعة %s — %s" % h)
     for s in skipped:
         print("  - تجاهل %s — %s" % s)
-    return 0
+    return {"added": len(added), "held": len(held), "skipped": len(skipped),
+            "before": len(before), "after": len(news)}
 
 
 def remove(item_id):
@@ -150,9 +218,15 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--remove")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--log-run", action="store_true", help="يسجل سطر في NEWS-SYNC-LOG.md")
     a = ap.parse_args()
     if a.check:
         sys.exit(check())
     if a.remove:
         sys.exit(remove(a.remove))
-    sys.exit(add(a.inbox, a.dry_run))
+    rc = add(a.inbox, a.dry_run)
+    if isinstance(rc, dict):
+        if a.log_run:
+            log_run(rc["added"], rc["held"], rc["before"], rc["after"])
+        rc = 0
+    sys.exit(rc)
