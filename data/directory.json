@@ -245,6 +245,28 @@
  ],
  "entries": [
   {
+   "id": "other-5",
+   "cat": "other",
+   "spec": "خدمة أخرى",
+   "name": "محل المستر",
+   "sub": "للموتسيكلات المستعمله والالعاب الترفيهيه",
+   "address": "شارع دبوس الخلفي ال فيه مصنع الخل",
+   "hours": "من 12 لـ12",
+   "phones": [
+    "01000636495"
+   ],
+   "whatsapp": "01000636495",
+   "logo": "assets/uploads/other-5/logo.jpg",
+   "maps": "",
+   "price": "",
+   "photos": [
+    "assets/uploads/other-5/logo.jpg"
+   ],
+   "verified": false,
+   "updated": "2026-12-08",
+   "about": "المسؤول: مستر/ احمد ماهر\nكل ما تبحث عنه بالنسبه للموتسيكلات و البلايستيشن والبلياردو"
+  },
+  {
    "id": "hosp-1",
    "cat": "health",
    "spec": "",
