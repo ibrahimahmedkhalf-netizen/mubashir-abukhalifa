@@ -4,7 +4,11 @@
   /* بوابة الحماية على Cloudflare Workers. الضغط ٧ مرات على اسم المؤسس بيفتح البوابة دي. */
   var GATE_URL = 'https://mb-gate.mubashir-abukhalifa.workers.dev/admin/';
   function bind() {
-    var el = document.querySelector('.hero .founder b');
+    /* اسم المؤسس بقى <span class="fd-name"> بعد تعديل الهيدر — بنربط عليه هو كمان،
+       وبنرجّع للـ<b> القديم كاحتياط لو رجع التصميم القديم في أي صفحة. */
+    var el = document.querySelector('.hero .founder .fd-name') ||
+             document.querySelector('.hero .founder b') ||
+             document.querySelector('.founder .fd-name');
     if (!el) return;
     el.addEventListener('click', function () {
       var now = Date.now();
