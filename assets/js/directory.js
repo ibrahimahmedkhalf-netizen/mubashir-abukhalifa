@@ -73,7 +73,7 @@
     return ((S.data && S.data.entries) || []).some((e) => inCat(e, id));
   }
   /* أقسام طلب صاحب التطبيق إنها تفضل ظاهرة حتى وهي فاضية */
-  const ALWAYS_SHOWN = { personal: 1, cars: 1, salon: 1, accessories: 1 };
+  const ALWAYS_SHOWN = { personal: 1, cars: 1, salon: 1, accessories: 1, reciters: 1 };
   function shownCats() {
     return ((S.data && S.data.categories) || []).filter((c) => ALWAYS_SHOWN[c.id] || hasEntries(c.id));
   }
@@ -584,7 +584,7 @@
     const ordered = all.filter((c) => c.featured).concat(all.filter((c) => !c.featured));
     /* عدد الخلايا في الشبكة (القسم المميز بياخد خانتين). لو فردي، آخر قسم بياخد السطر كله. */
     const cells = ordered.reduce((n, c) => n + (c.featured ? 2 : 1), 0);
-    grid.innerHTML = ordered.map((c, i) => tile(c, cells % 2 === 1 && i === ordered.length - 1)).join('');
+    grid.innerHTML = ordered.map((c, i) => tile(c, cells % 2 === 1 && i === ordered.length - 1 && !c.noWide)).join('');
   }
 
   /* ---------- التسجيل ---------- */

@@ -1,0 +1,4 @@
+/* tagline-fit.css — ضبط سطر التعريف في الهيدر عشان يبان في سطر واحد على الموبايل.
+   ملف إضافي بالكامل: بيغيّر مقاس السطر ده بس، ومابيلمسش أي حاجة تانية. */
+#site-tagline { font-size: .84rem; line-height: 1.6; }
+@media (min-width: 420px) { #site-tagline { font-size: .95rem; } }

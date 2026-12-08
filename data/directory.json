@@ -187,6 +187,13 @@
    "name": "خدمات أخرى",
    "icon": "🧩",
    "hint": "أي خدمة مش لاقية قسم مناسب"
+  },
+  {
+   "id": "reciters",
+   "name": "قراء وصوتيات",
+   "icon": "🎙️",
+   "hint": "قراء القرآن والتسجيلات الصوتية والأناشيد",
+   "noWide": true
   }
  ],
  "specialties": [
@@ -1129,6 +1136,27 @@
    "verified": false,
    "updated": "2026-12-08",
    "photos": []
+  },
+  {
+   "id": "lawyers-2",
+   "cat": "lawyers",
+   "spec": "مكتب محاماة",
+   "name": "مكتب محاماة فايزه احمد",
+   "sub": "المسؤول: فايزه احمد خلف",
+   "about": "استئناف عالي ومجلس دوله — جميع الاستشارات القانونيه",
+   "address": "الجباسات اول طريق المنشيه. بجوار دار الكمبيوتر",
+   "hours": "كل يوم بعد المغرب ماعدا الخميس",
+   "phones": [
+    "01009212642"
+   ],
+   "whatsapp": "01009212642",
+   "maps": "",
+   "verified": false,
+   "updated": "2026-12-08",
+   "logo": "assets/uploads/lawyers-2/logo.jpg",
+   "photos": [
+    "assets/uploads/lawyers-2/logo.jpg"
+   ]
   }
  ],
  "subs": {

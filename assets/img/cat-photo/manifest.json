@@ -343,6 +343,20 @@
    "original": "",
    "license": "generated",
    "note": "صورة مولّدة خصيصًا للمنصة — مفيش حقوق طرف تالت"
+  },
+  "reciters": {
+   "file": "assets/img/cat-photo/reciters.webp",
+   "w": 512,
+   "h": 512,
+   "title": "Microphone",
+   "creator": "freestocks.org",
+   "source": "flickr",
+   "landing": "https://www.flickr.com/photos/135396164@N05/25862728632",
+   "original": "https://live.staticflickr.com/1610/25862728632_930a356baa_b.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "openverse_id": "f74ae290-7086-4fc0-9599-40341a366019",
+   "note": "ميكروفون تسجيل — صورة CC0 مجانية للاستخدام التجاري بدون إلزام بنسبة"
   }
  }
 }
