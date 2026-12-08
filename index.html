@@ -101,6 +101,7 @@
 <link rel="stylesheet" href="assets/css/area.css?v=2">
 <link rel="stylesheet" href="assets/css/hdr.css?v=1">
 <link rel="stylesheet" href="assets/css/cat3d.css?v=2">
+<link rel="stylesheet" href="assets/css/hdr2.css?v=1">
 </head>
 <body>
 <audio id="sp-voice" preload="auto" playsinline hidden><source src="assets/audio/welcome.m4a" type="audio/mp4"><source src="assets/audio/welcome.mp3" type="audio/mpeg"></audio>
@@ -119,14 +120,14 @@
     <button type="submit" aria-label="ابحث">🔍</button>
   </form>
   <div class="hdr-ic-row" id="hdr-ic-row" aria-label="اختصارات الهيدر">
-    <span class="hdr-ic" role="img" aria-label="المجموعة" title="المجموعة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <small>المجموعة</small>
-    </span>
-    <span class="hdr-ic" role="img" aria-label="حمّل التطبيق الآن" title="حمّل التطبيق الآن">
+    <a class="hdr-ic hdr-ic-cta" href="https://github.com/ibrahimahmedkhalf-netizen/mubashir-app/releases/download/v1.0.0/mubashir-app-1.0.0.apk" download="mubashir-app-1.0.0.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق الآن" title="حمّل التطبيق الآن">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.8"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.2 17.4v1.1A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.5-2.5v-1.1"/></svg>
       <small>حمّل التطبيق</small>
-    </span>
+    </a>
+    <a class="hdr-ic hdr-ic-grp grp-link" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener" aria-label="انضم لجروب القرية على فيسبوك" title="المجموعة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <small>المجموعة</small>
+    </a>
   </div>
 </header>
 
@@ -589,14 +590,14 @@
 <script src="assets/js/owner.js?v=3"></script>
 <script src="assets/js/v2.js?v=3"></script>
 <script src="assets/js/rate.js?v=3"></script>
-<script src="assets/js/secret.js?v=3"></script>
+<script src="assets/js/secret.js?v=4"></script>
 <script src="assets/js/joy.js?v=4" defer></script>
 <script src="assets/js/news-feed.js?v=3" defer></script>
 <script src="assets/js/page-news.js?v=1" defer></script>
 <script src="assets/js/search-log.js?v=1" defer></script>
 <script src="assets/js/area.js?v=3" defer></script>
 <script src="assets/js/home2.js?v=4" defer></script>
-<script src="assets/js/share.js?v=1" defer></script>
+<script src="assets/js/share.js?v=2" defer></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+/* hdr2.css — تحسين هيدر الرئيسية: اسم المنصة أكبر وأبيض، اللوجو أكبر،
+   وترتيب أزرار (مشاركة / جروب القرية / حمّل التطبيق) في صف واحد متوازن.
+   ملف إضافي بالكامل: مابيشيلش أي عنصر ومابيغيّرش أي بيانات. */
+
+/* ---- اللوجو ---- */
+.hero{padding-top:22px}
+.hero .logo{
+  width:124px;height:124px;margin:0 auto 10px;border-width:4px;
+  box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.07)
+}
+@media (min-width:420px){ .hero .logo{width:142px;height:142px} }
+
+/* ---- اسم المنصة ---- */
+.hero #site-title{
+  color:#fff;font-size:clamp(2.1rem,9vw,2.7rem);font-weight:900;
+  line-height:1.22;letter-spacing:-.3px;margin:2px 0 6px;
+  text-shadow:0 2px 12px rgba(0,0,0,.5)
+}
+
+/* ---- مسافات الهيدر ---- */
+#site-tagline{margin-top:2px}
+.hero .tagline-fix{opacity:.94}
+.hero .h2-welcome{margin-top:8px}
+.hero .badge{margin-top:10px}
+.hero .founder{margin:6px 0 12px}
+.hero #hero-search{margin-top:6px}
+
+/* ---- صف الزراير في الهيدر: تلاتة متساويين ومتوازنين ---- */
+.hdr-ic-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+  margin:12px auto 2px;max-width:420px;padding:0 4px
+}
+.hdr-ic{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  width:auto;min-height:66px;padding:9px 4px;border-radius:15px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  color:#fff;font:inherit;cursor:pointer;user-select:none;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease
+}
+.hdr-ic:active{transform:translateY(1px)}
+.hdr-ic svg{width:22px;height:22px;display:block}
+.hdr-ic small{font-size:.72rem;font-weight:800;opacity:.95;line-height:1.15;text-align:center}
+.hdr-ic-cta{
+  background:linear-gradient(180deg,#ffe98a,#ffd24a 58%,#e8b000);
+  color:#241a00;border-color:rgba(255,255,255,.55);
+  box-shadow:0 8px 18px rgba(246,197,20,.24),inset 0 1px 0 rgba(255,255,255,.7)
+}
+.hdr-ic-cta small{opacity:.9}
+.hdr-ic-grp{background:rgba(8,102,255,.22);border-color:rgba(120,170,255,.45)}
+.hdr-ic-shr{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28)}
+
+@media (max-width:360px){
+  .hdr-ic-row{gap:7px}
+  .hdr-ic{min-height:62px;padding:8px 2px}
+  .hdr-ic svg{width:20px;height:20px}
+  .hdr-ic small{font-size:.66rem}
+}

@@ -186,11 +186,9 @@
     }
   }
 
-  /* زرار مشاركة التطبيق نفسه — تحت خانة البحث في الهيدر */
+  /* زرار مشاركة التطبيق نفسه — بقى تالت زرار في صف الزراير جنب «حمّل التطبيق» و«جروب القرية» */
   function mountApp() {
     if (doc.getElementById('shr-app')) return;
-    var form = doc.getElementById('hero-search');
-    if (!form || !form.parentNode) return;
     var b = doc.createElement('button');
     b.type = 'button';
     b.id = 'shr-app';
@@ -204,6 +202,18 @@
         url: ROOT
       });
     });
+    var row = doc.getElementById('hdr-ic-row');
+    if (row) {
+      b.className = 'hdr-ic hdr-ic-shr';
+      b.setAttribute('aria-label', 'شارك التطبيق');
+      b.setAttribute('title', 'شارك التطبيق');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.4"/><path d="M15.4 6.6 8.6 10.5"/></svg><small>شارك التطبيق</small>';
+      row.appendChild(b);
+      return;
+    }
+    /* احتياط: لو الصف مش موجود، الزرار يرجع تحت خانة البحث زي الأول */
+    var form = doc.getElementById('hero-search');
+    if (!form || !form.parentNode) return;
     form.parentNode.insertBefore(b, form.nextSibling);
   }
 
