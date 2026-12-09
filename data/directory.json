@@ -1386,6 +1386,27 @@
     "assets/uploads/perfume-1/p3.jpg"
    ],
    "logo": "assets/uploads/perfume-1/logo.jpg"
+  },
+  {
+   "id": "contracting-3",
+   "cat": "build",
+   "spec": "جبس وأسقف",
+   "name": "كورال للتشطيبات",
+   "sub": "المسؤول: رامي العيناوي",
+   "address": "ابوخليفة - المهادا - بجوار ابوالمجد",
+   "hours": "من 8 صباحاً حتى 8 مساءً",
+   "phones": [
+    "01028525354"
+   ],
+   "whatsapp": "",
+   "maps": "https://www.google.com/maps?q=30.758997,32.257550",
+   "verified": true,
+   "updated": "2026-12-09",
+   "about": "متخصصون في أعمال الديكورات الداخلية، توريد وتركيب: الجبس امبورد، بديل خشب، بديل رخام، بديل حجر، تجهيز محلات، ألواح سلات",
+   "photos": [
+    "assets/uploads/contracting-3/p1.jpg"
+   ],
+   "logo": "assets/uploads/contracting-3/logo.jpg"
   }
  ],
  "subs": {
