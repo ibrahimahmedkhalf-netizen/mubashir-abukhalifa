@@ -1363,6 +1363,29 @@
    "verified": true,
    "updated": "2026-12-09",
    "about": "المسؤول: وليد زكا\nاول كيدز اريا حقيقيه في ابو خليفه — العاب ترفيه، استضافه، العاب حركيه، العاب واقع افتراضي VR، العاب تنشيط عقلك"
+  },
+  {
+   "id": "perfume-1",
+   "cat": "perfume",
+   "spec": "عطور شرقية",
+   "name": "المحمدي للعطور",
+   "sub": "المسؤول: إبراهيم المحمدي",
+   "address": "شارع المعاهده بجوار ابو المجد قبل مستودع الغاز",
+   "hours": "من 1 مساءً حتى 1 صباحًا",
+   "phones": [
+    "01016522331"
+   ],
+   "whatsapp": "01016522331",
+   "maps": "https://www.google.com/maps?q=30.787380,32.258690",
+   "verified": true,
+   "updated": "2026-12-09",
+   "about": "أجود أنواع العطور",
+   "photos": [
+    "assets/uploads/perfume-1/p1.jpg",
+    "assets/uploads/perfume-1/p2.jpg",
+    "assets/uploads/perfume-1/p3.jpg"
+   ],
+   "logo": "assets/uploads/perfume-1/logo.jpg"
   }
  ],
  "subs": {
