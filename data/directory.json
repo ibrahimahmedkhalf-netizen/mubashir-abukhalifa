@@ -1482,6 +1482,42 @@
      ]
     }
    ]
+  },
+  {
+   "id": "restaurants-4",
+   "cat": "food",
+   "spec": "مطعم",
+   "name": "مطعم أولاد أبو النجا",
+   "sub": "المسؤول: عبده أبو النجا",
+   "address": "قريه أبو خليفه الجباسات القديمه بجور مول أولاد نصار",
+   "hours": "من ١٢ الظهر لحد ٣ الفجر",
+   "phones": [
+    "01008072697"
+   ],
+   "whatsapp": "01008072697",
+   "maps": "",
+   "verified": true,
+   "updated": "2026-12-09",
+   "servicesLabel": "الأصناف",
+   "services": [
+    {
+     "group": "",
+     "items": [
+      "كبده",
+      "تقاطيع",
+      "لحمه",
+      "راس",
+      "سجق",
+      "طحال"
+     ]
+    }
+   ],
+   "logo": "assets/uploads/restaurants-4/logo.jpg",
+   "logoLead": true,
+   "photos": [
+    "assets/uploads/restaurants-4/p1.jpg",
+    "assets/uploads/restaurants-4/p2.jpg"
+   ]
   }
  ],
  "subs": {

@@ -281,14 +281,14 @@
   function svcCard(e) {
     const items = svcItems(e);
     if (!items.length) return '';
-    return '<div class="svc-card"><b>الخدمات</b><div class="svc-chips">' +
+    return '<div class="svc-card"><b>' + esc(e.servicesLabel || 'الخدمات') + '</b><div class="svc-chips">' +
       items.map(function (i) { return '<span>' + esc(i) + '</span>'; }).join('') + '</div></div>';
   }
   function svcDetail(e) {
     const gs = (e.services || []).filter(function (g) { return g && g.items && g.items.length; });
     if (!gs.length) return '';
-    return '<div class="svc-detail"><h4>الخدمات</h4>' + gs.map(function (g) {
-      return '<div class="svc-grp"><b>' + esc(g.group || '') + '</b><ul>' +
+    return '<div class="svc-detail"><h4>' + esc(e.servicesLabel || 'الخدمات') + '</h4>' + gs.map(function (g) {
+      return '<div class="svc-grp">' + (g.group ? '<b>' + esc(g.group) + '</b>' : '') + '<ul>' +
         g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
