@@ -81,9 +81,9 @@
         cats.forEach(function (c) {
           var k = n[c.id] || 0;
           html += '<div class="jp-cat' + (k ? '' : ' is-empty') + '">' +
-            '<a class="jp-cat-h" href="index.html#dir"><span class="jp-ic"><span class="jp-em">' + esc(c.icon || '•') + '</span>' +
+            '<a class="jp-cat-h" href="' + (c.page ? esc(c.page) : 'index.html#dir') + '"><span class="jp-ic"><span class="jp-em">' + esc(c.icon || '•') + '</span>' +
             '<img src="assets/img/cat/' + encodeURIComponent(c.id) + '.svg" width="26" height="26" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>' +
-            '<b>' + esc(c.name) + '</b></a>' +
+            '<b>' + esc(c.name) + '</b>' + (c.sub ? '<small class="jp-cat-sub">' + esc(c.sub) + '</small>' : '') + '</a>' +
             (k ? '<span class="jp-badge">' + k + (k === 1 ? ' نشاط' : ' أنشطة') + '</span>'
                : '<span class="jp-badge empty">لسه مفيش حد مسجل هنا</span><a class="jp-btn sm" href="index.html#reg">سجّل نشاطك</a>') +
             '</div>';
