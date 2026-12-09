@@ -56,11 +56,11 @@
 .qp-grp{background:linear-gradient(180deg,#0b3a9c,#001233);color:#fff;border:1px solid rgba(255,210,74,.45);box-shadow:0 8px 20px rgba(0,18,51,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 .qp-fb{display:block;width:26px;height:26px;filter:drop-shadow(0 3px 8px rgba(0,18,51,.45))}
 @media (max-width:360px){.quick-pair{gap:8px}.qp-tile{min-height:48px;font-size:.85rem;gap:6px}.qp-fb{width:24px;height:24px}}
-.quick-pair.qp3{grid-template-columns:1fr 1fr}
-.qp-reg{grid-column:1/-1;min-height:56px;font-size:1.06rem;background:linear-gradient(180deg,#ffe98a,#ffd24a 52%,#e8a900);color:#241a00;border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 24px rgba(246,197,20,.40),inset 0 1px 0 rgba(255,255,255,.8)}
-.qp-reg .qp-ic svg{width:24px;height:24px}
-#tab-home > .quick-pair.qp3 .qp-reg{min-height:56px;font-size:1.06rem}
-@media (max-width:360px){.qp-reg{font-size:1rem}#tab-home > .quick-pair.qp3 .qp-reg{font-size:1rem}}
+.reg-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:420px;margin:14px auto 0;min-height:56px;padding:10px 16px;border-radius:16px;text-decoration:none;font-weight:900;font-size:1.06rem;line-height:1.15;background:linear-gradient(180deg,#ffe98a,#ffd24a 52%,#e8a900);color:#241a00;border:1px solid rgba(255,255,255,.62);box-shadow:0 10px 24px rgba(246,197,20,.40),inset 0 1px 0 rgba(255,255,255,.8);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.reg-cta:active{transform:translateY(1px)}
+.reg-cta b{white-space:nowrap}
+.reg-cta svg{width:24px;height:24px;display:block}
+@media (max-width:360px){.reg-cta{font-size:1rem;min-height:52px;margin-top:12px}}
 .gal-link{display:flex;align-items:center;gap:11px;margin:10px 0 0;padding:11px 13px;border-radius:14px;text-decoration:none;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 170% at 100% 0%,rgba(255,77,109,.30),rgba(255,138,61,.14) 46%,rgba(0,18,51,0) 72%),linear-gradient(160deg,#001233,#0b3a9c);border:1px solid rgba(255,210,74,.45);box-shadow:0 8px 20px rgba(0,18,51,.40),inset 0 1px 0 rgba(255,255,255,.10)}
 .gal-link::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff8a3d,#ff4d6d 45%,#b14dff)}
 .gal-ic{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#ffb03a,#ff5a3d 38%,#ff3d78 68%,#a94dff);box-shadow:0 6px 16px rgba(255,77,109,.34),inset 0 1px 0 rgba(255,255,255,.5);color:#fff}
@@ -143,6 +143,10 @@
     <input id="hero-q" type="search" placeholder="بتدور على إيه؟ محل، دكتور، خدمة أو منتج؟" aria-label="بحث في دليل الخدمات">
     <button type="submit" aria-label="ابحث">🔍</button>
   </form>
+  <a class="reg-cta" href="#reg" data-goto="tab-reg" aria-label="سجل الآن — سجّل نشاطك أو أعلن على المنصة">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+    <b>سجل الآن</b>
+  </a>
   <div class="hdr-ic-row" id="hdr-ic-row" aria-label="اختصارات الهيدر">
     <a class="hdr-ic hdr-ic-cta" href="https://github.com/ibrahimahmedkhalf-netizen/mubashir-app/releases/download/v1.0.0/mubashir-app-1.0.0.apk" download="mubashir-app-1.0.0.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق الآن" title="حمّل التطبيق الآن">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.8"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.2 17.4v1.1A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.5-2.5v-1.1"/></svg>
@@ -163,11 +167,7 @@
 
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
-<div class="quick-pair qp3">
-      <a class="qp-tile qp-reg" href="#reg" data-goto="tab-reg" aria-label="سجل الآن — سجّل نشاطك أو أعلن على المنصة">
-        <span class="qp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span>
-        <b>سجل الآن</b>
-      </a>
+<div class="quick-pair">
       <a class="qp-tile qp-inst" href="https://github.com/ibrahimahmedkhalf-netizen/mubashir-app/releases/download/v1.0.0/mubashir-app-1.0.0.apk" download="mubashir-app-1.0.0.apk" target="_blank" rel="noopener" aria-label="حمّل التطبيق — نزّل تطبيق أندرويد">
         <span class="qp-ic"><svg class="sv" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.8"/><path d="M7.6 10.2 12 14.6l4.4-4.4"/><path d="M4.2 17.4v1.1A2.5 2.5 0 0 0 6.7 21h10.6a2.5 2.5 0 0 0 2.5-2.5v-1.1"/></svg></span>
         <b>حمّل التطبيق</b>
