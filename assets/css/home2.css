@@ -83,3 +83,26 @@
 #tab-home > #ads-marquee-card { order: -1; }
 #tab-home > #h2-home { order: 0; }
 #tab-home > #h2-more { order: 2; }
+
+/* ---------- ترتيب مقدمة الرئيسية (٩ ديسمبر ٢٠٢٦) ----------
+   طلب صاحب المنصة: زرار «سجل الآن» في المقدمة جنب زرار المجموعة، وبعده أسعار الذهب
+   والفراخ والطقس والدولار، وبعدهم الإعلانات المتحركة — وبعد كده باقي الصفحة بترتيبها. */
+#tab-home > .quick-pair { order: 1; }
+#tab-home > #wx-card { order: 2; }
+#tab-home > #usd-card { order: 3; }
+#tab-home > #ads-marquee-card { order: 4; }
+#tab-home > #h2-home { order: 10; }
+#tab-home > #platform-tour { order: 11; }
+#tab-home > #h2-more { order: 12; }
+#tab-home > #ads-space-card { order: 20; }
+#tab-home > #promo-slot { order: 21; }
+#tab-home > .news-hero { order: 30; }
+#tab-home > #cat-card { order: 40; }
+#tab-home > .promo-week { order: 52; }
+#tab-home > #home-ads-card { order: 60; }
+#tab-home > #vid-card { order: 70; }
+#tab-home > .gal-link { order: 72; }
+#tab-home > #slideshow { order: 73; }
+#tab-home > .fbcard { order: 80; }
+#tab-home > #about-card { order: 84; }
+#tab-home > #inst-card { order: 86; }

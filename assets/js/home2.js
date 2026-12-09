@@ -7,10 +7,13 @@
   if (!root) return;
   var more = document.getElementById('h2-more');
 
-  /* الترتيب المطلوب: إعلانات متحركة تيجي بعد الاختصارات والبحث على طول، وبعدها بلوكات الرئيسية */
+  /* الترتيب المطلوب (٩ ديسمبر 2026): زرار «سجل الآن» في المقدمة، وبعده أسعار الذهب والفراخ
+     والطقس والدولار، وبعدهم الإعلانات المتحركة — وبعد كده بلوكات الرئيسية.
+     الكروت مرتّبة بالترتيب ده في الـHTML؛ السطر ده بيثبّت الإعلانات بعد كارت الدولار لو أي حاجة حرّكتها. */
   var adsCard = document.getElementById('ads-marquee-card');
-  if (adsCard && more && more.parentNode) {
-    try { more.parentNode.insertBefore(adsCard, more); } catch (e) {}
+  var usdCard = document.getElementById('usd-card');
+  if (adsCard && usdCard && usdCard.parentNode && usdCard.nextElementSibling !== adsCard) {
+    try { usdCard.parentNode.insertBefore(adsCard, usdCard.nextSibling); } catch (e) {}
   }
 
   var AREAS = [
