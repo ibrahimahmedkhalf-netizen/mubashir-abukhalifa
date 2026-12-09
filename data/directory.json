@@ -1413,6 +1413,27 @@
     "assets/uploads/contracting-3/p1.jpg"
    ],
    "logo": "assets/uploads/contracting-3/logo.jpg"
+  },
+  {
+   "id": "lawyers-3",
+   "cat": "lawyers",
+   "spec": "مكتب محاماة",
+   "name": "مكتب العدل للمحاماة والاستشارات القانونية",
+   "sub": "المسؤول: الاستاذ محمد لبيب عبدالشكور امام",
+   "address": "ابوخليفة مركز القنطرة غرب محافظة الإسماعيلية",
+   "hours": "من 6 مساءً حتى 10 مساءً جميع أيام الأسبوع عدا الخميس",
+   "phones": [
+    "01009027947",
+    "01222241574"
+   ],
+   "whatsapp": "01009027947",
+   "maps": "",
+   "verified": true,
+   "updated": "2026-12-09",
+   "logo": "assets/uploads/lawyers-3/logo.jpg",
+   "photos": [
+    "assets/uploads/lawyers-3/logo.jpg"
+   ]
   }
  ],
  "subs": {
