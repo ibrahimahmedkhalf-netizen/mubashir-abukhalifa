@@ -30,8 +30,9 @@
   background:linear-gradient(165deg,rgba(var(--jc),.22),rgba(10,26,72,.82) 70%);border:1px solid rgba(var(--jc),.5);
   box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
 .jp-cat.is-empty{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(10,26,72,.82) 70%);border-color:rgba(255,255,255,.16);border-style:dashed}
-.jp-cat-h{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;min-height:44px}
-.jp-cat-h b{font-size:.86rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.jp-cat-h{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;min-height:44px;flex-wrap:wrap}
+.jp-cat-h b{font-size:.86rem;font-weight:800;line-height:1.35;overflow-wrap:break-word;word-break:normal;min-width:0;flex:1 1 auto}
+.jp-cat-sub{flex:1 0 100%;margin:4px 0 0;font-size:.72rem;font-weight:700;color:#b9c7e6;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
 .jp-ic{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(var(--jc),.32) 72%);border:1px solid rgba(var(--jc),.5)}
 .jp-ic img{position:absolute;inset:0;margin:auto;width:26px;height:26px}
