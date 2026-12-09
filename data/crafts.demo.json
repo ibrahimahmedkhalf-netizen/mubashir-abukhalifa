@@ -1,0 +1,56 @@
+{
+ "note": "بيانات تجريبية للمعاينة بس. بتتحمّل في صفحة القسم لما يكون ?demo=1، ومش موجودة في directory.json خالص. مفيش حرفي حقيقي هنا.",
+ "entries": [
+  {
+   "id": "craft-demo-1",
+   "test": true,
+   "cat": "crafts",
+   "spec": "السباكة",
+   "craft": "سباك تأسيس",
+   "name": "أسطى محمود عبد الله (عينة)",
+   "sub": "تأسيس سباكة كاملة، تغيير مواسير، وتسليك مجاري — شغل مضمون سنة.",
+   "about": "اشتغلت في تأسيس أكتر من ٤٠ وحدة في أبوخليفة والقنطرة غرب. بشتغل بمواسير معتمدة وبكتب اتفاق قبل الشغل.",
+   "zone": "أبوخليفة — شارع القرية، قبل مسجد النور",
+   "coverage": "أبوخليفة والقنطرة غرب",
+   "exp": 12,
+   "homes": true,
+   "phones": [
+    "01000000001"
+   ],
+   "whatsapp": "01000000001",
+   "hours": "من ٨ ص لـ ٩ م ما عدا الجمعة",
+   "photos": [
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312306f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1a40%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22772%22%20height%3D%22572%22%20rx%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%235f7fc4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2212%2010%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2246%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23c9dcff%22%3E%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%28%D8%B9%D9%8A%D9%86%D8%A9%29%3C/text%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2258%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%238fa6d6%22%3E%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%E2%80%94%20%D9%85%D8%B4%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%3C/text%3E%0A%3C/svg%3E",
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312306f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1a40%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22772%22%20height%3D%22572%22%20rx%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%235f7fc4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2212%2010%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2246%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23c9dcff%22%3E%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%28%D8%B9%D9%8A%D9%86%D8%A9%29%3C/text%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2258%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%238fa6d6%22%3E%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%E2%80%94%20%D9%85%D8%B4%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%3C/text%3E%0A%3C/svg%3E",
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312306f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1a40%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22772%22%20height%3D%22572%22%20rx%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%235f7fc4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2212%2010%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2246%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23c9dcff%22%3E%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%28%D8%B9%D9%8A%D9%86%D8%A9%29%3C/text%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2258%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%238fa6d6%22%3E%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%E2%80%94%20%D9%85%D8%B4%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%3C/text%3E%0A%3C/svg%3E"
+   ],
+   "verified": true,
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "craft-demo-2",
+   "test": true,
+   "cat": "crafts",
+   "spec": "النجارة",
+   "craft": "نجار موبيليا",
+   "name": "أسطى سيد النجار (عينة)",
+   "sub": "مطابخ ودواليب غرف نوم حسب المقاس، ورشة في الجباسات.",
+   "about": "ورشة نجارة من سنة ٢٠٠٤. شغل مطابخ ألوميتال وHDF وخشب طبيعي، ومقايسات في مكان العميل.",
+   "zone": "القنطرة غرب — شارع السوق، ورشة بجوار المصنع",
+   "coverage": "القنطرة غرب والقرية النموذجية",
+   "exp": 20,
+   "homes": false,
+   "phones": [
+    "01000000002"
+   ],
+   "whatsapp": "01000000002",
+   "hours": "من ٩ ص لـ ٧ م",
+   "photos": [
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312306f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1a40%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22772%22%20height%3D%22572%22%20rx%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%235f7fc4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2212%2010%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2246%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23c9dcff%22%3E%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%28%D8%B9%D9%8A%D9%86%D8%A9%29%3C/text%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2258%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%238fa6d6%22%3E%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%E2%80%94%20%D9%85%D8%B4%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%3C/text%3E%0A%3C/svg%3E",
+    "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312306f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1a40%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22772%22%20height%3D%22572%22%20rx%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%235f7fc4%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2212%2010%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2246%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2234%22%20fill%3D%22%23c9dcff%22%3E%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%28%D8%B9%D9%8A%D9%86%D8%A9%29%3C/text%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%2258%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22Tajawal%2C%20Tahoma%2C%20sans-serif%22%20font-size%3D%2224%22%20fill%3D%22%238fa6d6%22%3E%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%E2%80%94%20%D9%85%D8%B4%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9%3C/text%3E%0A%3C/svg%3E"
+   ],
+   "verified": false,
+   "updated": "2026-12-09"
+  }
+ ]
+}

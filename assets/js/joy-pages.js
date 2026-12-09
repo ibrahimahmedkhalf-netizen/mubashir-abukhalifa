@@ -13,7 +13,7 @@
     { id: 's4',  name: 'الصحة والطب',                  cats: ['health', 'pharmacy', 'labs'] },
     { id: 's5',  name: 'السيارات والمركبات',            cats: ['cars', 'industry'] },
     { id: 's6',  name: 'التعليم والتدريب',              cats: [], note: 'المدارس والحضانات مسجلة حاليًا في قسم «جهات ومؤسسات» اللي تحت.', links: [{ t: 'جهات ومؤسسات', h: '#s9' }] },
-    { id: 's7',  name: 'الحرف والخدمات المهنية',        cats: ['build', 'personal', 'other', 'engineers', 'lawyers', 'designers'] },
+    { id: 's7',  name: 'الحرف والخدمات المهنية',        cats: ['build', 'crafts', 'personal', 'other', 'engineers', 'lawyers', 'designers'] },
     { id: 's8',  name: 'المطاعم والأطعمة',              cats: ['food'] },
     { id: 's9',  name: 'الخدمات الحكومية',              cats: ['gov', 'unions'], hotlines: true },
     { id: 's10', name: 'المواصلات والتنقل',             cats: ['transport'] },
