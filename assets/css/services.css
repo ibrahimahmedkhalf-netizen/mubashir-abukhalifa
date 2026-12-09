@@ -1,0 +1,11 @@
+/* خدمات النشاط: شرائح على الكارت ومجموعات في التفاصيل */
+.svc-card { margin: 10px 0 4px; }
+.svc-card > b { display: block; font-size: .8rem; font-weight: 800; color: #ffd479; margin-bottom: 6px; }
+.svc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-chips span { background: rgba(59,120,255,.16); border: 1px solid rgba(59,120,255,.35); color: #dbe7ff; border-radius: 999px; padding: 4px 10px; font-size: .78rem; line-height: 1.5; }
+.svc-detail { margin: 10px 0 6px; }
+.svc-detail h4 { margin: 0 0 8px; }
+.svc-grp { margin: 0 0 8px; }
+.svc-grp > b { display: block; font-size: .85rem; color: #ffd479; margin-bottom: 4px; }
+.svc-grp ul { margin: 0; padding-inline-start: 18px; }
+.svc-grp li { font-size: .88rem; line-height: 1.8; color: #d3def5; }

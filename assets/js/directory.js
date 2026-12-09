@@ -273,6 +273,26 @@
     Z = null;
   }
 
+  /* قائمة خدمات النشاط: بتظهر كشرائح على الكارت وكمجموعات في نافذة التفاصيل.
+     مفيش أي نشاط عنده الخانة دي بيتأثر — كل حاجة اختيارية. */
+  function svcItems(e) {
+    return ((e.services || [])).reduce(function (a, g) { return a.concat(g && g.items ? g.items : []); }, []).filter(Boolean);
+  }
+  function svcCard(e) {
+    const items = svcItems(e);
+    if (!items.length) return '';
+    return '<div class="svc-card"><b>الخدمات</b><div class="svc-chips">' +
+      items.map(function (i) { return '<span>' + esc(i) + '</span>'; }).join('') + '</div></div>';
+  }
+  function svcDetail(e) {
+    const gs = (e.services || []).filter(function (g) { return g && g.items && g.items.length; });
+    if (!gs.length) return '';
+    return '<div class="svc-detail"><h4>الخدمات</h4>' + gs.map(function (g) {
+      return '<div class="svc-grp"><b>' + esc(g.group || '') + '</b><ul>' +
+        g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+
   function entryHtml(e) {
     const cat = catOf(e.cat);
     const tag = e.spec || cat.name;
@@ -286,6 +306,7 @@
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
       (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
+      svcCard(e) +
       (e.updated ? '<div class="meta">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</div>' : '') +
       gal +
       (acts ? '<div class="acts">' + acts + '</div>' : '') +
@@ -312,6 +333,7 @@
       (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
       (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
       (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
+      svcDetail(e) +
       '<div class="d-extra">' +
         ((e.maps || !e.site) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
