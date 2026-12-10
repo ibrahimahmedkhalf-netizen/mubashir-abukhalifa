@@ -1,93 +1,112 @@
-/* brand-lockup.css — لوجو مؤسسة الضمير الإعلامية جنب لوجو المنصة في ترويسة الرئيسية.
-   الصورتين زي ما هما بالحرف: لوجو «مباشر من أبوخليفة» هو نفسه اللي كان، ولوجو «الضمير»
-   هو نفس الملف اللي اتبعت من غير أي تعديل أو إعادة رسم.
-   اللوجو الأساسي (المنصة) هو الأكبر والأثقل بصريًا، ولوجو المؤسسة أصغر وفي بلاطة فاتحة
-   عشان يبان نضيف على الخلفية الكحلي. */
+/* brand-lockup.css — ترويسة الرئيسية: لوجو مؤسسة الضمير الإعلامية جنب لوجو مباشر،
+   على شريط علم مصر، وتحتهما لافتة دهبية «تصدر من مؤسسة الضمير الإعلامية»،
+   وخلفية سينمائية كحلي بظل حواف (vignette) وسلويت لمعالم إسماعيلية وكوبري القناة.
 
+   اللوجوين زي ما هما بالحرف: ملف مباشر هو نفسه (logo-primary-256/512) بنفس المقاسات،
+   وملف الضمير هو نفس الـJPEG المرفوع من غير أي تعديل أو إعادة رسم. */
+
+/* ===== صف اللوجوين ===== */
 .brand-lockup{
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:12px;
+  gap:14px;
   width:100%;
   margin:0 auto;
+  padding:10px 0;
 }
-.brand-lockup .logo{margin:0 !important;flex:0 0 auto}
+.brand-lockup .logo{margin:0 !important;flex:0 0 auto;position:relative;z-index:2;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 
-/* فاصل رفيع بلون الدهبي بين اللوجوين */
-.brand-sep{
-  flex:0 0 auto;
-  width:1px;
-  height:44px;
-  background:linear-gradient(180deg,rgba(255,210,74,0),rgba(255,210,74,.62),rgba(255,210,74,0));
+/* شريط العلم المصري ورا اللوجوين */
+.flag-ribbon{
+  position:absolute;
+  left:-8px;
+  right:-8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:calc(100% + 16px);
+  height:46px;
+  z-index:1;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));
 }
 
-/* بلاطة لوجو المؤسسة: فاتحة عشان الملف أصله بخلفية بيضا، بإطار دهبي خفيف وظل ناعم */
+/* بلاطة لوجو المؤسسة */
 .brand-partner{
+  position:relative;
+  z-index:2;
   flex:0 0 auto;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:5px 7px;
-  border-radius:12px;
-  background:linear-gradient(180deg,#ffffff 0%,#f2f6fb 100%);
+  padding:6px 8px;
+  border-radius:13px;
+  background:linear-gradient(180deg,#ffffff 0%,#eef3fa 100%);
   line-height:0;
-  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,201,60,.72),inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 2px #f6c53c,0 0 0 4px rgba(246,197,60,.28),
+             inset 0 1px 0 #fff,inset 0 -2px 4px rgba(10,30,78,.14);
 }
-.brand-partner img{
-  display:block;
-  height:42px;
-  width:auto;
-  max-width:none;
-}
+.brand-partner img{display:block;height:36px;width:auto;max-width:none}
 
-/* السطر اللي تحت اللوجوين */
-.brand-line{
+/* ===== لافتة «تصدر من مؤسسة الضمير الإعلامية» ===== */
+.brand-ribbon-wrap{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  margin:6px 0 10px;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));
+}
+.brand-ribbon{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
-  margin:9px 0 6px;
+  width:100%;
+  max-width:520px;
+  padding:8px 26px;
+  clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%);
+  background:
+    linear-gradient(180deg,#fff6c4 0%,#ffdf76 16%,#f3ba33 46%,#d0921f 54%,#ffd35c 76%,#fff0ad 100%);
+  color:#0a1e4e;
   font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:.78rem;
-  font-weight:700;
-  line-height:1.4;
+  font-size:.8rem;
+  font-weight:800;
+  line-height:1.25;
   letter-spacing:.2px;
-  color:#ffe9a8;
-  text-shadow:0 1px 6px rgba(0,0,0,.45);
+  text-align:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.65);
 }
-.brand-line::before,
-.brand-line::after{
+.brand-ribbon::after{
   content:"";
-  height:1px;
-  width:26px;
-  background:linear-gradient(90deg,rgba(255,210,74,0),rgba(255,210,74,.75));
+  position:absolute;
+  inset:2px 8px;
+  clip-path:polygon(0 50%,10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%);
+  pointer-events:none;
 }
-.brand-line::after{transform:scaleX(-1)}
 
 @media (min-width:360px){
-  .brand-partner img{height:46px}
-  .brand-sep{height:46px}
+  .brand-partner img{height:40px}
+  .brand-ribbon{font-size:.86rem}
 }
 @media (min-width:390px){
-  .brand-partner img{height:48px}
+  .brand-partner img{height:42px}
+  .brand-ribbon{font-size:.9rem;padding:9px 28px}
 }
 @media (min-width:900px){
-  .brand-lockup{gap:18px}
-  .brand-sep{height:58px}
-  .brand-partner{padding:7px 10px;border-radius:14px}
-  .brand-partner img{height:66px}
-  .brand-line{font-size:.92rem;margin:12px 0 9px;gap:12px}
-  .brand-line::before,
-  .brand-line::after{width:34px}
+  .brand-lockup{gap:20px;padding:14px 0}
+  .brand-partner{padding:8px 11px;border-radius:16px}
+  .brand-partner img{height:58px}
+  .flag-ribbon{height:76px;left:-40px;right:-40px;width:calc(100% + 80px)}
+  .brand-ribbon{max-width:640px;font-size:1.06rem;padding:12px 34px}
+  .brand-ribbon-wrap{margin:10px 0 16px}
 }
 @media (max-width:359px){
-  .brand-lockup{gap:8px}
-  .brand-sep{height:38px}
-  .brand-partner{padding:4px 6px;border-radius:10px}
-  .brand-partner img{height:38px}
-  .brand-line{font-size:.72rem;gap:8px}
-  .brand-line::before,
-  .brand-line::after{width:16px}
+  .brand-lockup{gap:10px;padding:8px 0}
+  .brand-partner{padding:5px 7px;border-radius:11px}
+  .brand-partner img{height:34px}
+  .flag-ribbon{height:42px}
+  .brand-ribbon{font-size:.8rem;padding:7px 18px}
 }
