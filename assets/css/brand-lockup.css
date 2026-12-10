@@ -117,3 +117,19 @@
   .brand-issue{font-size:.75rem;margin:9px auto 9px;gap:.3em;padding:0;letter-spacing:0}
   .brand-seal{height:2.4em}
 }
+
+/* ===== إيقاع المسافات العمودي في الترويسة — مقياس واحد لكل المقاسات =====
+   4 / 8 / 16 / 24: 4 جوه اللوك-أب، 8 بين عنصرين متلازمين،
+   16 بداية مجموعة فرعية، 24 فاصل بين مجموعات. مفيش قيم لكل بريك-بوينت. */
+.hero{--r1:4px;--r2:8px;--r3:16px;--r4:24px}
+.hero > .brand-lockup{margin-bottom:0}
+.hero > #site-title{margin-top:7px;margin-bottom:0}
+.hero > .brand-issue{margin-top:13px;margin-bottom:0}
+.hero > #site-tagline{margin-top:var(--r4);margin-bottom:0}
+.hero > .tagline-fix{margin-top:var(--r2);margin-bottom:0}
+.hero > .h2-welcome{margin-top:var(--r3);margin-bottom:0}
+.hero > .badge{margin-top:var(--r4);margin-bottom:0}
+.hero > .founder{margin-top:var(--r2);margin-bottom:0}
+.hero > #hero-search{margin-top:var(--r4);margin-bottom:0}
+.hero > .reg-cta{margin-top:var(--r3);margin-bottom:0}
+.hero > .hdr-ic-row{margin-top:var(--r3);margin-bottom:0}
