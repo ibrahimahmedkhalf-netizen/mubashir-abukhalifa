@@ -50,25 +50,29 @@
   justify-content:center;
   gap:.45em;
   max-width:100%;
-  margin:10px auto 18px;
+  margin:10px auto 10px;
   padding:0 12px;
   font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:.78rem;
   font-weight:800;
   line-height:1.4;
   letter-spacing:.2px;
-  color:#ffd66b;
+  color:#ffffff;
   text-align:center;
-  text-shadow:0 1px 2px rgba(0,0,0,.7), 0 0 12px rgba(255,196,90,.18);
+  text-shadow:0 1px 3px rgba(0,0,0,.78), 0 0 14px rgba(0,0,0,.3);
 }
 
 /* الختم: مقاسه مربوط بحجم الخط عشان يفضل ختم صغير قبل الجملة */
 .brand-seal{
   display:block;
   flex:0 0 auto;
-  height:2.85em;
+  height:2.45em;
   width:auto;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));
+  filter:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 13%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 13%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
 }
 
 /* ===== العنوان: معدن فضي-أبيض بخط دهبي تحته ===== */
@@ -94,22 +98,22 @@
 
 /* ===== مقاسات ===== */
 @media (min-width:360px){
-  .brand-issue{font-size:.78rem;margin:11px auto 19px}
-  .brand-seal{height:2.85em}
+  .brand-issue{font-size:.78rem;margin:11px auto 11px}
+  .brand-seal{height:2.45em}
 }
 @media (min-width:390px){
-  .brand-issue{font-size:.86rem;margin:12px auto 20px}
-  .brand-seal{height:2.9em}
+  .brand-issue{font-size:.86rem;margin:12px auto 12px}
+  .brand-seal{height:2.55em}
 }
 @media (min-width:900px){
   .brand-lockup{padding:18px 0 0}
   .brand-lockup .logo{width:184px;height:184px}
-  .brand-issue{font-size:1.04rem;margin:14px auto 24px}
-  .brand-seal{height:3.1em}
+  .brand-issue{font-size:1.04rem;margin:14px auto 14px}
+  .brand-seal{height:2.7em}
   .brand-lockup::before{width:700px;height:320px}
 }
 @media (max-width:359px){
   .brand-lockup{padding:10px 0 0}
-  .brand-issue{font-size:.75rem;margin:9px auto 16px;gap:.3em;padding:0;letter-spacing:0}
-  .brand-seal{height:2.8em}
+  .brand-issue{font-size:.75rem;margin:9px auto 9px;gap:.3em;padding:0;letter-spacing:0}
+  .brand-seal{height:2.4em}
 }
