@@ -1,0 +1,123 @@
+/* founder-portrait.css — إضافات الترويسة والفوتر (ملف إضافي بالكامل)
+   1) صورة المؤسس في الترويسة: دايرة كحلي ملكي بإطار دهبي، بين شارة «مباشر»
+      وسطر «إبراهيم خلف — مؤسس المشروع ومقدّمه».
+   2) بلوك مؤسسة الضمير الإعلامية في الفوتر: الختم + سطر الإصدار + عنوانين
+      المؤسسة (الجيزة والإسماعيلية).
+
+   الملف ده بيضيف بس: مابيشيلش أي عنصر ظاهر ولا بيغيّر ترتيب حاجة موجودة،
+   ولا بيلمس أي قاعدة في ملفات الستايل التانية. */
+
+/* ===== 1) صورة المؤسس في الترويسة ===== */
+.founder-portrait-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:10px auto 0;
+}
+
+.founder-portrait{
+  display:block;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  border:2px solid #f6c53c;
+  /* القرص الكحلي ورا الصورة: الخلفية البيضاء اتشالت من الملف نفسه،
+     والقرص ده هو اللي بيقفل الدايرة على الثيم الغامق */
+  background:radial-gradient(circle at 50% 40%,#2153ad 0%,#12306e 48%,#0a1c46 76%,#061334 100%);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,.55),
+    0 0 0 4px rgba(255,255,255,.06),
+    0 0 26px rgba(86,150,255,.34);
+  object-fit:cover;
+  -webkit-tap-highlight-color:transparent;
+}
+
+@media (min-width:390px){
+  .founder-portrait{width:80px;height:80px}
+}
+@media (min-width:900px){
+  .founder-portrait{width:92px;height:92px}
+  .founder-portrait-wrap{margin-top:12px}
+}
+@media (max-width:359px){
+  .founder-portrait{width:66px;height:66px}
+  .founder-portrait-wrap{margin-top:8px}
+}
+
+/* ===== 2) مؤسسة الضمير الإعلامية + العنوانين في الفوتر ===== */
+.sf-issue{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  max-width:720px;
+  margin:18px auto 0;
+  padding:14px 16px;
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(246,197,60,.26);
+}
+
+.sf-issue-seal{
+  display:block;
+  flex:0 0 auto;
+  width:104px;
+  height:auto;
+  border-radius:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);
+}
+
+.sf-issue-tx{
+  min-width:0;
+  text-align:right;
+}
+
+.sf-issue-line{
+  display:block;
+  font-size:.86rem;
+  font-weight:900;
+  line-height:1.5;
+  color:#fff;
+}
+
+.sf-issue-addr{
+  list-style:none;
+  margin:6px 0 0;
+  padding:0;
+}
+
+.sf-issue-addr li{
+  position:relative;
+  padding-right:16px;
+  font-size:.82rem;
+  line-height:1.85;
+  color:#cfdcf5;
+}
+
+/* علامة العنوان: مربع دهبي صغير مدوّر بدل أي إيموجي، عشان يظهر بنفس الشكل
+   على كل الأجهزة من غير ما يعتمد على خط الإيموجي */
+.sf-issue-addr li::before{
+  content:"";
+  position:absolute;
+  right:0;
+  top:.72em;
+  width:7px;
+  height:7px;
+  border-radius:2px;
+  background:#f6c53c;
+  transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(246,197,60,.55);
+}
+
+@media (min-width:560px){
+  .sf-issue{
+    flex-direction:row;
+    align-items:center;
+    gap:16px;
+    padding:16px 18px;
+  }
+  .sf-issue-seal{width:118px}
+  .sf-issue-line{font-size:.9rem}
+  .sf-issue-addr li{font-size:.85rem}
+}
