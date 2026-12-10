@@ -1,48 +1,52 @@
 /* founder-portrait.css — إضافات الترويسة والفوتر (ملف إضافي بالكامل)
-   1) صورة المؤسس في الترويسة: دايرة كحلي ملكي بإطار دهبي، بين شارة «مباشر»
-      وسطر «إبراهيم خلف — مؤسس المشروع ومقدّمه».
+
+   1) صورة المؤسس في الترويسة بمنطق تحريري: من غير دايرة ومن غير إطار.
+      الخلفية البيضاء متشالة من الصورة نفسها، وأسفل الصورة بيتلاشى بتدرّج
+      في خلفية الهيرو الكحلي، فمفيش أي حد أو مستطيل ظاهر حواليها.
+      الاسم «إبراهيم خلف» تحتها بذهبي واضح، واللقب أصغر وأهدى.
+
    2) بلوك مؤسسة الضمير الإعلامية في الفوتر: الختم + سطر الإصدار + عنوانين
       المؤسسة (الجيزة والإسماعيلية).
 
-   الملف ده بيضيف بس: مابيشيلش أي عنصر ظاهر ولا بيغيّر ترتيب حاجة موجودة،
-   ولا بيلمس أي قاعدة في ملفات الستايل التانية. */
+   الملف ده بيضيف بس: مابيشيلش أي عنصر ظاهر ولا بيغيّر ترتيب حاجة موجودة. */
 
 /* ===== 1) صورة المؤسس في الترويسة ===== */
 .founder-portrait-wrap{
+  --fp-h:64px;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:center;
   position:relative;
-  margin:10px auto 0;
+  z-index:1;
+  margin:4px auto calc(var(--fp-h) * -0.22);
 }
 
 .founder-portrait{
   display:block;
-  width:72px;
-  height:72px;
-  border-radius:50%;
-  border:2px solid #f6c53c;
-  /* القرص الكحلي ورا الصورة: الخلفية البيضاء اتشالت من الملف نفسه،
-     والقرص ده هو اللي بيقفل الدايرة على الثيم الغامق */
-  background:radial-gradient(circle at 50% 40%,#2153ad 0%,#12306e 48%,#0a1c46 76%,#061334 100%);
-  box-shadow:
-    0 10px 22px rgba(0,0,0,.55),
-    0 0 0 4px rgba(255,255,255,.06),
-    0 0 26px rgba(86,150,255,.34);
-  object-fit:cover;
-  -webkit-tap-highlight-color:transparent;
+  height:var(--fp-h);
+  width:auto;
+  max-width:100%;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.22));
 }
 
 @media (min-width:390px){
-  .founder-portrait{width:80px;height:80px}
+  .founder-portrait-wrap{--fp-h:74px;margin-top:5px}
 }
 @media (min-width:900px){
-  .founder-portrait{width:92px;height:92px}
-  .founder-portrait-wrap{margin-top:12px}
+  .founder-portrait-wrap{--fp-h:92px;margin-top:6px}
 }
-@media (max-width:359px){
-  .founder-portrait{width:66px;height:66px}
-  .founder-portrait-wrap{margin-top:8px}
+
+/* الاسم ذهبي واضح، واللقب أصغر وأهدى — زي ما إبراهيم طلب */
+.hero .founder .fd-name{
+  color:#f6c53c;
+  font-weight:800;
+  letter-spacing:.2px;
+  text-shadow:0 2px 10px rgba(0,0,0,.55);
+}
+.hero .founder .fd-role{
+  font-size:.7rem;
+  opacity:.62;
+  letter-spacing:.2px;
 }
 
 /* ===== 2) مؤسسة الضمير الإعلامية + العنوانين في الفوتر ===== */
@@ -73,21 +77,27 @@
   text-align:right;
 }
 
-.sf-issue-line{
+.sf-issue-item + .sf-issue-item{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+
+.sf-issue-name{
   display:block;
-  font-size:.86rem;
+  font-size:.88rem;
   font-weight:900;
   line-height:1.5;
   color:#fff;
 }
 
-.sf-issue-addr{
+.sf-issue-list{
   list-style:none;
-  margin:6px 0 0;
+  margin:3px 0 0;
   padding:0;
 }
 
-.sf-issue-addr li{
+.sf-issue-list li{
   position:relative;
   padding-right:16px;
   font-size:.82rem;
@@ -95,9 +105,9 @@
   color:#cfdcf5;
 }
 
-/* علامة العنوان: مربع دهبي صغير مدوّر بدل أي إيموجي، عشان يظهر بنفس الشكل
-   على كل الأجهزة من غير ما يعتمد على خط الإيموجي */
-.sf-issue-addr li::before{
+/* علامة العنوان: مربع دهبي صغير مدوّر بدل أي إيموجي، عشان تظهر بنفس الشكل
+   على كل الأجهزة من غير ما تعتمد على خط الإيموجي */
+.sf-issue-list li::before{
   content:"";
   position:absolute;
   right:0;
@@ -114,10 +124,10 @@
   .sf-issue{
     flex-direction:row;
     align-items:center;
-    gap:16px;
+    gap:18px;
     padding:16px 18px;
   }
   .sf-issue-seal{width:118px}
-  .sf-issue-line{font-size:.9rem}
-  .sf-issue-addr li{font-size:.85rem}
+  .sf-issue-name{font-size:.92rem}
+  .sf-issue-list li{font-size:.85rem}
 }

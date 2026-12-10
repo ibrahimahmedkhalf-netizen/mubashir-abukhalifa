@@ -129,9 +129,19 @@
 <link rel="stylesheet" href="assets/css/cat3d.css?v=2">
 <link rel="stylesheet" href="assets/css/hdr2.css?v=1">
 <link rel="stylesheet" href="assets/css/brand-lockup.css?v=4">
-<link rel="stylesheet" href="assets/css/founder-portrait.css?v=2">
+<link rel="stylesheet" href="assets/css/founder-portrait.css?v=3">
+<link rel="preload" as="image" imagesrcset="assets/img/logo-hq-512.webp?v=1 1x, assets/img/logo-hq-1024.webp?v=1 2x" imagesizes="300px" href="assets/img/logo-hq-512.webp?v=1" type="image/webp">
+<link rel="stylesheet" href="assets/css/splash.css?v=1">
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-label="مباشر من أبوخليفة">
+  <div class="splash-in">
+    <picture style="display:contents"><source srcset="assets/img/logo-hq-512.webp?v=1 1x, assets/img/logo-hq-1024.webp?v=1 2x" type="image/webp"><img class="splash-logo" src="assets/img/logo-hq-512.png?v=1" srcset="assets/img/logo-hq-512.png?v=1 1x, assets/img/logo-hq-1024.png?v=1 2x" width="512" height="512" fetchpriority="high" decoding="async" alt="لوجو مباشر من أبوخليفة"></picture>
+    <div class="splash-org">مؤسسة الضمير الإعلامية</div>
+    <div class="splash-name">إبراهيم خلف</div>
+  </div>
+</div>
+<script src="assets/js/splash.js?v=1"></script>
 <audio id="sp-voice" preload="auto" playsinline hidden><source src="assets/audio/welcome.m4a" type="audio/mp4"><source src="assets/audio/welcome.mp3" type="audio/mpeg"></audio>
 <script src="assets/js/welcome-audio.js?v=1"></script>
 
@@ -620,11 +630,19 @@
     <div class="sf-issue">
       <img class="sf-issue-seal" src="assets/img/eldameer-red-plate-soft.png" alt="مؤسسة الضمير الإعلامية" width="768" height="313" loading="lazy" decoding="async">
       <div class="sf-issue-tx">
-        <span class="sf-issue-line">تصدر من مؤسسة الضمير الإعلامية</span>
-        <ul class="sf-issue-addr">
-          <li>الجيزة — حدائق الأهرام — ٤٢٧ ل — الدور الأول</li>
-          <li>الإسماعيلية — ٨ شارع أمون — المحطة الجديدة</li>
-        </ul>
+        <div class="sf-issue-item">
+          <span class="sf-issue-name">مؤسسة الضمير الإعلامية</span>
+          <ul class="sf-issue-list">
+            <li>الجيزة — حدائق الأهرام — ٤٢٧ ل — الدور الأول</li>
+            <li>الإسماعيلية — ٨ شارع أمون — المحطة الجديدة</li>
+          </ul>
+        </div>
+        <div class="sf-issue-item">
+          <span class="sf-issue-name">مباشر من أبوخليفة</span>
+          <ul class="sf-issue-list">
+            <li>أبوخليفة القرية النموذجية</li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="sf-bottom">© <span id="sf-year">2026</span> مباشر من أبوخليفة — كل الحقوق محفوظة.</div>
