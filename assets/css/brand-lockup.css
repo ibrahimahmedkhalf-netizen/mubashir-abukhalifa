@@ -17,7 +17,7 @@
   justify-content:center;
   width:100%;
   margin:0 auto;
-  padding:12px 0 0;
+  padding:4px 0 0;
 }
 
 /* هالة نور ورا العلامة عشان تفصل عن الكحلي */
@@ -106,14 +106,14 @@
   .brand-seal{height:2.55em}
 }
 @media (min-width:900px){
-  .brand-lockup{padding:18px 0 0}
+  .brand-lockup{padding:8px 0 0}
   .brand-lockup .logo{width:184px;height:184px}
   .brand-issue{font-size:1.04rem;margin:14px auto 14px}
   .brand-seal{height:2.7em}
   .brand-lockup::before{width:700px;height:320px}
 }
 @media (max-width:359px){
-  .brand-lockup{padding:10px 0 0}
+  .brand-lockup{padding:2px 0 0}
   .brand-issue{font-size:.75rem;margin:9px auto 9px;gap:.3em;padding:0;letter-spacing:0}
   .brand-seal{height:2.4em}
 }
@@ -123,7 +123,7 @@
    16 بداية مجموعة فرعية، 24 فاصل بين مجموعات. مفيش قيم لكل بريك-بوينت. */
 .hero{--r1:4px;--r2:8px;--r3:16px;--r4:24px}
 .hero > .brand-lockup{margin-bottom:0}
-.hero > #site-title{margin-top:7px;margin-bottom:0}
+.hero > #site-title{margin-top:19px;margin-bottom:0}
 .hero > .brand-issue{margin-top:13px;margin-bottom:0}
 .hero > #site-tagline{margin-top:var(--r4);margin-bottom:0}
 .hero > .tagline-fix{margin-top:var(--r2);margin-bottom:0}
