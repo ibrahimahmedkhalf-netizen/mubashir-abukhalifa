@@ -86,7 +86,7 @@
   }
 
   function reset() {
-    ['d-paste', 'd-spec', 'd-name', 'd-sub', 'd-price', 'd-phones', 'd-wa', 'd-addr', 'd-maps', 'd-hours', 'd-edit', 'd-state', 'd-updated', 'd-expires'].forEach((i) => { $(i).value = ''; });
+    ['d-paste', 'd-spec', 'd-name', 'd-sub', 'd-price', 'd-phones', 'd-wa', 'd-addr', 'd-maps', 'd-hours', 'd-edit', 'd-state', 'd-updated', 'd-expires', 'd-offer', 'd-offer-until'].forEach((i) => { $(i).value = ''; });
     $('d-verified').checked = false;
     $('d-logo').value = ''; $('d-photos').value = '';
     $('d-cancel').classList.add('hidden'); $('d-approve').textContent = '✅ اعتماد ونشر في التطبيق';
@@ -111,6 +111,10 @@
       if (stVal) e.state = stVal; else delete e.state;
       const expVal = $('d-expires').value;
       if (expVal) e.expires = expVal; else delete e.expires;
+      /* العرض: نص + تاريخ سريان (اختياري). فاضي = مفيش عرض، والنشاط بيفضل زي ما هو. */
+      const oTxt = clean($('d-offer').value);
+      const oUntil = $('d-offer-until').value || '';
+      if (oTxt) e.offer = { text: oTxt, until: oUntil }; else delete e.offer;
       const updVal = $('d-updated').value || (isNew ? new Date().toISOString().slice(0, 10) : '');
       if (updVal) e.updated = updVal; else delete e.updated;
       if ($('d-verified').checked) e.verified = true; else delete e.verified;
@@ -173,6 +177,7 @@
     $('d-sub').value = e.sub || ''; $('d-price').value = e.price || ''; $('d-phones').value = (e.phones || []).join(', ');
     $('d-wa').value = e.whatsapp || ''; $('d-addr').value = e.address || ''; $('d-maps').value = e.maps || ''; $('d-hours').value = e.hours || '';
     $('d-state').value = e.state || ''; $('d-updated').value = e.updated || ''; $('d-expires').value = e.expires || ''; $('d-verified').checked = !!e.verified;
+    $('d-offer').value = (e.offer && e.offer.text) || ''; $('d-offer-until').value = (e.offer && e.offer.until) || '';
     $('d-cancel').classList.remove('hidden'); $('d-approve').textContent = '💾 حفظ التعديل ونشره';
     st('بتعدّل: ' + e.name, ''); $('d-name').scrollIntoView({ block: 'center' });
   }
@@ -245,6 +250,7 @@
     $('d-wa').value = d.whatsapp || ''; $('d-addr').value = d.address || ''; $('d-maps').value = d.maps || '';
     $('d-hours').value = d.hours || ''; $('d-state').value = ''; $('d-updated').value = d.savedAt ? String(d.savedAt).slice(0, 10) : '';
     $('d-expires').value = ''; $('d-verified').checked = false;
+    $('d-offer').value = ''; $('d-offer-until').value = '';
     $('d-cancel').classList.add('hidden'); $('d-approve').textContent = '✅ اعتماد ونشر في التطبيق';
   }
   function renderDrafts() {

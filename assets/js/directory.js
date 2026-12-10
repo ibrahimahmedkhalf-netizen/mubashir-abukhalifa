@@ -84,7 +84,9 @@
 
   /* ---------- عرض الأقسام والتخصصات ---------- */
   function renderChips(scrollActive) {
-    const cats = [{ id: 'all', name: 'كل الأقسام' }].concat(shownCats());
+    const cats = [{ id: 'all', name: 'كل الأقسام' }]
+      .concat(liveOffers().length ? [{ id: 'offers', name: 'العروض' }] : [])
+      .concat(shownCats());
     $('dir-chips').innerHTML = cats
       .map((c) => '<button class="chip' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '</button>')
       .join('');
@@ -109,11 +111,29 @@
     }
   }
 
+  /* ---------- العروض: عرض ساري = نص مكتوب، وتاريخ الانتهاء (لو موجود) لسه ما عدّاش ----------
+     النشاط اللي ماعندهوش عرض مابيتأثرش بأي حاجة هنا. */
+  function offerToday() { return new Date().toISOString().slice(0, 10); }
+  function offerOf(e) {
+    const o = e && e.offer;
+    if (!o || !String(o.text || '').trim()) return null;
+    if (o.until && String(o.until) < offerToday()) return null;
+    return o;
+  }
+  function liveOffers() { return ((S.data && S.data.entries) || []).filter(offerOf); }
+  function offerLine(e) {
+    const o = offerOf(e);
+    if (!o) return '';
+    return '<div class="o-line"><b>عرض:</b> ' + esc(o.text) +
+      (o.until ? ' <span class="o-until">لحد ' + esc(fmtDate(o.until)) + '</span>' : '') + '</div>';
+  }
+
   /* ---------- عرض النتائج ---------- */
   function matches(e) {
     if (window.MB_AREA && !MB_AREA.match(e)) return false;
     if (S.quick && S.quick.length && !S.quick.some((c) => inCat(e, c))) return false;
-    if (S.cat !== 'all' && !inCat(e, S.cat)) return false;
+    if (S.cat === 'offers') { if (!offerOf(e)) return false; }
+    else if (S.cat !== 'all' && !inCat(e, S.cat)) return false;
     if (S.spec !== 'all' && subOf(S.cat) && e.spec !== S.spec) return false;
     if (!S.q) return true;
     const hay = norm([e.name, e.spec, e.sub, e.address, (e.tags || []).join(' '), e.price, e.area, e.rooms, (e.phones || []).join(' ')].join(' '));
@@ -300,7 +320,8 @@
     const gal = galleryHtml(e);
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
-      '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + '</div></div>' +
+      '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + (offerOf(e) ? '<span class="o-pill">عرض</span>' : '') + '</div></div>' +
+      offerLine(e) +
       (e.price ? '<div class="price">💰 ' + esc(e.price) + '</div>' : '') +
       (adBits(e) ? '<div class="meta">' + esc(adBits(e)) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
@@ -326,6 +347,8 @@
       : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
+      (offerOf(e) ? '<div class="d-offer"><b>عرض ساري</b><span>' + esc(offerOf(e).text) + '</span>' +
+        '<small>' + (offerOf(e).until ? 'لحد ' + esc(fmtDate(offerOf(e).until)) : 'لحد إشعار آخر') + '</small></div>' : '') +
       (e.price ? '<p class="d-line price">💰 ' + esc(e.price) + '</p>' : '') +
       (adBits(e) ? '<p class="d-line">' + esc(adBits(e)) + '</p>' : '') +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
@@ -504,6 +527,34 @@
       .join('');
   }
 
+
+  /* ---------- قسم العروض: بيظهر بس لما يبقى فيه عرض ساري ---------- */
+  function offerCardHtml(e) {
+    const o = offerOf(e);
+    const pic = e.logo || (e.photos || []).filter(Boolean)[0] || '';
+    const thumb = pic
+      ? '<img src="' + esc(thumbSrc(pic)) + '" data-full="' + esc(imgSrc(pic)) + '" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">'
+      : catIcon(catOf(e.cat), 'ph-ic');
+    return '<button class="offer-card" type="button" data-open="' + esc(e.id) + '">' +
+      '<span class="offer-thumb">' + thumb + '</span>' +
+      '<span class="offer-body">' +
+        '<b class="offer-name">' + esc(e.name) + '</b>' +
+        '<span class="offer-txt">' + esc(o.text) + '</span>' +
+        '<span class="offer-until">' + (o.until ? 'ساري لحد ' + esc(fmtDate(o.until)) : 'ساري لحد إشعار آخر') + '</span>' +
+      '</span></button>';
+  }
+
+  function renderOffers() {
+    const box = $('dir-offers');
+    if (!box) return;
+    const items = liveOffers();
+    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="sec-title"><h2>العروض السارية</h2>' +
+      '<span class="offers-count">' + items.length + ' عرض</span></div>' +
+      '<div class="offer-row">' + items.map(offerCardHtml).join('') + '</div>' +
+      '<p class="offer-foot">العروض دي من أنشطة الدليل. اضغط على العرض تشوف النشاط وتتواصل معاه.</p>';
+  }
 
   /* ---------- شريط الإعلانات الأفقي في الرئيسية ---------- */
   function homeAdsList() {
@@ -881,6 +932,12 @@
       const b = ev.target.closest('[data-open]');
       if (b) openDetail(b.dataset.open);
     });
+    /* كروت قسم العروض بتفتح تفاصيل النشاط زي كروت الدليل */
+    const offBox = $('dir-offers');
+    if (offBox) offBox.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-open]');
+      if (b) openDetail(b.dataset.open);
+    });
     const mq = $('ads-marquee');
     if (mq) {
       const hold = () => mq.classList.add('paused');
@@ -1014,6 +1071,7 @@
           );
           renderChips();
           renderList();
+          renderOffers();
           renderHotlines();
           renderCatGrid();
           renderHomeAds();

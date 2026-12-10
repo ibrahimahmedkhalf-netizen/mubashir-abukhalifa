@@ -69,6 +69,8 @@
         <div class="field"><label>حالة الإعلان / النشاط</label><select id="d-state"><option value="">بدون حالة (يظهر زي ما هو)</option><option value="accepted">مقبول ومنشور</option><option value="pending">معلّق (مش بيظهر)</option><option value="rejected">مرفوض (مش بيظهر)</option><option value="expired">منتهي (مش بيظهر)</option></select></div>
         <div class="field"><label>تاريخ آخر تحديث (اختياري)</label><input id="d-updated" type="date"></div>
         <div class="field"><label>تاريخ انتهاء الإعلان (اختياري)</label><input id="d-expires" type="date"></div>
+        <div class="field"><label>العرض (اختياري — يظهر في قسم العروض وعلى الكارت)</label><input id="d-offer" placeholder="مثال: خصم ١٠٪ على كل الأقمشة"></div>
+        <div class="field"><label>العرض ساري لحد (اختياري — سيبه فاضي يبقى لحد إشعار آخر)</label><input id="d-offer-until" type="date"></div>
         <label class="check"><input type="checkbox" id="d-verified"><span>موثّق ومعتمد (بتظهر له شارة «معتمد»)</span></label>
         <div class="field"><label>لوجو (اختياري)</label><input id="d-logo" type="file" accept="image/*"></div>
         <div class="field"><label>صور (اختياري، لحد 6)</label><input id="d-photos" type="file" accept="image/*" multiple></div>
@@ -196,7 +198,7 @@
 
 <script src="assets/js/store.js?v=3"></script>
 <script src="assets/js/admin.js?v=9"></script>
-<script src="assets/js/admin-dir.js?v=6"></script>
+<script src="assets/js/admin-dir.js?v=7"></script>
 <script src="assets/js/admin-reviews.js?v=1"></script>
 <script src="assets/js/admin-log.js?v=1"></script>
 </body>

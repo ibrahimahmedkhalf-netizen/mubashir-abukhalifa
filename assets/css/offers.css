@@ -1,0 +1,88 @@
+/* offers.css — قسم العروض وشارة العرض على كارت النشاط (المرحلة ٢: العروض والإعلانات)
+   ملف مستقل بإضافات بس: مفيش أي قاعدة هنا بتغيّر شكل موجود قبل كده. */
+
+/* قسم العروض: مخفي بالكامل لحد ما يبقى فيه عرض ساري */
+.dir-offers[hidden] { display: none !important; }
+.dir-offers {
+  margin: 0 0 12px; padding: 12px 12px 10px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(246, 197, 20, .10), rgba(13, 32, 80, .55));
+  border: 1px solid rgba(246, 197, 20, .30);
+}
+.offers-count {
+  color: var(--yellow, #f6c514); font-weight: 800; font-size: .82rem;
+  background: rgba(246, 197, 20, .12); border: 1px solid rgba(246, 197, 20, .45);
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+
+.offer-row {
+  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.offer-row::-webkit-scrollbar { height: 6px; }
+.offer-row::-webkit-scrollbar-thumb { background: rgba(246, 197, 20, .35); border-radius: 99px; }
+
+.offer-card {
+  flex: 0 0 auto; width: 252px; scroll-snap-align: start;
+  display: flex; align-items: stretch; gap: 10px; text-align: right;
+  background: linear-gradient(160deg, #0d2050, #081537);
+  border: 1px solid rgba(246, 197, 20, .45); border-radius: 16px; padding: 10px;
+  color: inherit; font-family: inherit; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.offer-card:hover { border-color: rgba(246, 197, 20, .8); }
+.offer-card:active { transform: scale(.99); }
+.offer-thumb {
+  flex: 0 0 64px; width: 64px; height: 64px; border-radius: 12px; overflow: hidden;
+  background: #0b1226; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .10);
+}
+.offer-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.offer-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.offer-name {
+  color: #fff; font-size: .95rem; font-weight: 800;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.offer-txt {
+  color: #ffe9a8; font-size: .88rem; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.offer-until { color: var(--muted, #9db0d4); font-size: .74rem; }
+.offer-foot { margin: 6px 0 0; color: var(--muted, #9db0d4); font-size: .76rem; }
+
+/* شارة «عرض» على كارت النشاط في الدليل */
+.o-pill {
+  display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px;
+  padding: 2px 9px; border-radius: 999px;
+  background: linear-gradient(135deg, #f6c514, #e59b0b); color: #241a00;
+  font-weight: 900; font-size: .72rem; vertical-align: middle;
+  box-shadow: 0 2px 8px rgba(246, 197, 20, .35);
+}
+
+/* سطر العرض على الكارت */
+.o-line {
+  margin: 6px 0 2px; padding: 8px 11px; border-radius: 12px;
+  background: rgba(246, 197, 20, .10); border: 1px solid rgba(246, 197, 20, .40);
+  color: #ffe9a8; font-size: .9rem; line-height: 1.6;
+}
+.o-line b { color: var(--yellow, #f6c514); }
+.o-until { color: var(--muted, #9db0d4); font-size: .78rem; }
+
+/* بلوك العرض في نافذة التفاصيل */
+.d-offer {
+  display: flex; flex-direction: column; gap: 3px; margin: 10px 0; padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(246, 197, 20, .16), rgba(229, 40, 45, .10));
+  border: 1px solid rgba(246, 197, 20, .50);
+}
+.d-offer b { color: var(--yellow, #f6c514); font-size: .9rem; }
+.d-offer span { color: #fff; font-weight: 700; line-height: 1.7; }
+.d-offer small { color: var(--muted, #9db0d4); font-size: .78rem; }
+
+/* شاشة أعرض: الكروت تكبر شوية وتفضل في صف واحد */
+@media (min-width: 720px) {
+  .offer-card { width: 320px; padding: 12px; }
+  .offer-thumb { flex-basis: 80px; width: 80px; height: 80px; }
+  .offer-name { font-size: 1rem; }
+  .offer-txt { font-size: .92rem; }
+}
