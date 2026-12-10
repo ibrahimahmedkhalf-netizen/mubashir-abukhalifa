@@ -75,12 +75,16 @@
 .brand-partner::after{
   content:"";
   position:absolute;
-  inset:-22% -14%;
+  inset:-58% -26%;
   border:0;
   border-radius:50%;
   pointer-events:none;
   z-index:-1;
-  background:radial-gradient(50% 50% at 50% 50%, rgba(255,222,160,.30) 0%, rgba(255,214,140,.14) 45%, rgba(255,214,140,0) 72%);
+  background:radial-gradient(50% 50% at 50% 48%,
+    rgba(255,222,160,.40) 0%,
+    rgba(255,206,128,.20) 34%,
+    rgba(255,196,110,.08) 58%,
+    rgba(255,190,100,0) 76%);
 }
 .brand-partner img{
   display:block;
