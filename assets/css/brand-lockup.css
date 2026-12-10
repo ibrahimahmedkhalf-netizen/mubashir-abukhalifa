@@ -65,28 +65,29 @@
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:7px 8px;
-  border-radius:11px;
-  background:linear-gradient(160deg,#fffdf6 0%,#fdf2d9 50%,#f6e4bd 100%);
+  padding:0;
+  border-radius:0;
+  background:transparent;
   line-height:0;
   box-shadow:
-    0 0 0 1px rgba(246,197,60,.85),
-    0 0 0 3px rgba(246,197,60,.25),
-    -4px 12px 18px rgba(0,0,0,.55);
+    -4px 10px 18px rgba(0,0,0,.35);
 }
 .brand-partner::after{
   content:"";
   position:absolute;
-  inset:3.5px;
-  border-radius:8px;
+  inset:-22% -14%;
+  border:0;
+  border-radius:50%;
   pointer-events:none;
-  border:1px solid rgba(246,197,60,.5);
+  z-index:-1;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,222,160,.30) 0%, rgba(255,214,140,.14) 45%, rgba(255,214,140,0) 72%);
 }
 .brand-partner img{
   display:block;
-  height:30px;
+  height:40px;
   width:auto;
   max-width:none;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));
 
 }
 
@@ -161,18 +162,18 @@
 
 /* ===== مقاسات ===== */
 @media (min-width:360px){
-  .brand-partner img{height:34px}
+  .brand-partner img{height:48px}
   .brand-ribbon{font-size:.88rem;max-width:500px}
 }
 @media (min-width:390px){
-  .brand-partner img{height:36px}
+  .brand-partner img{height:52px}
   .brand-ribbon{font-size:.92rem;max-width:520px;padding:10px 32px}
 }
 @media (min-width:900px){
   .brand-lockup{gap:24px;padding:18px 0}
   .brand-lockup .logo{width:184px;height:184px}
   .brand-partner{padding:7px;border-radius:15px}
-  .brand-partner img{height:50px}
+  .brand-partner img{height:68px}
   .flag-ribbon{height:104px;left:50%;right:auto;width:min(100%,640px);transform:translate(-50%,-50%)}
   .brand-ribbon{max-width:600px;font-size:1.08rem;padding:13px 40px}
   .brand-ribbon-wrap{margin:8px 0 18px}
@@ -180,8 +181,8 @@
 }
 @media (max-width:359px){
   .brand-lockup{gap:10px;padding:10px 0}
-  .brand-partner{padding:4px;border-radius:10px}
-  .brand-partner img{height:28px}
+  .brand-partner{padding:0}
+  .brand-partner img{height:40px}
   .flag-ribbon{height:50px}
   .brand-ribbon{font-size:.8rem;padding:8px 22px;max-width:100%}
   .brand-ribbon-wrap{margin:2px 0 10px}
