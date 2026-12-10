@@ -368,6 +368,12 @@
   }
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function starsTxt(n) { n = Math.round(n); return new Array(n + 1).join('★') + new Array(6 - n).join('☆'); }
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function arDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return esc(s);
+    return arNum(+m[3]) + ' ' + AR_MONTHS[+m[2] - 1] + ' ' + arNum(m[1]);
+  }
   function rvPublished(id) {
     var list = (RV && RV[id]) || [];
     if (!list.length) return '';
@@ -376,9 +382,11 @@
     return '<div class="rv-pub"><div class="rv-avg"><b>' + arNum(avg.toFixed(1)) + '</b><span>' + starsTxt(avg) + '</span>' +
       '<i>' + arNum(list.length) + ' تقييم منشور</i></div>' +
       '<div class="rv-list">' + list.map(function (r) {
-        return '<div class="rv-item"><span class="rv-s">' + starsTxt(+r.stars || 0) + '</span>' +
+        return '<div class="rv-item">' +
+          (r.name ? '<b class="rv-n">' + esc(r.name) + '</b>' : '') +
+          '<span class="rv-s">' + starsTxt(+r.stars || 0) + '</span>' +
           (r.text ? '<p>' + esc(r.text) + '</p>' : '') +
-          (r.date ? '<i>' + esc(r.date) + '</i>' : '') + '</div>';
+          (r.date ? '<i>' + arDate(r.date) + '</i>' : '') + '</div>';
       }).join('') + '</div></div>';
   }
   function rvBox(id, name) {
