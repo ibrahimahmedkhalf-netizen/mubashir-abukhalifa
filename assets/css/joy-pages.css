@@ -24,6 +24,10 @@
 .jp-sec-h h2{margin:0;font-size:1.02rem;color:#ffd75e;font-family:Cairo,Tajawal,sans-serif;
   border-right:5px solid;border-image:linear-gradient(180deg,rgb(var(--j-gold)),rgb(var(--j-red))) 1;padding-right:9px}
 .jp-total{margin-inline-start:auto;font-size:.78rem;color:#b9c8ea;white-space:nowrap}
+.jp-sec-go{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 13px;border-radius:999px;
+  background:rgba(var(--j-gold),.16);border:1px solid rgba(var(--j-gold),.55);color:#ffe98a;text-decoration:none;
+  font-size:.79rem;font-weight:800;line-height:1.2;min-height:34px}
+.jp-sec-go:active{transform:translateY(1px)}
 .jp-note{margin:0 0 10px;font-size:.82rem;line-height:1.8;color:#c8d6f2}
 .jp-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .jp-cat{--jc:var(--j-blue);position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;

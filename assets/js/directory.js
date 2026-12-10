@@ -1055,6 +1055,51 @@
     }, 220);
   }
 
+  /* لينك مباشر لقسم: ?cat=<id>#dir بيفتح تبويب الأقسام على القسم ده بس.
+     ولينك قسم رئيسي فيه أكتر من قسم فرعي: ?cats=<id,id>&label=<اسم>#dir
+     اللي بيدخل من غير البارامترات دي مابيتغيرش عنده أي حاجة. */
+  function sectionLink() {
+    let p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return false; }
+    const clean = (v) => String(v || '').replace(/[^\w\-]/g, '');
+    const one = clean(p.get('cat'));
+    const many = String(p.get('cats') || '').split(',').map(clean).filter(Boolean).slice(0, 24);
+    const label = String(p.get('label') || '').slice(0, 60);
+    if (!one && !many.length) return false;
+    const known = (S.data && S.data.categories) || [];
+    const has = (id) => id === 'offers' || known.some((c) => c.id === id);
+    const manyOk = many.filter(has);
+    if (one && !has(one)) return false;
+    if (!one && !manyOk.length) return false;
+    if (window.MB && window.MB.goTab) window.MB.goTab('tab-dir');
+    S.q = '';
+    if ($('dir-q')) $('dir-q').value = '';
+    if (one) {
+      S.cat = one;
+      S.spec = 'all';
+      S.quick = [];
+      S.quickLabel = '';
+    } else {
+      S.cat = 'all';
+      S.spec = 'all';
+      S.quick = manyOk;
+      S.quickLabel = label || 'القسم';
+    }
+    renderChips();
+    renderList();
+    /* ننزل على النتايج نفسها: قسم من كل الأقسام يفتح على اللي مسجل جواه بس،
+       مش على شبكة الأقسام اللي فوق الدليل */
+    setTimeout(() => {
+      const list = $('dir-list');
+      if (!list) return;
+      try {
+        const y = list.getBoundingClientRect().top + window.pageYOffset - 56;
+        window.scrollTo(0, Math.max(0, y));
+      } catch (e) {}
+    }, 120);
+    return true;
+  }
+
   window.MBDir = {
     init(settings) {
       S.settings = settings || {};
@@ -1080,7 +1125,7 @@
           loadDraft();
           syncSpec();
           bind();
-          deepLink();
+          if (!sectionLink()) deepLink();
         })
         .catch(() => {
           $('dir-list').innerHTML = '<p class="muted">حصلت مشكلة في تحميل الأقسام. جرّب تحديث الصفحة.</p>';

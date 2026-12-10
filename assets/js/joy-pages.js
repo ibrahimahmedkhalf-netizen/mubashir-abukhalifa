@@ -75,13 +75,18 @@
       html += '<section class="jp-sec" id="' + sec.id + '">' +
         '<div class="jp-sec-h"><span class="jp-num">' + (i + 1) + '</span><h2>' + esc(sec.name) + '</h2>' +
         '<span class="jp-total">' + (sum ? sum + ' نشاط' : 'لسه فاضي') + '</span></div>';
+      /* لينك القسم الرئيسي: يفتح الدليل على أقسام القسم ده بس */
+      if (sec.cats.length > 1) {
+        html += '<a class="jp-sec-go" href="index.html?cats=' + sec.cats.map(encodeURIComponent).join(',') +
+          '&label=' + encodeURIComponent(sec.name) + '#dir">اعرض اللي في القسم ده بس ‹</a>';
+      }
       if (sec.note) html += '<p class="jp-note">' + esc(sec.note) + '</p>';
       if (cats.length) {
         html += '<div class="jp-cats">';
         cats.forEach(function (c) {
           var k = n[c.id] || 0;
           html += '<div class="jp-cat' + (k ? '' : ' is-empty') + '">' +
-            '<a class="jp-cat-h" href="' + (c.page ? esc(c.page) : 'index.html#dir') + '"><span class="jp-ic"><span class="jp-em">' + esc(c.icon || '•') + '</span>' +
+            '<a class="jp-cat-h" href="' + (c.page ? esc(c.page) : 'index.html?cat=' + encodeURIComponent(c.id) + '#dir') + '"><span class="jp-ic"><span class="jp-em">' + esc(c.icon || '•') + '</span>' +
             '<img src="assets/img/cat/' + encodeURIComponent(c.id) + '.svg" width="26" height="26" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>' +
             '<b>' + esc(c.name) + '</b>' + (c.sub ? '<small class="jp-cat-sub">' + esc(c.sub) + '</small>' : '') + '</a>' +
             (k ? '<span class="jp-badge">' + k + (k === 1 ? ' نشاط' : ' أنشطة') + '</span>'
