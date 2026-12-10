@@ -46,11 +46,11 @@
 /* ===== شريط العلم: قماشة مموجة، حافة علوية مضاءة ووش سفلي غامق ===== */
 .flag-ribbon{
   position:absolute;
-  left:-10px;
-  right:-10px;
+  left:2px;
+  right:2px;
   top:50%;
   transform:translateY(-50%);
-  width:calc(100% + 20px);
+  width:calc(100% - 4px);
   height:56px;
   z-index:1;
   pointer-events:none;
@@ -65,9 +65,9 @@
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:5px 6px;
+  padding:7px 8px;
   border-radius:11px;
-  background:linear-gradient(160deg,#0b1f4c 0%,#071634 55%,#050f27 100%);
+  background:linear-gradient(160deg,#fffdf6 0%,#fdf2d9 50%,#f6e4bd 100%);
   line-height:0;
   box-shadow:
     0 0 0 1px rgba(246,197,60,.85),
@@ -77,7 +77,7 @@
 .brand-partner::after{
   content:"";
   position:absolute;
-  inset:3px;
+  inset:3.5px;
   border-radius:8px;
   pointer-events:none;
   border:1px solid rgba(246,197,60,.5);
