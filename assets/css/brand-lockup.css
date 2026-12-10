@@ -66,9 +66,9 @@
 .brand-seal{
   display:block;
   flex:0 0 auto;
-  height:1.3em;
+  height:1.95em;
   width:auto;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
 }
 
 /* ===== العنوان: معدن فضي-أبيض بخط دهبي تحته ===== */
@@ -94,19 +94,22 @@
 
 /* ===== مقاسات ===== */
 @media (min-width:360px){
-  .brand-issue{font-size:.9rem;margin:11px auto 19px}
+  .brand-issue{font-size:.88rem;margin:11px auto 19px}
+  .brand-seal{height:1.95em}
 }
 @media (min-width:390px){
   .brand-issue{font-size:.94rem;margin:12px auto 20px}
+  .brand-seal{height:2.05em}
 }
 @media (min-width:900px){
   .brand-lockup{padding:18px 0 0}
   .brand-lockup .logo{width:184px;height:184px}
   .brand-issue{font-size:1.04rem;margin:14px auto 24px}
+  .brand-seal{height:2.1em}
   .brand-lockup::before{width:700px;height:320px}
 }
 @media (max-width:359px){
   .brand-lockup{padding:10px 0 0}
-  .brand-issue{font-size:.84rem;margin:9px auto 16px;gap:.4em;padding:0 10px}
-  .brand-seal{height:1.26em}
+  .brand-issue{font-size:.8rem;margin:9px auto 16px;gap:.32em;padding:0;letter-spacing:0}
+  .brand-seal{height:1.85em}
 }
