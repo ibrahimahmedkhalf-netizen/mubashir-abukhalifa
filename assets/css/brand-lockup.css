@@ -57,9 +57,9 @@
   font-weight:800;
   line-height:1.4;
   letter-spacing:.2px;
-  color:#ffe08a;
+  color:#ffffff;
   text-align:center;
-  text-shadow:0 1px 2px rgba(0,0,0,.85), 0 0 18px rgba(255,196,90,.28);
+  text-shadow:0 1px 2px rgba(0,0,0,.78), 0 0 1px rgba(0,0,0,.55);
 }
 
 /* الختم: مقاسه مربوط بحجم الخط عشان يفضل ختم صغير قبل الجملة */
