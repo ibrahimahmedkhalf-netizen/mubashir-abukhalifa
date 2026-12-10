@@ -46,11 +46,11 @@
 /* ===== شريط العلم: قماشة مموجة، حافة علوية مضاءة ووش سفلي غامق ===== */
 .flag-ribbon{
   position:absolute;
-  left:2px;
-  right:2px;
+  left:50%;
+  right:auto;
   top:50%;
-  transform:translateY(-50%);
-  width:calc(100% - 4px);
+  transform:translate(-50%,-50%);
+  width:240px;
   height:56px;
   z-index:1;
   pointer-events:none;
@@ -111,9 +111,10 @@
   display:flex;
   align-items:center;
   justify-content:center;
+  gap:.5em;
   width:100%;
   max-width:460px;
-  padding:9px 30px;
+  padding:9px 26px;
   clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%);
   background:
     linear-gradient(180deg,#fffbe0 0%,#ffe27a 12%,#f7c03a 34%,#d99a20 48%,#a86f12 56%,#e8b437 70%,#ffd867 86%,#fff3b8 100%);
@@ -126,6 +127,14 @@
   text-align:center;
   text-shadow:0 1px 0 rgba(255,255,255,.75);
 }
+.brand-seal{
+  display:block;
+  flex:0 0 auto;
+  height:1.32em;
+  width:auto;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.28));
+}
+
 /* لمعة النور العلوية (من فوق يمين) */
 .brand-ribbon::before{
   content:"";
@@ -178,7 +187,7 @@
   .brand-lockup .logo{width:184px;height:184px}
   .brand-partner{padding:7px;border-radius:15px}
   .brand-partner img{height:68px}
-  .flag-ribbon{height:104px;left:50%;right:auto;width:min(100%,640px);transform:translate(-50%,-50%)}
+  .flag-ribbon{height:104px;width:344px}
   .brand-ribbon{max-width:600px;font-size:1.08rem;padding:13px 40px}
   .brand-ribbon-wrap{margin:8px 0 18px}
   .brand-lockup::before{width:700px;height:320px}
@@ -188,6 +197,6 @@
   .brand-partner{padding:0}
   .brand-partner img{height:40px}
   .flag-ribbon{height:50px}
-  .brand-ribbon{font-size:.8rem;padding:8px 22px;max-width:100%}
+  .brand-ribbon{font-size:.8rem;padding:8px 14px;max-width:100%;gap:.42em}
   .brand-ribbon-wrap{margin:2px 0 10px}
 }
