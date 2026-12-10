@@ -103,22 +103,6 @@
   filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));
 }
 
-/* أطراف اللافتة المطوية */
-.brand-ribbon-wrap::before,
-.brand-ribbon-wrap::after{
-  content:"";
-  position:absolute;
-  top:50%;
-  width:26px;
-  height:34px;
-  z-index:-1;
-  background:linear-gradient(180deg,#b47f16 0%,#7d530b 55%,#4d3105 100%);
-  clip-path:polygon(0 0,100% 22%,100% 100%,0 78%);
-  transform:translateY(-50%);
-}
-.brand-ribbon-wrap::before{left:6px}
-.brand-ribbon-wrap::after{right:6px;transform:translateY(-50%) scaleX(-1)}
-
 .brand-ribbon{
   position:relative;
   display:flex;
@@ -191,7 +175,7 @@
   .brand-lockup .logo{width:184px;height:184px}
   .brand-partner{padding:7px;border-radius:15px}
   .brand-partner img{height:64px}
-  .flag-ribbon{height:88px;left:-56px;right:-56px;width:calc(100% + 112px)}
+  .flag-ribbon{height:88px;left:50%;right:auto;width:min(100%,940px);transform:translate(-50%,-50%)}
   .brand-ribbon{max-width:600px;font-size:1.08rem;padding:13px 40px}
   .brand-ribbon-wrap{margin:8px 0 18px}
   .brand-lockup::before{width:700px;height:320px}
