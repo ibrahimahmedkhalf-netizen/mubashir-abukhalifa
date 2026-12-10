@@ -1,9 +1,13 @@
-/* brand-lockup.css — ترويسة الرئيسية: لوجو مؤسسة الضمير الإعلامية جنب لوجو مباشر،
-   على شريط علم مصر، وتحتهما لافتة دهبية «تصدر من مؤسسة الضمير الإعلامية»،
-   وخلفية سينمائية كحلي بظل حواف (vignette) وسلويت لمعالم إسماعيلية وكوبري القناة.
+/* brand-lockup.css — ترويسة الرئيسية
+   لوجو «مباشر من أبوخليفة» هو القائد البصري، وجنبه لوجو مؤسسة الضمير الإعلامية
+   على بلاطة كحلي بإطار دهبي، والاتنين على شريط علم مصر، وتحتهما لافتة دهبية
+   مكتوب عليها «تصدر من مؤسسة الضمير الإعلامية».
 
-   اللوجوين زي ما هما بالحرف: ملف مباشر هو نفسه (logo-primary-256/512) بنفس المقاسات،
-   وملف الضمير هو نفس الـJPEG المرفوع من غير أي تعديل أو إعادة رسم. */
+   اللوجوين زي ما هما بالحرف: ملف مباشر هو نفسه (logo-primary-256/512)، وملف الضمير
+   هو نفس الـJPEG المرفوع من غير أي تعديل ولا قص.
+
+   مصدر النور واحد: من فوق يمين. كل اللمعات على الحواف العلوية واليمين،
+   وكل الظلال بتقع تحت وشمال. */
 
 /* ===== صف اللوجوين ===== */
 .brand-lockup{
@@ -14,99 +18,189 @@
   gap:14px;
   width:100%;
   margin:0 auto;
-  padding:10px 0;
+  padding:12px 0;
 }
-.brand-lockup .logo{margin:0 !important;flex:0 0 auto;position:relative;z-index:2;
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 
-/* شريط العلم المصري ورا اللوجوين */
+/* هالة نور ورا مجموعة اللوجوين عشان تفصل عن الكحلي */
+.brand-lockup::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(560px,120%);
+  height:230px;
+  transform:translate(-50%,-50%);
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 45%, rgba(86,150,255,.42) 0%, rgba(52,110,220,.18) 45%, rgba(6,18,52,0) 72%);
+}
+
+.brand-lockup .logo{
+  margin:0 !important;
+  flex:0 0 auto;
+  position:relative;
+  z-index:3;
+  filter:drop-shadow(-5px 12px 20px rgba(0,0,0,.62));
+}
+
+/* ===== شريط العلم: قماشة مموجة، حافة علوية مضاءة ووش سفلي غامق ===== */
 .flag-ribbon{
   position:absolute;
-  left:-8px;
-  right:-8px;
+  left:-10px;
+  right:-10px;
   top:50%;
   transform:translateY(-50%);
-  width:calc(100% + 16px);
-  height:46px;
+  width:calc(100% + 20px);
+  height:56px;
   z-index:1;
   pointer-events:none;
-  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));
+  filter:drop-shadow(-4px 12px 16px rgba(0,0,0,.55));
 }
 
-/* بلاطة لوجو المؤسسة */
+/* ===== بلاطة لوجو المؤسسة: كحلي غامق بإطار دهبي مزدوج وخط شعرة جوه ===== */
 .brand-partner{
   position:relative;
-  z-index:2;
+  z-index:3;
   flex:0 0 auto;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:6px 8px;
-  border-radius:13px;
-  background:linear-gradient(180deg,#ffffff 0%,#eef3fa 100%);
+  padding:3px;
+  border-radius:10px;
+  background:linear-gradient(160deg,#123069 0%,#0a1d47 48%,#050f2a 100%);
   line-height:0;
-  box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 2px #f6c53c,0 0 0 4px rgba(246,197,60,.28),
-             inset 0 1px 0 #fff,inset 0 -2px 4px rgba(10,30,78,.14);
+  box-shadow:
+    0 0 0 1.5px #f6c53c,
+    0 0 0 3px rgba(6,16,44,1),
+    0 0 0 4px rgba(246,197,60,.7),
+    -4px 12px 20px rgba(0,0,0,.6);
 }
-.brand-partner img{display:block;height:36px;width:auto;max-width:none}
+.brand-partner::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:7px;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(246,197,60,.45);
+}
+.brand-partner img{
+  display:block;
+  height:36px;
+  width:auto;
+  max-width:none;
+  border-radius:3px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.18);
+}
 
-/* ===== لافتة «تصدر من مؤسسة الضمير الإعلامية» ===== */
+/* ===== اللافتة الدهبية ===== */
 .brand-ribbon-wrap{
+  position:relative;
   display:flex;
   justify-content:center;
+  align-items:center;
   width:100%;
-  margin:6px 0 10px;
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));
+  margin:4px 0 12px;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.6));
 }
+
+/* أطراف اللافتة المطوية */
+.brand-ribbon-wrap::before,
+.brand-ribbon-wrap::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:26px;
+  height:34px;
+  z-index:-1;
+  background:linear-gradient(180deg,#b47f16 0%,#7d530b 55%,#4d3105 100%);
+  clip-path:polygon(0 0,100% 22%,100% 100%,0 78%);
+  transform:translateY(-50%);
+}
+.brand-ribbon-wrap::before{left:6px}
+.brand-ribbon-wrap::after{right:6px;transform:translateY(-50%) scaleX(-1)}
+
 .brand-ribbon{
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
   width:100%;
-  max-width:520px;
-  padding:8px 26px;
-  clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%);
+  max-width:460px;
+  padding:9px 30px;
+  clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%);
   background:
-    linear-gradient(180deg,#fff6c4 0%,#ffdf76 16%,#f3ba33 46%,#d0921f 54%,#ffd35c 76%,#fff0ad 100%);
+    linear-gradient(180deg,#fffbe0 0%,#ffe27a 12%,#f7c03a 34%,#d99a20 48%,#a86f12 56%,#e8b437 70%,#ffd867 86%,#fff3b8 100%);
   color:#0a1e4e;
   font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:.8rem;
+  font-size:.82rem;
   font-weight:800;
-  line-height:1.25;
+  line-height:1.3;
   letter-spacing:.2px;
   text-align:center;
-  text-shadow:0 1px 0 rgba(255,255,255,.65);
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
 }
+/* لمعة النور العلوية (من فوق يمين) */
+.brand-ribbon::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(200deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.22) 18%,rgba(255,255,255,0) 42%);
+  pointer-events:none;
+}
+/* الوش الغامق تحت */
 .brand-ribbon::after{
   content:"";
   position:absolute;
-  inset:2px 8px;
-  clip-path:polygon(0 50%,10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%);
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%);
+  inset:0;
+  background:linear-gradient(0deg,rgba(84,52,4,.55) 0%,rgba(84,52,4,.12) 14%,rgba(84,52,4,0) 30%);
   pointer-events:none;
 }
 
+/* ===== العنوان: معدن فضي-أبيض بخط دهبي تحته ===== */
+.hero #site-title{
+  background:linear-gradient(180deg,#ffffff 0%,#f6f9fd 32%,#d7e1ef 48%,#eef3fa 58%,#ffffff 78%,#e6ecf5 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.55));
+}
+.hero #site-title::after{
+  content:"";
+  display:block;
+  width:min(58%,220px);
+  height:2px;
+  margin:10px auto 0;
+  border-radius:2px;
+  background:linear-gradient(90deg,rgba(246,197,60,0) 0%,#f6c53c 30%,#ffe9a8 50%,#f6c53c 70%,rgba(246,197,60,0) 100%);
+  box-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+
+/* ===== مقاسات ===== */
 @media (min-width:360px){
   .brand-partner img{height:40px}
-  .brand-ribbon{font-size:.86rem}
+  .brand-ribbon{font-size:.88rem;max-width:500px}
 }
 @media (min-width:390px){
   .brand-partner img{height:42px}
-  .brand-ribbon{font-size:.9rem;padding:9px 28px}
+  .brand-ribbon{font-size:.92rem;max-width:520px;padding:10px 32px}
 }
 @media (min-width:900px){
-  .brand-lockup{gap:20px;padding:14px 0}
-  .brand-partner{padding:8px 11px;border-radius:16px}
-  .brand-partner img{height:58px}
-  .flag-ribbon{height:76px;left:-40px;right:-40px;width:calc(100% + 80px)}
-  .brand-ribbon{max-width:640px;font-size:1.06rem;padding:12px 34px}
-  .brand-ribbon-wrap{margin:10px 0 16px}
+  .brand-lockup{gap:24px;padding:18px 0}
+  .brand-lockup .logo{width:184px;height:184px}
+  .brand-partner{padding:7px;border-radius:15px}
+  .brand-partner img{height:64px}
+  .flag-ribbon{height:88px;left:-56px;right:-56px;width:calc(100% + 112px)}
+  .brand-ribbon{max-width:600px;font-size:1.08rem;padding:13px 40px}
+  .brand-ribbon-wrap{margin:8px 0 18px}
+  .brand-lockup::before{width:700px;height:320px}
 }
 @media (max-width:359px){
-  .brand-lockup{gap:10px;padding:8px 0}
-  .brand-partner{padding:5px 7px;border-radius:11px}
+  .brand-lockup{gap:10px;padding:10px 0}
+  .brand-partner{padding:4px;border-radius:10px}
   .brand-partner img{height:34px}
-  .flag-ribbon{height:42px}
-  .brand-ribbon{font-size:.8rem;padding:7px 18px}
+  .flag-ribbon{height:50px}
+  .brand-ribbon{font-size:.8rem;padding:8px 22px;max-width:100%}
+  .brand-ribbon-wrap{margin:2px 0 10px}
 }
