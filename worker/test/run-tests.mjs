@@ -90,6 +90,9 @@ globalThis.fetch = async (input, init = {}) => {
 };
 
 const kv = new FakeKV();
+/* طابور الأخبار بقى في KV: بنحط نسخة ابتدائية عشان اختبار القراءة والكتابة */
+kv.map.set('file:data/news_queue.json', JSON.stringify({ note: 'seed', data: [{ id: 'seed1' }] }));
+kv.map.set('file:data/news_queue.json:rev', '1');
 const saltB64 = randomBytes(16).toString('base64');
 const ADMIN_PASSWORD_HASH = 'pbkdf2$sha256$' + PBKDF2_ITER + '$' + saltB64 + '$' + (await pbkdf2B64(PASSWORD, saltB64, PBKDF2_ITER));
 const env = {
@@ -390,6 +393,33 @@ await test('T28', 'فحص الصحة بيرد من غير أسرار', async () 
   const r = await send(mk('/admin/api/health'));
   check(r.status === 200 && r.json.ok === true, 'status ' + r.status);
   check(Object.keys(r.json).length <= 4, 'الرد فيه حقول زيادة: ' + r.text);
+});
+
+await test('T29', 'طابور الأخبار بيتقرا ويتكتب في KV مش في المستودع', async () => {
+  const s = await login(newIp());
+  const r = await send(mk('/admin/api/file?path=data%2Fnews_queue.json', { cookie: s.cookie }));
+  check(r.status === 200, 'قراءة status ' + r.status + ' ' + r.text.slice(0, 200));
+  check(String(r.json.sha).indexOf('kv-') === 0, 'sha مش جاي من KV: ' + r.json.sha);
+  const seeded = JSON.parse(Buffer.from(r.json.content, 'base64').toString('utf8'));
+  check(seeded.data && seeded.data.length === 1, 'محتوى KV غلط: ' + r.text.slice(0, 200));
+
+  const before = ghCalls.length;
+  const payload = { note: 't', data: [{ id: 'x1' }, { id: 'x2' }] };
+  const w = await send(mk('/admin/api/file', {
+    method: 'PUT', cookie: s.cookie, csrf: s.csrf,
+    body: { path: 'data/news_queue.json', sha: r.json.sha, content: Buffer.from(JSON.stringify(payload), 'utf8').toString('base64'), message: 't' },
+  }));
+  check(w.status === 200 && w.json.ok === true, 'كتابة status ' + w.status + ' ' + w.text.slice(0, 200));
+  check(w.json.sha === 'kv-2', 'sha بعد الكتابة: ' + w.json.sha);
+  check(ghCalls.length === before, 'الكتابة راحت GitHub: ' + JSON.stringify(ghCalls.slice(before)));
+  const back = JSON.parse(kv.peek('file:data/news_queue.json'));
+  check(back.data.length === 2, 'اللي اتكتب في KV غلط: ' + JSON.stringify(back));
+
+  const stale = await send(mk('/admin/api/file', {
+    method: 'PUT', cookie: s.cookie, csrf: s.csrf,
+    body: { path: 'data/news_queue.json', sha: r.json.sha, content: Buffer.from('{"data":[]}', 'utf8').toString('base64'), message: 't' },
+  }));
+  check(stale.status === 409 && stale.json.error === 'sha_conflict', 'sha قديم مكانش 409: ' + stale.status + ' ' + stale.text.slice(0, 200));
 });
 
 const passed = results.filter((r) => r.ok).length;

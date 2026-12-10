@@ -4,6 +4,7 @@ import * as L from './lib.js';
 import { createSession, readSession, requireSession, destroySession, assertCsrf, clearedCookie } from './session.js';
 import { checkAllowed, recordFailure, clearFailures, failDelay } from './throttle.js';
 import { readFile, writeFile } from './github.js';
+import { isKvPath, readKvFile, writeKvFile } from './kv.js';
 import { loginPageHtml, gateScript, htmlHeaders, NO_STORE } from './pages.js';
 
 const VERSION = '1.0.0';
@@ -125,8 +126,9 @@ async function handleSession(request, env) {
 async function handleRead(request, env, url) {
   await requireSession(request, env);
   const path = L.assertSafePath(url.searchParams.get('path'), 'read');
-  const f = await readFile(env, path);
-  if (!f) throw new L.HttpError(404, 'not_found', 'الملف مش موجود في المستودع');
+  /* طابور الأخبار وسجل التغييرات في KV، أي ملف تاني زي ما هو في المستودع */
+  const f = isKvPath(path) ? await readKvFile(env, path) : await readFile(env, path);
+  if (!f) throw new L.HttpError(404, 'not_found', 'الملف مش موجود');
   return L.jsonBody({ ok: true, path, sha: f.sha, size: f.size, content: f.content });
 }
 
@@ -147,7 +149,8 @@ async function handleWrite(request, env) {
   try { parsed = JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new L.HttpError(400, 'bad_json', 'المحتوى مش JSON صحيح — اتحفظش'); }
   if (parsed === null || typeof parsed !== 'object') throw new L.HttpError(400, 'bad_json', 'المحتوى مش JSON صحيح — اتحفظش');
 
-  const cur = await readFile(env, path);
+  const kv = isKvPath(path);
+  const cur = kv ? await readKvFile(env, path) : await readFile(env, path);
   const sentSha = body.sha ? String(body.sha) : '';
   if (cur) {
     if (!sentSha) {
@@ -161,8 +164,10 @@ async function handleWrite(request, env) {
   }
 
   const msg = String(body.message || 'admin: تحديث ' + path).slice(0, 200);
-  const out = await writeFile(env, { path, content, message: msg, sha: cur ? cur.sha : undefined });
-  log(env, 'write_ok', { path, size: bytes.length });
+  const out = kv
+    ? await writeKvFile(env, { path, content })
+    : await writeFile(env, { path, content, message: msg, sha: cur ? cur.sha : undefined });
+  log(env, 'write_ok', { path, size: bytes.length, store: kv ? 'kv' : 'github' });
   return L.jsonBody({ ok: true, path, sha: out.sha, commit: out.commit, content: { sha: out.sha } });
 }
 
