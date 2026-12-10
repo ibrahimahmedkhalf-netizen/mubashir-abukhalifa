@@ -1,0 +1,93 @@
+/* brand-lockup.css — لوجو مؤسسة الضمير الإعلامية جنب لوجو المنصة في ترويسة الرئيسية.
+   الصورتين زي ما هما بالحرف: لوجو «مباشر من أبوخليفة» هو نفسه اللي كان، ولوجو «الضمير»
+   هو نفس الملف اللي اتبعت من غير أي تعديل أو إعادة رسم.
+   اللوجو الأساسي (المنصة) هو الأكبر والأثقل بصريًا، ولوجو المؤسسة أصغر وفي بلاطة فاتحة
+   عشان يبان نضيف على الخلفية الكحلي. */
+
+.brand-lockup{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  margin:0 auto;
+}
+.brand-lockup .logo{margin:0 !important;flex:0 0 auto}
+
+/* فاصل رفيع بلون الدهبي بين اللوجوين */
+.brand-sep{
+  flex:0 0 auto;
+  width:1px;
+  height:44px;
+  background:linear-gradient(180deg,rgba(255,210,74,0),rgba(255,210,74,.62),rgba(255,210,74,0));
+}
+
+/* بلاطة لوجو المؤسسة: فاتحة عشان الملف أصله بخلفية بيضا، بإطار دهبي خفيف وظل ناعم */
+.brand-partner{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 7px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f6fb 100%);
+  line-height:0;
+  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,201,60,.72),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.brand-partner img{
+  display:block;
+  height:42px;
+  width:auto;
+  max-width:none;
+}
+
+/* السطر اللي تحت اللوجوين */
+.brand-line{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:9px 0 6px;
+  font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.2px;
+  color:#ffe9a8;
+  text-shadow:0 1px 6px rgba(0,0,0,.45);
+}
+.brand-line::before,
+.brand-line::after{
+  content:"";
+  height:1px;
+  width:26px;
+  background:linear-gradient(90deg,rgba(255,210,74,0),rgba(255,210,74,.75));
+}
+.brand-line::after{transform:scaleX(-1)}
+
+@media (min-width:360px){
+  .brand-partner img{height:46px}
+  .brand-sep{height:46px}
+}
+@media (min-width:390px){
+  .brand-partner img{height:48px}
+}
+@media (min-width:900px){
+  .brand-lockup{gap:18px}
+  .brand-sep{height:58px}
+  .brand-partner{padding:7px 10px;border-radius:14px}
+  .brand-partner img{height:66px}
+  .brand-line{font-size:.92rem;margin:12px 0 9px;gap:12px}
+  .brand-line::before,
+  .brand-line::after{width:34px}
+}
+@media (max-width:359px){
+  .brand-lockup{gap:8px}
+  .brand-sep{height:38px}
+  .brand-partner{padding:4px 6px;border-radius:10px}
+  .brand-partner img{height:38px}
+  .brand-line{font-size:.72rem;gap:8px}
+  .brand-line::before,
+  .brand-line::after{width:16px}
+}
