@@ -65,23 +65,23 @@
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:3px;
-  border-radius:10px;
-  background:linear-gradient(160deg,#123069 0%,#0a1d47 48%,#050f2a 100%);
+  padding:4px;
+  border-radius:12px;
+  background:linear-gradient(160deg,#fffdf6 0%,#fdf3dc 52%,#f7e6c0 100%);
   line-height:0;
   box-shadow:
     0 0 0 1.5px #f6c53c,
-    0 0 0 3px rgba(6,16,44,1),
-    0 0 0 4px rgba(246,197,60,.7),
-    -4px 12px 20px rgba(0,0,0,.6);
+    0 0 0 3px rgba(246,197,60,.42),
+    -4px 12px 20px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.9);
 }
 .brand-partner::after{
   content:"";
   position:absolute;
   inset:2px;
-  border-radius:7px;
+  border-radius:9px;
   pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(246,197,60,.45);
+  box-shadow:inset 0 0 0 1px rgba(198,150,40,.42);
 }
 .brand-partner img{
   display:block;
@@ -175,7 +175,7 @@
   .brand-lockup .logo{width:184px;height:184px}
   .brand-partner{padding:7px;border-radius:15px}
   .brand-partner img{height:64px}
-  .flag-ribbon{height:88px;left:50%;right:auto;width:min(100%,940px);transform:translate(-50%,-50%)}
+  .flag-ribbon{height:104px;left:50%;right:auto;width:min(100%,640px);transform:translate(-50%,-50%)}
   .brand-ribbon{max-width:600px;font-size:1.08rem;padding:13px 40px}
   .brand-ribbon-wrap{margin:8px 0 18px}
   .brand-lockup::before{width:700px;height:320px}
