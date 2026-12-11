@@ -17,6 +17,8 @@ import argparse, hashlib, html, json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+import queue_store
+
 CAIRO = timezone(timedelta(hours=2))
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MubashirNewsBot/1.0; +https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/)",
       "Accept": "application/rss+xml, application/xml, text/xml, */*"}
@@ -556,6 +558,8 @@ def main():
     ap.add_argument("--out", default="data")
     ap.add_argument("--keep", type=int, default=200)
     a = ap.parse_args()
+    # الطابور في KV: لو الإعدادات مش موجودة بنقف هنا برسالة واضحة قبل أي كتابة
+    queue_store.require("طابور المراجعة")
     now = datetime.now(CAIRO)
     log = []
     items = collect(now, log)
@@ -567,7 +571,7 @@ def main():
         except Exception:
             return default
     published = load(os.path.join(data_dir, "news.json"), [])
-    queue = load(os.path.join(data_dir, "news_queue.json"), [])
+    queue = queue_store.read_queue()
     auto, review, stats = process(items, published, queue, now)
     published = auto + published
     published = published[: a.keep]
@@ -575,8 +579,10 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "news.json"), "w", encoding="utf-8") as f:
         json.dump(published, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(a.out, "news_queue.json"), "w", encoding="utf-8") as f:
-        json.dump(queue, f, ensure_ascii=False, indent=1)
+    if a.dry_run:
+        print("== dry-run: الطابور ما اتكتبش (كان هيبقى %d عنصر) ==" % len(queue))
+    else:
+        print("== الطابور في KV: %d عنصر (rev %d) ==" % (len(queue), queue_store.write_queue(queue)))
     print("== سحب ==")
     for n, st, c in log:
         print("  %-45s %-20s %s" % (n, st, c))

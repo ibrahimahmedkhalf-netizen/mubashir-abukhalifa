@@ -11,11 +11,13 @@
   ملف JSON: قائمة، كل عنصر {"page": "unit-abukhalifa", "title": "...", "body": "...",
                             "raw": "نص البوست زي ما هو", "url": "...", "published_at": "2026-12-07T10:00:00+02:00"}
 
-الافتراضي: الكتابة في data/news_queue.json (المراجعة). --publish يكتب في data/news.json.
+الافتراضي: الكتابة في طابور المراجعة في Cloudflare KV (شوف scripts/queue_store.py). --publish يكتب في data/news.json.
 --raw-file / raw إجباري: أصل البوست لازم يتحفظ في raw_text للشفافية والمراجعة.
 """
 import argparse, json, os, sys
 from datetime import datetime, timedelta, timezone
+
+import queue_store
 
 CAIRO = timezone(timedelta(hours=2))
 BYLINE = "بقلم إبراهيم خلف · مباشر من أبوخليفة"
@@ -86,13 +88,13 @@ def build(page_id, title, body, raw, url="", image="", published_at=None, via="p
 def existing_keys():
     """بصمات الأخبار الموجودة (المراجعة + المنشور) عشان البوست اللي يتكرر ما يتضافش تاني."""
     keys = set()
-    for name in ("news.json", "news_queue.json"):
-        for it in load(os.path.join(ROOT, "data", name), []):
-            raw = (it.get("raw_text") or "").strip()
-            if raw:
-                keys.add(raw[:120])
-            if it.get("title"):
-                keys.add("t:" + it["title"].strip())
+    existing = load(os.path.join(ROOT, "data", "news.json"), []) + queue_store.read_queue()
+    for it in existing:
+        raw = (it.get("raw_text") or "").strip()
+        if raw:
+            keys.add(raw[:120])
+        if it.get("title"):
+            keys.add("t:" + it["title"].strip())
     return keys
 
 
@@ -114,13 +116,12 @@ def write(items, publish):
     if publish:
         path = os.path.join(ROOT, "data", "news.json")
         save(path, items + load(path, []))
-    else:
-        path = os.path.join(ROOT, "data", "news_queue.json")
-        for it in items:
-            it["status"] = "pending"
-            it["reason"] = QUEUE_REASON
-        save(path, items + load(path, []))
-    return path
+        return "data/news.json"
+    for it in items:
+        it["status"] = "pending"
+        it["reason"] = QUEUE_REASON
+    rev = queue_store.write_queue(items + queue_store.read_queue())
+    return "طابور المراجعة في KV (%s، rev %d)" % (queue_store.queue_path(), rev)
 
 
 def main():
@@ -159,8 +160,8 @@ def main():
         if not items:
             print("مفيش أخبار جديدة — كل اللي في الملف موجود عندنا بالفعل.")
             return
-        path = write(items, publish)
-        print("%d خبر اتحفظوا في %s" % (len(items), os.path.basename(path)))
+        where = write(items, publish)
+        print("%d خبر اتحفظوا في %s" % (len(items), where))
         for it in items:
             print(" - %s | %s" % (it["source_name"], it["title"]))
         return
@@ -176,7 +177,7 @@ def main():
     if skipped:
         print("الخبر ده موجود عندنا بالفعل — مكرر. اتخطى.")
         return
-    path = write(keep, publish)
+    write(keep, publish)
     print("%s: %s" % ("اتنشر" if publish else "اتحفظ في المراجعة", item["title"]))
     print("المصدر: %s | %s" % (item["source_name"], item["published_at"]))
 

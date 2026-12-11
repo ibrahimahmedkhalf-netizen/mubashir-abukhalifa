@@ -5,7 +5,7 @@
 قواعد إلزامية (متتفكش):
 1) من صفحته هو بس: facebook.com/qaryetabokhalifa. أي لينك بره الصفحة دي مرفوض.
 2) كل خبر بيفضل فيه لينك البوست نفسه وتاريخه، واسم المصدر ظاهر.
-3) أي بوست فيه اتهام لشخص أو نشاط أو مسئول بالاسم → data/news_queue.json (مراجعة)، مش للنشر.
+3) أي بوست فيه اتهام لشخص أو نشاط أو مسئول بالاسم → طابور المراجعة في Cloudflare KV (شوف scripts/queue_store.py)، مش للنشر.
 4) ممنوع إعادة الصياغة: النص بيتنقل زي ما هو. العنوان = أول سطر من البوست.
 5) كل خبر بيتسجل في data/news_log.json بلينكه ووقت إضافته.
 6) شيل أي خبر = مسحه من news.json و news_log.json في كوميت واحد (--remove).
@@ -24,6 +24,8 @@
 import argparse, json, os, re, sys
 from datetime import datetime, timezone, timedelta
 
+import queue_store
+
 CAIRO = timezone(timedelta(hours=2))
 PAGE = "facebook.com/qaryetabokhalifa"
 PAGE_URL_RE = re.compile(r"^https://(www\.|m\.)?facebook\.com/qaryetabokhalifa/(posts|videos|reel|photos)/", re.I)
@@ -34,7 +36,7 @@ ACCUSATION_WORDS = [
 ]
 NEWS = "data/news.json"
 LOG = "data/news_log.json"
-QUEUE = "data/news_queue.json"
+# طابور المراجعة بقى في Cloudflare KV — بيتقرا ويتكتب من queue_store، مش ملف في المستودع
 SYNC_LOG = "NEWS-SYNC-LOG.md"
 
 # قاعدة إبراهيم (٨ ديسمبر ٢٠٢٦): أي بوست فيه اسم شخص كامل بيتحجز للمراجعة، مش بينشر تلقائيًا
@@ -135,7 +137,7 @@ def add(inbox_path, dry_run=False):
     inbox = load(inbox_path, [])
     news = load(NEWS, [])
     log = load(LOG, [])
-    queue = load(QUEUE, [])
+    queue = queue_store.read_queue()
     have = {n.get("id") for n in news} | {q.get("id") for q in queue}
     added, held, skipped = [], [], []
     for it in inbox:
@@ -189,7 +191,7 @@ def add(inbox_path, dry_run=False):
     if not dry_run:
         save(NEWS, news)
         save(LOG, log)
-        save(QUEUE, queue)
+        queue_store.write_queue(queue)
         save(inbox_path, [])
     print("الفيد قبل: %d | بعد: %d | اتضاف: %d | اتحجز للمراجعة: %d | اتجاهل: %d"
           % (len(before), len(news), len(added), len(held), len(skipped)))

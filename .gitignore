@@ -1,2 +1,5 @@
 _*.py
 data/*.local.json
+
+# طابور المراجعة بقى في Cloudflare KV — ممنوع يرجع للمستودع العام
+data/news_queue.json
