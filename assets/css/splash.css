@@ -34,7 +34,7 @@
 
 .splash-logo{
   display:block;
-  width:min(74vw,300px);
+  width:min(84vw,340px);
   height:auto;
   margin:0;
   filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));
@@ -61,7 +61,7 @@
 }
 
 @media (min-width:900px){
-  .splash-logo{width:360px}
+  .splash-logo{width:400px}
   .splash-org{font-size:1rem;margin-top:22px}
   .splash-name{font-size:1.42rem;margin-top:9px}
 }
