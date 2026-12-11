@@ -1,0 +1,133 @@
+/* الترويسة الملكية — طبقة فوق .hero القديمة. مفيش أي تغيير على باقي الصفحة. */
+.hero.royal{
+  position:relative;overflow:hidden;
+  padding:24px 16px 68px;
+  border-radius:0 0 30px 30px;
+  background:
+    radial-gradient(760px 460px at 50% -14%,rgba(31,107,255,.60),transparent 66%),
+    radial-gradient(620px 380px at 104% 14%,rgba(95,176,255,.30),transparent 72%),
+    radial-gradient(560px 380px at -8% 62%,rgba(31,107,255,.26),transparent 72%),
+    linear-gradient(180deg,#02071f 0%,#061a52 38%,#0a3fc2 100%);
+  box-shadow:0 26px 70px rgba(0,0,0,.55);
+}
+.hero.royal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,#a97b06,#f6c514 20%,#fff6c9 50%,#f6c514 80%,#a97b06)}
+.hero.royal .r-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+.hero.royal .hdr-in{position:relative;z-index:2}
+.hero.royal .row,.hero.royal .col{display:flex;flex-direction:column;align-items:center}
+.hero.royal .col{gap:11px}
+
+/* لوحة اللوجو: إطار ذهبي مزدوج + هالة */
+.hero.royal .plate{
+  position:relative;width:84%;max-width:300px;padding:4px;border-radius:26px;
+  background:linear-gradient(135deg,#fff6c9,#f6c514 22%,#a97b06 46%,#f6c514 70%,#fff6c9 96%);
+  box-shadow:0 0 0 1px rgba(255,244,190,.30),0 20px 46px rgba(0,14,60,.6),
+             0 0 46px rgba(31,107,255,.55),0 0 90px rgba(31,107,255,.28);
+}
+.hero.royal .plate-in{
+  border-radius:22px;padding:5px;background:#030b28;
+  box-shadow:inset 0 0 26px rgba(31,107,255,.55),inset 0 0 4px rgba(255,246,201,.5);
+}
+.hero.royal .plate img{display:block;width:100%;height:auto;border-radius:18px}
+
+/* فاصل ذهبي بمعيّن */
+.hero.royal .rule{position:relative;width:76%;max-width:310px;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(246,197,20,.95),transparent)}
+.hero.royal .rule i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;
+  background:linear-gradient(135deg,#fff6c9,#f6c514 55%,#a97b06);transform:rotate(45deg);
+  box-shadow:0 0 14px rgba(246,197,20,.95)}
+
+.hero.royal .tagline-fix{color:#ffdf7a;font-weight:800;font-size:1.12rem;line-height:1.55;text-align:center;
+  text-shadow:0 2px 10px rgba(0,10,40,.75),0 0 22px rgba(246,197,20,.25)}
+.hero.royal .tagline{color:#d7e4ff;font-size:.82rem;text-align:center;line-height:1.6}
+.hero.royal .tagline:empty{display:none}
+.hero.royal .brand-issue{display:flex;align-items:center;gap:8px;justify-content:center}
+.hero.royal .brand-issue img{height:26px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.hero.royal .brand-issue span{font-size:.8rem;color:#d7e4ff;font-weight:600}
+.hero.royal .badge{display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(180deg,#e5282d,#a3121a);border:1px solid rgba(255,190,190,.55);
+  color:#fff;font-size:.78rem;font-weight:800;padding:3px 15px;border-radius:999px;
+  box-shadow:0 6px 18px rgba(229,40,45,.35)}
+.hero.royal .badge i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;
+  animation:none}
+.hero.royal .h2-welcome{font-size:.86rem;color:#dbe6ff;text-align:center;max-width:330px;line-height:1.65}
+
+/* المؤسس: صورة مفرّغة + لوحة اسم ذهبية */
+.hero.royal .founder{position:relative;display:flex;flex-direction:column;align-items:center;
+  margin-top:4px;padding-bottom:4px}
+.hero.royal .photo{position:relative;display:block;z-index:1}
+.hero.royal .photo::before{content:"";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  width:128px;height:128px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(95,176,255,.42),rgba(31,107,255,.12) 56%,transparent 74%)}
+.hero.royal .photo img{position:relative;display:block;height:74px;width:auto;
+  filter:drop-shadow(0 10px 18px rgba(0,10,40,.55))}
+.hero.royal .nameplate{position:relative;z-index:3;margin-top:-8px;text-align:center;
+  background:linear-gradient(180deg,rgba(5,16,48,.96),rgba(2,7,26,.98));
+  border:2px solid var(--gold,#f6c514);border-radius:14px;padding:5px 20px;
+  box-shadow:0 0 0 1px rgba(255,246,201,.35),0 0 26px rgba(246,197,20,.40),
+             0 10px 24px rgba(0,10,40,.55)}
+.hero.royal .nameplate b{display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:1rem;
+  color:#ffd75e;text-shadow:0 1px 6px rgba(0,0,0,.6);line-height:1.35}
+.hero.royal .nameplate span{display:block;font-size:.64rem;color:#ffe9a0;font-weight:600;opacity:.95}
+
+/* شريط الأدوات */
+.hero.royal .tools{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.hero.royal .srch{display:flex;align-items:center;gap:6px;
+  background:rgba(3,14,44,.72);border:1.5px solid rgba(120,175,255,.45);
+  border-radius:999px;padding:4px 5px;
+  box-shadow:inset 0 0 18px rgba(31,107,255,.28),0 8px 22px rgba(0,10,40,.35)}
+.hero.royal .srch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#eaf1ff;
+  font-family:inherit;font-size:.9rem;padding:8px 12px}
+.hero.royal .srch input::placeholder{color:rgba(190,208,240,.7)}
+.hero.royal .srch button{width:38px;height:38px;flex:0 0 auto;border:0;border-radius:50%;font-size:.95rem;
+  background:linear-gradient(135deg,#ffe9a0,#f6c514 55%,#d9a800);color:#08122e;cursor:pointer;
+  box-shadow:0 4px 14px rgba(246,197,20,.45)}
+.hero.royal .cta{display:flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(180deg,#ffe27a,#f6c514 45%,#e0a800);color:#0a1330;
+  font-weight:800;font-size:1rem;padding:12px 18px;border-radius:999px;text-decoration:none;
+  border:1px solid rgba(255,246,201,.7);
+  box-shadow:0 10px 26px rgba(246,197,20,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.hero.royal .ics{display:flex;gap:9px}
+.hero.royal .ics a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,rgba(9,32,86,.9),rgba(4,14,44,.95));
+  border:1.5px solid rgba(246,197,20,.62);border-radius:999px;padding:10px 8px;
+  color:#ffe9a0;font-size:.78rem;font-weight:800;text-decoration:none;
+  box-shadow:0 6px 18px rgba(0,10,40,.4),inset 0 0 14px rgba(31,107,255,.25)}
+.hero.royal .ics svg{width:15px;height:15px;flex:0 0 auto}
+
+/* أفق القاهرة + شرايط الضوء */
+.hero.royal .city{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:560px;
+  max-width:150%;height:140px;z-index:0;opacity:.30;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 46%,#000 58%,transparent 90%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 46%,#000 58%,transparent 90%)}
+.hero.royal .city img{width:100%;height:100%;display:block;object-fit:cover;object-position:center bottom}
+.hero.royal .streak{position:absolute;z-index:0;pointer-events:none;filter:blur(1.5px);border-radius:999px}
+.hero.royal .streak.s1{width:150%;height:120px;left:-25%;top:150px;transform:rotate(-9deg);
+  background:linear-gradient(90deg,transparent,rgba(95,176,255,.30) 35%,rgba(255,255,255,.20) 50%,rgba(95,176,255,.30) 65%,transparent)}
+.hero.royal .streak.s2{width:150%;height:70px;left:-25%;top:330px;transform:rotate(7deg);
+  background:linear-gradient(90deg,transparent,rgba(31,107,255,.34) 40%,rgba(160,215,255,.26) 52%,rgba(31,107,255,.30) 62%,transparent)}
+
+@media (min-width:900px){
+  .hero.royal{padding:30px 40px 68px}
+  .hero.royal .hdr-in{display:flex;flex-direction:column;max-width:1180px;margin:0 auto}
+  .hero.royal .row{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:52px}
+  .hero.royal .col{align-items:flex-start;gap:10px}
+  .hero.royal .plate{width:340px;max-width:340px}
+  .hero.royal .rule{width:340px}
+  .hero.royal .tagline-fix{font-size:1.16rem;text-align:right}
+  .hero.royal .tagline{text-align:right}
+  .hero.royal .brand-issue{justify-content:flex-start}
+  .hero.royal .h2-welcome{text-align:right;max-width:360px}
+  .hero.royal .founder{position:relative;padding-right:44px}
+  .hero.royal .founder::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:1px;height:170px;background:linear-gradient(180deg,transparent,rgba(246,197,20,.55),transparent)}
+  .hero.royal .photo img{height:92px}
+  .hero.royal .tools{flex-direction:row;align-items:center;gap:12px;margin-top:22px;
+    padding-top:18px;border-top:1px solid rgba(120,175,255,.20)}
+  .hero.royal .srch{flex:1 1 auto;max-width:560px}
+  .hero.royal .cta{flex:0 0 auto;width:auto}
+  .hero.royal .ics{flex:0 0 auto}
+  .hero.royal .ics a{flex:0 0 auto;padding:10px 16px}
+}
