@@ -165,7 +165,7 @@ async function handleWrite(request, env) {
 
   const msg = String(body.message || 'admin: تحديث ' + path).slice(0, 200);
   const out = kv
-    ? await writeKvFile(env, { path, content })
+    ? await writeKvFile(env, { path, content, snapshotSha: cur ? cur.sha : '' })
     : await writeFile(env, { path, content, message: msg, sha: cur ? cur.sha : undefined });
   log(env, 'write_ok', { path, size: bytes.length, store: kv ? 'kv' : 'github' });
   return L.jsonBody({ ok: true, path, sha: out.sha, commit: out.commit, content: { sha: out.sha } });

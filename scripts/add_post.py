@@ -120,8 +120,8 @@ def write(items, publish):
     for it in items:
         it["status"] = "pending"
         it["reason"] = QUEUE_REASON
-    rev = queue_store.write_queue(items + queue_store.read_queue())
-    return "طابور المراجعة في KV (%s، rev %d)" % (queue_store.queue_path(), rev)
+    rev = queue_store.write_queue(items)
+    return "طابور المراجعة في KV (مفتاح لكل عنصر، rev %d)" % rev
 
 
 def main():

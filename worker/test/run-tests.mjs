@@ -13,7 +13,7 @@ const PASSWORD = 'Test-Admin-Password-9f3a7c1e';
 const PBKDF2_ITER = 10000;
 
 class FakeKV {
-  constructor() { this.map = new Map(); this.exp = new Map(); this.puts = 0; this.dels = 0; }
+  constructor() { this.map = new Map(); this.meta = new Map(); this.exp = new Map(); this.puts = 0; this.dels = 0; }
   async get(k) {
     const e = this.exp.get(k);
     if (e && e < Date.now()) { this.map.delete(k); this.exp.delete(k); return null; }
@@ -22,10 +22,24 @@ class FakeKV {
   async put(k, v, opts) {
     this.puts++;
     this.map.set(k, String(v));
+    if (opts && opts.metadata !== undefined) this.meta.set(k, opts.metadata);
     if (opts && opts.expirationTtl) this.exp.set(k, Date.now() + opts.expirationTtl * 1000);
     return null;
   }
-  async delete(k) { this.dels++; this.map.delete(k); this.exp.delete(k); return null; }
+  async delete(k) { this.dels++; this.map.delete(k); this.meta.delete(k); this.exp.delete(k); return null; }
+  async list(opts = {}) {
+    const prefix = opts.prefix || '';
+    const limit = opts.limit || 1000;
+    const all = [...this.map.keys()].filter((k) => k.startsWith(prefix)).sort();
+    const start = opts.cursor ? Number(opts.cursor) : 0;
+    const page = all.slice(start, start + limit);
+    const complete = start + limit >= all.length;
+    return {
+      keys: page.map((name) => ({ name, metadata: this.meta.has(name) ? this.meta.get(name) : null })),
+      list_complete: complete,
+      cursor: complete ? undefined : String(start + limit),
+    };
+  }
   peek(k) { return this.map.has(k) ? this.map.get(k) : null; }
 }
 
@@ -395,31 +409,75 @@ await test('T28', 'فحص الصحة بيرد من غير أسرار', async () 
   check(Object.keys(r.json).length <= 4, 'الرد فيه حقول زيادة: ' + r.text);
 });
 
-await test('T29', 'طابور الأخبار بيتقرا ويتكتب في KV مش في المستودع', async () => {
-  const s = await login(newIp());
-  const r = await send(mk('/admin/api/file?path=data%2Fnews_queue.json', { cookie: s.cookie }));
-  check(r.status === 200, 'قراءة status ' + r.status + ' ' + r.text.slice(0, 200));
-  check(String(r.json.sha).indexOf('kv-') === 0, 'sha مش جاي من KV: ' + r.json.sha);
-  const seeded = JSON.parse(Buffer.from(r.json.content, 'base64').toString('utf8'));
-  check(seeded.data && seeded.data.length === 1, 'محتوى KV غلط: ' + r.text.slice(0, 200));
+const qGet = (s) => send(mk('/admin/api/file?path=data%2Fnews_queue.json', { cookie: s.cookie }));
+const qPut = (items, sha, s) => send(mk('/admin/api/file', {
+  method: 'PUT', cookie: s.cookie, csrf: s.csrf,
+  body: { path: 'data/news_queue.json', sha, content: Buffer.from(JSON.stringify(items), 'utf8').toString('base64'), message: 't' },
+}));
+const qArr = (r) => JSON.parse(Buffer.from(r.json.content, 'base64').toString('utf8'));
 
+await test('T29', 'الطابور: قراءة النسخة القديمة (مفتاح واحد) قبل الترحيل', async () => {
+  const s = await login(newIp());
+  const r = await qGet(s);
+  check(r.status === 200, 'قراءة status ' + r.status + ' ' + r.text.slice(0, 200));
+  check(r.json.sha === 'kv-1', 'sha: ' + r.json.sha);
+  const seeded = qArr(r);
+  check(seeded.data && seeded.data.length === 1, 'المحتوى القديم مش زي ما هو');
+});
+
+await test('T30', 'الطابور: كتابة اللوحة بتعمل مفتاح لكل عنصر', async () => {
+  const s = await login(newIp());
   const before = ghCalls.length;
-  const payload = { note: 't', data: [{ id: 'x1' }, { id: 'x2' }] };
-  const w = await send(mk('/admin/api/file', {
-    method: 'PUT', cookie: s.cookie, csrf: s.csrf,
-    body: { path: 'data/news_queue.json', sha: r.json.sha, content: Buffer.from(JSON.stringify(payload), 'utf8').toString('base64'), message: 't' },
-  }));
-  check(w.status === 200 && w.json.ok === true, 'كتابة status ' + w.status + ' ' + w.text.slice(0, 200));
+  const w = await qPut([{ id: 'x1', title: 'أ' }, { id: 'x2', title: 'ب' }], 'kv-1', s);
+  check(w.status === 200 && w.json.ok === true, 'status ' + w.status + ' ' + w.text.slice(0, 200));
   check(w.json.sha === 'kv-2', 'sha بعد الكتابة: ' + w.json.sha);
   check(ghCalls.length === before, 'الكتابة راحت GitHub: ' + JSON.stringify(ghCalls.slice(before)));
-  const back = JSON.parse(kv.peek('file:data/news_queue.json'));
-  check(back.data.length === 2, 'اللي اتكتب في KV غلط: ' + JSON.stringify(back));
+  check(kv.peek('q:item:x1') !== null && kv.peek('q:item:x2') !== null, 'مفاتيح العناصر مش موجودة');
+  check(kv.peek('q:mode') === 'items', 'q:mode مش متسجل');
+  const arr = qArr(await qGet(s));
+  check(Array.isArray(arr) && arr.length === 2 && arr[0].id === 'x1' && arr[1].id === 'x2', 'الترتيب أو المحتوى غلط: ' + JSON.stringify(arr));
+  check(!('_q' in arr[0]), 'الحقل الداخلي _q رجع للوحة');
+});
 
-  const stale = await send(mk('/admin/api/file', {
+await test('T31', 'الطابور: عنصر اتضاف من سكربت مش بيتمسح بكتابة لوحة قديمة', async () => {
+  const s = await login(newIp());
+  const r = await qGet(s);
+  const oldSha = r.json.sha;
+  const rev = Number(kv.peek('q:rev')) || 0;
+  await kv.put('q:item:s1', JSON.stringify({ id: 's1', title: 'من السكربت', _q: { pos: -1, rev: rev + 1 } }));
+  await kv.put('q:rev', String(rev + 1));
+  const w = await qPut([{ id: 'x1' }, { id: 'x2' }], oldSha, s);
+  check(w.status === 409 && w.json.error === 'sha_conflict', 'المفروض 409: ' + w.status + ' ' + w.text.slice(0, 150));
+  check(kv.peek('q:item:s1') !== null, 'عنصر السكربت اتمسح');
+});
+
+await test('T32', 'الطابور: مسح عنصر من اللوحة بيمسحه من KV', async () => {
+  const s = await login(newIp());
+  const r = await qGet(s);
+  const arr = qArr(r);
+  check(arr.length === 3, 'العدد قبل: ' + arr.length + ' ' + JSON.stringify(arr.map((x) => x.id)));
+  const keep = arr.filter((x) => x.id !== 'x1');
+  const w = await qPut(keep, r.json.sha, s);
+  check(w.status === 200, 'status ' + w.status + ' ' + w.text.slice(0, 150));
+  check(kv.peek('q:item:x1') === null, 'x1 لسه في KV');
+  const after = qArr(await qGet(s));
+  check(after.length === 2 && !after.some((x) => x.id === 'x1'), 'بعد المسح: ' + JSON.stringify(after.map((x) => x.id)));
+});
+
+await test('T33', 'الطابور: بترفض عنصر من غير id أو مكرر أو مش مصفوفة', async () => {
+  const s = await login(newIp());
+  const r = await qGet(s);
+  const bad = await qPut([{ id: 'a' }, { id: '' }], r.json.sha, s);
+  check(bad.status === 400, 'من غير id: ' + bad.status);
+  const dup = await qPut([{ id: 'a' }, { id: 'a' }], r.json.sha, s);
+  check(dup.status === 400, 'مكرر: ' + dup.status);
+  const notArr = await send(mk('/admin/api/file', {
     method: 'PUT', cookie: s.cookie, csrf: s.csrf,
-    body: { path: 'data/news_queue.json', sha: r.json.sha, content: Buffer.from('{"data":[]}', 'utf8').toString('base64'), message: 't' },
+    body: { path: 'data/news_queue.json', sha: r.json.sha, content: Buffer.from('{"a":1}', 'utf8').toString('base64'), message: 't' },
   }));
-  check(stale.status === 409 && stale.json.error === 'sha_conflict', 'sha قديم مكانش 409: ' + stale.status + ' ' + stale.text.slice(0, 200));
+  check(notArr.status === 400, 'مش مصفوفة: ' + notArr.status);
+  const still = qArr(await qGet(s));
+  check(still.length === 2, 'الطابور اتغير بالغلط: ' + still.length);
 });
 
 const passed = results.filter((r) => r.ok).length;

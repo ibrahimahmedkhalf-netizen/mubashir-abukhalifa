@@ -139,7 +139,7 @@ def add(inbox_path, dry_run=False):
     log = load(LOG, [])
     queue = queue_store.read_queue()
     have = {n.get("id") for n in news} | {q.get("id") for q in queue}
-    added, held, skipped = [], [], []
+    added, held, skipped, new_held = [], [], [], []
     for it in inbox:
         pid = (it.get("id") or "").strip()
         url = (it.get("url") or "").strip()
@@ -172,6 +172,7 @@ def add(inbox_path, dry_run=False):
             rec["status"] = "pending"
             rec["reason"] = "فيه اسم شخص كامل: " + "، ".join(names[:3])
             queue.insert(0, rec)
+            new_held.append(rec)
             held.append((pid, rec["reason"]))
             continue
         hits = looks_accusatory(title + " " + body)
@@ -179,6 +180,7 @@ def add(inbox_path, dry_run=False):
             rec["status"] = "pending"
             rec["reason"] = "فيه اتهام أو شكوى بكلام زي: " + "، ".join(hits[:4])
             queue.insert(0, rec)
+            new_held.append(rec)
             held.append((pid, rec["reason"]))
             continue
         news.append(rec)
@@ -191,7 +193,7 @@ def add(inbox_path, dry_run=False):
     if not dry_run:
         save(NEWS, news)
         save(LOG, log)
-        queue_store.write_queue(queue)
+        queue_store.write_queue(new_held)
         save(inbox_path, [])
     print("الفيد قبل: %d | بعد: %d | اتضاف: %d | اتحجز للمراجعة: %d | اتجاهل: %d"
           % (len(before), len(news), len(added), len(held), len(skipped)))

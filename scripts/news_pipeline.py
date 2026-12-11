@@ -580,9 +580,9 @@ def main():
     with open(os.path.join(a.out, "news.json"), "w", encoding="utf-8") as f:
         json.dump(published, f, ensure_ascii=False, indent=1)
     if a.dry_run:
-        print("== dry-run: الطابور ما اتكتبش (كان هيبقى %d عنصر) ==" % len(queue))
+        print("== dry-run: الطابور ما اتكتبش (كان هيتضاف %d عنصر) ==" % len(review))
     else:
-        print("== الطابور في KV: %d عنصر (rev %d) ==" % (len(queue), queue_store.write_queue(queue)))
+        print("== الطابور في KV: +%d عنصر جديد (rev %d) ==" % (len(review), queue_store.write_queue(review)))
     print("== سحب ==")
     for n, st, c in log:
         print("  %-45s %-20s %s" % (n, st, c))
