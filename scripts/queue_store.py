@@ -102,29 +102,53 @@ def read_queue():
     return items
 
 
-def write_queue(items, settle_seconds=0):
-    """بيكتب الطابور ويزوّد الـrev زي الوركر بالظبط. بيرجّع رقم الـrev الجديد.
+def _merge(primary, secondary):
+    """توحيد قائمتين بالـid: عناصر primary (مع الكاتب) بتحل محل نفس الـid في secondary،
+    وأي عنصر في secondary مش موجود في primary بيتضاف في الآخر. مفيش عنصر بيضيع."""
+    seen, out = set(), []
+    for it in list(primary) + list(secondary):
+        i = it.get("id")
+        if i in seen:
+            continue
+        seen.add(i)
+        out.append(it)
+    return out
 
-    ملاحظة: KV بياخد ثواني عشان الكتابة تنتشر، فالقراءة بعد الكتابة على طول مش حكم.
-    التحقق هنا تحذير بس (لو settle_seconds أكبر من صفر) — مش فشل، لأن الكتابة نفسها نجحت.
-    """
-    require()
-    path = queue_path()
+
+def _put(items, path):
     rev_raw = _request("GET", path + ":rev")
     try:
         rev = int((rev_raw or "0").strip())
     except Exception:
         rev = 0
-    body = json.dumps(items, ensure_ascii=False, indent=1)
-    _request("PUT", path, body)
+    _request("PUT", path, json.dumps(items, ensure_ascii=False, indent=1))
     _request("PUT", path + ":rev", str(rev + 1))
-    if settle_seconds:
-        after = None
-        for _ in range(max(1, int(settle_seconds // 2))):
-            time.sleep(2)
-            after = _request("GET", path + ":rev")
-            if (after or "").strip() == str(rev + 1):
-                return rev + 1
-        print("تحذير: الـrev في KV لسه بيظهر %r بدل %d — الكتابة اتبعتت والانتشار بياخد ثواني."
-              % (after, rev + 1), file=sys.stderr)
     return rev + 1
+
+
+def write_queue(items, attempts=5, settle=10):
+    """بيكتب الطابور ويزوّد الـrev زي الوركر. بيرجّع رقم الـrev الجديد.
+
+    خطوة الدمج: قبل كل كتابة بيقرا الطابور تاني ويوحّد بالـid، فلو حد كتب في اللوحة
+    أو وكيل تاني كتب في نفس اللحظة، عناصره بتفضل موجودة.
+    بعد الكتابة بيستنى الـsettle وبيقرا: لو أي عنصر من عناصرنا لسه مش ظاهر (KV بياخد
+    وقت ينتشر) بيحاول تاني بالنسخة المدمجة، لحد attempts مرة.
+    """
+    require()
+    path = queue_path()
+    mine = [it.get("id") for it in items]
+    merged, rev = items, 0
+    for _ in range(max(1, attempts)):
+        merged = _merge(merged, read_queue())
+        rev = _put(merged, path)
+        if not settle:
+            return rev
+        time.sleep(settle)
+        got = {it.get("id") for it in read_queue()}
+        if all(i in got for i in mine):
+            return rev
+    missing = [i for i in mine if i not in got]
+    print("تحذير: الكتابة اتبعتت، بس %d عنصر لسه مش ظاهرين في KV بعد %d محاولات: %s\n"
+          "راجع اللوحة بعد دقيقة، ولو ناقصين شغّل تاني."
+          % (len(missing), attempts, ", ".join(str(m) for m in missing[:5])), file=sys.stderr)
+    return rev
