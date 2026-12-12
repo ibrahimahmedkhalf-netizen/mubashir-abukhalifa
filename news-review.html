@@ -70,6 +70,17 @@ const BYLINE = 'بقلم إبراهيم خلف · مباشر من أبوخليف
 let queue = [], published = [], shaQueue = null, shaNews = null;
 const DEMO = new URLSearchParams(location.search).has('demo');
 
+/* تأمين: كل حقل جاي من طابور الأخبار (مصادر خارجية) بيتعرض كنص عادي، مفيش HTML.
+   واللينك بيتقبل بس لو http/https. */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+}); }
+function safeUrl(u){
+  try { var x = new URL(String(u || ''), location.href);
+    return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : '#'; }
+  catch (e) { return '#'; }
+}
+
 
 const DEMO_ITEMS = [];
 
@@ -105,14 +116,14 @@ function card(it){
   const el = document.createElement('div');
   el.className = 'card';
   el.innerHTML =
-    '<div class="meta"><img class="logo" src="'+LOGO+'" alt=""><span class="src">'+it.source_name+'</span>'+
-    '<span class="badge red">'+it.reason+'</span><span>'+fmt(it.published_at)+'</span></div>'+
-    '<div class="t" contenteditable="true">'+it.title+'</div>'+
-    ((it.title_original && it.title_original !== it.title) ? '<div class="orig">الأصل: '+it.title_original+'</div>' : '')+
-    (it.also_reported_by ? '<div class="orig">نُقل كذلك عن: '+it.also_reported_by.map(o=>o.source_name).join('، ')+'</div>' : '')+
-    '<textarea>'+it.body+'</textarea>'+
-    '<div class="byline">'+BYLINE+'</div>'+
-    '<div class="meta" style="margin-top:8px"><a class="link" href="'+(it.url||'#')+'" target="_blank" rel="noopener">المصدر: '+it.source_name+'</a></div>'+
+    '<div class="meta"><img class="logo" src="'+LOGO+'" alt=""><span class="src">'+esc(it.source_name)+'</span>'+
+    '<span class="badge red">'+esc(it.reason)+'</span><span>'+esc(fmt(it.published_at))+'</span></div>'+
+    '<div class="t" contenteditable="true">'+esc(it.title)+'</div>'+
+    ((it.title_original && it.title_original !== it.title) ? '<div class="orig">الأصل: '+esc(it.title_original)+'</div>' : '')+
+    (Array.isArray(it.also_reported_by) ? '<div class="orig">نُقل كذلك عن: '+esc(it.also_reported_by.map(function(o){ return (o && o.source_name) || ''; }).join('، '))+'</div>' : '')+
+    '<textarea>'+esc(it.body)+'</textarea>'+
+    '<div class="byline">'+esc(BYLINE)+'</div>'+
+    '<div class="meta" style="margin-top:8px"><a class="link" href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">المصدر: '+esc(it.source_name)+'</a></div>'+
     '<div class="row"><button class="b-main">نشر</button><button class="b-ghost">تعديل وحفظ</button><button class="b-red">تجاهل</button></div>'+
     '<div class="status"></div>';
   const [btnPub, btnSave, btnSkip] = el.querySelectorAll('button');
@@ -138,7 +149,7 @@ async function load(){
     const n = await readJson('data/news.json'); published = n.data || []; shaNews = n.sha;
     render();
     $('status').textContent = 'المستني: ' + queue.length + ' خبر';
-  } catch(e){ $('status').innerHTML = '<span class="err">'+e.message+'</span>'; }
+  } catch(e){ $('status').innerHTML = '<span class="err">'+esc(e.message)+'</span>'; }
 }
 
 async function act(it, el, mode){
@@ -167,7 +178,7 @@ async function act(it, el, mode){
     const w2 = await writeJson('data/news_queue.json', queue, shaQueue, 'مراجعة: نشر خبر');
     shaQueue = w2.content.sha;
     render(); $('status').textContent = 'اتنشر.';
-  } catch(e){ st.innerHTML = '<span class="err">'+e.message+'</span>'; }
+  } catch(e){ st.innerHTML = '<span class="err">'+esc(e.message)+'</span>'; }
 }
 
 $('load').onclick = () => { load(); };

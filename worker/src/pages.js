@@ -1,7 +1,24 @@
 /* pages.js — صفحة الدخول + السكربت اللي بيتحقن في صفحات الإدارة. مفيش أي سر في الاتنين. */
 
+/* سياسة المحتوى: كل حاجة من نفس الأصل. السكربتات والستايلات المسموحة inline لأن صفحات
+   الإدارة فيها سكربت وستايل جوّه الصفحة. الصور ممكن تيجي من موقع الصفحات (معاينة الرفع). */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://ibrahimahmedkhalf-netizen.github.io",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 export const NO_STORE = {
   'Cache-Control': 'no-store, private',
+  'Content-Security-Policy': CSP,
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
