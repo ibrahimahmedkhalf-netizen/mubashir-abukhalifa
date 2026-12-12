@@ -153,6 +153,17 @@ async function login(ip) {
 
 const results = [];
 function check(cond, msg) { if (!cond) throw new Error(msg); }
+/* بصمة بنيوية لملف JSON: أسماء المفاتيح بترتيبها + هاش كل مفتاح ما عدا entries.
+   بنستخدمها عشان نتأكد إن الحفظ مبيلمسش أي حاجة تانية في الملف. */
+function snap(obj) {
+  const keys = Object.keys(obj);
+  const hashes = {};
+  for (const k of keys) {
+    if (k === 'entries') continue;
+    hashes[k] = createHash('sha256').update(JSON.stringify(obj[k])).digest('hex');
+  }
+  return { keys, hashes, entries: Array.isArray(obj.entries) ? obj.entries.length : 0 };
+}
 async function test(id, name, fn) {
   const t0 = Date.now();
   const rec = { id, name, ok: false, ms: 0, note: '' };
@@ -303,18 +314,25 @@ await test('T18', 'إضافة نشاط في directory.json (زي اللوحة ب
   check(read.status === 200, 'قراءة: ' + read.status);
   const dir = JSON.parse(Buffer.from(read.json.content, 'base64').toString('utf8'));
   dir.entries = dir.entries || [];
+  const before18 = snap(dir);
   dir.entries.push({ id: 'test-shop-1', name: 'نشاط تجريبي', cat: 'hair', spec: 'حلاقة', phones: ['01000000000'], state: 'accepted' });
   const payload = Buffer.from(JSON.stringify(dir, null, 2), 'utf8').toString('base64');
   const w = await send(mk('/admin/api/file', { method: 'PUT', cookie: T.cookie, csrf: T.csrf, body: { path: 'data/directory.json', content: payload, sha: read.json.sha, message: 'admin: اعتماد نشاط جديد' } }));
   check(w.status === 200, 'كتابة: ' + w.status + ' ' + w.text.slice(0, 120));
   const after = JSON.parse(textOf('data/directory.json'));
   check(after.entries.some((e) => e.id === 'test-shop-1'), 'النشاط مش موجود بعد الحفظ');
-  check(after.categories && after.categories.length === 31, 'باقي الملف اتلخبط (الأقسام)');
+  /* المقارنة البنيوية: عدد الأنشطة زاد واحد بالظبط، وكل مفتاح تاني زي ما هو بالهاش */
+  const b = before18, a = snap(after);
+  check(a.entries === b.entries + 1, 'عدد الأنشطة ' + b.entries + ' → ' + a.entries + ' (المفروض +1)');
+  check(JSON.stringify(a.keys) === JSON.stringify(b.keys), 'أسماء/ترتيب المفاتيح اتغير: ' + JSON.stringify(a.keys));
+  for (const k of Object.keys(b.hashes)) check(a.hashes[k] === b.hashes[k], 'المفتاح «' + k + '» اتغير بعد الحفظ');
+  check(after.categories.length === dir.categories.length, 'عدد الأقسام اتغير');
 });
 
 await test('T19', 'تعديل نشاط موجود (زي اللوحة)', async () => {
   const read = await send(mk('/admin/api/file?path=data/directory.json', { cookie: T.cookie }));
   const dir = JSON.parse(Buffer.from(read.json.content, 'base64').toString('utf8'));
+  const before19 = snap(dir);
   const e = dir.entries.find((x) => x.id === 'test-shop-1');
   e.name = 'نشاط تجريبي — بعد التعديل';
   e.phones = ['01111111111'];
@@ -324,6 +342,28 @@ await test('T19', 'تعديل نشاط موجود (زي اللوحة)', async ()
   const after = JSON.parse(textOf('data/directory.json'));
   const e2 = after.entries.find((x) => x.id === 'test-shop-1');
   check(e2.name === 'نشاط تجريبي — بعد التعديل' && e2.phones[0] === '01111111111', 'التعديل مش محفوظ');
+  const b = before19, a = snap(after);
+  check(a.entries === b.entries, 'عدد الأنشطة اتغير في التعديل');
+  for (const k of Object.keys(b.hashes)) check(a.hashes[k] === b.hashes[k], 'التعديل غيّر المفتاح «' + k + '»');
+});
+
+/* الحذف من اللوحة بيمشي على نفس المسار: قراءة → شيل من entries → حفظ الملف كله */
+await test('T34', 'حذف نشاط من اللوحة — باقي الملف زي ما هو', async () => {
+  const read = await send(mk('/admin/api/file?path=data/directory.json', { cookie: T.cookie }));
+  check(read.status === 200, 'قراءة: ' + read.status);
+  const dir = JSON.parse(Buffer.from(read.json.content, 'base64').toString('utf8'));
+  const before34 = snap(dir);
+  const i = dir.entries.findIndex((x) => x.id === 'test-shop-1');
+  check(i >= 0, 'النشاط التجريبي مش موجود قبل الحذف');
+  dir.entries.splice(i, 1);
+  const payload = Buffer.from(JSON.stringify(dir, null, 2), 'utf8').toString('base64');
+  const w = await send(mk('/admin/api/file', { method: 'PUT', cookie: T.cookie, csrf: T.csrf, body: { path: 'data/directory.json', content: payload, sha: read.json.sha, message: 'admin: حذف نشاط' } }));
+  check(w.status === 200, 'كتابة: ' + w.status + ' ' + w.text.slice(0, 120));
+  const after = JSON.parse(textOf('data/directory.json'));
+  const b = before34, a = snap(after);
+  check(!after.entries.some((x) => x.id === 'test-shop-1'), 'النشاط لسه موجود بعد الحذف');
+  check(a.entries === b.entries - 1, 'عدد الأنشطة ' + b.entries + ' → ' + a.entries + ' (المفروض -1)');
+  for (const k of Object.keys(b.hashes)) check(a.hashes[k] === b.hashes[k], 'الحذف غيّر المفتاح «' + k + '»');
 });
 
 await test('T20', 'خروج = الجلسة بتموت فعلاً', async () => {
