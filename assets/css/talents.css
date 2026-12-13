@@ -1,0 +1,59 @@
+/* talents.css — قسم «مواهب بلدنا». إضافة فقط: مفيش أي قاعدة قديمة اتغيرت.
+   الألوان متظبطة على ثيم المنصة الغامق (كروت كحلي + ذهبي). */
+.tl-lead { margin: 0 0 10px; font-size: .92rem; line-height: 1.9; color: #C9BEF5; }
+.tl-badges { display: flex; gap: 7px; flex-wrap: wrap; }
+.tl-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: rgba(255, 210, 74, .12); border: 1px solid rgba(255, 210, 74, .48); color: #ffe9a8; }
+
+/* أنواع التسجيل: صفوف قابلة للتوسّع */
+.tl-kind { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .10); }
+.tl-kind:first-of-type { border-top: 0; padding-top: 2px; }
+.tl-kind-ic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #ffe98a, #ffd24a 55%, #e8b000); box-shadow: 0 6px 15px rgba(246, 197, 20, .26), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.tl-kind-ic svg { display: block; }
+.tl-kind-tx { flex: 1 1 auto; min-width: 0; }
+.tl-kind-tx b { display: block; font-size: .96rem; font-weight: 900; color: #fff; line-height: 1.35; }
+.tl-kind-tx span { display: block; margin-top: 2px; font-size: .77rem; line-height: 1.85; color: #C9BEF5; }
+.tl-more { display: inline-block; margin-top: 5px; font-size: .76rem; font-weight: 800; color: #ffd24a; text-decoration: underline; }
+.tl-go { flex: 0 0 auto; align-self: center; min-height: 38px; padding: 8px 14px; border: 0; border-radius: 11px; font-size: .82rem; font-weight: 900; color: #3a2c00; background: linear-gradient(180deg, #ffe98a, #ffd24a 60%, #f0c000); box-shadow: 0 6px 14px rgba(246, 197, 20, .3); }
+.tl-go:active { transform: translateY(1px); }
+
+/* اختيار نوع التسجيل */
+.tl-type { display: flex; gap: 7px; margin: 0 0 12px; }
+.tl-chip { flex: 1 1 0; position: relative; display: block; }
+.tl-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tl-chip span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 6px; border-radius: 13px; border: 1.5px solid rgba(255, 255, 255, .20); background: rgba(255, 255, 255, .07); color: #D8D0FF; font-size: .86rem; font-weight: 800; text-align: center; line-height: 1.2; transition: background .15s, border-color .15s, color .15s; }
+.tl-chip input:checked + span { background: linear-gradient(180deg, #ffe98a, #ffd24a 60%, #f0c000); border-color: #d9a800; color: #3a2c00; box-shadow: 0 6px 14px rgba(246, 197, 20, .3); }
+.tl-chip input:focus-visible + span { outline: 2px solid #ffd24a; outline-offset: 2px; }
+
+/* معاينة الرسالة */
+.tl-prev { margin: 4px 0 12px; padding: 12px; border-radius: 13px; background: rgba(255, 255, 255, .06); border: 1px dashed rgba(255, 210, 74, .42); color: #EDE9FF; font-size: .8rem; line-height: 1.95; white-space: pre-line; word-break: break-word; }
+.tl-prev-lbl { display: block; margin: 0 0 6px; font-size: .74rem; font-weight: 800; color: #C9BEF5; }
+
+.tl-err { display: none; margin: 0 0 10px; padding: 9px 12px; border-radius: 11px; background: rgba(224, 56, 74, .18); border: 1px solid #e0384a; color: #ffd6d6; font-size: .82rem; font-weight: 700; line-height: 1.7; }
+.tl-err.on { display: block; }
+.tl-note { margin: 10px 0 0; font-size: .76rem; line-height: 1.85; color: #C9BEF5; }
+.tl-note b { color: #fff; }
+
+/* بلوك الدخول من الرئيسية */
+.tl-link { display: flex; align-items: center; gap: 11px; width: 100%; margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; border: 1px solid rgba(255, 210, 74, .45); text-align: right; color: #fff; position: relative; overflow: hidden; background: radial-gradient(120% 170% at 100% 0%, rgba(255, 210, 74, .26), rgba(139, 118, 232, .16) 46%, rgba(31, 26, 51, 0) 72%), linear-gradient(160deg, #1F1A33, #5E509C); box-shadow: 0 8px 20px rgba(31, 26, 51, .40), inset 0 1px 0 rgba(255, 255, 255, .10); }
+.tl-link::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffd24a, #ff8a3d 50%, #9982FF); }
+.tl-ic { position: relative; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #ffe98a, #ffd24a 55%, #e8b000); box-shadow: 0 6px 16px rgba(246, 197, 20, .34), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.tl-ic svg { display: block; }
+.tl-tx { flex: 1; min-width: 0; }
+.tl-tx b { display: block; font-size: .95rem; font-weight: 900; line-height: 1.35; }
+.tl-tx span { display: block; font-size: .76rem; color: #C9BEF5; line-height: 1.5; margin-top: 1px; }
+.tl-ar { flex: 0 0 auto; color: #ffd24a; font-weight: 900; font-size: 1.1rem; line-height: 1; }
+
+@media (max-width: 360px) {
+  .tl-kind { gap: 8px; }
+  .tl-kind-ic { width: 36px; height: 36px; border-radius: 11px; }
+  .tl-kind-ic svg { width: 20px; height: 20px; }
+  .tl-kind-tx b { font-size: .9rem; }
+  .tl-kind-tx span { font-size: .73rem; }
+  .tl-go { padding: 7px 11px; font-size: .78rem; }
+  .tl-chip span { font-size: .8rem; padding: 7px 4px; }
+  .tl-link { gap: 9px; padding: 10px 11px; }
+  .tl-ic { width: 34px; height: 34px; border-radius: 11px; }
+  .tl-ic svg { width: 19px; height: 19px; }
+  .tl-tx b { font-size: .9rem; }
+  .tl-tx span { font-size: .72rem; }
+}
