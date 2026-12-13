@@ -117,7 +117,7 @@
 }
 .mb-nav .nv-brand img {
   width: 28px; height: 28px;
-  border-radius: 50%;
+  border-radius: 9px;
   border: 2px solid var(--yellow, #f6c514);
   display: block;
 }
