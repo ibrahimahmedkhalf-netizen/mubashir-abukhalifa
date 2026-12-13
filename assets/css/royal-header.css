@@ -1,7 +1,7 @@
 /* الترويسة الملكية — طبقة فوق .hero القديمة. مفيش أي تغيير على باقي الصفحة. */
 .hero.royal{
   position:relative;overflow:hidden;
-  padding:24px 16px 68px;
+  padding:58px 16px 68px;
   border-radius:0 0 30px 30px;
   background:
     radial-gradient(760px 460px at 50% -14%,rgba(31,107,255,.60),transparent 66%),
@@ -21,16 +21,12 @@
 
 /* لوحة اللوجو: إطار ذهبي مزدوج + هالة */
 .hero.royal .plate{
-  position:relative;width:84%;max-width:300px;padding:4px;border-radius:26px;
-  background:linear-gradient(135deg,#fff6c9,#f6c514 22%,#a97b06 46%,#f6c514 70%,#fff6c9 96%);
-  box-shadow:0 0 0 1px rgba(255,244,190,.30),0 20px 46px rgba(0,14,60,.6),
-             0 0 46px rgba(31,107,255,.55),0 0 90px rgba(31,107,255,.28);
+  position:relative;width:88%;max-width:330px;padding:0;border-radius:0;
+  background:none;box-shadow:none;
 }
-.hero.royal .plate-in{
-  border-radius:22px;padding:5px;background:#030b28;
-  box-shadow:inset 0 0 26px rgba(31,107,255,.55),inset 0 0 4px rgba(255,246,201,.5);
-}
-.hero.royal .plate img{display:block;width:100%;height:auto;border-radius:18px}
+.hero.royal .plate-in{padding:0;background:none;box-shadow:none;border-radius:0}
+.hero.royal .plate img{display:block;width:100%;height:auto;border-radius:0;
+  filter:drop-shadow(0 10px 24px rgba(0,10,40,.5))}
 
 /* فاصل ذهبي بمعيّن */
 .hero.royal .rule{position:relative;width:76%;max-width:310px;height:2px;
@@ -58,19 +54,18 @@
 .hero.royal .founder{position:relative;display:flex;flex-direction:column;align-items:center;
   margin-top:4px;padding-bottom:4px}
 .hero.royal .photo{position:relative;display:block;z-index:1}
-.hero.royal .photo::before{content:"";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
-  width:128px;height:128px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(95,176,255,.42),rgba(31,107,255,.12) 56%,transparent 74%)}
-.hero.royal .photo img{position:relative;display:block;height:74px;width:auto;
+.hero.royal .photo::before{content:"";position:absolute;left:50%;top:52.3%;transform:translate(-50%,-50%);
+  width:118%;height:118%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(9,26,58,.99) 0%,rgba(11,37,69,.99) 84%,rgba(11,34,64,.92) 91%,rgba(11,34,64,0) 100%)}
+.hero.royal .photo img{position:relative;display:block;height:112px;width:112px;border-radius:50%;
   filter:drop-shadow(0 10px 18px rgba(0,10,40,.55))}
-.hero.royal .nameplate{position:relative;z-index:3;margin-top:-8px;text-align:center;
-  background:linear-gradient(180deg,rgba(5,16,48,.96),rgba(2,7,26,.98));
-  border:2px solid var(--gold,#f6c514);border-radius:14px;padding:5px 20px;
-  box-shadow:0 0 0 1px rgba(255,246,201,.35),0 0 26px rgba(246,197,20,.40),
-             0 10px 24px rgba(0,10,40,.55)}
-.hero.royal .nameplate b{display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:1rem;
-  color:#ffd75e;text-shadow:0 1px 6px rgba(0,0,0,.6);line-height:1.35}
-.hero.royal .nameplate span{display:block;font-size:.64rem;color:#ffe9a0;font-weight:600;opacity:.95}
+.hero.royal .nameplate{position:relative;z-index:3;margin-top:10px;text-align:center;
+  background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.hero.royal .nameplate b{display:block;font-family:"Tajawal",system-ui,sans-serif;font-weight:800;font-size:1.14rem;
+  color:#C09300;line-height:1.35;letter-spacing:.2px;
+  text-shadow:0 1px 2px rgba(2,10,30,.95),0 2px 10px rgba(2,10,30,.85),0 0 22px rgba(2,10,30,.65)}
+.hero.royal .nameplate span{display:block;margin-top:2px;font-size:.72rem;color:#ffe9a0;font-weight:700;
+  text-shadow:0 1px 6px rgba(2,10,30,.85)}
 
 /* شريط الأدوات */
 .hero.royal .tools{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -123,7 +118,7 @@
   .hero.royal .founder{position:relative;padding-right:44px}
   .hero.royal .founder::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
     width:1px;height:170px;background:linear-gradient(180deg,transparent,rgba(246,197,20,.55),transparent)}
-  .hero.royal .photo img{height:92px}
+  .hero.royal .photo img{height:132px;width:132px}
   .hero.royal .tools{flex-direction:row;align-items:center;gap:12px;margin-top:22px;
     padding-top:18px;border-top:1px solid rgba(120,175,255,.20)}
   .hero.royal .srch{flex:1 1 auto;max-width:560px}

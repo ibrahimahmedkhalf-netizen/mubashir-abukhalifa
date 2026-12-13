@@ -10,7 +10,7 @@
   align-items:center;
   justify-content:center;
   background:
-    radial-gradient(60% 55% at 50% 42%, #10306e 0%, #0a1e47 45%, #050d26 100%);
+    radial-gradient(58% 52% at 50% 40%, #12305e 0%, #0b2545 58%, #0b2545 100%);
   opacity:1;
   transition:opacity .45s ease;
   -webkit-tap-highlight-color:transparent;
@@ -34,7 +34,7 @@
 
 .splash-logo{
   display:block;
-  width:min(84vw,340px);
+  width:min(78vw,330px);
   height:auto;
   margin:0;
   filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));

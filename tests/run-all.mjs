@@ -115,7 +115,7 @@ const jsFiles = (await readdir(R('assets/js'))).filter((f) => f.endsWith('.js'))
 
 check('كل الصفحات بتستخدم نفس نسخة الأصول (?v=)', () => {
   const versions = new Set();
-  for (const f of [...htmlFiles, ...jsFiles, 'sw.js']) {
+  for (const f of [...htmlFiles, ...jsFiles, 'sw.js', 'manifest.webmanifest']) {
     const s = read(f);
     for (const m of s.matchAll(/\?v=([A-Za-z0-9._-]+)/g)) versions.add(m[1]);
   }
