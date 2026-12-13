@@ -1,4 +1,5 @@
 /* home2.js — الرئيسية الجديدة (B2)
+/* WEBP_SWAP: صور المصغّرات بقت webp */
    اختيار المنطقة من نص العنوان، اختصارات بصور حقيقية من الأنشطة المسجلة،
    وأقسام بتعرض بيانات فعلية بس. مفيش أي بيانات وهمية. */
 (function () {
@@ -56,7 +57,7 @@
   function thumb(e) {
     var p = (e && e.photos && e.photos[0]) || e.logo || '';
     if (!p) return '';
-    return String(p).replace('assets/uploads/', 'assets/thumbs/');
+    return String(p).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
   }
   function norm(t) {
     return String(t || '')

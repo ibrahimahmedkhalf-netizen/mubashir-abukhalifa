@@ -1,4 +1,5 @@
 /* app.js — واجهة التطبيق */
+/* WEBP_SWAP: صور المصغّرات بقت webp */
 (function () {
   'use strict';
 
@@ -145,7 +146,7 @@
   /* صورة الإعلان: نستخدم المصغّر لو موجود، ولو مش موجود نرجع للأصل */
   function adImg(src) {
     const full = String(src || '');
-    const thumb = full.replace('assets/uploads/', 'assets/thumbs/');
+    const thumb = full.replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
     const fb = escH(full).replace(/'/g, '\\x27');
     return '<img src="' + escH(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + fb + '\'">';
   }
@@ -233,7 +234,7 @@
       a.href = canvas.toDataURL('image/png');
       a.click();
     };
-    img.src = 'assets/img/frame.jpg';
+    img.src = 'assets/img/frame.webp';
   });
 
   /* ---------- أفكار منشورات (أوفلاين) ---------- */

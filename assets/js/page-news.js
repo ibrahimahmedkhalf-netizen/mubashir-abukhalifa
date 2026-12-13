@@ -6,7 +6,7 @@
 
   var PAGE_NAME = 'مباشر من أبوخليفة';
   var PAGE_URL = 'https://www.facebook.com/qaryetabokhalifa';
-  var LOGO = 'assets/img/logo-primary-256.png';
+  var LOGO = 'assets/img/logo-primary-256.webp';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
