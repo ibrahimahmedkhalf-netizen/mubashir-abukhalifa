@@ -30,7 +30,7 @@
       : '<span class="nf-src">المصدر: ' + esc(n.source_name) + '</span>';
     var others = (n.also_reported_by || []).length
       ? '<div class="nf-others">نُقل كذلك عن: ' + n.also_reported_by.map(function (o) { return esc(o.source_name); }).join('، ') + '</div>' : '';
-    return '<article class="nf-card">' + img +
+    return '<article class="nf-card" data-nid="' + esc(n.id || '') + '">' + img +
       '<div class="nf-top"><img class="nf-logo" src="' + LOGO + '" alt="مباشر من أبوخليفة" loading="lazy">' + badge +
       '<span class="nf-time">' + when(n.published_at) + '</span></div>' +
       '<h3 class="nf-title">' + esc(n.title) + '</h3>' +

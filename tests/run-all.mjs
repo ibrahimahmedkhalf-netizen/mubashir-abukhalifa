@@ -151,6 +151,28 @@ check('sw.js فيه نسخة كاش واحدة ومطابقة لنسخة الأ�
   const token = [...read('index.html').matchAll(/\?v=([A-Za-z0-9._-]+)/g)].map((x) => x[1])[0];
   assert(v.includes(token), 'نسخة الكاش ' + v + ' مش فيها نسخة الأصول ' + token);
 });
+check('كل صفحة خبر فيها صف مشاركة وأيقونات تواصل', () => {
+  const arts = htmlFiles.filter((f) => /<article class="art">/.test(read(f)));
+  assert(arts.length >= 8, 'عدد صفحات الأخبار ' + arts.length);
+  const bad = [];
+  for (const f of arts) {
+    const s = read(f);
+    if (!/data-shr-url="https?:\/\/[^"]+"/.test(s)) bad.push(f + ': مفيش رابط مشاركة');
+    if (!/class="shr-i shr-i-wa"/.test(s) || !/class="shr-i shr-i-fb"/.test(s) || !/class="shr-i shr-i-tg"/.test(s) || !/data-shr-copy/.test(s)) bad.push(f + ': أيقونات ناقصة');
+    if (!/assets\/css\/share\.css/.test(s) || !/assets\/js\/share\.js/.test(s)) bad.push(f + ': ملفات المشاركة مش متحمّلة');
+  }
+  assert(!bad.length, bad.slice(0, 3).join(' | '));
+});
+check('كل صفحة خبر بتشارك رابطها هي نفسه', () => {
+  const bad = [];
+  for (const f of htmlFiles.filter((x) => /<article class="art">/.test(read(x)))) {
+    const s = read(f);
+    const og = (s.match(/<meta property="og:url" content="([^"]+)"/) || [])[1] || '';
+    const shr = (s.match(/data-shr-url="([^"]+)"/) || [])[1] || '';
+    if (!og || shr !== og) bad.push(f + ': ' + shr + ' ≠ ' + og);
+  }
+  assert(!bad.length, bad.slice(0, 3).join(' | '));
+});
 check('index.html بيحمّل سكربت التنقّل', () => assert(/assets\/js\/ux-nav\.js/.test(read('index.html')), 'ux-nav.js مش موجود في index.html'));
 
 /* ═══════════ ٣) البوابة ═══════════ */
@@ -251,6 +273,14 @@ if (!puppeteer || !existsSync(CHROME)) {
     if (cards !== dir.entries.length) bad('الدليل بيعرض كل الأنشطة', 'ظهر ' + cards + ' من ' + dir.entries.length);
     else ok('الدليل بيعرض كل الأنشطة (' + cards + ')');
 
+    const dirShare = await p.evaluate(() => {
+      const es = [...document.querySelectorAll('#dir-list .entry')];
+      return { entries: es.length, withRow: es.filter((e) => e.querySelector('.shr-row .shr-i-wa') && e.querySelector('.shr-row .shr-i-fb') && e.querySelector('.shr-row .shr-i-tg') && e.querySelector('.shr-row [data-shr-copy]')).length };
+    });
+    if (dirShare.withRow !== dirShare.entries) bad('كل كارت نشاط فيه صف أيقونات مشاركة', 'ظهر في ' + dirShare.withRow + ' من ' + dirShare.entries);
+    else ok('كل كارت نشاط فيه صف أيقونات مشاركة (' + dirShare.withRow + ')');
+
+
     // اختيار قسم ينزل على النتايج
     const before = await p.evaluate(() => Math.round(scrollY));
     await p.evaluate(() => { const t = document.querySelector('[data-sc]'); if (t) t.click(); });
@@ -267,6 +297,31 @@ if (!puppeteer || !existsSync(CHROME)) {
     const results = await p.evaluate(() => document.querySelectorAll('#jp-results .jp-card, #jp-results article').length);
     if (sr.status() !== 200 || results < 1) bad('البحث بيرجع نتايج', 'نتايج: ' + results + ' لكلمة ' + sampleName);
     else ok('البحث بيرجع نتايج (' + results + ' نتيجة لكلمة «' + sampleName + '»)');
+
+    await p.goto(base + '/index.html#news', { waitUntil: 'load', timeout: 60000 });
+    await p.waitForFunction(() => document.querySelectorAll('#posts .pn-row').length > 5, { timeout: 30000 }).catch(() => {});
+    await sleep(1200);
+    const newsShare = await p.evaluate(() => {
+      const cards = [...document.querySelectorAll('#posts .pn-row')];
+      const withRow = cards.filter((c) => {
+        const w = c.closest('.shr-wrap');
+        const r = w && w.querySelector('.shr-row');
+        return !!(r && r.querySelector('.shr-i-wa') && r.querySelector('.shr-i-fb') && r.querySelector('.shr-i-tg') && r.querySelector('[data-shr-copy]'));
+      }).length;
+      return { cards: cards.length, withRow };
+    });
+    if (!newsShare.cards || newsShare.withRow !== newsShare.cards) bad('كل كارت خبر فيه صف أيقونات مشاركة', 'ظهر في ' + newsShare.withRow + ' من ' + newsShare.cards);
+    else ok('كل كارت خبر فيه صف أيقونات مشاركة (' + newsShare.withRow + ')');
+
+    const shareLink = await p.evaluate(() => {
+      const card = [...document.querySelectorAll('#posts .pn-row')].find((c) => /news-.*\.html$/.test(c.getAttribute('href') || ''));
+      if (!card) return null;
+      const w = card.closest('.shr-wrap');
+      const wa = w.querySelector('.shr-i-wa').getAttribute('href');
+      return { ok: decodeURIComponent(wa).indexOf(card.getAttribute('href')) >= 0 };
+    });
+    if (shareLink && !shareLink.ok) bad('رابط المشاركة بيوّدي على صفحة الخبر', 'الرابط مش جوه لينك الخبر');
+    else if (shareLink) ok('رابط المشاركة بيوّدي على صفحة الخبر');
 
     if (errs.length) bad('صفر أخطاء JavaScript', errs.slice(0, 2).join(' | '));
     else ok('صفر أخطاء JavaScript');

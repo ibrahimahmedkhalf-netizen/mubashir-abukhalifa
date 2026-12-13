@@ -1,12 +1,13 @@
-/* share.css — ستايل زرار المشاركة والقائمة البديلة. إضافة بس: مابيغيّرش أي ستايل موجود. */
+/* share.css — ستايل زرار المشاركة وصف أيقونات التواصل والقائمة البديلة.
+   إضافة بس: مابيغيّرش أي ستايل موجود. */
 
+/* ---------- زرار المشاركة المختصر ---------- */
 .shr-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:28px;height:28px;border-radius:9px;background:rgba(44,38,74,.74);border:1px solid rgba(255,255,255,.2);color:#ffd85c;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
 .shr-btn:hover{background:rgba(116,99,194,.88)}
 .shr-btn:active{transform:scale(.94)}
 .shr-btn:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
 .shr-btn svg{display:block}
 
-/* الزرار بالمقاس الكامل جوه كروت النشاط والأخبار */
 .shr-btn.shr-inline{width:auto;height:auto;min-height:34px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:rgba(246,197,20,.14);border-color:rgba(246,197,20,.4);color:#ffd85c;margin-top:8px}
 .shr-btn.shr-inline:hover{background:rgba(246,197,20,.24)}
 .shr-btn.shr-inline span{line-height:1}
@@ -23,7 +24,44 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .shr-app:hover{background:rgba(246,197,20,.22)}
 .shr-app:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
 
-/* القائمة البديلة */
+/* ---------- صف أيقونات التواصل ---------- */
+.shr-wrap{display:flex;flex-direction:column;min-width:0}
+.shr-wrap>.pn-row,.shr-wrap>.pn-hero{flex:1 1 auto}
+
+.shr-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;padding:0 2px}
+.shr-i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e6edfb;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease;padding:0;font:inherit}
+.shr-i:hover{transform:translateY(-1px)}
+.shr-i:active{transform:scale(.94)}
+.shr-i:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+.shr-i svg{display:block;pointer-events:none}
+.shr-i-wa{color:#63f094;border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.13)}
+.shr-i-wa:hover{background:rgba(37,211,102,.24)}
+.shr-i-fb{color:#9cc0ff;border-color:rgba(59,120,255,.45);background:rgba(59,120,255,.13)}
+.shr-i-fb:hover{background:rgba(59,120,255,.24)}
+.shr-i-tg{color:#8fd6ff;border-color:rgba(0,160,240,.45);background:rgba(0,160,240,.13)}
+.shr-i-tg:hover{background:rgba(0,160,240,.24)}
+.shr-i-cp{color:#ffd85c;border-color:rgba(246,197,20,.42);background:rgba(246,197,20,.11)}
+.shr-i-cp:hover{background:rgba(246,197,20,.22)}
+.shr-i-cp.on{background:rgba(246,197,20,.3);border-color:rgba(246,197,20,.75)}
+.shr-i-nat{color:#e6edfb;border-color:rgba(153,130,255,.45);background:rgba(153,130,255,.14)}
+.shr-i-nat:hover{background:rgba(153,130,255,.26)}
+
+/* صف الأيقونات جوه كارت النشاط */
+.entry .shr-row{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+/* صف الأيقونات جوه الإعلان */
+.ad-body .shr-row{margin-top:10px}
+/* صف الأيقونات جوه نتايج البحث */
+.jp-acts .shr-row{margin:0;padding:0;width:100%}
+
+/* ---------- صفحة الخبر ---------- */
+.shr-row-art{margin:2px 0 16px;gap:8px}
+.shr-row-art .shr-i{width:38px;height:38px;border-radius:12px}
+
+/* ---------- رسالة النسخ ---------- */
+.shr-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:10000;background:#2C264A;color:#ffe27a;border:1px solid rgba(246,197,20,.5);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.shr-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- القائمة البديلة ---------- */
 .shr-back{position:fixed;inset:0;background:rgba(2,6,20,.62);z-index:9998}
 .shr-menu{position:fixed;z-index:9999;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,92vw);background:#2C264A;border:1px solid rgba(246,197,20,.35);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:12px;display:flex;flex-direction:column;gap:8px}
 .shr-mh{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:14px;padding:0 4px 2px}
@@ -31,6 +69,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .shr-mi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
 .shr-mi:hover{background:rgba(255,255,255,.12)}
 .shr-wa{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.45);color:#c8ffd8}
+.shr-fb{background:rgba(59,120,255,.16);border-color:rgba(59,120,255,.45);color:#cfe0ff}
 .shr-tg{background:rgba(144,122,240,.16);border-color:rgba(144,122,240,.45);color:#9982FF}
 .shr-cp.on{background:rgba(246,197,20,.22);border-color:rgba(246,197,20,.6);color:#ffe27a}
 .shr-url{font-size:11px;color:#7F6CD4;text-align:center;word-break:break-all;padding:2px 4px 0;direction:ltr}

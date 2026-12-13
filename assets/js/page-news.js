@@ -60,7 +60,7 @@
       ? '<div class="pn-hero-media"><img src="' + esc(it.image) + '" alt="" loading="lazy">' +
         '<span class="pn-badge">' + esc(fmtDate(it.published_at)) + '</span></div>'
       : '';
-    return '<a class="pn-hero" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow">' +
+    return '<a class="pn-hero" data-nid="' + esc(it.id || '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow">' +
       media +
       '<div class="pn-hero-body">' + (it.image ? '' : '<span class="pn-date">' + esc(fmtDate(it.published_at)) + '</span>') +
       '<h3>' + esc(it.title) + '</h3>' +
@@ -73,7 +73,7 @@
     var thumb = it.image
       ? '<div class="pn-row-thumb"><img src="' + esc(it.image) + '" alt="" loading="lazy"></div>'
       : '';
-    return '<a class="pn-row" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow">' + thumb +
+    return '<a class="pn-row" data-nid="' + esc(it.id || '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow">' + thumb +
       '<div class="pn-row-body"><h4>' + esc(it.title) + '</h4>' +
       (excerpt ? '<p>' + esc(excerpt) + '</p>' : '') +
       '<div class="pn-row-meta"><span>' + esc(fmtDate(it.published_at)) + '</span></div></div></a>';
