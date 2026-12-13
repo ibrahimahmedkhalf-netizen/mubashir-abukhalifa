@@ -103,15 +103,15 @@
 .pt-card h2{margin:9px 0 0;font-size:1.08rem;font-weight:900;color:#fff;line-height:1.4}
 .pt-sub{margin:5px 0 0;font-size:.8rem;line-height:1.65;color:#937DF5}
 .pt-body{display:flex;flex-direction:column;align-items:center;padding:12px 14px 16px}
-.pt-frame{position:relative;width:min(100%,264px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000814;border:1px solid rgba(255,210,74,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.pt-frame{position:relative;width:min(100%,640px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000814;border:1px solid rgba(255,210,74,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .pt-video{display:block;width:100%;height:100%;object-fit:cover;background:#000814}
-.pt-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,8,20,.34),rgba(0,8,20,.72));color:#fff;font:inherit;padding:0}
-.pt-play-ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;padding-left:4px;background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;box-shadow:0 10px 24px rgba(246,197,20,.42),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .12s ease}
+.pt-play{position:absolute;inset:0;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:8px;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,8,20,0) 60%,rgba(0,8,20,.7));color:#fff;font:inherit;padding:0 12px 12px}
+.pt-play-ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;padding-left:4px;background:linear-gradient(180deg,#ffe98a,#ffd24a 55%,#e8b000);color:#241a00;box-shadow:0 10px 24px rgba(246,197,20,.42),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .12s ease}
 .pt-play-tx{font-size:.84rem;font-weight:900;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .pt-play:active .pt-play-ic{transform:scale(.96)}
 .pt-note{margin:10px 0 0;font-size:.71rem;line-height:1.6;color:#8571DD;text-align:center;max-width:290px}
 .pt-card.is-playing .pt-play{display:none}
-@media (min-width:720px){.pt-body{padding:14px 16px 18px}.pt-frame{width:300px}.pt-sub{font-size:.84rem}}
+@media (min-width:720px){.pt-body{padding:14px 16px 18px}.pt-frame{width:640px}.pt-sub{font-size:.84rem}}
 </style>
 <link rel="stylesheet" href="assets/css/home-layout.css?v=20261221">
 <link rel="stylesheet" href="assets/css/tagline-fit.css?v=20261221">
@@ -294,11 +294,11 @@
       <div class="pt-head">
         <span class="pt-badge"><span class="pt-dot" aria-hidden="true"></span> فيديو المنصة</span>
         <h2>جولة في المنصة</h2>
-        <p class="pt-sub">شوف المنصة وهي شغالة: الأقسام، البحث، بيانات الأنشطة، وأرقام الطوارئ — ٤٣ ثانية.</p>
+        <p class="pt-sub">شوف المنصة وهي شغالة: الأقسام، البحث، بيانات الأنشطة، وأرقام الطوارئ — ٥٤ ثانية.</p>
       </div>
       <div class="pt-body">
         <div class="pt-frame">
-          <video class="pt-video" id="pt-video" width="1080" height="1920" poster="assets/video/platform-tour-poster.jpg" preload="none" playsinline webkit-playsinline data-src="assets/video/platform-tour.mp4?v=20261221" aria-label="فيديو جولة في المنصة"></video>
+          <video class="pt-video" id="pt-video" width="1920" height="1080" poster="assets/video/mubashir-promo-poster.webp?v=20261214" preload="none" playsinline webkit-playsinline data-src="assets/video/mubashir-promo-16x9.mp4?v=20261214" aria-label="فيلم مباشر من أبوخليفة — فيديو تعريفي بالمنصة"></video>
           <button class="pt-play" id="pt-play" type="button" aria-label="شغّل فيديو جولة في المنصة">
             <span class="pt-play-ic" aria-hidden="true">▶</span>
             <span class="pt-play-tx">شغّل الفيديو</span>
