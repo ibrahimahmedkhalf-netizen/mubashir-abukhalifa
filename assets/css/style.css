@@ -1,19 +1,19 @@
 :root {
   --navy: #0B0826;
-  --blue: #6C55D6;
+  --blue: #806DD6;
   --red: #e00000;
   --yellow: #f0c000;
   --bg: #eaf0fb;
   --card: #ffffff;
   --ink: #1c2430;
-  --muted: #5d6b7d;
+  --muted: #4B407D;
   --radius: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-  background: radial-gradient(1200px 500px at 50% -80px, rgba(0,72,216,.18), transparent 70%), linear-gradient(180deg, #dfe8f8 0%, #eaf0fb 40%, #f4f7fd 100%);
+  background: radial-gradient(1200px 500px at 50% -80px, rgba(130,110,216,.18), transparent 70%), linear-gradient(180deg, #dfe8f8 0%, #eaf0fb 40%, #f4f7fd 100%);
   background-attachment: fixed;
   color: var(--ink);
   direction: rtl;
@@ -25,7 +25,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------- header ---------- */
 .hero {
-  background: linear-gradient(160deg, #0B0826 0%, var(--navy) 35%, #4B36B8 75%, var(--blue) 100%);
+  background: linear-gradient(160deg, #0B0826 0%, var(--navy) 35%, #6E5EB8 75%, var(--blue) 100%);
   color: #fff;
   padding: 28px 20px 70px;
   text-align: center;
@@ -55,7 +55,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: var(--radius);
   padding: 18px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 18px rgba(18, 41, 75, .08);
+  box-shadow: 0 4px 18px rgba(45,38,75, .08);
 }
 .card h2 {
   font-size: 1.2rem; font-weight: 800; color: var(--navy);
@@ -72,7 +72,7 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: 0 -3px 14px rgba(0,0,0,.25);
 }
 .tabbar button {
-  flex: 1; background: none; border: 0; color: #c9d6e8;
+  flex: 1; background: none; border: 0; color: #8B76E8;
   padding: 12px 4px 10px; font-size: .82rem;
   border-top: 3px solid transparent;
 }
@@ -104,7 +104,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .btn:hover { opacity: .92; }
 .btn.green { background: #178a4c; }
-.btn.gray { background: #6c7a8c; }
+.btn.gray { background: #54478C; }
 .btn.red { background: var(--red); }
 .btn.yellow { background: var(--yellow); color: var(--navy); }
 .frame-stage {
@@ -181,13 +181,13 @@ button { font-family: inherit; cursor: pointer; }
 .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cat-tile {
   background: linear-gradient(180deg, #f4f8ff, #eaf1fe);
-  border: 1px solid #d7e3fb; border-radius: 12px;
+  border: 1px solid #9780FB; border-radius: 12px;
   padding: 9px 3px 7px; text-align: center; color: var(--navy);
   font-family: inherit; font-size: .7rem; font-weight: 700; line-height: 1.25;
 }
 .cat-tile .ic { display: block; font-size: 1.25rem; margin-bottom: 3px; }
 .cat-tile b { display: block; font-size: .7rem; font-weight: 700; }
-.cat-tile:active { background: #e2ecff; }
+.cat-tile:active { background: #9982FF; }
 
 /* بحث وشرائح */
 .dir-search { position: relative; margin-bottom: 10px; }
@@ -196,7 +196,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1.5px solid #d8dfe9; border-radius: 12px;
   font-family: inherit; font-size: .95rem; background: #fbfcfe; color: var(--ink);
 }
-.dir-search input:focus { outline: 2px solid rgba(0,72,216,.25); border-color: var(--blue); }
+.dir-search input:focus { outline: 2px solid rgba(130,110,216,.25); border-color: var(--blue); }
 .dir-search .sico { position: absolute; top: 50%; transform: translateY(-50%); right: 14px; font-size: 1rem; opacity: .65; }
 
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; }
@@ -206,7 +206,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 999px; padding: 7px 14px; font-size: .86rem; font-weight: 700; font-family: inherit;
 }
 .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-.chip.spec { border-color: #cfe0ff; background: #f2f7ff; font-weight: 600; font-size: .8rem; padding: 6px 12px; }
+.chip.spec { border-color: #9982FF; background: #f2f7ff; font-weight: 600; font-size: .8rem; padding: 6px 12px; }
 .chip.spec.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .dir-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; }
@@ -214,7 +214,7 @@ button { font-family: inherit; cursor: pointer; }
 /* كارت النشاط */
 .entry {
   background: #fff; border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
-  box-shadow: 0 3px 14px rgba(18, 41, 75, .07); border-right: 4px solid var(--yellow);
+  box-shadow: 0 3px 14px rgba(45,38,75, .07); border-right: 4px solid var(--yellow);
 }
 .entry .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .entry h3 { font-size: 1rem; color: var(--navy); font-weight: 800; }
@@ -258,7 +258,7 @@ button { font-family: inherit; cursor: pointer; }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: .86rem; margin: 6px 0 10px; }
 .check input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
 .preview {
-  background: #f7f9fc; border: 1px solid #dbe6fb; border-radius: 12px;
+  background: #f7f9fc; border: 1px solid #9780FB; border-radius: 12px;
   padding: 12px; font-size: .86rem; white-space: pre-line; margin: 10px 0 14px;
   line-height: 1.75;
 }
@@ -289,13 +289,13 @@ button { font-family: inherit; cursor: pointer; }
 .biz-logo.sm { width: 52px; height: 52px; border-radius: 14px; }
 .biz-logo.lg { width: 86px; height: 86px; border-radius: 22px; }
 .biz-logo .logo-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #e8eefb, #d3def4); color: #3a5190; font-weight: 800; font-size: 1.4rem; }
+  background: linear-gradient(145deg, #e8eefb, #927CF4); color: #564990; font-weight: 800; font-size: 1.4rem; }
 .biz-logo.lg .logo-ph { font-size: 2.4rem; }
 .thumbs { display: flex; gap: 6px; margin-top: 10px; }
 .thumbs .th { position: relative; flex: 1; aspect-ratio: 4/3; max-width: 33%; border-radius: 10px; overflow: hidden; background: #eef2f8; }
 .thumbs .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumbs .th.fit-contain img { object-fit: contain; }
-.thumbs .th em { position: absolute; inset: 0; background: rgba(0,18,58,.6); color: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; }
+.thumbs .th em { position: absolute; inset: 0; background: rgba(35,30,58,.6); color: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; }
 
 /* معرض صور النشاط: صورة كبيرة + شريط مصغرات (نفس الشكل لكل الأنشطة) */
 .g-gal { margin-top: 10px; }
@@ -305,7 +305,7 @@ button { font-family: inherit; cursor: pointer; }
 .g-strip { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px;
   scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
 .g-strip::-webkit-scrollbar { height: 4px; }
-.g-strip::-webkit-scrollbar-thumb { background: rgba(120,150,220,.45); border-radius: 4px; }
+.g-strip::-webkit-scrollbar-thumb { background: rgba(132,112,220,.45); border-radius: 4px; }
 .g-t { flex: 0 0 auto; width: 68px; aspect-ratio: 1/1; padding: 0; border: 0; border-radius: 11px;
   overflow: hidden; background: #eef2f8; cursor: zoom-in; scroll-snap-align: start; }
 .g-t img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -313,7 +313,7 @@ button { font-family: inherit; cursor: pointer; }
 /* لوجو النشاط كصورة أساسية: إطار كحلي بلون البراند، اللوجو جوّاه كامل من غير قص */
 .g-mark { display: flex; align-items: center; justify-content: center; height: 300px; padding: 16px;
   border-radius: 14px; overflow: hidden; border: 1px solid rgba(246,197,20,.32);
-  background: radial-gradient(125% 130% at 50% 0%, #12306f 0%, #171047 54%, #001233 100%);
+  background: radial-gradient(125% 130% at 50% 0%, #43396F 0%, #2B2447 54%, #1F1A33 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 26px rgba(0,10,35,.35); }
 .g-mark img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;
   border-radius: 10px; box-shadow: 0 12px 26px rgba(0,8,28,.45); }
