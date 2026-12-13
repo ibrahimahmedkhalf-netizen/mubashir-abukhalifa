@@ -5,7 +5,7 @@
 .jp-back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:1.35rem;flex:0 0 auto}
 .jp-back:active{transform:scale(.95)}
-.jp-head h1{font-size:1.2rem;margin:0;color:#fff;font-weight:900;font-family:Cairo,Tajawal,sans-serif}
+.jp-head h1{font-size:1.2rem;margin:0;color:#fff;font-weight:900;font-family:"Cairo","Noto Sans Arabic",sans-serif}
 .jp-head p{margin:3px 0 0;font-size:.82rem;color:#8C77EA}
 .jp-wrap{max-width:860px;margin:0 auto;padding:8px 14px 40px;color:#e7eefb}
 .jp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:#917BF2;
@@ -21,7 +21,7 @@
 .jp-sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .jp-num{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:.85rem;
   color:#241a00;background:linear-gradient(180deg,#ffe98a,#f0b800);box-shadow:0 4px 10px rgba(var(--j-gold),.35)}
-.jp-sec-h h2{margin:0;font-size:1.02rem;color:#ffd75e;font-family:Cairo,Tajawal,sans-serif;
+.jp-sec-h h2{margin:0;font-size:1.02rem;color:#ffd75e;font-family:"Cairo","Noto Sans Arabic",sans-serif;
   border-right:5px solid;border-image:linear-gradient(180deg,rgb(var(--j-gold)),rgb(var(--j-red))) 1;padding-right:9px}
 .jp-total{margin-inline-start:auto;font-size:.78rem;color:#8C77EA;white-space:nowrap}
 .jp-sec-go{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 13px;border-radius:999px;
