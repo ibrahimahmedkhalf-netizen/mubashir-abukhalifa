@@ -1,7 +1,7 @@
 /* الترويسة الملكية — طبقة فوق .hero القديمة. مفيش أي تغيير على باقي الصفحة. */
 .hero.royal{
   position:relative;overflow:hidden;
-  padding:24px 16px 68px;
+  padding:58px 16px 68px;
   border-radius:0 0 30px 30px;
   background:
     radial-gradient(760px 460px at 50% -14%,rgba(31,107,255,.60),transparent 66%),
@@ -59,17 +59,17 @@
   margin-top:4px;padding-bottom:4px}
 .hero.royal .photo{position:relative;display:block;z-index:1}
 .hero.royal .photo::before{content:"";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
-  width:128px;height:128px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(95,176,255,.42),rgba(31,107,255,.12) 56%,transparent 74%)}
-.hero.royal .photo img{position:relative;display:block;height:74px;width:auto;
+  width:146px;height:146px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(9,26,58,.97) 0%,rgba(11,37,69,.95) 58%,rgba(11,37,69,.55) 68%,transparent 76%)}
+.hero.royal .photo img{position:relative;display:block;height:112px;width:112px;border-radius:50%;
   filter:drop-shadow(0 10px 18px rgba(0,10,40,.55))}
-.hero.royal .nameplate{position:relative;z-index:3;margin-top:-8px;text-align:center;
+.hero.royal .nameplate{position:relative;z-index:3;margin-top:8px;text-align:center;
   background:linear-gradient(180deg,rgba(5,16,48,.96),rgba(2,7,26,.98));
   border:2px solid var(--gold,#f6c514);border-radius:14px;padding:5px 20px;
   box-shadow:0 0 0 1px rgba(255,246,201,.35),0 0 26px rgba(246,197,20,.40),
              0 10px 24px rgba(0,10,40,.55)}
-.hero.royal .nameplate b{display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:1rem;
-  color:#ffd75e;text-shadow:0 1px 6px rgba(0,0,0,.6);line-height:1.35}
+.hero.royal .nameplate b{display:block;font-family:"Tajawal",system-ui,sans-serif;font-weight:800;font-size:1.06rem;
+  color:#C09300;text-shadow:0 1px 6px rgba(0,0,0,.55);line-height:1.35;letter-spacing:.2px}
 .hero.royal .nameplate span{display:block;font-size:.64rem;color:#ffe9a0;font-weight:600;opacity:.95}
 
 /* شريط الأدوات */
@@ -123,7 +123,7 @@
   .hero.royal .founder{position:relative;padding-right:44px}
   .hero.royal .founder::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
     width:1px;height:170px;background:linear-gradient(180deg,transparent,rgba(246,197,20,.55),transparent)}
-  .hero.royal .photo img{height:92px}
+  .hero.royal .photo img{height:132px;width:132px}
   .hero.royal .tools{flex-direction:row;align-items:center;gap:12px;margin-top:22px;
     padding-top:18px;border-top:1px solid rgba(120,175,255,.20)}
   .hero.royal .srch{flex:1 1 auto;max-width:560px}
