@@ -1,7 +1,7 @@
 /* joy.css — الشكل المبهج: ألوان وأيقونات وحركة خفيفة. إضافة فوق الأنماط الحالية، من غير حذف أي حاجة.
    الألوان من الهوية (ملكي، كحلي، أبيض، أحمر، دهبي) + ألوان مساعدة للأيقونات والكروت بس، مش للنص. */
 :root {
-  --j-blue: 47,107,255; --j-sky: 56,189,248; --j-teal: 20,184,166; --j-green: 34,197,94;
+  --j-blue: 124,92,232; --j-sky: 150,130,240; --j-teal: 20,184,166; --j-green: 34,197,94;
   --j-gold: 246,197,20; --j-orange: 251,146,60; --j-red: 239,68,68; --j-pink: 236,72,153; --j-purple: 139,92,246;
   --j-r: 16px;
 }
@@ -11,7 +11,7 @@
 
 /* شبكة الأقسام */
 .cat-grid .cat-tile {
-  background: linear-gradient(160deg, rgba(var(--jc, var(--j-blue)), .30), rgba(10, 26, 72, .78) 72%);
+  background: linear-gradient(160deg, rgba(var(--jc, var(--j-blue)), .30), rgba(43,37,72, .78) 72%);
   border-color: rgba(var(--jc, var(--j-blue)), .55);
   box-shadow: 0 3px 12px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion: reduce) { .cat-grid .cat-tile .ic { animation: none } }
 .cat-grid .cat-tile:active .ic { transform: scale(1.18) rotate(-6deg); }
 @media (hover: hover) { .cat-grid .cat-tile:hover .ic { transform: scale(1.12) rotate(-5deg); } }
-.cat-grid .cat-tile.big { border-color: rgba(var(--j-gold), .8); background: linear-gradient(160deg, rgba(var(--j-gold), .26), rgba(10, 26, 72, .8) 75%); }
+.cat-grid .cat-tile.big { border-color: rgba(var(--j-gold), .8); background: linear-gradient(160deg, rgba(var(--j-gold), .26), rgba(43,37,72, .8) 75%); }
 
 /* عناوين الكروت: شريط ملوّن بدل الخط الواحد */
 .card h2, .sec-title h2 { border-right: 5px solid; border-image: linear-gradient(180deg, rgb(var(--j-gold)), rgb(var(--j-red))) 1; padding-right: 10px; }
@@ -85,7 +85,7 @@
 
 /* ===== الدفعة التانية: كروت الدليل، تفاصيل النشاط، باقي التابات والصفحات ===== */
 .entry { --jc: var(--j-blue); border-top: 0; position: relative; overflow: hidden;
-  background: linear-gradient(165deg, rgba(var(--jc), .20), rgba(12, 28, 76, .9) 62%);
+  background: linear-gradient(165deg, rgba(var(--jc), .20), rgba(46,39,76, .9) 62%);
   border: 1px solid rgba(var(--jc), .45); }
 .entry::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px;
   background: linear-gradient(90deg, rgb(var(--jc)), rgb(var(--j-gold)), rgb(var(--jc))); }
@@ -125,19 +125,19 @@
 .hot, .hotline, .num-tile { transition: transform .15s; }
 
 /* الصفحات الفرعية: عن المنصة، المعرض، التثبيت، الخصوصية، 404 */
-.pg-head { background: linear-gradient(135deg, rgba(var(--j-blue), .55), rgba(12, 28, 76, .9)); border-bottom: 4px solid; border-image: linear-gradient(90deg, rgb(var(--j-red)), rgb(var(--j-gold)), rgb(var(--j-blue))) 1; }
+.pg-head { background: linear-gradient(135deg, rgba(var(--j-blue), .55), rgba(46,39,76, .9)); border-bottom: 4px solid; border-image: linear-gradient(90deg, rgb(var(--j-red)), rgb(var(--j-gold)), rgb(var(--j-blue))) 1; }
 .pg-back { border-radius: 999px; }
 .pg h2 { border-right: 5px solid; border-image: linear-gradient(180deg, rgb(var(--j-gold)), rgb(var(--j-red))) 1; padding-right: 10px; }
-.inst-os { border: 1px solid rgba(var(--j-sky), .45); background: linear-gradient(160deg, rgba(var(--j-sky), .18), rgba(12, 28, 76, .85)); border-radius: 16px; }
-.inst-btn { background: linear-gradient(180deg, #ffd84a, #f0b800); color: #06123a; border-radius: 14px; box-shadow: 0 6px 16px rgba(var(--j-gold), .35); }
-.inst-btn.alt { background: linear-gradient(180deg, #3b78ff, #0048d8); color: #fff; box-shadow: 0 6px 16px rgba(var(--j-blue), .4); }
+.inst-os { border: 1px solid rgba(var(--j-sky), .45); background: linear-gradient(160deg, rgba(var(--j-sky), .18), rgba(46,39,76, .85)); border-radius: 16px; }
+.inst-btn { background: linear-gradient(180deg, #ffd84a, #f0b800); color:#0B0826; border-radius: 14px; box-shadow: 0 6px 16px rgba(var(--j-gold), .35); }
+.inst-btn.alt { background: linear-gradient(180deg, #8B76E8, #806DD6); color: #fff; box-shadow: 0 6px 16px rgba(var(--j-blue), .4); }
 .inst-tip { border-right: 4px solid rgb(var(--j-green)); background: rgba(var(--j-green), .12); border-radius: 12px; }
 .warn { border-right: 4px solid rgb(var(--j-orange)); background: rgba(var(--j-orange), .12); border-radius: 12px; }
 .share, .pg .wa { border-radius: 14px; }
 
 
 /* ===== بطاقات الأقسام بالصور (3D خفيف): صورة مربعة بحواف مدورة وظل، والاسم تحتها ===== */
-.cat-grid .cat-tile.has-ph { padding: 6px 6px 8px; gap: 6px; justify-content: flex-start; background: linear-gradient(180deg, rgba(var(--jc, var(--j-blue)), .22), rgba(10, 26, 72, .88)); }
+.cat-grid .cat-tile.has-ph { padding: 6px 6px 8px; gap: 6px; justify-content: flex-start; background: linear-gradient(180deg, rgba(var(--jc, var(--j-blue)), .22), rgba(43,37,72, .88)); }
 .cat-grid .cat-tile.has-ph .ic { display: none; }
 .cat-tile .ph { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; position: relative; flex: none;
   background: rgba(var(--jc, var(--j-blue)), .35);
@@ -200,7 +200,7 @@
 .tabbar { border-radius: var(--j-r-l) var(--j-r-l) 0 0; }
 .tabbar button.active::after { height: 4px; left: 22%; right: 22%; }
 /* الأزرار: نفس الظل البارز */
-.btn { box-shadow: 0 6px 16px rgba(0, 72, 216, .38); }
+.btn { box-shadow: 0 6px 16px rgba(130,110,216, .38); }
 .btn.yellow, .chip.on { box-shadow: 0 4px 12px rgba(var(--j-gold), .4); }
 /* إيقاع المسافات: نفس البُعد بين الكروت */
 .entry { margin-bottom: var(--j-s3); }
@@ -209,5 +209,5 @@
 .cat-grid .cat-tile.has-ph:not(.big) { align-self: start; }
 
 /* سطر التنبيه الثابت: مستقلة وغير تابعة لجهة حكومية أو حزبية */
-.j-disc { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--j-r-s); border-right: 4px solid rgb(var(--j-gold)); background: rgba(var(--j-blue), .14); color: #dbe6ff; font-size: .8rem; line-height: 1.7; }
-.site-footer .j-disc { background: none; padding: 4px 8px 0 0; color: #b8c8ee; }
+.j-disc { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--j-r-s); border-right: 4px solid rgb(var(--j-gold)); background: rgba(var(--j-blue), .14); color: #9982FF; font-size: .8rem; line-height: 1.7; }
+.site-footer .j-disc { background: none; padding: 4px 8px 0 0; color: #8F79EE; }

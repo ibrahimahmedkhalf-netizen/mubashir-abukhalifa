@@ -31,7 +31,7 @@
   transform:translate(-50%,-50%);
   z-index:0;
   pointer-events:none;
-  background:radial-gradient(50% 50% at 50% 45%, rgba(86,150,255,.42) 0%, rgba(52,110,220,.18) 45%, rgba(6,18,52,0) 72%);
+  background:radial-gradient(50% 50% at 50% 45%, rgba(153,130,255,.42) 0%, rgba(132,112,220,.18) 45%, rgba(31,27,52,0) 72%);
 }
 
 .brand-lockup .logo{
