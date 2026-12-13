@@ -1,0 +1,37 @@
+/* خلفية الترويسة — مآذن الجامع (نسخة تجريبية، فرع hero-bg-mosque)
+   مفيش أي تغيير على اللوجو أو النص أو الأقسام. الخلفية طبقة تحت كل المحتوى.
+   النسختين بتتظبط بالكلاس على الـ body:
+     hv-a = مآذن بلون الترويسة الكحلي (هادية)
+     hv-b = مآذن بألوان الصورة الأصلية (سما وذهبي) + تعتيم خفيف */
+
+.hero.royal{--hero-bg:none;--hero-scrim:none}
+
+.hero.royal .hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--hero-scrim),var(--hero-bg);
+  background-size:cover,cover;
+  background-position:center top,center top;
+  background-repeat:no-repeat,no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.72) 66%,transparent 96%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.72) 66%,transparent 96%);
+}
+
+/* النسخة (أ): مآذن كحلي هادية */
+body.hv-a .hero.royal{--hero-bg:url(../img/hero/a-desktop.jpg)}
+
+/* النسخة (ب): ألوان الصورة الأصلية + تعتيم خفيف عشان النص يفضل مقروء */
+body.hv-b .hero.royal{
+  --hero-bg:url(../img/hero/b-desktop.jpg);
+  --hero-scrim:linear-gradient(180deg,rgba(2,7,31,.52) 0%,rgba(2,7,31,.22) 42%,rgba(2,7,31,.55) 100%);
+}
+
+/* الموبايل: الصورة قصيرة وبتذوب في خلفية الترويسة بنفسها (ألفا) */
+@media (max-width:640px){
+  .hero.royal .hero-bg{
+    background-size:cover,100% auto;
+    background-position:center top,center top;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  body.hv-a .hero.royal{--hero-bg:url(../img/hero/a-mobile.png)}
+  body.hv-b .hero.royal{--hero-bg:url(../img/hero/b-mobile.png)}
+}
