@@ -1,0 +1,68 @@
+/* بالِت كحلي + بنفسجي + ذهبي — مستخرج من صورة المآذن (فرع تجريبي)
+   تغيير ألوان بس. مفيش أي حذف ولا أي تغيير في اللوجو أو الصورة أو النصوص.
+   الذهبي زي ما هو، والأبيض لسه للنصوص الأساسية. */
+
+:root{
+  --th-0:#070818;      /* أغمق درجة في الصفحة */
+  --th-1:#0C0B2E;      /* كحلي بنفسجي متوسط */
+  --th-2:#1A1358;      /* بنفسجي كحلي */
+  --th-3:#2A1E6E;      /* بنفسجي أوضح */
+  --th-p1:#6C55D6;     /* بنفسجي */
+  --th-p2:#8B76E8;     /* بنفسجي فاتح */
+  --th-p3:#4B36B8;     /* بنفسجي غامق */
+  --th-line:rgba(152,130,255,.24);
+  --th-line-2:rgba(152,130,255,.42);
+
+  /* المتغيّرات القديمة بتاعة الموقع */
+  --line:rgba(152,130,255,.24);
+  --card:#191354;
+  --blue:#8B76E8;
+  --h2-line:rgba(152,130,255,.24);
+}
+
+/* خلفية الصفحة */
+body{
+  background:
+    radial-gradient(900px 480px at 85% -60px, rgba(108,85,214,.45), transparent 70%),
+    radial-gradient(700px 400px at 0% 30%, rgba(160,90,255,.16), transparent 70%),
+    linear-gradient(180deg,#070818 0%,#0C0B2E 55%,#070818 100%);
+}
+
+/* البطاقات والأقسام */
+.card{
+  background:linear-gradient(180deg,rgba(56,42,126,.74),rgba(24,18,72,.88));
+  border-color:var(--th-line);
+}
+.card.news-hero{border-top-color:var(--red)}
+.area-cats{background:rgba(108,85,214,.14);border-color:var(--th-line)}
+.ad{background:rgba(108,85,214,.10);border-color:var(--th-line)}
+.sf-issue{background:linear-gradient(180deg,rgba(108,85,214,.18),rgba(108,85,214,.07));border-color:rgba(246,197,60,.26)}
+.slideshow{background:#150F46;border-color:rgba(246,197,20,.35)}
+.pn-hero,.pn-row{background:#150F46;border-color:var(--th-line)}
+.pn-hero-media{background:linear-gradient(135deg,#150F46,#2A1E6E)}
+.vid-card,.ad-card,.ad-card.promo{background:linear-gradient(160deg,#221A5E,#0C0B2E)}
+.h2-cta{background:linear-gradient(160deg,#2A1E6E,#4B36B8);border-color:rgba(246,197,20,.28)}
+.h2-wrap{--h2-surf:linear-gradient(180deg,rgba(56,42,126,.74),rgba(24,18,72,.88))}
+
+/* الفوتر */
+.site-footer{
+  background:linear-gradient(180deg,rgba(48,34,112,.80),rgba(18,14,56,.92));
+  border-top-color:var(--th-line);
+}
+
+/* شريط التنقّل تحت */
+.tabbar{background:rgba(10,8,34,.94);border-top-color:var(--th-line)}
+.mb-nav{background:rgba(10,8,34,.96);border-top-color:var(--th-line)}
+.tabbar button{color:#9C93D6}
+
+/* اللينكات */
+a{color:#A99BFF}
+
+/* أزرار/شرائح بالبنفسجي بدل الأزرق */
+.chip,.h2-nitem,.h2-card{border-color:var(--th-line)}
+.chip:hover,.h2-nitem:hover,.h2-card:hover{border-color:var(--th-line-2)}
+
+/* مناطق صورة/أيقونة الكروت: من الأزرق للبنفسجي (كانت #06164a → #0a3fc2) */
+.h2-tile .h2-im,.h2-card .h2-th,.h2-empty .h2-im{
+  background:linear-gradient(160deg,#1A1256 0%,#3A2A8E 100%)!important;
+}

@@ -1,0 +1,63 @@
+/* خلفية الترويسة — مآذن الجامع (فرع تجريبي: hero-bg-mosque)
+   مفيش أي تغيير على اللوجو أو النص أو الأقسام. الخلفية طبقة تحت كل المحتوى.
+   النسخة المختارة (ب) بتتظبط بكلاس hv-b على الـ body. */
+
+.hero.royal{--hero-bg:none;--hero-scrim:none}
+
+.hero.royal .hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--hero-scrim),var(--hero-bg);
+  background-size:cover,100% auto;
+  background-position:center top,center top;
+  background-repeat:no-repeat,no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.62) 58%,transparent 84%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.62) 58%,transparent 84%);
+}
+
+/* النسخة (أ): مآذن كحلي هادية */
+body.hv-a .hero.royal{--hero-bg:url(../img/hero/a-desktop.jpg)}
+
+/* ===== النسخة (ب): المختارة =====
+   الديسكتوب: نفس أسلوب الموبايل — الصورة full-bleed على عرض الترويسة كله
+   (مش شرايح في الأركان)، فالمآذن جزء من المشهد ومفيش أي حافة مستطيلة.
+   الصورة 2900×1000 بتملأ العرض وبتذوب بنفسها في آخرها.
+   تدرّج بنفسجي غامق ينزل بسلاسة من فوق لتحت ومن غير أي انعكاس في الدرجة
+   (الانعكاس كان بيعمل خط أفقي باين في نص الترويسة). */
+body.hv-b .hero.royal{
+  --hero-bg:url(../img/hero/b-desktop.png);
+  --hero-scrim:none;
+  background:
+    radial-gradient(760px 460px at 50% -14%,rgba(124,92,232,.58),transparent 66%),
+    radial-gradient(620px 380px at 104% 14%,rgba(160,120,255,.30),transparent 72%),
+    radial-gradient(560px 380px at -8% 62%,rgba(96,72,200,.26),transparent 72%),
+    linear-gradient(180deg,#181250 0%,#1A1358 22%,#150F46 46%,#0D0A2C 70%,#080720 86%,rgba(6,7,22,0) 100%);
+}
+/* الخط الدهبي الرفيع في آخر الترويسة والظل بيتشالوا عشان الحافة تدوب تمامًا */
+body.hv-b .hero.royal::after{content:none}
+body.hv-b .hero.royal{box-shadow:none}
+/* الشريط الضوئي المايل بيتشال خالص (ديسكتوب وموبايل) */
+body.hv-b .hero.royal .streak{display:none}
+
+/* ===== النسخة (ج): بالِت لوحده (للمرجع) ===== */
+body.hv-c .hero.royal{
+  background:
+    radial-gradient(760px 460px at 50% -14%,rgba(96,104,200,.55),transparent 66%),
+    radial-gradient(620px 380px at 104% 14%,rgba(140,120,190,.30),transparent 72%),
+    radial-gradient(560px 380px at -8% 62%,rgba(70,80,160,.28),transparent 72%),
+    linear-gradient(180deg,#04081F 0%,#111B4E 38%,#2A3576 100%);
+}
+body.hv-c .hero.royal .streak{display:none}
+body.hv-c .hero.royal .rule{background:linear-gradient(90deg,transparent,rgba(240,201,120,.95),transparent)}
+body.hv-c .hero.royal .tagline-fix{color:#f3d9a6}
+body.hv-c .hero.royal .nameplate b{color:#eccf90}
+
+/* الموبايل: شريط المآذن فوق، بيذوب في خلفية الترويسة بنفسه (ألفا) */
+@media (max-width:640px){
+  .hero.royal .hero-bg{
+    background-size:cover,100% auto;
+    background-position:center top,center top;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  body.hv-a .hero.royal{--hero-bg:url(../img/hero/a-mobile.png)}
+  body.hv-b .hero.royal{--hero-bg:url(../img/hero/b-mobile.png)}
+}
