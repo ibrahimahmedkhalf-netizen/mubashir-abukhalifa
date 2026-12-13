@@ -1578,7 +1578,36 @@
    "assets/uploads/crafts-2/gallery-2026-12.jpg"
   ],
   "about": "توريد وتركيب: الجبسمبورد والديكورات، الأسقف المعلقة والأسقف البلاطات، بديل الخشب والرخام، وتركيب PVC"
- }
+ },
+  {
+   "id": "other-8",
+   "cat": "other",
+   "spec": "خدمة أخرى",
+   "name": "مناحل دهب",
+   "sub": "عسل نحل طبيعي من المنحل مباشرة",
+   "address": "أبوخليفة",
+   "hours": "متاح ٢٤ ساعة",
+   "phones": [
+    "01007797620",
+    "01227819315"
+   ],
+   "whatsapp": "01007797620",
+   "logo": "assets/uploads/other-8/logo.jpg",
+   "maps": "",
+   "price": "",
+   "photos": [
+    "assets/uploads/other-8/p1.jpg",
+    "assets/uploads/other-8/p2.jpg",
+    "assets/uploads/other-8/p3.jpg",
+    "assets/uploads/other-8/p4.jpg",
+    "assets/uploads/other-8/p5.jpg",
+    "assets/uploads/other-8/p6.jpg",
+    "assets/uploads/other-8/p7.jpg"
+   ],
+   "verified": false,
+   "updated": "2026-12-13",
+   "about": "المسؤول: م/ يوسف محمد\nعسل نحل طبيعي من المنحل مباشرة\nمتاح ٢٤ ساعة — أبوخليفة"
+  }
  ],
  "subs": {
   "realestate": {
