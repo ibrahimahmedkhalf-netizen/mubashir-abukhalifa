@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  قالب كارت الأخبار الرسمي — مباشر من أبوخليفة
+  المقاس: 1080×1350 (وش المستخدم في الصفحة والفيسبوك) — وفيه نسخة مربعة 1080×1080 بنفس الترتيب.
+  القواعد الثابتة (متتغيّرش):
+    • لوجو الافتتاحية اللي فيه صورة إبراهيم: فوق يمين.
+    • الوردمارك اللي من غير صورة (assets/img/royal/logo-final-600.webp): تحت شمال، جنب الكريدت.
+    • الكريدت: «بقلم إبراهيم خلف» + «تصدر من مؤسسة الضمير الإعلامية» + «#الضمير» تحت يمين.
+    • خلفية كحلي ← بنفسجي، إطار ذهبي رفيع، والعناوين Cairo.
+  الاستخدام: بدّل {{...}} بمحتوى الخبر، افتح الملف في Chrome بعرض 1080، وصوّر العنصر .card.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قالب كارت الأخبار — مباشر من أبوخليفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1440; --indigo:#1E1E65; --purple:#3B2380;
+    --gold:#E0B94E; --gold-soft:rgba(224,185,78,.45);
+    --ink:#FFFFFF; --ink-soft:#E9EEFB; --muted:#C9D1E8;
+    --head:'Cairo','Noto Sans Arabic',system-ui,sans-serif;
+    --body:'Noto Sans Arabic','Cairo',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  .card{
+    position:relative;width:1080px;height:1350px;overflow:hidden;
+    background:linear-gradient(180deg,var(--navy) 0%,var(--indigo) 52%,var(--purple) 100%);
+    font-family:var(--body);color:var(--ink-soft);
+  }
+  .card::after{
+    content:"";position:absolute;inset:34px;border:1px solid var(--gold-soft);border-radius:30px;pointer-events:none;
+  }
+  .top{position:relative;display:flex;align-items:center;gap:18px;padding:44px 58px 0}
+  .top .logo{width:150px;height:auto;flex:0 0 auto}
+  .top .meta{flex:1 1 auto;text-align:center;font-size:21px;color:var(--muted);font-weight:600}
+  .top .badge{flex:0 0 auto;border:1px solid rgba(224,185,78,.65);border-radius:999px;padding:7px 20px;
+    font-family:var(--head);font-weight:700;font-size:21px;color:#F0D791;white-space:nowrap}
+  .title{margin:34px 58px 0;font-family:var(--head);font-weight:900;font-size:92px;line-height:1.06;text-align:center}
+  .title .l1{display:block;color:var(--gold)}
+  .title .l2{display:block;color:var(--ink)}
+  .sub{margin:18px 58px 0;text-align:center;font-family:var(--head);font-weight:800;font-size:33px;line-height:1.35;color:var(--gold)}
+  .rule{margin:26px 58px 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
+  .pts{list-style:none;margin:26px 58px 0;display:flex;flex-direction:column;gap:18px}
+  .pts li{position:relative;padding-right:34px;font-size:30px;line-height:1.6;color:var(--ink-soft)}
+  .pts li::before{content:"◆";position:absolute;right:0;top:6px;color:var(--gold);font-size:18px}
+  .stats{display:flex;gap:18px;margin:34px 58px 0}
+  .stat{flex:1 1 0;border:1px solid rgba(224,185,78,.4);border-radius:16px;background:rgba(255,255,255,.05);
+    padding:16px 10px;text-align:center}
+  .stat .k{font-family:var(--head);font-weight:700;font-size:22px;color:#F0D791}
+  .stat .v{margin-top:6px;font-family:var(--head);font-weight:800;font-size:31px;color:var(--ink)}
+  .bottom{position:absolute;left:58px;right:58px;bottom:56px;display:flex;align-items:flex-end;gap:24px}
+  .bottom .wordmark{width:300px;height:auto;flex:0 0 auto}
+  .bottom .credit{flex:1 1 auto;text-align:right}
+  .bottom .credit .by{font-family:var(--head);font-weight:800;font-size:33px;color:var(--gold)}
+  .bottom .credit .iss{margin-top:4px;font-size:23px;color:var(--ink-soft)}
+  .bottom .credit .hash{margin-top:2px;font-family:var(--head);font-weight:700;font-size:23px;color:var(--gold)}
+  .bottom-rule{position:absolute;left:58px;right:58px;bottom:300px;height:2px;
+    background:linear-gradient(90deg,transparent,#BF9C55,transparent)}
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="top">
+      <img class="logo" src="../assets/img/brand/logo-transparent-256.webp" alt="مباشر من أبوخليفة">
+      <div class="meta">{{SOURCE_LINE}}</div>
+      <div class="badge">{{BADGE}}</div>
+    </div>
+
+    <h1 class="title"><span class="l1">{{TITLE_1}}</span><span class="l2">{{TITLE_2}}</span></h1>
+    <p class="sub">{{SUBTITLE}}</p>
+    <div class="rule"></div>
+
+    <ul class="pts">
+      <li>{{POINT_1}}</li>
+      <li>{{POINT_2}}</li>
+      <li>{{POINT_3}}</li>
+    </ul>
+
+    <div class="stats">
+      <div class="stat"><div class="k">{{STAT_1_K}}</div><div class="v">{{STAT_1_V}}</div></div>
+      <div class="stat"><div class="k">{{STAT_2_K}}</div><div class="v">{{STAT_2_V}}</div></div>
+      <div class="stat"><div class="k">{{STAT_3_K}}</div><div class="v">{{STAT_3_V}}</div></div>
+    </div>
+
+    <div class="bottom-rule"></div>
+    <div class="bottom">
+      <div class="credit">
+        <div class="by">بقلم إبراهيم خلف</div>
+        <div class="iss">تصدر من مؤسسة الضمير الإعلامية</div>
+        <div class="hash">#الضمير</div>
+      </div>
+      <img class="wordmark" src="../assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة">
+    </div>
+  </div>
+</body>
+</html>
