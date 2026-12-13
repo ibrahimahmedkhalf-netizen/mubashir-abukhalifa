@@ -35,16 +35,16 @@
 /* ===== شبكة «كل الأقسام»: كارت 3D بصورة ===== */
 #cat-card .cat-grid .cat-tile{
   position:relative;border-radius:16px;overflow:hidden;
-  border:1.5px solid rgba(var(--jc,47,107,255),.70);
+  border:1.5px solid rgba(var(--jc,124,92,232),.70);
   background-image:
     radial-gradient(120% 70% at 50% -6%, rgba(255,255,255,.22), rgba(255,255,255,0) 58%),
-    linear-gradient(168deg, rgba(var(--jc,47,107,255),.72) 0%, rgba(6,14,36,.98) 78%);
+    linear-gradient(168deg, rgba(var(--jc,124,92,232),.72) 0%, rgba(6,14,36,.98) 78%);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.35),
     inset 0 -2px 0 rgba(0,0,0,.45),
-    0 6px 0 -1px rgba(var(--jc,47,107,255),.70),
+    0 6px 0 -1px rgba(var(--jc,124,92,232),.70),
     0 14px 20px -10px rgba(0,0,0,.95),
-    0 0 16px -8px rgba(var(--jc,47,107,255),1);
+    0 0 16px -8px rgba(var(--jc,124,92,232),1);
   transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 #cat-card .cat-grid .cat-tile::before{
@@ -71,11 +71,11 @@
 #cat-card .cat-tile .ph::after{
   background:
     linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 40%),
-    linear-gradient(0deg, rgba(var(--jc,47,107,255),.55), rgba(var(--jc,47,107,255),0) 58%);
+    linear-gradient(0deg, rgba(var(--jc,124,92,232),.55), rgba(var(--jc,124,92,232),0) 58%);
 }
 #cat-card .cat-tile.has-ph b{
-  background:linear-gradient(180deg, rgba(var(--jc,47,107,255),.34), rgba(6,14,36,.92));
-  border:1px solid rgba(var(--jc,47,107,255),.80);
+  background:linear-gradient(180deg, rgba(var(--jc,124,92,232),.34), rgba(6,14,36,.92));
+  border:1px solid rgba(var(--jc,124,92,232),.80);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
   text-shadow:0 1px 2px rgba(0,0,0,.9);
 }
@@ -84,17 +84,17 @@
 .area-cats .ac-item{
   position:relative;display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:9px;
   padding:8px 10px;min-height:58px;border-radius:14px;overflow:hidden;
-  border:1.5px solid rgba(var(--jc,47,107,255),.70);
+  border:1.5px solid rgba(var(--jc,124,92,232),.70);
   background-image:
     radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%),
-    linear-gradient(168deg, rgba(var(--jc,47,107,255),.62) 0%, rgba(6,14,36,.98) 80%);
+    linear-gradient(168deg, rgba(var(--jc,124,92,232),.62) 0%, rgba(6,14,36,.98) 80%);
   color:#fff;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.32),
     inset 0 -2px 0 rgba(0,0,0,.45),
-    0 5px 0 -1px rgba(var(--jc,47,107,255),.70),
+    0 5px 0 -1px rgba(var(--jc,124,92,232),.70),
     0 12px 18px -10px rgba(0,0,0,.95),
-    0 0 14px -8px rgba(var(--jc,47,107,255),1);
+    0 0 14px -8px rgba(var(--jc,124,92,232),1);
   transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 .area-cats .ac-item::before{
@@ -115,7 +115,7 @@
 .area-cats .ac-item b{position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .area-cats .ac-item small{
   position:relative;z-index:2;flex:0 0 auto;min-width:26px;text-align:center;padding:2px 7px;border-radius:999px;
-  background:linear-gradient(180deg, rgba(var(--jc,47,107,255),.98), rgba(var(--jc,47,107,255),.62));
+  background:linear-gradient(180deg, rgba(var(--jc,124,92,232),.98), rgba(var(--jc,124,92,232),.62));
   color:#fff;border:1px solid rgba(255,255,255,.42);font-weight:800;
   box-shadow:0 2px 6px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.55);
 }

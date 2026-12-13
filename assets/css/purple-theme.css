@@ -66,3 +66,56 @@ a{color:#A99BFF}
 .h2-tile .h2-im,.h2-card .h2-th,.h2-empty .h2-im{
   background:linear-gradient(160deg,#1A1256 0%,#3A2A8E 100%)!important;
 }
+
+/* ===== بالِت ميكس ج (قرار إبراهيم): تدرّج أزرق ملكي ← بنفسجي + أبيض خفيف =====
+   الذهبي والأحمر ولوجو مؤسسة الضمير ما اتلمسوش. */
+.hero.royal{
+  background:
+    radial-gradient(760px 460px at 50% -14%,rgba(18,52,150,.50),transparent 66%),
+    radial-gradient(620px 380px at 104% 14%,rgba(90,60,190,.34),transparent 72%),
+    linear-gradient(180deg,#0A1B57 0%,#1B2A7E 34%,#3B2380 78%,rgba(8,12,40,0) 100%);
+}
+.card{background:linear-gradient(165deg,rgba(26,40,120,.86),rgba(59,35,128,.86));border-color:rgba(126,140,232,.30)}
+.area-cats{background:rgba(18,52,150,.22);border-color:rgba(126,140,232,.26)}
+.ad{background:rgba(18,52,150,.18);border-color:rgba(126,140,232,.26)}
+.slideshow{background:#14205F;border-color:rgba(246,197,20,.35)}
+.pn-hero,
+.pn-row{background:#14205F;border-color:rgba(126,140,232,.28)}
+.pn-hero-media{background:linear-gradient(135deg,#0A1B57,#3B2380)}
+.vid-card,
+.ad-card,
+.ad-card.promo{background:linear-gradient(160deg,#1B2A7E,#2A1B6B)}
+.h2-cta{background:linear-gradient(160deg,#1B2A7E,#3B2380);border-color:rgba(246,197,20,.28)}
+.h2-wrap{--h2-surf:linear-gradient(165deg,rgba(26,40,120,.86),rgba(59,35,128,.86))}
+.h2-tile .h2-im,
+.h2-card .h2-th,
+.h2-empty .h2-im{background:linear-gradient(160deg,#0A1B57,#3B2380)!important}
+.site-footer{background:linear-gradient(180deg,rgba(27,42,126,.78),rgba(10,19,56,.94))}
+.tabbar,
+.mb-nav{background:rgba(10,19,56,.95);border-top-color:rgba(126,140,232,.28)}
+a{color:#B7C2FF}
+.sf-issue{background:linear-gradient(180deg,rgba(18,52,150,.26),rgba(59,35,128,.18));border-color:rgba(246,197,60,.26)}
+.card,
+.h2-card,
+.pn-row{color:inherit}
+.card{
+  box-shadow:0 16px 38px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.075);
+  position:relative;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%);
+}
+.h2-card,
+.pn-row,
+.vid-card{
+  box-shadow:0 10px 26px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.site-footer{
+  box-shadow:0 -14px 34px rgba(0,0,0,.34);
+}
+.tabbar,
+.mb-nav{
+  box-shadow:0 -10px 26px rgba(0,0,0,.42);
+}
+small{color:rgba(228,233,250,.78)}

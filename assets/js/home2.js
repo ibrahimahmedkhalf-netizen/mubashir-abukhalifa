@@ -56,7 +56,7 @@
   function thumb(e) {
     var p = (e && e.photos && e.photos[0]) || e.logo || '';
     if (!p) return '';
-    return String(p).replace('assets/uploads/', 'assets/thumbs/');
+    return String(p).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
   }
   function norm(t) {
     return String(t || '')
