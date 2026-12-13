@@ -37,7 +37,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--yellow, #f6c514);
-  color: #10203f;
+  color: #140E3A;
   font-size: 1.05rem;
   cursor: pointer;
   line-height: 1;
@@ -144,7 +144,7 @@
 .mb-nav .nv-links button.on {
   background: var(--yellow, #f6c514);
   border-color: var(--yellow, #f6c514);
-  color: #10203f;
+  color: #140E3A;
 }
 .mb-nav .nv-search {
   flex: 0 0 auto;

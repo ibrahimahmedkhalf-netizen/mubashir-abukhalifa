@@ -1,7 +1,7 @@
 /* joy.css — الشكل المبهج: ألوان وأيقونات وحركة خفيفة. إضافة فوق الأنماط الحالية، من غير حذف أي حاجة.
    الألوان من الهوية (ملكي، كحلي، أبيض، أحمر، دهبي) + ألوان مساعدة للأيقونات والكروت بس، مش للنص. */
 :root {
-  --j-blue: 47,107,255; --j-sky: 56,189,248; --j-teal: 20,184,166; --j-green: 34,197,94;
+  --j-blue: 124,92,232; --j-sky: 150,130,240; --j-teal: 20,184,166; --j-green: 34,197,94;
   --j-gold: 246,197,20; --j-orange: 251,146,60; --j-red: 239,68,68; --j-pink: 236,72,153; --j-purple: 139,92,246;
   --j-r: 16px;
 }
@@ -129,8 +129,8 @@
 .pg-back { border-radius: 999px; }
 .pg h2 { border-right: 5px solid; border-image: linear-gradient(180deg, rgb(var(--j-gold)), rgb(var(--j-red))) 1; padding-right: 10px; }
 .inst-os { border: 1px solid rgba(var(--j-sky), .45); background: linear-gradient(160deg, rgba(var(--j-sky), .18), rgba(12, 28, 76, .85)); border-radius: 16px; }
-.inst-btn { background: linear-gradient(180deg, #ffd84a, #f0b800); color: #06123a; border-radius: 14px; box-shadow: 0 6px 16px rgba(var(--j-gold), .35); }
-.inst-btn.alt { background: linear-gradient(180deg, #3b78ff, #0048d8); color: #fff; box-shadow: 0 6px 16px rgba(var(--j-blue), .4); }
+.inst-btn { background: linear-gradient(180deg, #ffd84a, #f0b800); color: #100B33; border-radius: 14px; box-shadow: 0 6px 16px rgba(var(--j-gold), .35); }
+.inst-btn.alt { background: linear-gradient(180deg, #8B76E8, #6C55D6); color: #fff; box-shadow: 0 6px 16px rgba(var(--j-blue), .4); }
 .inst-tip { border-right: 4px solid rgb(var(--j-green)); background: rgba(var(--j-green), .12); border-radius: 12px; }
 .warn { border-right: 4px solid rgb(var(--j-orange)); background: rgba(var(--j-orange), .12); border-radius: 12px; }
 .share, .pg .wa { border-radius: 14px; }

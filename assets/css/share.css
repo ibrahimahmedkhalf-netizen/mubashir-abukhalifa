@@ -31,7 +31,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .shr-mi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
 .shr-mi:hover{background:rgba(255,255,255,.12)}
 .shr-wa{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.45);color:#c8ffd8}
-.shr-tg{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.45);color:#cdefff}
+.shr-tg{background:rgba(150,130,240,.16);border-color:rgba(150,130,240,.45);color:#cdefff}
 .shr-cp.on{background:rgba(246,197,20,.22);border-color:rgba(246,197,20,.6);color:#ffe27a}
 .shr-url{font-size:11px;color:#9db0d4;text-align:center;word-break:break-all;padding:2px 4px 0;direction:ltr}
 

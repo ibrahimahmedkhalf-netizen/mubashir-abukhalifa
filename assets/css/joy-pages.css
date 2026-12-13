@@ -41,12 +41,12 @@
   background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(var(--jc),.32) 72%);border:1px solid rgba(var(--jc),.5)}
 .jp-ic img{position:absolute;inset:0;margin:auto;width:26px;height:26px}
 .jp-em{font-size:1.15rem;line-height:1}
-.jp-badge{font-size:.75rem;font-weight:800;color:#0b1a40;background:linear-gradient(180deg,#ffe98a,#f0b800);
+.jp-badge{font-size:.75rem;font-weight:800;color:#171047;background:linear-gradient(180deg,#ffe98a,#f0b800);
   border-radius:999px;padding:3px 10px;align-self:flex-start}
 .jp-badge.empty{background:rgba(255,255,255,.1);color:#cfd9f0;border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:.7rem;line-height:1.35;padding:3px 8px}
 [hidden]{display:none!important}
 .jp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:14px;
-  background:linear-gradient(180deg,#ffd84a,#f0b800);color:#06123a;font-weight:900;text-decoration:none;border:0;font:inherit;font-size:.88rem;cursor:pointer}
+  background:linear-gradient(180deg,#ffd84a,#f0b800);color:#100B33;font-weight:900;text-decoration:none;border:0;font:inherit;font-size:.88rem;cursor:pointer}
 .jp-btn.sm{min-height:40px;font-size:.8rem;padding:8px 12px}
 .jp-btn.wa{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff}
 .jp-btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
@@ -59,7 +59,7 @@
 .jp-hot b{font-weight:800}.jp-hot span{color:#ffd75e;font-weight:900;direction:ltr}
 .jp-foot{text-align:center;margin-top:20px;font-size:.82rem;color:#a9bbdd;line-height:2}
 /* البحث */
-.jp-search{position:sticky;top:0;z-index:5;padding:10px 0 12px;background:linear-gradient(180deg,#050d26 60%,rgba(5,13,38,0));
+.jp-search{position:sticky;top:0;z-index:5;padding:10px 0 12px;background:linear-gradient(180deg,#0B0826 60%,rgba(5,13,38,0));
   display:flex;gap:10px;align-items:center}
 .jp-input{flex:1;min-height:52px;border-radius:16px;border:1px solid rgba(var(--j-blue),.5);background:rgba(255,255,255,.07);
   color:#fff;font:inherit;font-size:1rem;padding:12px 16px}
@@ -85,7 +85,7 @@
   background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.95rem;padding:10px 14px;width:100%}
 .jp-field textarea{min-height:96px;resize:vertical;line-height:1.7}
 .jp-field input:focus,.jp-field select:focus,.jp-field textarea:focus{outline:0;border-color:rgb(var(--j-gold));box-shadow:0 0 0 3px rgba(var(--j-gold),.25)}
-.jp-field select option{color:#0b1a40}
+.jp-field select option{color:#171047}
 .jp-now{font-size:.84rem;line-height:1.85;color:#dbe5f7;background:rgba(var(--j-blue),.14);border:1px solid rgba(var(--j-blue),.4);
   border-radius:14px;padding:10px 12px}
 .jp-now b{color:#ffd75e}
