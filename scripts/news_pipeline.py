@@ -509,7 +509,7 @@ def process(items, published, queue, now, max_age_days=4):
                    published_at=it["published_at"].isoformat(),
                    fetched_at=now.isoformat(), place=place,
                    time_guessed=it.get("time_guessed", False),
-                   rewrite=how, logo="assets/img/logo-primary-256.png")
+                   rewrite=how, logo="assets/img/brand/logo-transparent-256.webp")
 
         gates = publish_gates(it, title, body, SETTINGS, ALLOWLIST)
         reason = " + ".join(gates) if gates else None

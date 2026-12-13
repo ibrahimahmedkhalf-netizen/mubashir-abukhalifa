@@ -21,7 +21,7 @@ import queue_store
 
 CAIRO = timezone(timedelta(hours=2))
 BYLINE = "بقلم إبراهيم خلف · مباشر من أبوخليفة"
-LOGO = "assets/img/logo-primary-256.png"
+LOGO = "assets/img/brand/logo-transparent-256.webp"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE_REASON = "خبر من صفحة رسمية — محتاج مراجعة"
 

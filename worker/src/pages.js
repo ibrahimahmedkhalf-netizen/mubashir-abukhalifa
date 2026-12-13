@@ -30,7 +30,8 @@ export function htmlHeaders(ct = 'text/html; charset=utf-8') {
 }
 
 export function loginPageHtml(pagesBase) {
-  const logo = pagesBase + '/assets/img/logo-primary-256.png';
+  const logo = pagesBase + '/assets/img/brand/logo-transparent-256.webp';
+  const favicon = pagesBase + '/assets/icons/favicon-32.png';
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -38,7 +39,7 @@ export function loginPageHtml(pagesBase) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>بوابة الحماية — مباشر من أبوخليفة</title>
-<link rel="icon" href="${logo}">
+<link rel="icon" href="${favicon}">
 <style>
 :root{--deep:#050d26;--card:#0b1a40;--ink:#e6edfb;--muted:#9db0d4;--blue:#3b78ff;--gold:#f6c514;--line:rgba(120,160,255,.2)}
 *{box-sizing:border-box}
@@ -48,7 +49,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;
  box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,rgba(246,197,20,0),var(--gold),rgba(229,40,45,.85))}
-.logo{display:block;width:72px;height:72px;border-radius:50%;margin:2px auto 10px;box-shadow:0 0 0 2px rgba(246,197,20,.55)}
+.logo{display:block;width:72px;height:72px;border-radius:12px;margin:2px auto 10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 h1{font-size:20px;margin:0 0 4px;text-align:center}
 .sub{color:var(--muted);font-size:13px;text-align:center;margin:0 0 18px;line-height:1.5}
 label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
