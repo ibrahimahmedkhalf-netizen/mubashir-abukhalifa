@@ -22,27 +22,17 @@
 
   /* صور كروت الأقسام: نفس صور المنصة اللايف (assets/img/cat-photo/<id>.webp) ولو مش موجودة يفضل أيقونة القسم */
   function tilePhotos(){
+    /* كروت الأقسام: الاسم والعدد بس — مفيش صور ولا إيموجي لحد ما مكتبة الرسومات تجهز */
     var tiles=document.querySelectorAll('.cat-tile[data-cat]');
     for(var i=0;i<tiles.length;i++){
       (function(t){
-        var id=t.getAttribute('data-cat'); if(!id) return;
-        if(t.dataset.d4photo) return;
-        t.dataset.d4photo='1';
-        var probe=new Image();
-        probe.onerror=function(){ var ic=t.querySelector('img'); if(ic) ic.style.display='none'; };
-        probe.onload=function(){
-          var ph=t.querySelector('.ph');
-          if(!ph){
-            ph=document.createElement('span'); ph.className='ph';
-            var im=document.createElement('img'); im.alt=''; im.loading='lazy'; im.decoding='async';
-            ph.appendChild(im);
-            t.insertBefore(ph, t.firstChild);
-          }
-          var img=ph.querySelector('img');
-          if(img) img.src='assets/img/cat-photo/'+id+'.webp';
-          t.classList.add('has-ph');
-        };
-        probe.src='assets/img/cat-photo/'+id+'.webp';
+        if(t.dataset.d4clean) return;
+        t.dataset.d4clean='1';
+        var boxes=t.querySelectorAll('.ph, .d4-ico-box');
+        for(var b=0;b<boxes.length;b++){ if(boxes[b].parentNode) boxes[b].parentNode.removeChild(boxes[b]); }
+        var imgs=t.querySelectorAll('img');
+        for(var k=0;k<imgs.length;k++){ imgs[k].style.display='none'; }
+        t.classList.remove('has-ph');
       })(tiles[i]);
     }
   }

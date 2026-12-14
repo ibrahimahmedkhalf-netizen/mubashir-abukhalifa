@@ -180,8 +180,8 @@
       r.readAsDataURL(f);
     });
     const thumb = await downscale(f, 480);
-    const upath = '../assets/uploads/promo-' + id + '.' + ext;
-    const tpath = '../assets/thumbs/promo/promo-' + id + '.jpg';
+    const upath = 'assets/uploads/promo-' + id + '.' + ext;
+    const tpath = 'assets/thumbs/promo/promo-' + id + '.jpg';
     await commitFile(upath, orig, 'admin: صورة إعلان الرئيسية');
     await commitFile(tpath, thumb, 'admin: نسخة عرض إعلان الرئيسية');
     data.promo = Object.assign({}, data.promo || {}, { image: upath, thumb: tpath });
@@ -268,7 +268,7 @@
         r.readAsDataURL(imgFile);
       });
       const ext = (imgFile.name.split('.').pop() || 'jpg').toLowerCase();
-      const path = '../assets/uploads/' + post.id + '.' + ext;
+      const path = 'assets/uploads/' + post.id + '.' + ext;
       await commitFile(path, b64, 'admin: صورة منشور ' + post.title);
       post.image = path;
     }

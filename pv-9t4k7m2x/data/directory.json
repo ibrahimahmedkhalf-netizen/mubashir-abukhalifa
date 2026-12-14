@@ -299,11 +299,11 @@
     "01000636495"
    ],
    "whatsapp": "01000636495",
-   "logo": "../assets/uploads/other-5/logo.jpg",
+   "logo": "assets/uploads/other-5/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/other-5/logo.jpg"
+    "assets/uploads/other-5/logo.jpg"
    ],
    "verified": false,
    "updated": "2026-12-08",
@@ -358,25 +358,25 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/trade-2/logo.jpg",
+   "logo": "assets/uploads/trade-2/logo.jpg",
    "photos": [
-    "../assets/uploads/trade-2/p1.jpg",
-    "../assets/uploads/trade-2/p2.jpg",
-    "../assets/uploads/trade-2/p3.jpg",
-    "../assets/uploads/trade-2/p4.jpg",
-    "../assets/uploads/trade-2/p5.jpg",
-    "../assets/uploads/trade-2/p6.jpg",
-    "../assets/uploads/trade-2/p7.jpg",
-    "../assets/uploads/trade-2/p8.jpg",
-    "../assets/uploads/trade-2/p9.jpg",
-    "../assets/uploads/trade-2/p10.jpg",
-    "../assets/uploads/trade-2/p11.jpg",
-    "../assets/uploads/trade-2/p12.jpg",
-    "../assets/uploads/trade-2/p13.jpg",
-    "../assets/uploads/trade-2/p14.jpg",
-    "../assets/uploads/trade-2/p15.jpg",
-    "../assets/uploads/trade-2/p16.jpg",
-    "../assets/uploads/trade-2/p17.jpg"
+    "assets/uploads/trade-2/p1.jpg",
+    "assets/uploads/trade-2/p2.jpg",
+    "assets/uploads/trade-2/p3.jpg",
+    "assets/uploads/trade-2/p4.jpg",
+    "assets/uploads/trade-2/p5.jpg",
+    "assets/uploads/trade-2/p6.jpg",
+    "assets/uploads/trade-2/p7.jpg",
+    "assets/uploads/trade-2/p8.jpg",
+    "assets/uploads/trade-2/p9.jpg",
+    "assets/uploads/trade-2/p10.jpg",
+    "assets/uploads/trade-2/p11.jpg",
+    "assets/uploads/trade-2/p12.jpg",
+    "assets/uploads/trade-2/p13.jpg",
+    "assets/uploads/trade-2/p14.jpg",
+    "assets/uploads/trade-2/p15.jpg",
+    "assets/uploads/trade-2/p16.jpg",
+    "assets/uploads/trade-2/p17.jpg"
    ]
   },
   {
@@ -393,13 +393,13 @@
    "whatsapp": "01063888915",
    "maps": "",
    "price": "",
-   "logo": "../assets/uploads/re-1/logo.jpg",
+   "logo": "assets/uploads/re-1/logo.jpg",
    "photos": [
-    "../assets/uploads/re-1/p1.jpg",
-    "../assets/uploads/re-1/p2.jpg",
-    "../assets/uploads/re-1/p3.jpg",
-    "../assets/uploads/re-1/p4.jpg",
-    "../assets/uploads/re-1/p5.jpg"
+    "assets/uploads/re-1/p1.jpg",
+    "assets/uploads/re-1/p2.jpg",
+    "assets/uploads/re-1/p3.jpg",
+    "assets/uploads/re-1/p4.jpg",
+    "assets/uploads/re-1/p5.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -417,12 +417,12 @@
     "01080072151"
    ],
    "whatsapp": "01276119063",
-   "logo": "../assets/uploads/re-2/logo.jpg",
+   "logo": "assets/uploads/re-2/logo.jpg",
    "maps": "",
    "price": "3,000,000 جنيه (قابل للتفاوض)",
    "photos": [
-    "../assets/uploads/re-2/p1.jpg",
-    "../assets/uploads/re-2/p2.jpg"
+    "assets/uploads/re-2/p1.jpg",
+    "assets/uploads/re-2/p2.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05",
@@ -477,20 +477,20 @@
    "whatsapp": "01031365191",
    "maps": "https://maps.google.com/?q=30.760994,32.252396",
    "photos": [
-    "../assets/uploads/mobiles-4/p1.jpg",
-    "../assets/uploads/mobiles-4/p2.jpg",
-    "../assets/uploads/mobiles-4/p3.jpg",
-    "../assets/uploads/mobiles-4/p4.jpg",
-    "../assets/uploads/mobiles-4/p5.jpg",
-    "../assets/uploads/mobiles-4/p6.jpg",
-    "../assets/uploads/mobiles-4/p7.jpg",
-    "../assets/uploads/mobiles-4/p8.jpg",
-    "../assets/uploads/mobiles-4/p9.jpg",
-    "../assets/uploads/mobiles-4/p10.jpg",
-    "../assets/uploads/mobiles-4/p11.jpg",
-    "../assets/uploads/mobiles-4/p12.jpg",
-    "../assets/uploads/mobiles-4/p13.jpg",
-    "../assets/uploads/mobiles-4/p14.jpg"
+    "assets/uploads/mobiles-4/p1.jpg",
+    "assets/uploads/mobiles-4/p2.jpg",
+    "assets/uploads/mobiles-4/p3.jpg",
+    "assets/uploads/mobiles-4/p4.jpg",
+    "assets/uploads/mobiles-4/p5.jpg",
+    "assets/uploads/mobiles-4/p6.jpg",
+    "assets/uploads/mobiles-4/p7.jpg",
+    "assets/uploads/mobiles-4/p8.jpg",
+    "assets/uploads/mobiles-4/p9.jpg",
+    "assets/uploads/mobiles-4/p10.jpg",
+    "assets/uploads/mobiles-4/p11.jpg",
+    "assets/uploads/mobiles-4/p12.jpg",
+    "assets/uploads/mobiles-4/p13.jpg",
+    "assets/uploads/mobiles-4/p14.jpg"
    ],
    "verified": true,
    "updated": "2026-12-06"
@@ -530,12 +530,12 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/clothes-2/logo.jpg",
+   "logo": "assets/uploads/clothes-2/logo.jpg",
    "photos": [
-    "../assets/uploads/clothes-2/logo.jpg",
-    "../assets/uploads/clothes-2/p1.jpg",
-    "../assets/uploads/clothes-2/p2.jpg",
-    "../assets/uploads/clothes-2/p3.jpg"
+    "assets/uploads/clothes-2/logo.jpg",
+    "assets/uploads/clothes-2/p1.jpg",
+    "assets/uploads/clothes-2/p2.jpg",
+    "assets/uploads/clothes-2/p3.jpg"
    ]
   },
   {
@@ -552,10 +552,10 @@
    "whatsapp": "",
    "maps": "",
    "price": "",
-   "logo": "../assets/uploads/sports-1/logo.jpg",
+   "logo": "assets/uploads/sports-1/logo.jpg",
    "photos": [
-    "../assets/uploads/sports-1/logo.jpg",
-    "../assets/uploads/sports-1/p1.jpg"
+    "assets/uploads/sports-1/logo.jpg",
+    "assets/uploads/sports-1/p1.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -594,9 +594,9 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/schools-1/logo.jpg",
+   "logo": "assets/uploads/schools-1/logo.jpg",
    "photos": [
-    "../assets/uploads/schools-1/logo.jpg"
+    "assets/uploads/schools-1/logo.jpg"
    ]
   },
   {
@@ -629,7 +629,7 @@
     "01098937024"
    ],
    "whatsapp": "01228517714",
-   "logo": "../assets/uploads/talents-1/logo.jpg",
+   "logo": "assets/uploads/talents-1/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [],
@@ -649,12 +649,12 @@
     "01014185878"
    ],
    "whatsapp": "01500149114",
-   "logo": "../assets/uploads/sports-2/logo.jpg",
+   "logo": "assets/uploads/sports-2/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/sports-2/p1.jpg",
-    "../assets/uploads/sports-2/p2.jpg"
+    "assets/uploads/sports-2/p1.jpg",
+    "assets/uploads/sports-2/p2.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -674,22 +674,22 @@
    "whatsapp": "01274878818",
    "maps": "",
    "price": "",
-   "logo": "../assets/uploads/sports-3/logo.jpg",
+   "logo": "assets/uploads/sports-3/logo.jpg",
    "photos": [
-    "../assets/uploads/sports-3/logo.jpg",
-    "../assets/uploads/sports-3/p1.jpg",
-    "../assets/uploads/sports-3/p2.jpg",
-    "../assets/uploads/sports-3/p3.jpg",
-    "../assets/uploads/sports-3/p4.jpg",
-    "../assets/uploads/sports-3/p5.jpg",
-    "../assets/uploads/sports-3/p6.jpg",
-    "../assets/uploads/sports-3/p7.jpg",
-    "../assets/uploads/sports-3/p8.jpg",
-    "../assets/uploads/sports-3/p9.jpg",
-    "../assets/uploads/sports-3/p10.jpg",
-    "../assets/uploads/sports-3/p11.jpg",
-    "../assets/uploads/sports-3/p12.jpg",
-    "../assets/uploads/sports-3/p13.jpg"
+    "assets/uploads/sports-3/logo.jpg",
+    "assets/uploads/sports-3/p1.jpg",
+    "assets/uploads/sports-3/p2.jpg",
+    "assets/uploads/sports-3/p3.jpg",
+    "assets/uploads/sports-3/p4.jpg",
+    "assets/uploads/sports-3/p5.jpg",
+    "assets/uploads/sports-3/p6.jpg",
+    "assets/uploads/sports-3/p7.jpg",
+    "assets/uploads/sports-3/p8.jpg",
+    "assets/uploads/sports-3/p9.jpg",
+    "assets/uploads/sports-3/p10.jpg",
+    "assets/uploads/sports-3/p11.jpg",
+    "assets/uploads/sports-3/p12.jpg",
+    "assets/uploads/sports-3/p13.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -706,15 +706,15 @@
     "01500149114"
    ],
    "whatsapp": "01500149114",
-   "logo": "../assets/uploads/other-1/logo.jpg",
+   "logo": "assets/uploads/other-1/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/other-1/p1.jpg",
-    "../assets/uploads/other-1/p2.jpg",
-    "../assets/uploads/other-1/p3.jpg",
-    "../assets/uploads/other-1/p4.jpg",
-    "../assets/uploads/other-1/p5.jpg"
+    "assets/uploads/other-1/p1.jpg",
+    "assets/uploads/other-1/p2.jpg",
+    "assets/uploads/other-1/p3.jpg",
+    "assets/uploads/other-1/p4.jpg",
+    "assets/uploads/other-1/p5.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -731,18 +731,18 @@
    ],
    "whatsapp": "01027144388",
    "site": "https://abdelrahman-abo-omar.vercel.app/",
-   "logo": "../assets/uploads/other-3/logo.jpg",
+   "logo": "assets/uploads/other-3/logo.jpg",
    "maps": "",
    "price": "",
    "verified": true,
    "updated": "2026-12-06",
    "about": "مرحبا، اسمي عبد الرحمن محمود\n\nأنا مطور واجهة أمامية\n\nمطور ويب شغوف بعالم البرمجة، أمتلك خبرة في بناء وتصميم مواقع الويب الحديثة. أحب تحويل الأفكار إلى تجارب رقمية مذهلة، وأحرص دائما على تحسين مهاراتي وتقديم أفضل الحلول التقنية.",
    "photos": [
-    "../assets/uploads/other-3/p1.jpg",
-    "../assets/uploads/other-3/p2.jpg",
-    "../assets/uploads/other-3/p3.jpg",
-    "../assets/uploads/other-3/p4.jpg",
-    "../assets/uploads/other-3/p5.jpg"
+    "assets/uploads/other-3/p1.jpg",
+    "assets/uploads/other-3/p2.jpg",
+    "assets/uploads/other-3/p3.jpg",
+    "assets/uploads/other-3/p4.jpg",
+    "assets/uploads/other-3/p5.jpg"
    ],
    "fit": "contain"
   },
@@ -763,11 +763,11 @@
    "whatsapp": "01223549481",
    "maps": "https://maps.app.goo.gl/EYNvFk9dWkWPQ5Lz9",
    "price": "",
-   "logo": "../assets/uploads/other-4/logo.jpg",
+   "logo": "assets/uploads/other-4/logo.jpg",
    "photos": [
-    "../assets/uploads/other-4/p1.jpg",
-    "../assets/uploads/other-4/p2.jpg",
-    "../assets/uploads/other-4/p3.jpg"
+    "assets/uploads/other-4/p1.jpg",
+    "assets/uploads/other-4/p2.jpg",
+    "assets/uploads/other-4/p3.jpg"
    ],
    "verified": true,
    "updated": "2026-12-05"
@@ -808,14 +808,14 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/doctors-1/logo.jpg",
+   "logo": "assets/uploads/doctors-1/logo.jpg",
    "photos": [
-    "../assets/uploads/doctors-1/logo.jpg",
-    "../assets/uploads/doctors-1/p1.jpg",
-    "../assets/uploads/doctors-1/p2.jpg",
-    "../assets/uploads/doctors-1/p3.jpg",
-    "../assets/uploads/doctors-1/p4.jpg",
-    "../assets/uploads/doctors-1/p5.jpg"
+    "assets/uploads/doctors-1/logo.jpg",
+    "assets/uploads/doctors-1/p1.jpg",
+    "assets/uploads/doctors-1/p2.jpg",
+    "assets/uploads/doctors-1/p3.jpg",
+    "assets/uploads/doctors-1/p4.jpg",
+    "assets/uploads/doctors-1/p5.jpg"
    ]
   },
   {
@@ -836,9 +836,9 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/doctors-2/logo.jpg",
+   "logo": "assets/uploads/doctors-2/logo.jpg",
    "photos": [
-    "../assets/uploads/doctors-2/logo.jpg"
+    "assets/uploads/doctors-2/logo.jpg"
    ]
   },
   {
@@ -857,7 +857,7 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/restaurants-1/logo.jpg",
+   "logo": "assets/uploads/restaurants-1/logo.jpg",
    "photos": []
   },
   {
@@ -878,9 +878,9 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/restaurants-2/logo.jpg",
+   "logo": "assets/uploads/restaurants-2/logo.jpg",
    "photos": [
-    "../assets/uploads/restaurants-2/p1.jpg"
+    "assets/uploads/restaurants-2/p1.jpg"
    ]
   },
   {
@@ -901,9 +901,9 @@
    "price": "عند الاتصال",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/re-3/logo.jpg",
+   "logo": "assets/uploads/re-3/logo.jpg",
    "photos": [
-    "../assets/uploads/re-3/p1.jpg"
+    "assets/uploads/re-3/p1.jpg"
    ]
   },
   {
@@ -925,9 +925,9 @@
    "price": "عند الاتصال",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/re-4/logo.jpg",
+   "logo": "assets/uploads/re-4/logo.jpg",
    "photos": [
-    "../assets/uploads/re-4/p1.jpg"
+    "assets/uploads/re-4/p1.jpg"
    ]
   },
   {
@@ -949,13 +949,13 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-05",
-   "logo": "../assets/uploads/restaurants-3/logo.jpg",
+   "logo": "assets/uploads/restaurants-3/logo.jpg",
    "photos": [
-    "../assets/uploads/restaurants-3/p1.jpg",
-    "../assets/uploads/restaurants-3/p2.jpg",
-    "../assets/uploads/restaurants-3/p3.jpg",
-    "../assets/uploads/restaurants-3/p4.jpg",
-    "../assets/uploads/restaurants-3/p5.jpg"
+    "assets/uploads/restaurants-3/p1.jpg",
+    "assets/uploads/restaurants-3/p2.jpg",
+    "assets/uploads/restaurants-3/p3.jpg",
+    "assets/uploads/restaurants-3/p4.jpg",
+    "assets/uploads/restaurants-3/p5.jpg"
    ]
   },
   {
@@ -977,24 +977,24 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-06",
-   "logo": "../assets/uploads/contracting-1/logo.jpg",
+   "logo": "assets/uploads/contracting-1/logo.jpg",
    "photos": [
-    "../assets/uploads/contracting-1/logo.jpg",
-    "../assets/uploads/contracting-1/p1.jpg",
-    "../assets/uploads/contracting-1/p2.jpg",
-    "../assets/uploads/contracting-1/p3.jpg",
-    "../assets/uploads/contracting-1/p4.jpg",
-    "../assets/uploads/contracting-1/p5.jpg",
-    "../assets/uploads/contracting-1/p6.jpg",
-    "../assets/uploads/contracting-1/p7.jpg",
-    "../assets/uploads/contracting-1/p8.jpg",
-    "../assets/uploads/contracting-1/p9.jpg",
-    "../assets/uploads/contracting-1/p10.jpg",
-    "../assets/uploads/contracting-1/p11.jpg",
-    "../assets/uploads/contracting-1/p12.jpg",
-    "../assets/uploads/contracting-1/p13.jpg",
-    "../assets/uploads/contracting-1/p14.jpg",
-    "../assets/uploads/contracting-1/p15.jpg"
+    "assets/uploads/contracting-1/logo.jpg",
+    "assets/uploads/contracting-1/p1.jpg",
+    "assets/uploads/contracting-1/p2.jpg",
+    "assets/uploads/contracting-1/p3.jpg",
+    "assets/uploads/contracting-1/p4.jpg",
+    "assets/uploads/contracting-1/p5.jpg",
+    "assets/uploads/contracting-1/p6.jpg",
+    "assets/uploads/contracting-1/p7.jpg",
+    "assets/uploads/contracting-1/p8.jpg",
+    "assets/uploads/contracting-1/p9.jpg",
+    "assets/uploads/contracting-1/p10.jpg",
+    "assets/uploads/contracting-1/p11.jpg",
+    "assets/uploads/contracting-1/p12.jpg",
+    "assets/uploads/contracting-1/p13.jpg",
+    "assets/uploads/contracting-1/p14.jpg",
+    "assets/uploads/contracting-1/p15.jpg"
    ]
   },
   {
@@ -1009,7 +1009,7 @@
     "01013004429"
    ],
    "whatsapp": "",
-   "logo": "../assets/uploads/friends-1/logo.jpg",
+   "logo": "assets/uploads/friends-1/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [],
@@ -1031,7 +1031,7 @@
    "verified": true,
    "updated": "2026-12-06",
    "photos": [
-    "../assets/uploads/designers-1/p1.jpg"
+    "assets/uploads/designers-1/p1.jpg"
    ],
    "fit": "contain"
   },
@@ -1057,9 +1057,9 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-07",
-   "logo": "../assets/uploads/textiles-1/logo.jpg",
+   "logo": "assets/uploads/textiles-1/logo.jpg",
    "photos": [
-    "../assets/uploads/textiles-1/p1.jpg"
+    "assets/uploads/textiles-1/p1.jpg"
    ]
   },
   {
@@ -1081,14 +1081,14 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-07",
-   "logo": "../assets/uploads/shops-1/logo.png",
+   "logo": "assets/uploads/shops-1/logo.png",
    "logoLead": true,
    "photos": [
-    "../assets/uploads/shops-1/p1.jpg",
-    "../assets/uploads/shops-1/p2.jpg",
-    "../assets/uploads/shops-1/p3.jpg",
-    "../assets/uploads/shops-1/p4.jpg",
-    "../assets/uploads/shops-1/p5.jpg"
+    "assets/uploads/shops-1/p1.jpg",
+    "assets/uploads/shops-1/p2.jpg",
+    "assets/uploads/shops-1/p3.jpg",
+    "assets/uploads/shops-1/p4.jpg",
+    "assets/uploads/shops-1/p5.jpg"
    ]
   },
   {
@@ -1105,17 +1105,17 @@
    "whatsapp": "01000487017",
    "maps": "",
    "photos": [
-    "../assets/uploads/hair-1/p1.jpg",
-    "../assets/uploads/hair-1/p2.jpg",
-    "../assets/uploads/hair-1/p3.jpg",
-    "../assets/uploads/hair-1/p4.jpg",
-    "../assets/uploads/hair-1/p5.jpg",
-    "../assets/uploads/hair-1/p6.jpg",
-    "../assets/uploads/hair-1/p7.jpg"
+    "assets/uploads/hair-1/p1.jpg",
+    "assets/uploads/hair-1/p2.jpg",
+    "assets/uploads/hair-1/p3.jpg",
+    "assets/uploads/hair-1/p4.jpg",
+    "assets/uploads/hair-1/p5.jpg",
+    "assets/uploads/hair-1/p6.jpg",
+    "assets/uploads/hair-1/p7.jpg"
    ],
    "verified": true,
    "updated": "2026-12-07",
-   "logo": "../assets/uploads/hair-1/logo.jpg",
+   "logo": "assets/uploads/hair-1/logo.jpg",
    "fit": "contain"
   },
   {
@@ -1136,9 +1136,9 @@
    "price": "",
    "verified": true,
    "updated": "2026-12-08",
-   "logo": "../assets/uploads/makeup-1/logo.jpg",
+   "logo": "assets/uploads/makeup-1/logo.jpg",
    "photos": [
-    "../assets/uploads/makeup-1/logo.jpg"
+    "assets/uploads/makeup-1/logo.jpg"
    ]
   },
   {
@@ -1158,7 +1158,7 @@
    "verified": false,
    "updated": "2026-12-08",
    "photos": [
-    "../assets/uploads/lawyers-1/logo.jpg"
+    "assets/uploads/lawyers-1/logo.jpg"
    ]
   },
   {
@@ -1194,9 +1194,9 @@
    "maps": "",
    "verified": false,
    "updated": "2026-12-08",
-   "logo": "../assets/uploads/lawyers-2/logo.jpg",
+   "logo": "assets/uploads/lawyers-2/logo.jpg",
    "photos": [
-    "../assets/uploads/lawyers-2/logo.jpg"
+    "assets/uploads/lawyers-2/logo.jpg"
    ]
   },
   {
@@ -1211,15 +1211,15 @@
     "01280410440"
    ],
    "whatsapp": "01003749501",
-   "logo": "../assets/uploads/ads-3/logo.jpg",
-   "adImage": "../assets/uploads/ads-3/logo.jpg",
+   "logo": "assets/uploads/ads-3/logo.jpg",
+   "adImage": "assets/uploads/ads-3/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/ads-3/p1.jpg",
-    "../assets/uploads/ads-3/p2.jpg",
-    "../assets/uploads/ads-3/p3.jpg",
-    "../assets/uploads/ads-3/p4.jpg"
+    "assets/uploads/ads-3/p1.jpg",
+    "assets/uploads/ads-3/p2.jpg",
+    "assets/uploads/ads-3/p3.jpg",
+    "assets/uploads/ads-3/p4.jpg"
    ],
    "verified": true,
    "updated": "2026-12-08",
@@ -1237,11 +1237,11 @@
     "01021576217"
    ],
    "whatsapp": "01021576217",
-   "logo": "../assets/uploads/other-6/logo.jpg",
+   "logo": "assets/uploads/other-6/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/other-6/p1.jpg"
+    "assets/uploads/other-6/p1.jpg"
    ],
    "verified": true,
    "updated": "2026-12-08",
@@ -1260,9 +1260,9 @@
     "01007675741"
    ],
    "whatsapp": "01010108017",
-   "logo": "../assets/uploads/mobiles-5/logo.jpg",
+   "logo": "assets/uploads/mobiles-5/logo.jpg",
    "photos": [
-    "../assets/uploads/mobiles-5/p1.jpg"
+    "assets/uploads/mobiles-5/p1.jpg"
    ],
    "maps": "https://maps.google.com/?q=30.761617,32.257658",
    "price": "",
@@ -1275,10 +1275,10 @@
    "spec": "مكتب عقارات",
    "name": "أحمد عاشور للتسويق العقاري",
    "sub": "المسؤول: أحمد عاشور",
-   "logo": "../assets/uploads/re-5/logo.jpg",
+   "logo": "assets/uploads/re-5/logo.jpg",
    "photos": [
-    "../assets/uploads/re-5/p1.jpg",
-    "../assets/uploads/re-5/p2.jpg"
+    "assets/uploads/re-5/p1.jpg",
+    "assets/uploads/re-5/p2.jpg"
    ],
    "address": "ابو خليفة الجباسات مول نصار",
    "hours": "من 9 صباحًا حتى 10 مساءً",
@@ -1310,21 +1310,21 @@
    "verified": true,
    "updated": "2026-12-08",
    "photos": [
-    "../assets/uploads/shops-2/p1.jpg",
-    "../assets/uploads/shops-2/p2.jpg",
-    "../assets/uploads/shops-2/p3.jpg",
-    "../assets/uploads/shops-2/p4.jpg",
-    "../assets/uploads/shops-2/p5.jpg",
-    "../assets/uploads/shops-2/p6.jpg"
+    "assets/uploads/shops-2/p1.jpg",
+    "assets/uploads/shops-2/p2.jpg",
+    "assets/uploads/shops-2/p3.jpg",
+    "assets/uploads/shops-2/p4.jpg",
+    "assets/uploads/shops-2/p5.jpg",
+    "assets/uploads/shops-2/p6.jpg"
    ],
-   "logo": "../assets/uploads/shops-2/logo-shopfront.jpg"
+   "logo": "assets/uploads/shops-2/logo-shopfront.jpg"
   },
   {
    "id": "schools-2",
    "cat": "gov",
    "spec": "تعليم",
    "name": "أسس ابنك صح",
-   "logo": "../assets/uploads/schools-2/logo.jpg",
+   "logo": "assets/uploads/schools-2/logo.jpg",
    "sub": "المسؤول: مس دعاء حندق",
    "about": "تأسيس ومنهج للصفوف الأولى",
    "address": "أبوخليفة — القرية، خلف المعهد الديني",
@@ -1338,10 +1338,10 @@
    "verified": true,
    "updated": "2026-12-08",
    "photos": [
-    "../assets/uploads/schools-2/p1.jpg",
-    "../assets/uploads/schools-2/p2.jpg",
-    "../assets/uploads/schools-2/p3.jpg",
-    "../assets/uploads/schools-2/p4.jpg"
+    "assets/uploads/schools-2/p1.jpg",
+    "assets/uploads/schools-2/p2.jpg",
+    "assets/uploads/schools-2/p3.jpg",
+    "assets/uploads/schools-2/p4.jpg"
    ]
   },
   {
@@ -1349,7 +1349,7 @@
    "cat": "other",
    "spec": "خدمة أخرى",
    "name": "كيدز زون",
-   "logo": "../assets/uploads/other-7/logo.jpg",
+   "logo": "assets/uploads/other-7/logo.jpg",
    "sub": "ألعاب ترفيه واستضافة",
    "address": "أبوخليفة — جمب فرع فودافون",
    "hours": "من 12 الظهر حتى 10 مساء",
@@ -1360,13 +1360,13 @@
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/other-7/p1.jpg",
-    "../assets/uploads/other-7/p2.jpg",
-    "../assets/uploads/other-7/p3.jpg",
-    "../assets/uploads/other-7/p4.jpg",
-    "../assets/uploads/other-7/p5.jpg",
-    "../assets/uploads/other-7/p6.jpg",
-    "../assets/uploads/other-7/p7.jpg"
+    "assets/uploads/other-7/p1.jpg",
+    "assets/uploads/other-7/p2.jpg",
+    "assets/uploads/other-7/p3.jpg",
+    "assets/uploads/other-7/p4.jpg",
+    "assets/uploads/other-7/p5.jpg",
+    "assets/uploads/other-7/p6.jpg",
+    "assets/uploads/other-7/p7.jpg"
    ],
    "verified": true,
    "updated": "2026-12-09",
@@ -1389,11 +1389,11 @@
    "updated": "2026-12-09",
    "about": "أجود أنواع العطور",
    "photos": [
-    "../assets/uploads/perfume-1/p1.jpg",
-    "../assets/uploads/perfume-1/p2.jpg",
-    "../assets/uploads/perfume-1/p3.jpg"
+    "assets/uploads/perfume-1/p1.jpg",
+    "assets/uploads/perfume-1/p2.jpg",
+    "assets/uploads/perfume-1/p3.jpg"
    ],
-   "logo": "../assets/uploads/perfume-1/logo.jpg"
+   "logo": "assets/uploads/perfume-1/logo.jpg"
   },
   {
    "id": "contracting-3",
@@ -1412,9 +1412,9 @@
    "updated": "2026-12-09",
    "about": "متخصصون في أعمال الديكورات الداخلية، توريد وتركيب: الجبس امبورد، بديل خشب، بديل رخام، بديل حجر، تجهيز محلات، ألواح سلات",
    "photos": [
-    "../assets/uploads/contracting-3/p1.jpg"
+    "assets/uploads/contracting-3/p1.jpg"
    ],
-   "logo": "../assets/uploads/contracting-3/logo.jpg"
+   "logo": "assets/uploads/contracting-3/logo.jpg"
   },
   {
    "id": "lawyers-3",
@@ -1432,9 +1432,9 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-09",
-   "logo": "../assets/uploads/lawyers-3/logo.jpg",
+   "logo": "assets/uploads/lawyers-3/logo.jpg",
    "photos": [
-    "../assets/uploads/lawyers-3/logo.jpg"
+    "assets/uploads/lawyers-3/logo.jpg"
    ]
   },
   {
@@ -1453,7 +1453,7 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-09",
-   "logo": "../assets/uploads/industry-1/logo.jpg",
+   "logo": "assets/uploads/industry-1/logo.jpg",
    "services": [
     {
      "group": "صيانة المعدات والمحطات",
@@ -1514,11 +1514,11 @@
      ]
     }
    ],
-   "logo": "../assets/uploads/restaurants-4/logo.jpg",
+   "logo": "assets/uploads/restaurants-4/logo.jpg",
    "logoLead": true,
    "photos": [
-    "../assets/uploads/restaurants-4/p1.jpg",
-    "../assets/uploads/restaurants-4/p2.jpg"
+    "assets/uploads/restaurants-4/p1.jpg",
+    "assets/uploads/restaurants-4/p2.jpg"
    ]
   },
   {
@@ -1537,12 +1537,12 @@
    "maps": "",
    "verified": true,
    "updated": "2026-12-09",
-   "logo": "../assets/uploads/crafts-1/logo.jpg",
+   "logo": "assets/uploads/crafts-1/logo.jpg",
    "logoLead": true,
    "photos": [
-    "../assets/uploads/crafts-1/p1.jpg",
-    "../assets/uploads/crafts-1/p2.jpg",
-    "../assets/uploads/crafts-1/p3.jpg"
+    "assets/uploads/crafts-1/p1.jpg",
+    "assets/uploads/crafts-1/p2.jpg",
+    "assets/uploads/crafts-1/p3.jpg"
    ],
    "about": "🔧 أعمال السباكة والرخام والتشطيبات المتكاملة\n\nبنقدّم لكم خدمات متكاملة في مجال السباكة والرخام، بداية من التأسيس وحتى التشطيب النهائي، بأعلى مستويات الجودة والدقة في التنفيذ.\n\nأولاً: جميع أعمال السباكة\n\n- تأسيس شبكات السباكة للمباني والوحدات السكنية.\n- تمديدات المياه والصرف الصحي.\n- تركيب وتوصيل الأدوات الصحية.\n- تشطيب الحمامات والمطابخ.\n- تركيب وصيانة الخلاطات والسخانات.\n- معالجة التسريبات وأعمال الصيانة.\n- تنفيذ جميع أعمال السباكة الداخلية والخارجية.\n\nثانياً: جميع أعمال الرخام\n\n- توريد وتركيب مختلف أنواع الرخام الطبيعي والصناعي.\n- رخام السلالم والدرج.\n- رخام الأرضيات والحوائط.\n- رخام المطابخ والحمامات.\n- ترابيع ووزرات وعتب.\n- تشطيبات الرخام والجرانيت.\n- تنفيذ التصميمات والتفاصيل حسب طلب العميل.\n\nالتزامنا هو عنوان شغلنا:\n✅ جودة عالية في الخامات والتنفيذ.\n✅ أسعار مناسبة وتنافسية.\n✅ دقة في المواعيد وسرعة في الإنجاز.\n✅ تشطيب احترافي واهتمام بأدق التفاصيل.\n✅ معاينة وتحديد التكلفة قبل التنفيذ.\n\nهدفنا مش مجرد تنفيذ شغل، هدفنا نقدم نتيجة تليق بثقة عملائنا.\n\nالجودة في التنفيذ.. والسعر المناسب.. والالتزام بالوقت."
   },
@@ -1563,19 +1563,19 @@
   "maps": "",
   "verified": true,
   "updated": "2026-12-11",
-  "logo": "../assets/uploads/crafts-2/logo.jpg",
+  "logo": "assets/uploads/crafts-2/logo.jpg",
   "logoLead": true,
   "photos": [
-   "../assets/uploads/crafts-2/p1.jpg",
-   "../assets/uploads/crafts-2/p2.jpg",
-   "../assets/uploads/crafts-2/p3.jpg",
-   "../assets/uploads/crafts-2/p4.jpg",
-   "../assets/uploads/crafts-2/p5.jpg",
-   "../assets/uploads/crafts-2/p6.jpg",
-   "../assets/uploads/crafts-2/p7.jpg",
-   "../assets/uploads/crafts-2/p8.jpg",
-   "../assets/img/ads/ad-2026-12.webp",
-   "../assets/uploads/crafts-2/gallery-2026-12.jpg"
+   "assets/uploads/crafts-2/p1.jpg",
+   "assets/uploads/crafts-2/p2.jpg",
+   "assets/uploads/crafts-2/p3.jpg",
+   "assets/uploads/crafts-2/p4.jpg",
+   "assets/uploads/crafts-2/p5.jpg",
+   "assets/uploads/crafts-2/p6.jpg",
+   "assets/uploads/crafts-2/p7.jpg",
+   "assets/uploads/crafts-2/p8.jpg",
+   "assets/uploads/crafts-2/ad-2026-12.jpg",
+   "assets/uploads/crafts-2/gallery-2026-12.jpg"
   ],
   "about": "توريد وتركيب: الجبسمبورد والديكورات، الأسقف المعلقة والأسقف البلاطات، بديل الخشب والرخام، وتركيب PVC"
  },
@@ -1592,19 +1592,19 @@
     "01227819315"
    ],
    "whatsapp": "01007797620",
-   "logo": "../assets/uploads/other-8/logo.jpg",
+   "logo": "assets/uploads/other-8/logo.jpg",
    "maps": "",
    "price": "",
    "photos": [
-    "../assets/uploads/other-8/p1.jpg",
-    "../assets/uploads/other-8/p2.jpg",
-    "../assets/uploads/other-8/p3.jpg",
-    "../assets/uploads/other-8/p4.jpg",
-    "../assets/uploads/other-8/p5.jpg",
-    "../assets/uploads/other-8/p6.jpg",
-    "../assets/uploads/other-8/p7.jpg",
-    "../assets/uploads/other-8/p8.jpg",
-    "../assets/uploads/other-8/p9.jpg"
+    "assets/uploads/other-8/p1.jpg",
+    "assets/uploads/other-8/p2.jpg",
+    "assets/uploads/other-8/p3.jpg",
+    "assets/uploads/other-8/p4.jpg",
+    "assets/uploads/other-8/p5.jpg",
+    "assets/uploads/other-8/p6.jpg",
+    "assets/uploads/other-8/p7.jpg",
+    "assets/uploads/other-8/p8.jpg",
+    "assets/uploads/other-8/p9.jpg"
    ],
    "verified": false,
    "updated": "2026-12-13",

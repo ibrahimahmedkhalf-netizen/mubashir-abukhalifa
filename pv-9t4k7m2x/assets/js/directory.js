@@ -144,7 +144,7 @@
   const IMG_DIR = 'assets/img/biz/';
   const imgSrc = (p) => (/^(https?:|assets\/)/.test(p) ? p : IMG_DIR + p);
   /* نسخة العرض الخفيفة للكروت والشرايط بس — الأصل بيفضل في التفاصيل والتكبير */
-  const thumbSrc = (p) => String(imgSrc(p)).replace('../assets/uploads/', '../assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
+  const thumbSrc = (p) => String(imgSrc(p)).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
 
   function logoHtml(e, cls) {
     const letter = (String(e.name || '').replace(/^(د\.|دكتور|الدكتور|صيدلية|محل|مستشفى)\s*/, '').trim().charAt(0)) || '•';
@@ -602,7 +602,7 @@
   /* الإعلان المثبّت في الشريط: إعلان صاحب المنصة نفسه، صورته زي ما هي */
   const PROMO = {
     href: 'https://wa.me/201006792727',
-    img: '../assets/img/ads/pattern-ibrahim.webp',
+    img: 'assets/img/ads/pattern-ibrahim.webp',
     alt: 'إعلان: المهندس إبراهيم خلف لتصميم الباترون بالكمبيوتر باستخدام برنامج GERBER AccuMark — واتساب 01006792727'
   };
   const MQ_WINDOW = 6, MQ_STEP = 3, MQ_EVERY = 16000;

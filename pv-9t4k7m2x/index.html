@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script>(function(){
+ function fixImg(i){var s=i.getAttribute&&i.getAttribute('src');if(!s)return;if(s.charAt(0)==='/'||s.slice(0,3)==='../'||s.slice(0,4)==='http'||s.slice(0,5)==='data:')return;i.setAttribute('src','../'+s);}
+ function fixAll(root){if(!root.querySelectorAll)return;var a=root.querySelectorAll('img');for(var k=0;k<a.length;k++)fixImg(a[k]);}
+ try{new MutationObserver(function(ms){for(var m=0;m<ms.length;m++){var an=ms[m].addedNodes;for(var j=0;j<an.length;j++){var n=an[j];if(n.nodeType!==1)continue;if(n.tagName==='IMG')fixImg(n);else fixAll(n);}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+ window.addEventListener('load',function(){setTimeout(function(){fixAll(document);},600);});
+ document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){fixAll(document);},600);});
+})();</script>
 <meta name="robots" content="noindex,nofollow,noarchive">
 
 <meta charset="UTF-8">
