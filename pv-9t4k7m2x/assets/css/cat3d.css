@@ -1,36 +1,36 @@
 /* cat3d.css — كروت الأقسام بشكل 3D: لون ثابت لكل قسم + صورة + عمق وظل وحواف مضيئة.
    ملف إضافي بالكامل: مابيغيّرش بيانات ومابيشيلش أي عنصر. اللون والصور بتتحدد من data-cat. */
-[data-cat="realestate"]{--jc:226,166,58;--cph:url(../../assets/img/cat-photo/realestate.webp)}
-[data-cat="propertyads"]{--jc:198,120,74;--cph:url(../../assets/img/cat-photo/propertyads.webp)}
-[data-cat="shops"]{--jc:62,124,255;--cph:url(../../assets/img/cat-photo/shops.webp)}
-[data-cat="textiles"]{--jc:190,88,152;--cph:url(../../assets/img/cat-photo/textiles.webp)}
-[data-cat="cars"]{--jc:224,74,64;--cph:url(../../assets/img/cat-photo/cars.webp)}
-[data-cat="salon"]{--jc:140,96,240;--cph:url(../../assets/img/cat-photo/salon.webp)}
-[data-cat="accessories"]{--jc:226,110,140;--cph:url(../../assets/img/cat-photo/accessories.webp)}
-[data-cat="market"]{--jc:46,162,110;--cph:url(../../assets/img/cat-photo/market.webp)}
-[data-cat="mobiles"]{--jc:58,166,224;--cph:url(../../assets/img/cat-photo/mobiles.webp)}
-[data-cat="buysell"]{--jc:216,148,50;--cph:url(../../assets/img/cat-photo/buysell.webp)}
-[data-cat="health"]{--jc:44,168,158;--cph:url(../../assets/img/cat-photo/health.webp)}
-[data-cat="engineers"]{--jc:92,128,212;--cph:url(../../assets/img/cat-photo/engineers.webp)}
-[data-cat="lawyers"]{--jc:124,110,222;--cph:url(../../assets/img/cat-photo/lawyers.webp)}
-[data-cat="labs"]{--jc:70,156,222;--cph:url(../../assets/img/cat-photo/labs.webp)}
-[data-cat="pharmacy"]{--jc:66,168,92;--cph:url(../../assets/img/cat-photo/pharmacy.webp)}
-[data-cat="food"]{--jc:226,124,52;--cph:url(../../assets/img/cat-photo/food.webp)}
-[data-cat="sport"]{--jc:146,166,62;--cph:url(../../assets/img/cat-photo/sport.webp)}
-[data-cat="build"]{--jc:184,98,76;--cph:url(../../assets/img/cat-photo/build.webp)}
-[data-cat="industry"]{--jc:108,124,152;--cph:url(../../assets/img/cat-photo/industry.webp)}
+[data-cat="realestate"]{--jc:226,166,58;--cph:url(../../../assets/img/cat-photo/realestate.webp)}
+[data-cat="propertyads"]{--jc:198,120,74;--cph:url(../../../assets/img/cat-photo/propertyads.webp)}
+[data-cat="shops"]{--jc:62,124,255;--cph:url(../../../assets/img/cat-photo/shops.webp)}
+[data-cat="textiles"]{--jc:190,88,152;--cph:url(../../../assets/img/cat-photo/textiles.webp)}
+[data-cat="cars"]{--jc:224,74,64;--cph:url(../../../assets/img/cat-photo/cars.webp)}
+[data-cat="salon"]{--jc:140,96,240;--cph:url(../../../assets/img/cat-photo/salon.webp)}
+[data-cat="accessories"]{--jc:226,110,140;--cph:url(../../../assets/img/cat-photo/accessories.webp)}
+[data-cat="market"]{--jc:46,162,110;--cph:url(../../../assets/img/cat-photo/market.webp)}
+[data-cat="mobiles"]{--jc:58,166,224;--cph:url(../../../assets/img/cat-photo/mobiles.webp)}
+[data-cat="buysell"]{--jc:216,148,50;--cph:url(../../../assets/img/cat-photo/buysell.webp)}
+[data-cat="health"]{--jc:44,168,158;--cph:url(../../../assets/img/cat-photo/health.webp)}
+[data-cat="engineers"]{--jc:92,128,212;--cph:url(../../../assets/img/cat-photo/engineers.webp)}
+[data-cat="lawyers"]{--jc:124,110,222;--cph:url(../../../assets/img/cat-photo/lawyers.webp)}
+[data-cat="labs"]{--jc:70,156,222;--cph:url(../../../assets/img/cat-photo/labs.webp)}
+[data-cat="pharmacy"]{--jc:66,168,92;--cph:url(../../../assets/img/cat-photo/pharmacy.webp)}
+[data-cat="food"]{--jc:226,124,52;--cph:url(../../../assets/img/cat-photo/food.webp)}
+[data-cat="sport"]{--jc:146,166,62;--cph:url(../../../assets/img/cat-photo/sport.webp)}
+[data-cat="build"]{--jc:184,98,76;--cph:url(../../../assets/img/cat-photo/build.webp)}
+[data-cat="industry"]{--jc:108,124,152;--cph:url(../../../assets/img/cat-photo/industry.webp)}
 [data-cat="transport"]{--jc:44,140,190}
-[data-cat="personal"]{--jc:156,92,168;--cph:url(../../assets/img/cat-photo/personal.webp)}
-[data-cat="fashion"]{--jc:218,88,144;--cph:url(../../assets/img/cat-photo/fashion.webp)}
-[data-cat="hair"]{--jc:178,84,96;--cph:url(../../assets/img/cat-photo/hair.webp)}
-[data-cat="makeup"]{--jc:212,122,170;--cph:url(../../assets/img/cat-photo/makeup.webp)}
+[data-cat="personal"]{--jc:156,92,168;--cph:url(../../../assets/img/cat-photo/personal.webp)}
+[data-cat="fashion"]{--jc:218,88,144;--cph:url(../../../assets/img/cat-photo/fashion.webp)}
+[data-cat="hair"]{--jc:178,84,96;--cph:url(../../../assets/img/cat-photo/hair.webp)}
+[data-cat="makeup"]{--jc:212,122,170;--cph:url(../../../assets/img/cat-photo/makeup.webp)}
 [data-cat="skincare"]{--jc:198,146,116}
-[data-cat="agri"]{--jc:120,150,82;--cph:url(../../assets/img/cat-photo/agri.webp)}
-[data-cat="ads"]{--jc:212,96,72;--cph:url(../../assets/img/cat-photo/ads.webp)}
-[data-cat="designers"]{--jc:122,112,200;--cph:url(../../assets/img/cat-photo/designers.webp)}
-[data-cat="gov"]{--jc:86,122,164;--cph:url(../../assets/img/cat-photo/gov.webp)}
+[data-cat="agri"]{--jc:120,150,82;--cph:url(../../../assets/img/cat-photo/agri.webp)}
+[data-cat="ads"]{--jc:212,96,72;--cph:url(../../../assets/img/cat-photo/ads.webp)}
+[data-cat="designers"]{--jc:122,112,200;--cph:url(../../../assets/img/cat-photo/designers.webp)}
+[data-cat="gov"]{--jc:86,122,164;--cph:url(../../../assets/img/cat-photo/gov.webp)}
 [data-cat="unions"]{--jc:142,120,92}
-[data-cat="other"]{--jc:122,142,172;--cph:url(../../assets/img/cat-photo/other.webp)}
+[data-cat="other"]{--jc:122,142,172;--cph:url(../../../assets/img/cat-photo/other.webp)}
 
 /* ===== شبكة «كل الأقسام»: كارت 3D بصورة ===== */
 #cat-card .cat-grid .cat-tile{
@@ -130,7 +130,7 @@
   #cat-card .cat-grid .cat-tile, .area-cats .ac-item{transition:none}
 }
 /* قسم «قراء وصوتيات»: سطر إضافي بس — لون من الهوية + صورة، وماغيّرش أي سطر موجود */
-[data-cat="reciters"]{--jc:244,196,48;--cph:url(../../assets/img/cat-photo/reciters.webp)}
+[data-cat="reciters"]{--jc:244,196,48;--cph:url(../../../assets/img/cat-photo/reciters.webp)}
 
 /* ==========================================================================
    كروت الأقسام — النسخة المحسّنة (20261222)
