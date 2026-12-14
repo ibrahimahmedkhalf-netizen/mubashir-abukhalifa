@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /preview/
+Disallow: /pv-9t4k7m2x/
 
 Sitemap: https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/sitemap.xml
