@@ -671,9 +671,13 @@
   function renderCatGrid() {
     const grid = $('cat-grid');
     if (!grid) return;
+    /* عدد الأنشطة المسجّلة في كل قسم — رقم حقيقي من البيانات، وبيظهر على الكارت */
+    const counts = {};
+    (S.data.entries || []).forEach((e) => { if (e && e.cat) counts[e.cat] = (counts[e.cat] || 0) + 1; });
+    const badge = (c) => counts[c.id] ? '<span class="cat-n" aria-label="' + counts[c.id] + ' نشاط">' + counts[c.id] + '</span>' : '';
     const tile = (c, wideLast) => c.featured
-      ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '">' + catIcon(c, 'big-ic') + '<b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
-      : '<button class="cat-tile' + (wideLast ? ' wide-last' : '') + '" data-cat="' + esc(c.id) + '">' + catIcon(c) + '<b>' + esc(c.name) + '</b></button>';
+      ? '<button class="cat-tile big" data-cat="' + esc(c.id) + '">' + badge(c) + catIcon(c, 'big-ic') + '<b>' + esc(c.name) + '</b><small>' + esc(c.hint || '') + '</small></button>'
+      : '<button class="cat-tile' + (wideLast ? ' wide-last' : '') + '" data-cat="' + esc(c.id) + '">' + badge(c) + catIcon(c) + '<b>' + esc(c.name) + '</b></button>';
     const all = shownCats();
     const ordered = all.filter((c) => c.featured).concat(all.filter((c) => !c.featured));
     /* عدد الخلايا في الشبكة (القسم المميز بياخد خانتين). لو فردي، آخر قسم بياخد السطر كله. */

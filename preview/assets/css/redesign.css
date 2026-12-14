@@ -197,3 +197,35 @@ body { background: #0B0826; }
 @media (min-width: 900px) {
   .hero .tools > *:not(.srch):not(.srch-chips) { margin: 0; }
 }
+
+/* ===== رقم العدد على كارت القسم ===== */
+#cat-card .cat-grid .cat-tile { position: relative; }
+#cat-card .cat-grid .cat-tile .cat-n {
+  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 4;
+  min-width: 24px; text-align: center;
+  font-family: var(--font-head); font-weight: 700; font-size: 12px;
+  color: #241a05; background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  border-radius: 999px; padding: 2px 7px;
+  box-shadow: 0 3px 10px -4px rgba(0, 0, 0, .9);
+}
+
+/* ===== زر التسجيل واضح دايمًا (مش مدفون) ===== */
+.reg-cta {
+  position: fixed; inset-inline: 12px; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  z-index: 60; display: none;
+}
+.reg-cta a {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-head); font-weight: 700; font-size: 15px;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  color: #241a05; border-radius: 14px; padding: 13px 18px;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+@media (max-width: 900px) { .reg-cta { display: block; } }
+
+/* فلتر المنطقة: صف واضح تحت البحث */
+.h2-areas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.h2-areas::before {
+  content: "المنطقة:"; font-family: var(--font-head); font-weight: 700;
+  font-size: 12.5px; color: var(--muted); margin-inline-end: 2px;
+}
