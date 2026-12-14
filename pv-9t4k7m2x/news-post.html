@@ -60,7 +60,7 @@ button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:10px 14px
 <body>
 <div id=preview-bar style="position:sticky;top:0;z-index:99999;background:linear-gradient(90deg,#f6c514,#e0a800);color:#20160a;font-weight:700;font-size:14px;text-align:center;padding:9px 12px">نسخة معاينة — التصميم الجديد (مش الموقع الرسمي)</div>
 <header>
-  <img src="assets/img/brand/logo-transparent-256.webp?v=20261226" alt="مباشر من أبوخليفة">
+  <img src="../assets/img/brand/logo-transparent-256.webp?v=20261226" alt="مباشر من أبوخليفة">
   <div><h1>خبر من بوست</h1><div class="sub">الصفحات الرسمية بس: الوحدات المحلية، الإدارة التعليمية، ومدارس أبوخليفة</div></div>
 </header>
 
@@ -99,7 +99,7 @@ button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:10px 14px
 <script>
 const $ = (id) => document.getElementById(id);
 const BYLINE = 'بقلم إبراهيم خلف · مباشر من أبوخليفة';
-const LOGO = 'assets/img/brand/logo-transparent-256.webp?v=20261226';
+const LOGO = '../assets/img/brand/logo-transparent-256.webp?v=20261226';
 let pages = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -208,8 +208,8 @@ async function submit(mode) {
     if (f) {
       const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
       const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(f); });
-      await window.MBGate.upload('assets/img/news/' + id + '.' + ext, b64, 'صورة خبر: ' + title.slice(0, 50));
-      image = 'assets/img/news/' + id + '.' + ext;
+      await window.MBGate.upload('../assets/img/news/' + id + '.' + ext, b64, 'صورة خبر: ' + title.slice(0, 50));
+      image = '../assets/img/news/' + id + '.' + ext;
     }
     const item = {
       id, title, body: $('body').value.trim(), raw_text: raw, image,

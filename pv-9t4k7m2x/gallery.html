@@ -161,7 +161,7 @@
       fig.setAttribute('aria-label','افتح صورة: ' + p[1]);
       fig.dataset.i = k;
       var img = document.createElement('img');
-      img.src = 'assets/gallery/thumbs/' + p[0] + '.jpg';
+      img.src = '../assets/gallery/thumbs/' + p[0] + '.jpg';
       img.alt = p[1];
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -199,7 +199,7 @@
     if (!view.length) return;
     cur = (i + view.length) % view.length;
     var p = PICS[view[cur]];
-    lbImg.src = 'assets/gallery/' + p[0] + '.jpg';
+    lbImg.src = '../assets/gallery/' + p[0] + '.jpg';
     lbImg.alt = p[1];
     lbCap.textContent = p[1];
     lbCount.textContent = num(cur + 1) + ' / ' + num(view.length);
