@@ -133,13 +133,14 @@
 <link rel="stylesheet" href="preview/assets/css/purple-theme.css?v=20261222">
 <link rel="preload" as="image" href="assets/img/hero/b-mobile.webp" media="(max-width:640px)">
 <link rel="preload" as="image" href="assets/img/hero/b-desktop.webp" media="(min-width:641px)">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/alexandria-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/almarai-400-arabic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/tajawal-700-arabic.woff2">
 <link rel="stylesheet" href="preview/assets/css/fonts.css?v=20261222">
 <link rel="stylesheet" href="preview/assets/css/typography.css?v=20261222">
+<link rel="stylesheet" href="preview/assets/css/redesign.css?v=20261222">
 </head>
 <body class="hv-b">
-<div id=preview-bar style="position:sticky;top:0;z-index:99999;background:linear-gradient(90deg,#f6c514,#e0a800);color:#20160a;font-weight:700;font-size:14px;text-align:center;padding:9px 12px">نسخة معاينة — الخطوط الجديدة (مش الموقع الرسمي)</div>
+<div id=preview-bar style="position:sticky;top:0;z-index:99999;background:linear-gradient(90deg,#f6c514,#e0a800);color:#20160a;font-weight:700;font-size:14px;text-align:center;padding:9px 12px">نسخة معاينة — التصميم الجديد (مش الموقع الرسمي)</div>
 <div class="splash" id="splash" role="dialog" aria-label="مباشر من أبوخليفة">
   <div class="splash-in">
     <picture style="display:contents"><source srcset="assets/img/brand/splash-700.webp?v=20261222" type="image/webp"><img class="splash-logo" src="assets/img/brand/splash-700.webp?v=20261222" width="696" height="700" fetchpriority="high" decoding="async" alt="لوجو مباشر من أبوخليفة"></picture>
@@ -179,6 +180,14 @@
         <input id="hero-q" type="search" placeholder="بتدور على إيه؟ محل، دكتور، خدمة أو منتج؟" aria-label="بحث في دليل الخدمات">
         <button type="submit" aria-label="ابحث">🔍</button>
       </form>
+      <div class="srch-chips">
+        <a href="#dir">كل الأقسام</a>
+        <a href="preview/search.html"?q=%D8%B7%D8%A8%D9%8A%D8%A8">أطباء</a>
+        <a href="preview/search.html"?q=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9">صيدليات</a>
+        <a href="preview/search.html"?q=%D9%85%D8%AD%D9%84">محلات</a>
+        <a href="preview/search.html"?q=%D8%B9%D9%82%D8%A7%D8%B1">عقارات</a>
+        <a href="preview/search.html"?q=%D9%85%D8%B7%D8%B9%D9%85">مطاعم</a>
+      </div>
       <a class="cta reg-cta" href="#reg" data-goto="tab-reg" aria-label="سجل الآن — سجّل نشاطك أو أعلن على المنصة">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
         سجل الآن
@@ -205,6 +214,8 @@
 
   <!-- الرئيسية -->
     <section id="tab-home" class="tab active">
+
+
     <div class="card wx-card" id="wx-card" aria-live="polite">
       <div class="wx-top"><span class="wx-h">الجو والأسعار</span><span class="wx-when" id="wx-when"></span></div>
       <div class="wx-cities" id="wx-cities"><div class="wx-city"><b>إسماعيلية</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div><div class="wx-city"><b>القنطرة غرب</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div><div class="wx-city"><b>أبو خليفة</b><span class="wx-t"><i>🌡️</i><span>—</span></span></div></div>
