@@ -381,7 +381,7 @@
   var RV = null;
   function rvLoad() {
     if (RV) return Promise.resolve(RV);
-    return fetch('data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
+    return fetch('preview/data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
       .then(function (j) {
         RV = {};
@@ -1109,7 +1109,7 @@
     init(settings) {
       S.settings = settings || {};
       loadDraft();
-      fetch('data/directory.json?t=' + Date.now(), { cache: 'no-store' })
+      fetch('preview/data/directory.json?t=' + Date.now(), { cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('fail'); return r.json(); })
         .then((d) => {
           S.data = d || {};

@@ -262,8 +262,8 @@
       if (q && AREAS.some(function (a) { return a.id === q; })) state.area = q;
     } catch (e) {}
     Promise.all([
-      fetch('data/directory.json').then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch('data/news.json').then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch('preview/data/directory.json').then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch('preview/data/news.json').then(function (r) { return r.json(); }).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0] || {};
       CATS = d.categories || [];

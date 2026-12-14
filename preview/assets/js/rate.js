@@ -26,7 +26,7 @@
   }
   function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
 
-  fetch('data/prices.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch('preview/data/prices.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); })
     .then(function (j) {
       var u = j && j.usd;

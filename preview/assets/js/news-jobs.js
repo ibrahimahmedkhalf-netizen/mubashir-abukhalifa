@@ -44,7 +44,7 @@
       src + '</article>';
   }
 
-  fetch('data/news.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch('preview/data/news.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (list) {
       var jobs = (list || []).filter(function (n) {

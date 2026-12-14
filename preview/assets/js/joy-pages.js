@@ -48,7 +48,7 @@
 
   function load() {
     if (state.promise) return state.promise;
-    state.promise = Promise.all([fetchJson('data/directory.json'), fetchJson('data/data.json')]).then(function (res) {
+    state.promise = Promise.all([fetchJson('preview/data/directory.json'), fetchJson('preview/data/data.json')]).then(function (res) {
       var d = res[0] || {};
       d.categories = d.categories || []; d.entries = (d.entries || []).filter(function (e) { return !e.hidden; }); d.subs = d.subs || {}; d.hotlines = d.hotlines || [];
       var st = (res[1] && res[1].settings) || {};

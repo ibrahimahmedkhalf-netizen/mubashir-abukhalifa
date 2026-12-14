@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const DATA_PATH = 'data/data.json';
+  const DATA_PATH = 'preview/data/data.json';
   const $ = (id) => document.getElementById(id);
 
   /* البوابة بتحقن window.MBGate في كل صفحة إدارة. من غيرها الصفحة دي مش محمية → بنقفلها. */
