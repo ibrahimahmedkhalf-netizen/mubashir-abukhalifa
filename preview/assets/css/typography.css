@@ -1,0 +1,226 @@
+/* ==========================================================================
+   مباشر من أبوخليفة — نظام الطباعة الموحد (Typography Design System)
+   نسخة 1.0 — 20261222
+
+   الفكرة: كل حاجة ليها علاقة بالخطوط (العائلة، الوزن، المقاس، ارتفاع السطر)
+   بقت متغيرات في مكان واحد، وأي قسم أو صفحة أو مكوّن جديد يستخدمها بدل ما
+   يكتب اسم الخط أو رقم الوزن بنفسه. الألوان واللوجوهات والتخطيط مش جزء من
+   الملف ده خالص.
+
+   الترتيب: توكنز (متغيرات) ← القواعد الأساسية ← كلاسات أدوار جاهزة للاستخدام.
+
+   الاستخدام السريع:
+     body / أي نص            → font-family: var(--font-body)
+     عنوان أو عبارة بارزة    → font-family: var(--font-head)
+     وزن                     → var(--fw-regular) 400 · medium 500 · semibold 600 · bold 700 · extrabold 800
+     مقاس                    → var(--fs-*)   ·   ارتفاع السطر → var(--lh-*)
+   الشرح الكامل والأمثلة في TYPOGRAPHY.md
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) التوكنز
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- العائلات -----------------------------------------------------------
+     الأساسي: IBM Plex Sans Arabic — النصوص والواجهات والقوائم والخدمات والأخبار.
+     المساعد: Alexandria — العناوين الرئيسية والعبارات البارزة والعناوين التسويقية.
+     الخطوط مستضافة محليًا (assets/fonts) — مفيش أي اعتماد على CDN. */
+  --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-head: "Alexandria", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* --- الأوزان ------------------------------------------------------------
+     400 نصوص · 500 قوائم وعناصر ثانوية · 600 عناوين فرعية · 700 عناوين رئيسية
+     800 للعناوين شديدة الأهمية عند الحاجة فقط. */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* --- المقاسات (rem على أساس 16px) --------------------------------------- */
+  --fs-micro: 0.68rem;     /* 10.9px — بادجات وشيبس صغيرة */
+  --fs-caption: 0.78rem;   /* 12.5px — تسميات وميتا وتواريخ */
+  --fs-small: 0.86rem;     /* 13.8px — نص ثانوي وأزرار صغيرة */
+  --fs-body-sm: 0.95rem;   /* 15.2px — نص الواجهات الضيق */
+  --fs-body: 1rem;         /* 16px   — النص الأساسي */
+  --fs-body-lg: 1.06rem;   /* 17px   — نص المقالات والخبر */
+  --fs-h4: 1.15rem;
+  --fs-h3: 1.32rem;
+  --fs-h2: 1.6rem;
+  --fs-h1: 1.95rem;
+  --fs-display: 2.5rem;    /* عناوين الهيرو والعناوين التسويقية */
+
+  /* --- ارتفاع السطر -------------------------------------------------------
+     العربي محتاج سطر أوسع من اللاتيني، خصوصًا في النصوص الطويلة. */
+  --lh-none: 1;
+  --lh-tight: 1.25;        /* عناوين كبيرة على سطر أو سطرين */
+  --lh-heading: 1.45;      /* العناوين الافتراضية */
+  --lh-snug: 1.55;         /* نص قصير جوه كروت */
+  --lh-normal: 1.7;        /* النص الأساسي في الواجهة */
+  --lh-reading: 1.85;      /* قراءة متصلة */
+  --lh-loose: 1.95;        /* نص خبر طويل */
+
+  /* --- المسافات بين الحروف ------------------------------------------------
+     العربي متوصل بطبيعته، فالتضييق السلبي بيضر الوضوح — الافتراضي صفر. */
+  --ls-normal: 0;
+  --ls-wide: 0.02em;       /* أرقام أو كلمات لاتينية قصيرة فقط */
+}
+
+/* على الموبايل الصغير: العناوين الكبيرة تنزل درجة من غير ما تتكسر */
+@media (max-width: 480px) {
+  :root {
+    --fs-display: 2rem;
+    --fs-h1: 1.6rem;
+    --fs-h2: 1.35rem;
+    --fs-h3: 1.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2) القواعد الأساسية
+   القواعد دي مكتوبة بـ :where() عشان تبقى أقل أولوية من أي ستايل موجود
+   في قسم أو صفحة، فمفيش أي حاجة قديمة بتتكسر — بتشتغل بس مع العناصر اللي
+   ملهاش خط أو وزن محدّد.
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body) {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--ls-normal);
+  font-kerning: normal;
+  font-synthesis-weight: none; /* مفيش تسمين صناعي — الأوزان موجودة فعلًا في الخط */
+}
+
+/* كل العناوين بالخط المساعد، والنصوص بتبقى على الخط الأساسي */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-normal);
+}
+:where(h1) { font-weight: var(--fw-extrabold); }
+:where(h5, h6) { font-weight: var(--fw-semibold); }
+
+/* الفورم والأزرار بتورّث الخط بدل ما المتصفح يفرض خط تاني */
+:where(button, input, select, textarea, optgroup) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+/* منع خروج النصوص أو تداخلها */
+p, li, dd, dt, td, th, figcaption, blockquote, .t-body, .t-body-lg {
+  overflow-wrap: break-word;
+  word-break: normal;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* الأرقام في الجداول تبقى بعرض ثابت عشان متترعش */
+.t-num, :where(table) td, :where(table) th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3) كلاسات الأدوار — جاهزة للاستخدام في أي صفحة أو مكوّن جديد
+   -------------------------------------------------------------------------- */
+.t-display {
+  font-family: var(--font-head);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+}
+.t-h1 {
+  font-family: var(--font-head);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-heading);
+}
+.t-h2 {
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+}
+.t-h3 {
+  font-family: var(--font-head);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+.t-h4 {
+  font-family: var(--font-head);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+}
+.t-lead {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-reading);
+}
+.t-body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+.t-body-lg {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-loose);
+}
+.t-small {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+}
+.t-caption {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+}
+.t-micro {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-snug);
+}
+/* تسمية صغيرة فوق عنوان (Eyebrow) */
+.t-eyebrow {
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+}
+/* أزرار */
+.t-btn {
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+/* عناصر القوائم والتبويبات */
+.t-nav {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-snug);
+}
+/* نص الخبر الطويل */
+.t-article {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-loose);
+}
+/* عنوان متوازن على سطرين — اختياري، بيتحط لما يكون العنوان طويل */
+.t-balance { text-wrap: balance; }

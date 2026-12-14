@@ -1,0 +1,386 @@
+/* cat3d.css — كروت الأقسام بشكل 3D: لون ثابت لكل قسم + صورة + عمق وظل وحواف مضيئة.
+   ملف إضافي بالكامل: مابيغيّرش بيانات ومابيشيلش أي عنصر. اللون والصور بتتحدد من data-cat. */
+[data-cat="realestate"]{--jc:226,166,58;--cph:url(../../assets/img/cat-photo/realestate.webp)}
+[data-cat="propertyads"]{--jc:198,120,74;--cph:url(../../assets/img/cat-photo/propertyads.webp)}
+[data-cat="shops"]{--jc:62,124,255;--cph:url(../../assets/img/cat-photo/shops.webp)}
+[data-cat="textiles"]{--jc:190,88,152;--cph:url(../../assets/img/cat-photo/textiles.webp)}
+[data-cat="cars"]{--jc:224,74,64;--cph:url(../../assets/img/cat-photo/cars.webp)}
+[data-cat="salon"]{--jc:140,96,240;--cph:url(../../assets/img/cat-photo/salon.webp)}
+[data-cat="accessories"]{--jc:226,110,140;--cph:url(../../assets/img/cat-photo/accessories.webp)}
+[data-cat="market"]{--jc:46,162,110;--cph:url(../../assets/img/cat-photo/market.webp)}
+[data-cat="mobiles"]{--jc:58,166,224;--cph:url(../../assets/img/cat-photo/mobiles.webp)}
+[data-cat="buysell"]{--jc:216,148,50;--cph:url(../../assets/img/cat-photo/buysell.webp)}
+[data-cat="health"]{--jc:44,168,158;--cph:url(../../assets/img/cat-photo/health.webp)}
+[data-cat="engineers"]{--jc:92,128,212;--cph:url(../../assets/img/cat-photo/engineers.webp)}
+[data-cat="lawyers"]{--jc:124,110,222;--cph:url(../../assets/img/cat-photo/lawyers.webp)}
+[data-cat="labs"]{--jc:70,156,222;--cph:url(../../assets/img/cat-photo/labs.webp)}
+[data-cat="pharmacy"]{--jc:66,168,92;--cph:url(../../assets/img/cat-photo/pharmacy.webp)}
+[data-cat="food"]{--jc:226,124,52;--cph:url(../../assets/img/cat-photo/food.webp)}
+[data-cat="sport"]{--jc:146,166,62;--cph:url(../../assets/img/cat-photo/sport.webp)}
+[data-cat="build"]{--jc:184,98,76;--cph:url(../../assets/img/cat-photo/build.webp)}
+[data-cat="industry"]{--jc:108,124,152;--cph:url(../../assets/img/cat-photo/industry.webp)}
+[data-cat="transport"]{--jc:44,140,190}
+[data-cat="personal"]{--jc:156,92,168;--cph:url(../../assets/img/cat-photo/personal.webp)}
+[data-cat="fashion"]{--jc:218,88,144;--cph:url(../../assets/img/cat-photo/fashion.webp)}
+[data-cat="hair"]{--jc:178,84,96;--cph:url(../../assets/img/cat-photo/hair.webp)}
+[data-cat="makeup"]{--jc:212,122,170;--cph:url(../../assets/img/cat-photo/makeup.webp)}
+[data-cat="skincare"]{--jc:198,146,116}
+[data-cat="agri"]{--jc:120,150,82;--cph:url(../../assets/img/cat-photo/agri.webp)}
+[data-cat="ads"]{--jc:212,96,72;--cph:url(../../assets/img/cat-photo/ads.webp)}
+[data-cat="designers"]{--jc:122,112,200;--cph:url(../../assets/img/cat-photo/designers.webp)}
+[data-cat="gov"]{--jc:86,122,164;--cph:url(../../assets/img/cat-photo/gov.webp)}
+[data-cat="unions"]{--jc:142,120,92}
+[data-cat="other"]{--jc:122,142,172;--cph:url(../../assets/img/cat-photo/other.webp)}
+
+/* ===== شبكة «كل الأقسام»: كارت 3D بصورة ===== */
+#cat-card .cat-grid .cat-tile{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1.5px solid rgba(var(--jc,124,92,232),.70);
+  background-image:
+    radial-gradient(120% 70% at 50% -6%, rgba(255,255,255,.22), rgba(255,255,255,0) 58%),
+    linear-gradient(168deg, rgba(var(--jc,124,92,232),.72) 0%, rgba(6,14,36,.98) 78%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -2px 0 rgba(0,0,0,.45),
+    0 6px 0 -1px rgba(var(--jc,124,92,232),.70),
+    0 14px 20px -10px rgba(0,0,0,.95),
+    0 0 16px -8px rgba(var(--jc,124,92,232),1);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+#cat-card .cat-grid .cat-tile::before{
+  content:"";position:absolute;top:0;right:8%;left:8%;height:2px;border-radius:0 0 4px 4px;z-index:3;
+  background:linear-gradient(90deg, rgba(var(--jc),0), rgba(var(--jc),1) 50%, rgba(var(--jc),0));
+  filter:drop-shadow(0 0 6px rgba(var(--jc),1));
+}
+#cat-card .cat-grid .cat-tile:active{
+  transform:translateY(4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.4),
+    0 1px 0 -1px rgba(var(--jc),.45), 0 5px 9px -7px rgba(0,0,0,.95), 0 0 12px -10px rgba(var(--jc),1);
+}
+@media (hover:hover){
+  #cat-card .cat-grid .cat-tile:hover{
+    transform:translateY(-4px);border-color:rgba(var(--jc),1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -2px 0 rgba(0,0,0,.45),
+      0 8px 0 -1px rgba(var(--jc),.5), 0 18px 24px -12px rgba(0,0,0,.95), 0 0 24px -6px rgba(var(--jc),1);
+  }
+}
+#cat-card .cat-tile .ph{
+  border-radius:12px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 -14px 18px -10px rgba(0,0,0,.55), 0 4px 10px -4px rgba(0,0,0,.85);
+}
+#cat-card .cat-tile .ph::after{
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 40%),
+    linear-gradient(0deg, rgba(var(--jc,124,92,232),.55), rgba(var(--jc,124,92,232),0) 58%);
+}
+#cat-card .cat-tile.has-ph b{
+  background:linear-gradient(180deg, rgba(var(--jc,124,92,232),.34), rgba(6,14,36,.92));
+  border:1px solid rgba(var(--jc,124,92,232),.80);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
+}
+
+/* ===== بلوك «أقسام المنطقة»: كارت 3D بصورة مصغّرة + العدد زي ما هو ===== */
+.area-cats .ac-item{
+  position:relative;display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:9px;
+  padding:8px 10px;min-height:58px;border-radius:14px;overflow:hidden;
+  border:1.5px solid rgba(var(--jc,124,92,232),.70);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%),
+    linear-gradient(168deg, rgba(var(--jc,124,92,232),.62) 0%, rgba(6,14,36,.98) 80%);
+  color:#fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -2px 0 rgba(0,0,0,.45),
+    0 5px 0 -1px rgba(var(--jc,124,92,232),.70),
+    0 12px 18px -10px rgba(0,0,0,.95),
+    0 0 14px -8px rgba(var(--jc,124,92,232),1);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.area-cats .ac-item::before{
+  content:"";width:38px;height:38px;border-radius:10px;
+  background-image:var(--cph,none);background-size:cover;background-position:center;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.30), 0 3px 8px -3px rgba(0,0,0,.85);
+}
+.area-cats .ac-item:active{
+  transform:translateY(3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 0 -1px rgba(var(--jc),.45), 0 4px 8px -7px rgba(0,0,0,.95);
+}
+@media (hover:hover){
+  .area-cats .ac-item:hover, .area-cats .ac-item:focus-visible{
+    transform:translateY(-3px);border-color:rgba(var(--jc),1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 6px 0 -1px rgba(var(--jc),.5), 0 14px 20px -12px rgba(0,0,0,.95), 0 0 22px -7px rgba(var(--jc),1);
+  }
+}
+.area-cats .ac-item b{position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.area-cats .ac-item small{
+  position:relative;z-index:2;flex:0 0 auto;min-width:26px;text-align:center;padding:2px 7px;border-radius:999px;
+  background:linear-gradient(180deg, rgba(var(--jc,124,92,232),.98), rgba(var(--jc,124,92,232),.62));
+  color:#fff;border:1px solid rgba(255,255,255,.42);font-weight:var(--fw-extrabold);
+  box-shadow:0 2px 6px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+/* شبكة بلوك المنطقة على الموبايل: عمودين عشان الصورة والاسم والعدد يبانوا */
+@media (max-width: 420px){
+  .area-cats .ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.area-cats .ac-item::before{order:-1}
+
+@media (prefers-reduced-motion: reduce){
+  #cat-card .cat-grid .cat-tile, .area-cats .ac-item{transition:none}
+}
+/* قسم «قراء وصوتيات»: سطر إضافي بس — لون من الهوية + صورة، وماغيّرش أي سطر موجود */
+[data-cat="reciters"]{--jc:244,196,48;--cph:url(../../assets/img/cat-photo/reciters.webp)}
+
+/* ==========================================================================
+   كروت الأقسام — النسخة المحسّنة (20261222)
+   طلب إبراهيم (١:٤٢ ص): «الخلفية في الكروت جوّه تبقى درجة أغمق»، و«طريقة عرض
+   الصور داخل الكارت احترافية ومبهجة».
+
+   اللي بيتغيّر هنا: لون الجزء الداخلي للكارت (أغمق من خلفية الصفحة)، وإطار
+   ذهبي رفيع حوالين الصورة، ونسبة صورة موحّدة مع قص سليم (object-fit: cover)،
+   وتدرّج خفيف أسفل الصورة عشان الاسم والعدد يبقوا مقروءين.
+   اللي مابيتغيّرش: ترتيب الأقسام، الألوان الأساسية للهوية (لون كل قسم لسه هو
+   نفسه في الإطار والتوهّج)، أي محتوى أو وظيفة.
+   ========================================================================== */
+:root {
+  /* درجة أغمق من خلفية الصفحة (#0B0826 → #231E3A) — عمق وتباين من غير تغيير الهوية */
+  --cat-inner-1: #0a1024;
+  --cat-inner-2: #05070f;
+  --cat-ink: #f2f6ff;
+  --cat-gold-line: rgba(224, 185, 78, .40);      /* إطار ذهبي رفيع */
+  --cat-gold-line-strong: rgba(224, 185, 78, .85);
+  --cat-gold-soft: rgba(224, 185, 78, .16);
+  --cat-ph-r: 14px;
+  --cat-ph-ratio: 1 / 1;                          /* نسبة موحّدة لكل الكروت الصغيرة */
+  --cat-ph-ratio-big: 4 / 3;                      /* ونسبة موحّدة للكارت الكبير */
+  --cat-scrim: linear-gradient(0deg, rgba(4, 6, 14, .58) 0%, rgba(4, 6, 14, 0) 46%);
+}
+
+/* ---------- شبكة «كل الأقسام» ---------- */
+#cat-card .cat-grid .cat-tile {
+  padding: 9px 9px 11px;
+  gap: 9px;
+  border-radius: 18px;
+  border: 1px solid var(--cat-gold-line);
+  background-image:
+    radial-gradient(150% 90% at 50% -30%, rgba(var(--jc, 124, 92, 232), .24), rgba(var(--jc, 124, 92, 232), 0) 58%),
+    linear-gradient(180deg, var(--cat-inner-1) 0%, var(--cat-inner-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    inset 0 -1px 0 rgba(0, 0, 0, .55),
+    0 10px 22px -16px rgba(0, 0, 0, .95);
+  color: var(--cat-ink);
+}
+/* شريط الهوية فوق الكارت: لون القسم ← دهبي، رفيع */
+#cat-card .cat-grid .cat-tile::before {
+  height: 3px;
+  background: linear-gradient(90deg, rgba(var(--jc, 124, 92, 232), .9), var(--cat-gold-line-strong) 50%, rgba(var(--jc, 124, 92, 232), .9));
+  filter: none;
+  opacity: .9;
+}
+#cat-card .cat-grid .cat-tile:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 2px 6px -4px rgba(0, 0, 0, .9);
+}
+@media (hover: hover) {
+  #cat-card .cat-grid .cat-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--cat-gold-line-strong);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .09),
+      0 14px 26px -18px rgba(0, 0, 0, .95),
+      0 0 0 1px rgba(var(--jc, 124, 92, 232), .45);
+  }
+}
+
+/* الصورة: نسبة موحّدة، قص من المنتصف، إطار ذهبي رفيع، وتدرّج خفيف تحت */
+#cat-card .cat-grid .cat-tile .ph {
+  width: 100%;
+  aspect-ratio: var(--cat-ph-ratio);
+  border-radius: var(--cat-ph-r);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(var(--jc, 124, 92, 232), .26), rgba(5, 7, 15, .92));
+  box-shadow:
+    0 0 0 1px var(--cat-gold-line-strong),
+    0 10px 18px -14px rgba(0, 0, 0, .95),
+    inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+#cat-card .cat-grid .cat-tile.big .ph.ph-big { aspect-ratio: var(--cat-ph-ratio-big); }
+#cat-card .cat-grid .cat-tile .ph img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+#cat-card .cat-grid .cat-tile .ph::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 26%),
+    var(--cat-scrim);
+}
+@media (hover: hover) {
+  #cat-card .cat-grid .cat-tile:hover .ph {
+    box-shadow: 0 0 0 1px rgba(224, 185, 78, 1), 0 14px 24px -14px rgba(0, 0, 0, .95), inset 0 0 0 1px rgba(255, 255, 255, .1);
+  }
+}
+
+/* اسم القسم: شريط زجاجي غامق بحافة ذهبية — مقروء دايمًا فوق أي صورة */
+#cat-card .cat-grid .cat-tile.has-ph b {
+  align-self: stretch;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(9, 14, 32, .90), rgba(5, 8, 18, .94));
+  border: 1px solid var(--cat-gold-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: var(--cat-ink);
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  font-size: .8rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+#cat-card .cat-grid .cat-tile.big.has-ph b { text-align: right; font-size: .92rem; }
+#cat-card .cat-grid .cat-tile.big.has-ph small { color: #a9b6d6; font-weight: var(--fw-regular); }
+
+/* ---------- كروت «بتدور على إيه؟» — نفس المنطق ---------- */
+.h2-sc .h2-tile {
+  border-radius: 16px;
+  border: 1px solid var(--cat-gold-line);
+  background: linear-gradient(180deg, var(--cat-inner-1) 0%, var(--cat-inner-2) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 10px 20px -16px rgba(0, 0, 0, .95);
+  overflow: hidden;
+}
+.h2-sc .h2-tile .h2-im {
+  background: linear-gradient(160deg, #101a38, #070a18);
+  box-shadow: inset 0 0 0 1px var(--cat-gold-soft);
+}
+.h2-sc .h2-tile .h2-im::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cat-scrim);
+  pointer-events: none;
+}
+.h2-sc .h2-tile .h2-im img { object-fit: cover; object-position: center; }
+.h2-sc .h2-tile b {
+  color: var(--cat-ink);
+  font-family: var(--font-head);
+  font-weight: var(--fw-semibold);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.h2-sc .h2-tile .h2-cnt {
+  z-index: 2;
+  background: rgba(6, 10, 24, .90);
+  border: 1px solid var(--cat-gold-line-strong);
+  color: #ffe6a1;
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+.h2-sc .h2-tile .h2-soon {
+  z-index: 2;
+  background: rgba(6, 10, 24, .90);
+  border-top: 1px solid var(--cat-gold-line);
+  color: #ffd85c;
+}
+.h2-sc .h2-tile.empty .h2-im { background: linear-gradient(160deg, #0c1330, #060912); }
+@media (hover: hover) {
+  .h2-sc .h2-tile:hover {
+    border-color: var(--cat-gold-line-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 14px 24px -18px rgba(0, 0, 0, .95);
+  }
+}
+
+/* ---------- بلوك «أقسام المنطقة»: نفس العمق والإطار ---------- */
+.area-cats .ac-item {
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(var(--jc, 124, 92, 232), .22), rgba(var(--jc, 124, 92, 232), 0) 62%),
+    linear-gradient(180deg, var(--cat-inner-1) 0%, var(--cat-inner-2) 100%);
+  border: 1px solid var(--cat-gold-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 18px -16px rgba(0, 0, 0, .95);
+}
+.area-cats .ac-item::before {
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px var(--cat-gold-line-strong), 0 3px 8px -4px rgba(0, 0, 0, .9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cat-card .cat-grid .cat-tile, .h2-sc .h2-tile, .area-cats .ac-item { transition: none; }
+}
+
+/* ---------- بديل مصمم للكروت اللي ملهاش صورة ----------
+   مفيش كارت يطلع صندوق سادة: الأيقونة بتقعد في نفس مساحة الصورة بالظبط
+   (نفس النسبة والزوايا والإطار الذهبي)، جوانها دايرة بتوهّج بلون القسم
+   وتدرّج من نفس اللون — فالنتيجة متساوية بصريًا مع كروت الصور. */
+#cat-card .cat-grid .cat-tile:not(.has-ph) .ic {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: var(--cat-ph-ratio);
+  display: grid;
+  place-items: center;
+  border-radius: var(--cat-ph-r);
+  background:
+    radial-gradient(62% 62% at 50% 46%, rgba(var(--jc, 124, 92, 232), .40), rgba(var(--jc, 124, 92, 232), 0) 72%),
+    linear-gradient(180deg, rgba(var(--jc, 124, 92, 232), .22) 0%, rgba(5, 7, 15, .96) 80%);
+  box-shadow:
+    inset 0 0 0 1px var(--cat-gold-line-strong),
+    inset 0 0 40px -12px rgba(var(--jc, 124, 92, 232), .55),
+    0 10px 18px -14px rgba(0, 0, 0, .95);
+  animation: none;
+}
+#cat-card .cat-grid .cat-tile.big:not(.has-ph) .ic { aspect-ratio: var(--cat-ph-ratio-big); }
+#cat-card .cat-grid .cat-tile:not(.has-ph) .ic::before {
+  content: "";
+  position: absolute;
+  width: 58%;
+  max-width: 76px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, rgba(var(--jc, 124, 92, 232), .55), rgba(var(--jc, 124, 92, 232), .10) 64%, rgba(var(--jc, 124, 92, 232), 0) 74%);
+  box-shadow: 0 0 0 1px rgba(var(--jc, 124, 92, 232), .60), inset 0 1px 0 rgba(255, 255, 255, .20), 0 6px 14px -8px rgba(0, 0, 0, .9);
+}
+#cat-card .cat-grid .cat-tile:not(.has-ph) .ic img {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  height: 44%;
+  max-width: 54px;
+  max-height: 54px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .7)) brightness(1.18);
+}
+#cat-card .cat-grid .cat-tile:not(.has-ph) .ic .em { display: none; }
+
+/* اسم القسم في شريط زجاجي لكل الكروت (بصورة أو ببديل) */
+#cat-card .cat-grid .cat-tile b {
+  align-self: stretch;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(9, 14, 32, .90), rgba(5, 8, 18, .94));
+  border: 1px solid var(--cat-gold-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: var(--cat-ink);
+  font-family: var(--font-head);
+  font-weight: var(--fw-bold);
+  font-size: .8rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+#cat-card .cat-grid .cat-tile.big b { text-align: right; font-size: .92rem; }
+
+/* الصور الغامقة أصلًا (زي الماركت) تبان أوضح شوية من غير ما تتغيّر هويتها */
+#cat-card .cat-grid .cat-tile .ph img { filter: saturate(1.06) brightness(1.07); }
+
+/* ---------- ضبط أخير: مفيش فراغات في الشبكة ----------
+   الكروت الصغيرة بتاخد نفس ارتفاع الصف (والكارت الكبير هو اللي بيحدده)،
+   ونسبة الصورة الصغيرة 4:5 عشان تبقى مليانة على الموبايل والديسكتوب. */
+#cat-card .cat-grid { align-items: stretch; }
+#cat-card .cat-grid .cat-tile { height: 100%; }
+#cat-card .cat-grid .cat-tile .ph { aspect-ratio: 4 / 5; }
+#cat-card .cat-grid .cat-tile.big .ph.ph-big { aspect-ratio: var(--cat-ph-ratio-big); }
+#cat-card .cat-grid .cat-tile:not(.has-ph) .ic { aspect-ratio: 4 / 5; height: auto; }
+#cat-card .cat-grid .cat-tile.big:not(.has-ph) .ic { aspect-ratio: var(--cat-ph-ratio-big); }
+#cat-card .cat-grid .cat-tile b { margin-top: auto; }
