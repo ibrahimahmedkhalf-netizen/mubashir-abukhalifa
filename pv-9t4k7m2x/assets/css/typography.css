@@ -25,7 +25,7 @@
      الأساسي: IBM Plex Sans Arabic — النصوص والواجهات والقوائم والخدمات والأخبار.
      المساعد: Alexandria — العناوين الرئيسية والعبارات البارزة والعناوين التسويقية.
      الخطوط مستضافة محليًا (assets/fonts) — مفيش أي اعتماد على CDN. */
-  --font-body: "Almarai", "Tajawal", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-body: "Tajawal", "Almarai", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
   --font-head: "Tajawal", "Almarai", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 
   /* --- الأوزان ------------------------------------------------------------
