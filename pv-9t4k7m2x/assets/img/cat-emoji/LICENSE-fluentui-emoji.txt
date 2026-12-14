@@ -25,35 +25,44 @@
 (https://github.com/microsoft/fluentui-emoji) — النسخ ثلاثية الأبعاد (3D).
 الترخيص: MIT — الاستخدام التجاري مسموح مع الإبقاء على نص الترخيص وحقوق النشر أعلاه.
 
-الأيقونات المستخدمة (29 قسم):
-- accessories: Handbag
-- ads: Megaphone
-- build: Building construction
-- cars: Automobile
-- cleaning: Broom
-- crafts: Hammer and wrench
-- designers: Artist palette
-- elec: Light bulb
-- fashion: Dress
-- food: Fork and knife with plate
-- gov: Classical building
-- hair: Woman getting haircut
-- health: Stethoscope
-- industry: Factory
-- lawyers: Balance scale
-- makeup: Lipstick
-- market: Shopping cart
-- mobiles: Mobile phone
-- other: Package
-- personal: Busts in silhouette
-- pharmacy: Pill
-- propertyads: House
-- realestate: Office building
-- reciters: Studio microphone
-- salon: Barber pole
-- shipping: Delivery truck
-- shops: Shopping bags
-- sport: Soccer ball
-- tourism: Compass
+أيقونات من المكتبة (36 قسم):
+- realestate (مكاتب العقارات): Office building
+- propertyads (إعلانات عقارية): House
+- shops (محلات وتجارة): Shopping bags
+- cars (سيارات وصيانة): Automobile
+- salon (كوافير): Barber pole
+- accessories (اكسسوارات): Handbag
+- market (ماركت): Shopping cart
+- cleaning (منظفات وأدوات منزلية): Broom
+- mobiles (محلات الموبايلات): Mobile phone
+- elec (محلات أجهزة كهربائية): Light bulb
+- buysell (بيع وشراء ومقايضة): Currency exchange
+- health (صحة وعلاج): Stethoscope
+- engineers (مهندسين): Mechanic
+- lawyers (محامين): Balance scale
+- labs (معامل تحاليل): Microscope
+- pharmacy (صيدليات): Pill
+- food (مطاعم وكافيهات): Fork and knife with plate
+- sport (رياضة ومواهب): Soccer ball
+- build (مقاولات وتشطيبات وخدمات منزلية): Building construction
+- industry (مصانع وورش وصيانة): Factory
+- transport (خدمات التوصيل): Motor scooter
+- shipping (شركات الشحن): Delivery truck
+- tourism (السياحة): Compass
+- personal (خدمات شخصية): Busts in silhouette
+- fashion (الأزياء): Dress
+- hair (الشعر): Woman getting haircut
+- makeup (ميكب ارتيست): Lipstick
+- skincare (البشرة): Lotion bottle
+- agri (زراعة ومستلزمات): Seedling
+- ads (دعاية وإعلان): Megaphone
+- designers (المصممين): Artist palette
+- gov (جهات ومؤسسات وتعليم وأرقام الخدمات): Classical building
+- unions (النقابات): Handshake
+- other (خدمات أخرى): Package
+- reciters (قراء وصوتيات): Studio microphone
+- crafts (الحرفيين والمهن الحرة): Hammer and wrench
 
-أقسام بدون أيقونة مناسبة (محتاجة تصميم مخصص): الأقمشة، عطور
+أيقونتان مخصصتان (من تصميم فريق المنصة، مش من المكتبة):
+- textiles (الأقمشة): textiles.png
+- perfume (عطور): perfume.png

@@ -21,7 +21,7 @@
   }
 
   /* صور كروت الأقسام: نفس صور المنصة اللايف (assets/img/cat-photo/<id>.webp) ولو مش موجودة يفضل أيقونة القسم */
-  var D4_SAMPLE={'accessories':1,'ads':1,'build':1,'cars':1,'cleaning':1,'crafts':1,'designers':1,'elec':1,'fashion':1,'food':1,'gov':1,'hair':1,'health':1,'industry':1,'lawyers':1,'makeup':1,'market':1,'mobiles':1,'other':1,'personal':1,'pharmacy':1,'propertyads':1,'realestate':1,'reciters':1,'salon':1,'shipping':1,'shops':1,'sport':1,'tourism':1};
+  var D4_SAMPLE={'accessories':1,'ads':1,'agri':1,'build':1,'buysell':1,'cars':1,'cleaning':1,'crafts':1,'designers':1,'elec':1,'engineers':1,'fashion':1,'food':1,'gov':1,'hair':1,'health':1,'industry':1,'labs':1,'lawyers':1,'makeup':1,'market':1,'mobiles':1,'other':1,'perfume':1,'personal':1,'pharmacy':1,'propertyads':1,'realestate':1,'reciters':1,'salon':1,'shipping':1,'shops':1,'skincare':1,'sport':1,'textiles':1,'tourism':1,'transport':1,'unions':1};
   function tilePhotos(){
     /* أيقونات Microsoft Fluent Emoji 3D لكل قسم ليه أيقونة مناسبة — والباقي بالاسم والعدد بس */
     var tiles=document.querySelectorAll('.cat-tile[data-cat]');
