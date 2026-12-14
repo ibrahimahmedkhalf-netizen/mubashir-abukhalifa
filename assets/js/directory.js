@@ -187,7 +187,7 @@
         (w.label ? ' ' + esc(w.label) : '') +
         ((was.length > 1 || w.label) ? ' <bdi dir="ltr">' + esc(fmtPhone(w.num)) + '</bdi>' : '') + '</a>';
     });
-    if (e.maps) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
+    if (e.maps && !e.noLoc) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
     if (e.site) acts += '<a class="site" href="' + esc(e.site) + '" target="_blank" rel="noopener">🌐 الموقع</a>';
     return acts;
   }
@@ -359,7 +359,7 @@
       (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
       svcDetail(e) +
       '<div class="d-extra">' +
-        ((e.maps || !e.site) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
+        ((!e.noLoc && (e.maps || !e.site)) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
         '<a class="rep" href="remove.html">🗑️ شيل بياناتي</a>' +
       '</div>' +
