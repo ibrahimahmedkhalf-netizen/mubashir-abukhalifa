@@ -271,8 +271,8 @@
     if (S.demo && $('cm-demo')) $('cm-demo').hidden = false;
     if (p.get('q')) S.q = norm(p.get('q'));
 
-    var reqs = [getJson('preview/data/craftsmen.json'), getJson('preview/data/directory.json'), getJson('preview/data/data.json')];
-    if (S.demo) reqs.push(getJson('preview/data/craftsmen.demo.json'));
+    var reqs = [getJson('data/craftsmen.json'), getJson('data/directory.json'), getJson('data/data.json')];
+    if (S.demo) reqs.push(getJson('data/craftsmen.demo.json'));
 
     Promise.all(reqs).then(function (res) {
       C = res[0] || { groups: [] };

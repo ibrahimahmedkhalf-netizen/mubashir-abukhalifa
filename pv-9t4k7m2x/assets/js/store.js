@@ -1,7 +1,7 @@
 /* store.js — تحميل بيانات التطبيق من data/data.json (الملف هو قاعدة البيانات، على GitHub) */
 window.MB = {
   async loadData() {
-    const res = await fetch('preview/data/data.json?t=' + Date.now(), { cache: 'no-store' });
+    const res = await fetch('data/data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('تعذر تحميل البيانات');
     return res.json();
   },

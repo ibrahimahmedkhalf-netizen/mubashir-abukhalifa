@@ -316,8 +316,8 @@
     if (!$('cr-list')) return;
     readParams();
     if (S.demo && $('cr-demo')) $('cr-demo').hidden = false;
-    var reqs = [getJson('preview/data/directory.json'), getJson('preview/data/crafts.json'), getJson('preview/data/data.json')];
-    if (S.demo) reqs.push(getJson('preview/data/crafts.demo.json'));
+    var reqs = [getJson('data/directory.json'), getJson('data/crafts.json'), getJson('data/data.json')];
+    if (S.demo) reqs.push(getJson('data/crafts.demo.json'));
     Promise.all(reqs).then(function (res) {
       D = res[0] || { entries: [] };
       C = res[1] || { groups: [] };

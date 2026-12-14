@@ -144,7 +144,7 @@
   const IMG_DIR = 'assets/img/biz/';
   const imgSrc = (p) => (/^(https?:|assets\/)/.test(p) ? p : IMG_DIR + p);
   /* نسخة العرض الخفيفة للكروت والشرايط بس — الأصل بيفضل في التفاصيل والتكبير */
-  const thumbSrc = (p) => String(imgSrc(p)).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
+  const thumbSrc = (p) => String(imgSrc(p)).replace('../assets/uploads/', '../assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
 
   function logoHtml(e, cls) {
     const letter = (String(e.name || '').replace(/^(د\.|دكتور|الدكتور|صيدلية|محل|مستشفى)\s*/, '').trim().charAt(0)) || '•';
@@ -381,7 +381,7 @@
   var RV = null;
   function rvLoad() {
     if (RV) return Promise.resolve(RV);
-    return fetch('preview/data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
+    return fetch('data/reviews.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
       .then(function (j) {
         RV = {};
@@ -602,7 +602,7 @@
   /* الإعلان المثبّت في الشريط: إعلان صاحب المنصة نفسه، صورته زي ما هي */
   const PROMO = {
     href: 'https://wa.me/201006792727',
-    img: 'assets/img/ads/pattern-ibrahim.webp',
+    img: '../assets/img/ads/pattern-ibrahim.webp',
     alt: 'إعلان: المهندس إبراهيم خلف لتصميم الباترون بالكمبيوتر باستخدام برنامج GERBER AccuMark — واتساب 01006792727'
   };
   const MQ_WINDOW = 6, MQ_STEP = 3, MQ_EVERY = 16000;
@@ -1109,7 +1109,7 @@
     init(settings) {
       S.settings = settings || {};
       loadDraft();
-      fetch('preview/data/directory.json?t=' + Date.now(), { cache: 'no-store' })
+      fetch('data/directory.json?t=' + Date.now(), { cache: 'no-store' })
         .then((r) => { if (!r.ok) throw new Error('fail'); return r.json(); })
         .then((d) => {
           S.data = d || {};

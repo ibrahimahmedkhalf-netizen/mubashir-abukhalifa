@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const REV = 'preview/data/reviews.json';
-  const DIR = 'preview/data/directory.json';
+  const REV = 'data/reviews.json';
+  const DIR = 'data/directory.json';
   const REPO_ED = 'https://github.com/ibrahimahmedkhalf-netizen/mubashir-abukhalifa/edit/main/data/reviews.json';
 
   let rev = null;     /* { json, sha } */

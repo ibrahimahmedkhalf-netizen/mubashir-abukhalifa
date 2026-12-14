@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const DIR = 'preview/data/directory.json';
+  const DIR = 'data/directory.json';
   let dir = null;
   let manual = false;
   const REPO_ED = 'https://github.com/ibrahimahmedkhalf-netizen/mubashir-abukhalifa/edit/main/data/directory.json';
@@ -213,7 +213,7 @@
       finally { show(); }
     };
     L.push('بختبر الاتصال...'); show();
-    await t('موقع التطبيق نفسه', 'preview/data/directory.json?t=' + Date.now(), { cache: 'no-store' });
+    await t('موقع التطبيق نفسه', 'data/directory.json?t=' + Date.now(), { cache: 'no-store' });
     await t('github.com (الموقع)', 'https://github.com/favicon.ico', { mode: 'no-cors' });
     const z = await t('api.github.com (من غير رمز)', 'https://api.github.com/zen');
     const tk = (document.getElementById('token').value || '').replace(/[^A-Za-z0-9_]/g, '');

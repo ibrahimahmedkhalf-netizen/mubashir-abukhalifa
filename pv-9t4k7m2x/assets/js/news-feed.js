@@ -43,7 +43,7 @@
     BOX.innerHTML = '<div class="nf-empty">مفيش أخبار جديدة مؤكدة لحد دلوقتي. أول ما يوصل خبر من مصدر معتمد هيظهر هنا.</div>';
   }
 
-  fetch('preview/data/news.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch('data/news.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (list) {
       list = (list || []).filter(function (n) { return n.status !== 'pending'; });

@@ -172,7 +172,7 @@
   }
 
   function loadPrices() {
-    getJSON('preview/data/prices.json?t=' + Date.now(), 8000).then(function (j) { paintPrices(j); }).catch(function () {
+    getJSON('data/prices.json?t=' + Date.now(), 8000).then(function (j) { paintPrices(j); }).catch(function () {
       var box = document.getElementById('wx-prices');
       if (box) box.innerHTML = '';
       var src = document.getElementById('wx-src');

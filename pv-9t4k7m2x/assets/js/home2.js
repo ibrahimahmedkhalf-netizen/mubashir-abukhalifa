@@ -56,7 +56,7 @@
   function thumb(e) {
     var p = (e && e.photos && e.photos[0]) || e.logo || '';
     if (!p) return '';
-    return String(p).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
+    return String(p).replace('../assets/uploads/', '../assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
   }
   function norm(t) {
     return String(t || '')
@@ -262,8 +262,8 @@
       if (q && AREAS.some(function (a) { return a.id === q; })) state.area = q;
     } catch (e) {}
     Promise.all([
-      fetch('preview/data/directory.json').then(function (r) { return r.json(); }).catch(function () { return null; }),
-      fetch('preview/data/news.json').then(function (r) { return r.json(); }).catch(function () { return null; })
+      fetch('data/directory.json').then(function (r) { return r.json(); }).catch(function () { return null; }),
+      fetch('data/news.json').then(function (r) { return r.json(); }).catch(function () { return null; })
     ]).then(function (res) {
       var d = res[0] || {};
       CATS = d.categories || [];

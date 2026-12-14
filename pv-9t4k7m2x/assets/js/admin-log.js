@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  var CHANGE_PATH = 'preview/data/change_log.json';
-  var REMOVE_PATH = 'preview/data/removal_requests.json';
+  var CHANGE_PATH = 'data/change_log.json';
+  var REMOVE_PATH = 'data/removal_requests.json';
   var WORK_DAYS = 3; /* 3 أيام عمل */
   var $ = function (id) { return document.getElementById(id); };
 

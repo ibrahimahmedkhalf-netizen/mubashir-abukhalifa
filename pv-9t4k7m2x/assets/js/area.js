@@ -201,7 +201,7 @@
   function boot() {
     mount();
     paint();
-    fetch('preview/data/directory.json')
+    fetch('data/directory.json')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var c = { all: 0, abu: 0, qantara: 0, villages: 0 };
