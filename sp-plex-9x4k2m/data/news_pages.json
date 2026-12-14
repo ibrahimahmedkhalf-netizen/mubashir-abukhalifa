@@ -1,0 +1,12 @@
+{
+  "note": "قائمة الصفحات الرسمية المسموح النشر منها. تزيد بالاسم هنا وتظهر فورًا في الفورم.",
+  "pages": [
+    {"id": "unit-abukhalifa", "name": "الوحدة المحلية لقرية أبوخليفة", "kind": "local_unit", "place": "abukhalifa"},
+    {"id": "unit-qantara", "name": "الوحدة المحلية لمركز ومدينة القنطرة غرب", "kind": "local_unit", "place": "qantara"},
+    {"id": "edu-qantara", "name": "الإدارة التعليمية بالقنطرة غرب", "kind": "education", "place": "qantara"},
+    {"id": "school-abukhalifa-primary", "name": "مدرسة أبوخليفة الابتدائية", "kind": "school", "place": "abukhalifa"},
+    {"id": "school-abukhalifa-prep", "name": "مدرسة أبوخليفة الإعدادية", "kind": "school", "place": "abukhalifa"},
+    {"id": "school-other", "name": "مدرسة أخرى بأبوخليفة (اكتب اسمها)", "kind": "school", "place": "abukhalifa", "free_text": true},
+    {"id": "unit-other", "name": "وحدة محلية أخرى بالقنطرة غرب (اكتب اسمها)", "kind": "local_unit", "place": "qantara", "free_text": true}
+  ]
+}
