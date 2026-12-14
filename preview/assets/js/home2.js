@@ -223,7 +223,8 @@
       section('أحدث ما اتضاف', newest, 'لسه مفيش نشاط مسجل' + where + ' — <b>كن أول واحد</b>.<br><button type="button" class="h2-go" data-go="tab-reg">سجّل نشاطك</button>', pool.length) +
       section('أطباء ومعامل وصيدليات', med, 'لسه مفيش أطباء أو معامل أو صيدليات مسجلة' + where + '.<br><button type="button" class="h2-go" data-go="tab-reg">سجّل نشاطك</button>', medPool.length) +
       section('محلات وخدمات', shop, 'لسه مفيش محلات أو خدمات مسجلة' + where + '.<br><button type="button" class="h2-go" data-go="tab-reg">سجّل نشاطك</button>', shopPool.length) +
-      renderNews() +
+      /* «أحدث الأخبار» اتشال من هنا: كان بيعرض نفس ٤ أخبار بلوك الأخبار الرئيسي (نفس data/news.json) — التغطية الإخبارية بقت في بلوك واحد. الدالة renderNews سايبها موجودة لو احتجناها. */
+      '' +
       '<div class="h2-cta"><span><b>عندك نشاط في المنطقة؟</b><span>التسجيل مجاني — ابعت بياناتك وهنراجعها وننزلها.</span></span>' +
       '<button type="button" data-go="tab-reg">أضف نشاطك</button></div>';
 
