@@ -21,7 +21,39 @@
     SOFTWARE
 
 ---
-أيقونات الأقسام في هذه النسخة التجريبية من مكتبة Microsoft Fluent Emoji
+أيقونات كروت الأقسام في هذه النسخة التجريبية من مكتبة Microsoft Fluent Emoji
 (https://github.com/microsoft/fluentui-emoji) — النسخ ثلاثية الأبعاد (3D).
 الترخيص: MIT — الاستخدام التجاري مسموح مع الإبقاء على نص الترخيص وحقوق النشر أعلاه.
-الأيقونات المستخدمة: Fork and knife with plate، Pill، Mobile phone، Office building، Stethoscope، Automobile.
+
+الأيقونات المستخدمة (29 قسم):
+- accessories: Handbag
+- ads: Megaphone
+- build: Building construction
+- cars: Automobile
+- cleaning: Broom
+- crafts: Hammer and wrench
+- designers: Artist palette
+- elec: Light bulb
+- fashion: Dress
+- food: Fork and knife with plate
+- gov: Classical building
+- hair: Woman getting haircut
+- health: Stethoscope
+- industry: Factory
+- lawyers: Balance scale
+- makeup: Lipstick
+- market: Shopping cart
+- mobiles: Mobile phone
+- other: Package
+- personal: Busts in silhouette
+- pharmacy: Pill
+- propertyads: House
+- realestate: Office building
+- reciters: Studio microphone
+- salon: Barber pole
+- shipping: Delivery truck
+- shops: Shopping bags
+- sport: Soccer ball
+- tourism: Compass
+
+أقسام بدون أيقونة مناسبة (محتاجة تصميم مخصص): الأقمشة، عطور
