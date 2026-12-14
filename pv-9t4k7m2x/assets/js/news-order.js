@@ -21,18 +21,25 @@
   }
 
   /* صور كروت الأقسام: نفس صور المنصة اللايف (assets/img/cat-photo/<id>.webp) ولو مش موجودة يفضل أيقونة القسم */
+  var D4_SAMPLE={'food':1,'pharmacy':1,'mobiles':1,'realestate':1,'health':1,'cars':1};
   function tilePhotos(){
-    /* كروت الأقسام: الاسم والعدد بس — مفيش صور ولا إيموجي لحد ما مكتبة الرسومات تجهز */
+    /* عينة ٦ أقسام بأيقونات Microsoft Fluent Emoji 3D — الباقي بالاسم والعدد بس */
     var tiles=document.querySelectorAll('.cat-tile[data-cat]');
     for(var i=0;i<tiles.length;i++){
       (function(t){
-        if(t.dataset.d4clean) return;
-        t.dataset.d4clean='1';
-        var boxes=t.querySelectorAll('.ph, .d4-ico-box');
-        for(var b=0;b<boxes.length;b++){ if(boxes[b].parentNode) boxes[b].parentNode.removeChild(boxes[b]); }
-        var imgs=t.querySelectorAll('img');
-        for(var k=0;k<imgs.length;k++){ imgs[k].style.display='none'; }
-        t.classList.remove('has-ph');
+        var id=t.getAttribute('data-cat'); if(!id) return;
+        if(t.dataset.d4ico) return;
+        t.dataset.d4ico='1';
+        var imgs=t.querySelectorAll('img'); for(var k=0;k<imgs.length;k++) imgs[k].style.display='none';
+        if(!D4_SAMPLE[id]){ var b0=t.querySelectorAll('.ph'); for(var q=0;q<b0.length;q++) if(b0[q].parentNode) b0[q].parentNode.removeChild(b0[q]); t.classList.remove('has-ph'); return; }
+        var box=t.querySelector('.ph');
+        if(!box){ box=document.createElement('span'); box.className='ph d4-ico-box'; t.insertBefore(box,t.firstChild); }
+        var img=box.querySelector('img');
+        if(!img){ img=document.createElement('img'); img.alt=''; img.decoding='async'; box.appendChild(img); }
+        img.className='d4-ico'; img.loading='eager';
+        img.onerror=function(){ img.style.display='none'; };
+        img.src=new URL('assets/img/cat-emoji/'+id+'.png', location.href).href;
+        t.classList.add('has-ico');
       })(tiles[i]);
     }
   }
