@@ -29,6 +29,7 @@
         if(t.dataset.d4photo) return;
         t.dataset.d4photo='1';
         var probe=new Image();
+        probe.onerror=function(){ var ic=t.querySelector('img'); if(ic) ic.style.display='none'; };
         probe.onload=function(){
           var ph=t.querySelector('.ph');
           if(!ph){
