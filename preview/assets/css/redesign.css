@@ -185,3 +185,15 @@ body { background: #0B0826; }
   border: 1px solid rgba(255, 255, 255, .09); border-radius: 999px; padding: 5px 11px;
 }
 .srch-chips a:first-child { background: var(--gold-soft); border-color: rgba(216, 169, 58, .45); color: var(--gold-2); font-weight: 700; }
+
+/* ===== تنظيم صف الأدوات في الهيدر: بحث + شيبس في صف، والأزرار في صف لوحدها ===== */
+.hero .tools {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 10px; row-gap: 12px;
+}
+.hero .tools .srch { flex: 1 1 100%; order: 1; max-width: 620px; margin: 0 auto; }
+.hero .tools .srch-chips { flex: 1 1 100%; order: 2; margin: 0 auto; }
+.hero .tools > *:not(.srch):not(.srch-chips) { order: 3; }
+@media (min-width: 900px) {
+  .hero .tools > *:not(.srch):not(.srch-chips) { margin: 0; }
+}
