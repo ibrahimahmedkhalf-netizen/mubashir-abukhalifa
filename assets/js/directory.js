@@ -144,7 +144,13 @@
   const IMG_DIR = 'assets/img/biz/';
   const imgSrc = (p) => (/^(https?:|assets\/)/.test(p) ? p : IMG_DIR + p);
   /* نسخة العرض الخفيفة للكروت والشرايط بس — الأصل بيفضل في التفاصيل والتكبير */
-  const thumbSrc = (p) => String(imgSrc(p)).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
+  /* المصغّر للصور اللي في uploads بس. صور الأنشطة الجديدة (assets/img/biz) بتفضل زي ما هي. */
+  const thumbSrc = (p) => {
+    const s = String(imgSrc(p));
+    return s.indexOf('assets/uploads/') === 0
+      ? s.replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp')
+      : s;
+  };
 
   function logoHtml(e, cls) {
     const letter = (String(e.name || '').replace(/^(د\.|دكتور|الدكتور|صيدلية|محل|مستشفى)\s*/, '').trim().charAt(0)) || '•';

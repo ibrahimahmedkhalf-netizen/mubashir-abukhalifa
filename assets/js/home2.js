@@ -56,7 +56,12 @@
   function thumb(e) {
     var p = (e && e.photos && e.photos[0]) || e.logo || '';
     if (!p) return '';
-    return String(p).replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp');
+    p = String(p);
+    /* صور الأنشطة الجديدة متخزنة باسم المجلد بس (assets/img/biz/<id>/..)، مش في uploads */
+    if (!/^(https?:|assets\/)/.test(p)) return 'assets/img/biz/' + p;
+    return p.indexOf('assets/uploads/') === 0
+      ? p.replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp')
+      : p;
   }
   function norm(t) {
     return String(t || '')
