@@ -1720,7 +1720,9 @@
       "updated": "2026-12-15",
       "photos": [
         "gov-mxp6sbuv/p1.jpg"
-      ]
+      ],
+      "logo": "gov-mxp6sbuv/p1.jpg",
+      "logoLead": true
     }
   ],
   "subs": {
