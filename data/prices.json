@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "gold": {
-    "k21": 5698,
-    "k24": 6512,
+    "k21": 5702,
+    "k24": 6516,
     "src": "رادار الذهب",
     "url": "https://goldradar.net/eg"
   },
@@ -11,7 +11,7 @@
     "consumer_low": 80,
     "consumer_high": 85,
     "src": "جريدة المال — بورصة الدواجن",
-    "url": "https://almalnews.com/2153771/"
+    "url": "https://almalnews.com/2154032/"
   },
   "usd": {
     "buy": 54.2634,
