@@ -1,0 +1,14 @@
+/* «دليلك» — مدخل للدليل الكامل (ملف جديد، إضافة فقط: مش بيعدّل أي ستايل موجود) */
+.dl-link{display:flex;align-items:center;gap:11px;margin:10px 0 0;padding:11px 13px;border-radius:14px;text-decoration:none;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 170% at 100% 0%,rgba(255,210,74,.30),rgba(94,80,156,.20) 46%,rgba(31,26,51,0) 72%),linear-gradient(160deg,#1F1A33,#3B2F6B);border:1px solid rgba(255,210,74,.55);box-shadow:0 8px 20px rgba(31,26,51,.42),inset 0 1px 0 rgba(255,255,255,.10);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.dl-link::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ffd24a,#9982FF 60%,#22C55E)}
+.dl-link:active{transform:translateY(1px)}
+.dl-ic{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#ffe98a,#ffd24a 45%,#e8b000);color:#241a00;box-shadow:0 6px 16px rgba(246,197,20,.34),inset 0 1px 0 rgba(255,255,255,.55)}
+.dl-ic svg{width:24px;height:24px;display:block}
+.dl-tx{flex:1;min-width:0}
+.dl-tx b{display:block;font-size:1rem;font-weight:900;line-height:1.35;color:#fff}
+.dl-tx>span{display:block;font-size:.76rem;color:#c3b8ff;line-height:1.5;margin-top:1px}
+.dl-ar{flex:0 0 auto;color:#ffd24a;font-weight:900;font-size:1.1rem;line-height:1}
+@media (max-width:360px){.dl-link{gap:9px;padding:10px 11px}.dl-ic{width:34px;height:34px;border-radius:11px}.dl-ic svg{width:22px;height:22px}.dl-tx b{font-size:.95rem}.dl-tx span{font-size:.72rem}}
+/* زرار «دليلك» في صف روابط قسم الأقسام */
+.dl-btn{display:inline-flex;align-items:center;gap:6px}
+.dl-btn svg{width:14px;height:14px;flex:0 0 auto}
