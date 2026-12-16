@@ -68,8 +68,8 @@
   .inst-brand-tx b{display:block;font-size:1rem;color:#fff;font-weight:800;letter-spacing:.2px}
   .inst-brand-tx span{display:block;font-size:.74rem;color:#ffd75e;letter-spacing:.3px}
   .inst-poster{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-  .inst-cta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-  @media(min-width:520px){.inst-cta{grid-template-columns:1fr 1fr}}
+  .inst-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .inst-main{grid-column:1 / -1}
   .inst-main,.inst-alt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 18px;
     border-radius:14px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;border:0}
   .inst-main{background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;box-shadow:0 10px 24px rgba(242,183,5,.32)}
@@ -107,6 +107,7 @@
     <div class="inst-cta">
       <button class="inst-main" id="inst-dl" type="button">⬇️ حمّل التطبيق</button>
       <a class="inst-alt" href="index.html">🌐 افتح المنصة</a>
+      <a class="inst-alt" href="index.html#reg">➕ سجل الآن</a>
     </div>
     <p class="inst-cta-note" id="inst-cta-note" hidden></p>
     <a class="inst-lnk" href="https://is.gd/abokhalifa" target="_blank" rel="noopener" dir="ltr">is.gd/abokhalifa</a>
