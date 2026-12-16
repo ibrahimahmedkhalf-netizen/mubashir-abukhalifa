@@ -145,14 +145,14 @@
   .tabbar button { flex: 0 1 150px; }
 }
 
-;
+
 /* ==== tagline-fit.css ==== */
 /* tagline-fit.css — ضبط سطر التعريف في الهيدر عشان يبان في سطر واحد على الموبايل.
    ملف إضافي بالكامل: بيغيّر مقاس السطر ده بس، ومابيلمسش أي حاجة تانية. */
 #site-tagline { font-size: .84rem; line-height: 1.6; }
 @media (min-width: 420px) { #site-tagline { font-size: .95rem; } }
 
-;
+
 /* ==== services.css ==== */
 /* خدمات النشاط: شرائح على الكارت ومجموعات في التفاصيل */
 .svc-card { margin: 10px 0 4px; }
@@ -166,7 +166,7 @@
 .svc-grp ul { margin: 0; padding-inline-start: 18px; }
 .svc-grp li { font-size: .88rem; line-height: 1.8; color: #937DF5; }
 
-;
+
 /* ==== offers.css ==== */
 /* offers.css — قسم العروض وشارة العرض على كارت النشاط (المرحلة ٢: العروض والإعلانات)
    ملف مستقل بإضافات بس: مفيش أي قاعدة هنا بتغيّر شكل موجود قبل كده. */
@@ -257,7 +257,7 @@
   .offer-txt { font-size: .92rem; }
 }
 
-;
+
 /* ==== home2.css ==== */
 /* home2.css — الرئيسية الجديدة (B2) بألوان الموقع الكحلي/الدهبي، شغالة على الوضع الداكن */
 .h2-wrap{margin:0 0 14px;--h2-surf:linear-gradient(180deg,rgba(58,49,96,.72),rgba(40,34,66,.82));--h2-line:var(--line,rgba(153,130,255,.14));--h2-ink:var(--ink,#e6edfb);--h2-mut:var(--muted,#7F6CD4);--h2-gold:var(--yellow,#f6c514)}
@@ -368,7 +368,7 @@
 #tab-home > #about-card { order: 84; }
 #tab-home > #inst-card { order: 86; }
 
-;
+
 /* ==== share.css ==== */
 /* share.css — ستايل زرار المشاركة وصف أيقونات التواصل والقائمة البديلة.
    إضافة بس: مابيغيّرش أي ستايل موجود. */
@@ -450,7 +450,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .shr-flash{animation:shrFlash 2.2s ease-out 1}
 @keyframes shrFlash{0%{box-shadow:0 0 0 0 rgba(246,197,20,.7)}100%{box-shadow:0 0 0 14px rgba(246,197,20,0)}}
 
-;
+
 /* ==== area.css ==== */
 /* area.css — شرائح المنطقة وسطر العدد (إضافة بس). */
 
@@ -485,7 +485,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .area-cats .ac-item small{flex:0 0 auto;min-width:26px;text-align:center;padding:2px 7px;border-radius:999px;background:rgba(255,214,0,.18);color:#ffd600;font-weight:800;font-size:.76rem}
 @media (max-width:420px){.area-cats .ac-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.area-cats .ac-item{padding:9px 10px}}
 
-;
+
 /* ==== hdr.css ==== */
 /* hdr.css — سطر المؤسس بخطين + مكان أيقونتين صغيرتين تحت خانة البحث.
    ملف إضافي: مابيشيلش أي عنصر موجود، بس بيظبط شكلهم. */
@@ -510,7 +510,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .hdr-ic small{font-size:.64rem;font-weight:600;opacity:.85;line-height:1}
 @media (max-width:420px){ .hdr-ic{width:76px} .hdr-ic svg{width:17px;height:17px} }
 
-;
+
 /* ==== cat3d.css ==== */
 /* cat3d.css — كروت الأقسام بشكل 3D: لون ثابت لكل قسم + صورة + عمق وظل وحواف مضيئة.
    ملف إضافي بالكامل: مابيغيّرش بيانات ومابيشيلش أي عنصر. اللون والصور بتتحدد من data-cat. */
@@ -646,7 +646,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 /* قسم «قراء وصوتيات»: سطر إضافي بس — لون من الهوية + صورة، وماغيّرش أي سطر موجود */
 [data-cat="reciters"]{--jc:244,196,48;--cph:url(../img/cat-photo/reciters.webp)}
 
-;
+
 /* ==== hdr2.css ==== */
 /* hdr2.css — تحسين هيدر الرئيسية: اسم المنصة أكبر وأبيض، اللوجو أكبر،
    وترتيب أزرار (مشاركة / جروب القرية / حمّل التطبيق) في صف واحد متوازن.
@@ -706,7 +706,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
   .hdr-ic small{font-size:.66rem}
 }
 
-;
+
 /* ==== brand-lockup.css ==== */
 /* brand-lockup.css — ترويسة الرئيسية
    «مباشر من أبوخليفة» هو العلامة الأساسية، واقف لوحده في نص الترويسة.
@@ -844,7 +844,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
 .hero > .reg-cta{margin-top:var(--r3);margin-bottom:0}
 .hero > .hdr-ic-row{margin-top:var(--r3);margin-bottom:0}
 
-;
+
 /* ==== founder-portrait.css ==== */
 /* founder-portrait.css — إضافات الترويسة والفوتر (ملف إضافي بالكامل)
 
@@ -980,7 +980,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
   .sf-issue-list li{font-size:.85rem}
 }
 
-;
+
 /* ==== splash.css ==== */
 /* splash.css — شاشة البداية
    اللوجو الأصلي بجودة عالية (خلفية شفافة)، وتحته سطرين بس:
@@ -1055,7 +1055,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
   .splash{transition:none}
 }
 
-;
+
 /* ==== royal-header.css ==== */
 /* الترويسة الملكية — طبقة فوق .hero القديمة. مفيش أي تغيير على باقي الصفحة. */
 .hero.royal{
@@ -1186,7 +1186,7 @@ a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(
   .hero.royal .ics a{flex:0 0 auto;padding:10px 16px}
 }
 
-;
+
 /* ==== hero-bg.css ==== */
 /* خلفية الترويسة — مآذن الجامع (فرع تجريبي: hero-bg-mosque)
    مفيش أي تغيير على اللوجو أو النص أو الأقسام. الخلفية طبقة تحت كل المحتوى.
@@ -1252,7 +1252,7 @@ body.hv-c .hero.royal .nameplate b{color:#eccf90}
   body.hv-b .hero.royal{--hero-bg:url(../img/hero/b-mobile.webp)}
 }
 
-;
+
 /* ==== purple-theme.css ==== */
 /* بالِت كحلي + بنفسجي + ذهبي — مستخرج من صورة المآذن (فرع تجريبي)
    تغيير ألوان بس. مفيش أي حذف ولا أي تغيير في اللوجو أو الصورة أو النصوص.
@@ -1376,7 +1376,7 @@ a{color:#B7C2FF}
 }
 small{color:rgba(228,233,250,.78)}
 
-;
+
 /* ==== fonts.css ==== */
 /* Self-hosted Arabic and Latin fonts. Font licenses are in assets/fonts. */
 @font-face {
@@ -1436,7 +1436,7 @@ small{color:rgba(228,233,250,.78)}
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-;
+
 /* ==== talents.css ==== */
 /* talents.css — قسم «مواهب بلدنا». إضافة فقط: مفيش أي قاعدة قديمة اتغيرت.
    الألوان متظبطة على ثيم المنصة الغامق (كروت كحلي + ذهبي). */
@@ -1498,7 +1498,7 @@ small{color:rgba(228,233,250,.78)}
   .tl-tx span { font-size: .72rem; }
 }
 
-;
+
 /* ==== daleel.css ==== */
 /* «دليلك» — مدخل للدليل الكامل (ملف جديد، إضافة فقط: مش بيعدّل أي ستايل موجود) */
 .dl-link{display:flex;align-items:center;gap:11px;margin:10px 0 0;padding:11px 13px;border-radius:14px;text-decoration:none;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 170% at 100% 0%,rgba(255,210,74,.30),rgba(94,80,156,.20) 46%,rgba(31,26,51,0) 72%),linear-gradient(160deg,#1F1A33,#3B2F6B);border:1px solid rgba(255,210,74,.55);box-shadow:0 8px 20px rgba(31,26,51,.42),inset 0 1px 0 rgba(255,255,255,.10);-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
@@ -1515,7 +1515,7 @@ small{color:rgba(228,233,250,.78)}
 .dl-btn{display:inline-flex;align-items:center;gap:6px}
 .dl-btn svg{width:14px;height:14px;flex:0 0 auto}
 
-;
+
 /* ==== quality.css ==== */
 /* quality.css — أرضيات القراءة واللمس (طلب إبراهيم ١٦ ديسمبر ٢٠٢٦)
    الهدف: مفيش نص أصغر من ١٣ بكسل، والنصوص التفصيلية ١٤، ومساحة اللمس ٤٠ بكسل على الأقل.
@@ -1625,4 +1625,4 @@ small { font-size: 13px !important; line-height: 1.45; }
 .visit-hint,
 .footer-note { font-size: 13px !important; line-height: 1.5; }
 
-;
+

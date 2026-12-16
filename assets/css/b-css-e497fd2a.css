@@ -364,7 +364,7 @@ button { font-family: inherit; cursor: pointer; }
 .pics-box ul { padding-right: 18px; margin: 6px 0; }
 .pics-box .pics-check { margin-top: 6px; }
 
-;
+
 /* ==== purple-theme.css ==== */
 /* بالِت كحلي + بنفسجي + ذهبي — مستخرج من صورة المآذن (فرع تجريبي)
    تغيير ألوان بس. مفيش أي حذف ولا أي تغيير في اللوجو أو الصورة أو النصوص.
@@ -488,7 +488,7 @@ a{color:#B7C2FF}
 }
 small{color:rgba(228,233,250,.78)}
 
-;
+
 /* ==== fonts.css ==== */
 /* Self-hosted Arabic and Latin fonts. Font licenses are in assets/fonts. */
 @font-face {
@@ -548,7 +548,7 @@ small{color:rgba(228,233,250,.78)}
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-;
+
 /* ==== quality.css ==== */
 /* quality.css — أرضيات القراءة واللمس (طلب إبراهيم ١٦ ديسمبر ٢٠٢٦)
    الهدف: مفيش نص أصغر من ١٣ بكسل، والنصوص التفصيلية ١٤، ومساحة اللمس ٤٠ بكسل على الأقل.
@@ -658,4 +658,4 @@ small { font-size: 13px !important; line-height: 1.45; }
 .visit-hint,
 .footer-note { font-size: 13px !important; line-height: 1.5; }
 
-;
+

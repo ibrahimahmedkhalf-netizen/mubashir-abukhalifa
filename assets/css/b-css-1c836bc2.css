@@ -364,7 +364,7 @@ button { font-family: inherit; cursor: pointer; }
 .pics-box ul { padding-right: 18px; margin: 6px 0; }
 .pics-box .pics-check { margin-top: 6px; }
 
-;
+
 /* ==== dark.css ==== */
 /* dark.css — الوضع الداكن بألوان اللوجو الملكية: كحلي، أزرق، أحمر، دهبي */
 :root {
@@ -736,4 +736,4 @@ p { text-wrap: pretty; }
 .ad-thumb.is-mark { background: #0b1226; }
 .ad-thumb.is-mark img { object-fit: contain; }
 
-;
+
