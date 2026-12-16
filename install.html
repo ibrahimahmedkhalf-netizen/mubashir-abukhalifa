@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png?v=20261226">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20261226">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png?v=20261226">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20261226">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20261230">
 <link rel="stylesheet" href="assets/css/style.css?v=20261226">
 <link rel="stylesheet" href="assets/css/dark.css?v=20261226">
 <link rel="stylesheet" href="assets/css/joy.css?v=20261226">
@@ -85,6 +85,33 @@
 <link rel="preload" as="image" href="assets/img/install/poster-20261216.webp">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-arabic-arabic.woff2">
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261226">
+<style id="inst-theme">
+/* هوية التطبيق على صفحة التحميل: كحلي غامق + أزرق + أحمر + ذهبي (البوستر نفسه ما اتلمسش) */
+html{background:#070C24}
+body{
+  background:
+    radial-gradient(1100px 560px at 50% -12%, rgba(29,63,175,.55), rgba(29,63,175,0) 62%),
+    radial-gradient(760px 460px at 104% 2%, rgba(196,30,58,.22), rgba(196,30,58,0) 58%),
+    linear-gradient(180deg,#0A1B57 0%,#0B1036 55%,#070C24 100%) !important;
+  color:#e7eefb;
+}
+.pg-head{position:relative;border-bottom:1px solid rgba(255,215,94,.16)}
+.pg-head:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#C41E3A,#ffd75e 45%,#1D3FAF)}
+.pg-back{background:rgba(255,255,255,.06);border-color:rgba(255,215,94,.45);color:#ffd75e}
+.pg-head h1{color:#fff}
+.pg-head p{color:#9fb8ff}
+.pg section{background:linear-gradient(165deg,rgba(20,38,110,.74),rgba(28,18,78,.74)) !important;
+  border-color:rgba(126,140,232,.30) !important}
+.pg h2{color:#ffd75e}
+.pg p,.pg ol,.pg ul{color:#c9d6f7}
+.pg b{color:#fff}
+.pg a{color:#ffd75e}
+.inst-fallback{background:rgba(29,63,175,.16);border-color:rgba(126,140,232,.34)}
+.inst-tip{background:rgba(196,30,58,.14);border-color:rgba(196,30,58,.46);color:#ffd9df}
+.inst-main{background:linear-gradient(180deg,#ffd75e,#f0b400);color:#1a1200}
+.inst-alt{background:rgba(29,63,175,.30);border-color:rgba(255,215,94,.42);color:#fff}
+.inst-os{color:#fff}
+</style>
 </head>
 <body>
 
@@ -197,15 +224,24 @@
   var btn=document.getElementById('inst-dl'), note=document.getElementById('inst-cta-note');
   if(!btn) return;
   function say(txt, warn){ if(!note) return; note.hidden=false; note.className='inst-cta-note'+(warn?' warn':''); note.textContent=txt; }
-  btn.addEventListener('click', function(){
-    var d=window.__mbInstall;
-    if(d){ btn.disabled=true; d.prompt(); d.userChoice.then(function(r){ btn.disabled=false;
-        if(r&&r.outcome==='accepted'){ say('تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'); }
-        else { say('معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.', true); } });
-      window.__mbInstall=null; return; }
+  function goSteps(){
     var sec=document.querySelector('.pg section');
     if(sec&&sec.scrollIntoView){ try{ sec.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+  }
+  btn.addEventListener('click', function(){
+    var d=window.__mbInstall;
+    if(d){
+      try{
+        btn.disabled=true; d.prompt(); window.__mbInstall=null;
+        d.userChoice.then(function(r){ btn.disabled=false;
+          if(r&&r.outcome==='accepted'){ say('تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'); }
+          else { say('معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.', true); goSteps(); }
+        }).catch(function(){ btn.disabled=false; say('متصفحك مش بيسمح بالتثبيت من هنا — كمّل بالخطوات اللي تحت.', true); goSteps(); });
+        return;
+      }catch(e){ btn.disabled=false; }
+    }
     say('متصفحك مش بيسمح بالتثبيت من هنا — كمّل بالخطوات اللي تحت، أو افتح اللينك في كروم/سفاري.', true);
+    goSteps();
   });
 })();
 </script>
