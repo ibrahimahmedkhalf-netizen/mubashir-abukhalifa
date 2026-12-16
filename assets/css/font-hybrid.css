@@ -1,0 +1,24 @@
+/* font-hybrid.css — خط المنصة: Alexandria للعناوين + IBM Plex Sans Arabic للنص (طلب إبراهيم، ١٧ ديسمبر ٢٠٢٦)
+   الخطين مجانيين برخصة OFL، مستضافين محليًا (woff2) ومقسّمين عربي/لاتيني بـunicode-range عشان التحميل يفضل خفيف. */
+@font-face{font-family:'Alexandria';src:url(../fonts/alexandria-arabic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Alexandria';src:url(../fonts/alexandria-latin.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PlexArabic';src:url(../fonts/plex-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexArabic';src:url(../fonts/plex-400-latin.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PlexArabic';src:url(../fonts/plex-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'PlexArabic';src:url(../fonts/plex-700-latin.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* النص: IBM Plex Sans Arabic */
+body, p, li, small, span, div, a, button, input, textarea, select, option, label, td, th, caption, dt, dd, figcaption, blockquote,
+b, strong, i, em, u, s, sup, sub, mark,
+.nv-links a, .tabbar a, .tabbar button, .h2-card, .pn-row, .nf-item, .inst-btn, .inst-alt, .more, .wa, .call, .acts a {
+  font-family: 'PlexArabic', 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif !important;
+}
+/* العناوين: Alexandria */
+h1, h2, h3, h4, h5, h6,
+.tagline, .tagline-fix, .h2-welcome, .nv-brand, .inst-brand-tx b, .sf-brand b,
+.hero h1, .pg-head h1, .h2-card b, .h2-tile b, .wx-h, .usd-lbl, .nf-title, .pn-title {
+  font-family: 'Alexandria', 'PlexArabic', Tahoma, system-ui, sans-serif !important;
+  letter-spacing: 0;
+}
+h1, h2, h3, .tagline, .tagline-fix { font-weight: 700 !important; }
+h4, h5, h6, .h2-card b, .h2-tile b, .nf-title, .pn-title { font-weight: 600 !important; }
