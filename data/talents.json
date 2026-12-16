@@ -1,0 +1,30 @@
+{
+ "note": "قسم «مواهب بلدنا» — كروت المواهب. كل عنصر بنفس شكل عنصر data/directory.json: name، talent (التخصص اللي بيظهر كتاج)، area، phones[]، whatsapp، about، logo، photos[] (أكتر من صورة)، verified، updated. العنصر اللي فيه test:true عينة تجريبية ولازم يتشال قبل النشر.",
+ "section": {
+  "id": "talents",
+  "name": "مواهب بلدنا"
+ },
+ "items": [
+  {
+   "id": "tal-test-1",
+   "kind": "فنية",
+   "talent": "خط عربي",
+   "name": "عينة تجريبية — خط عربي",
+   "area": "أبوخليفة، القنطرة غرب",
+   "phones": [
+    "01000000000"
+   ],
+   "whatsapp": "01000000000",
+   "about": "عينة تجريبية للتأكد من شكل كارت الموهبة والصور المتعددة. مش بيانات حقيقية ومش المفروض تتنشر.",
+   "logo": "",
+   "photos": [
+    "assets/uploads/trade-2/p11.jpg",
+    "assets/uploads/trade-2/p14.jpg",
+    "assets/uploads/trade-2/p1.jpg"
+   ],
+   "verified": false,
+   "test": true,
+   "updated": "2026-12-16"
+  }
+ ]
+}
