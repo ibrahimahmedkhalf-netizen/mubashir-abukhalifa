@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/all-sections.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/craftsmen.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/daleel.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/gallery.html</loc>
@@ -11,18 +26,94 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/privacy.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/install.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-abukhalifa-salem-hersh-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-health-certificate-qantara-20261214.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-ismailia-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-laqqanat-20261213.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-mostafa-sharara-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-mostaqbal-watan-final-20261213.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-polar-depression-20261215.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-snakes-cairo-airport-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-stray-dogs-ismailia-20261214.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-taxi-ismailia-20261210.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-tuktuk-abukhalifa-20261212.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/search.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/terms.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/video.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
