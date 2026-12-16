@@ -12,6 +12,11 @@
 <meta property="og:image:height" content="1120">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="مباشر من أبوخليفة — منصتك المحلية في مكان واحد — is.gd/abokhalifa">
+<meta property="og:url" content="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/install.html">
+<meta property="og:site_name" content="مباشر من أبوخليفة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image:secure_url" content="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/install/poster-20261216.jpg">
+<link rel="image_src" href="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/install/poster-20261216.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/install/poster-20261216.jpg">
 <meta name="twitter:image:alt" content="مباشر من أبوخليفة — منصتك المحلية في مكان واحد — is.gd/abokhalifa">
@@ -54,10 +59,27 @@
   .inst-tip{background:rgba(255,215,94,.10);border:1px solid rgba(255,215,94,.35);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.8;color:#ffe9a8;margin-top:10px}
   .inst-os{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:6px}
   .inst-os span{font-size:1.2rem}
-  .inst-hero{margin:10px 0 2px;text-align:center}
-  .inst-poster{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 34px rgba(0,0,0,.38)}
-  .pg a.inst-lnk{display:inline-block;margin-top:12px;padding:11px 22px;border-radius:999px;background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;font-weight:800;text-decoration:none;font-size:.98rem;letter-spacing:.3px}
-  .inst-hero-cap{margin:8px 0 0;font-size:.8rem;color:#8C77EA}
+  .inst-hero{margin:10px 0 2px;padding:14px 12px 16px;border-radius:22px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,215,94,.10),rgba(151,128,251,.07) 45%,rgba(10,27,87,.35));
+    border:1px solid rgba(255,215,94,.30);box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+  .inst-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
+  .inst-brand img{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,215,94,.35);padding:3px;object-fit:contain}
+  .inst-brand-tx{text-align:start}
+  .inst-brand-tx b{display:block;font-size:1rem;color:#fff;font-weight:800;letter-spacing:.2px}
+  .inst-brand-tx span{display:block;font-size:.74rem;color:#ffd75e;letter-spacing:.3px}
+  .inst-poster{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .inst-cta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media(min-width:520px){.inst-cta{grid-template-columns:1fr 1fr}}
+  .inst-main,.inst-alt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 18px;
+    border-radius:14px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;border:0}
+  .inst-main{background:linear-gradient(180deg,#ffd75e,#f2b705);color:#20160a;box-shadow:0 10px 24px rgba(242,183,5,.32)}
+  .inst-main:active{transform:translateY(1px)}
+  .inst-alt{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,215,94,.45)}
+  .pg a.inst-lnk{display:inline-block;margin-top:12px;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,215,94,.40);color:#ffd75e;font-weight:800;text-decoration:none;font-size:.92rem;letter-spacing:.4px}
+  .inst-hero-cap{margin:8px 0 0;font-size:.78rem;color:#a99bf5}
+  .inst-cta-note{margin:10px 0 0;font-size:.8rem;color:#8fe3a6;min-height:0}
+  .inst-cta-note.warn{color:#ffe9a8}
 </style>
 <link rel="stylesheet" href="assets/css/purple-theme.css?v=20261226">
 <link rel="preload" as="image" href="assets/img/install/poster-20261216.webp">
@@ -77,7 +99,16 @@
 <main class="pg">
 
   <div class="inst-hero">
+    <div class="inst-brand">
+      <img src="assets/img/brand/logo-transparent-256.webp" alt="مباشر من أبوخليفة" width="46" height="46" loading="eager" decoding="async">
+      <div class="inst-brand-tx"><b>مباشر من أبوخليفة</b><span>منصتك المحلية في مكان واحد</span></div>
+    </div>
     <img class="inst-poster" src="assets/img/install/poster-20261216.webp" width="780" height="975" alt="مباشر من أبوخليفة — منصتك المحلية في مكان واحد — is.gd/abokhalifa" decoding="async">
+    <div class="inst-cta">
+      <button class="inst-main" id="inst-dl" type="button">⬇️ حمّل التطبيق</button>
+      <a class="inst-alt" href="index.html">🌐 افتح المنصة</a>
+    </div>
+    <p class="inst-cta-note" id="inst-cta-note" hidden></p>
     <a class="inst-lnk" href="https://is.gd/abokhalifa" target="_blank" rel="noopener" dir="ltr">is.gd/abokhalifa</a>
     <p class="inst-hero-cap">ده اللينك الرسمي للمنصة — اكتبه في كروم أو سفاري على موبايلك</p>
   </div>
@@ -156,6 +187,25 @@
     window.__mbInstall=null;
   });
   window.addEventListener('appinstalled', function(){ btn.hidden=true; hint.textContent='تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'; });
+})();
+</script>
+
+<script>
+/* زرار «حمّل التطبيق» الكبير: نافذة التثبيت الرسمية لو المتصفح سامح، وإلا ينزّل لخطوات التثبيت */
+(function(){
+  var btn=document.getElementById('inst-dl'), note=document.getElementById('inst-cta-note');
+  if(!btn) return;
+  function say(txt, warn){ if(!note) return; note.hidden=false; note.className='inst-cta-note'+(warn?' warn':''); note.textContent=txt; }
+  btn.addEventListener('click', function(){
+    var d=window.__mbInstall;
+    if(d){ btn.disabled=true; d.prompt(); d.userChoice.then(function(r){ btn.disabled=false;
+        if(r&&r.outcome==='accepted'){ say('تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'); }
+        else { say('معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.', true); } });
+      window.__mbInstall=null; return; }
+    var sec=document.querySelector('.pg section');
+    if(sec&&sec.scrollIntoView){ try{ sec.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+    say('متصفحك مش بيسمح بالتثبيت من هنا — كمّل بالخطوات اللي تحت، أو افتح اللينك في كروم/سفاري.', true);
+  });
 })();
 </script>
 
