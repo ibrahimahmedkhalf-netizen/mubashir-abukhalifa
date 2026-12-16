@@ -27,11 +27,19 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
     return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || '');
   }
-  function letter(name) { return String(name || '?').trim().charAt(0); }
 
   /* ---------- اللوجو (نفس شكل كارت النشاط) ---------- */
+  /* أيقونة الموهبة: قلم ريشة بدل الحرف الأول.
+     الحرف الأول كان بيطلع ملتبس في المربع الصغير (همزة «إ» بتتقري علامة تعجب)،
+     والأيقونة أوضح وثابتة مع أي اسم. */
+  function icon(size) {
+    return '<span class="logo-ph"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M4.2 19.8c0-5.6 2.6-11.4 8.4-13.6 2.9-1.1 5.9-1.1 6.9 0 1 1 1 3.9-.1 6.8-2.2 5.7-7.9 8.3-13.5 8.3z"/>' +
+    '<path d="M4.4 19.6l6.8-6.8"/></svg></span>';
+  }
   function logoHtml(e, cls) {
-    var ph = '<span class="logo-ph">' + esc(letter(e.name)) + '</span>';
+    var ph = icon(cls === 'lg' ? 42 : 26);
     if (e.logo) {
       var src = imgSrc(e.logo);
       return '<span class="biz-logo ' + cls + '" data-ph="' + esc(ph) + '">' +
