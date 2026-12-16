@@ -1723,8 +1723,7 @@
       ],
       "logo": "gov-mxp6sbuv/p1.jpg",
       "logoLead": true
-    }
-  ,
+    },
     {
       "id": "reciters-1",
       "cat": "reciters",
@@ -1740,7 +1739,34 @@
       "verified": true,
       "updated": "2026-12-16",
       "about": "قارئ ومحفظ للقرآن الكريم من أبوخليفة.\n\n• بيقرأ من سن ١٣ سنة.\n• عضو نقابة قراء جمهورية مصر العربية.\n• مقرئ مسجد الرحمن بالإسماعيلية.\n\nقناته على يوتيوب: @sherefkhalaf6188 — والأرشيف القديم: @25sheref"
-    }],
+    },
+    {
+      "id": "market-2",
+      "cat": "market",
+      "spec": "بقالة",
+      "name": "دخان زمان",
+      "sub": "المسؤول: عيسى ابو عيسى",
+      "address": "شارع المعاهده",
+      "hours": "من 7 صباحًا حتى 12 مساءً",
+      "phones": [
+        "01022000844",
+        "01062608706"
+      ],
+      "whatsapp": "01062608706",
+      "maps": "",
+      "price": "",
+      "logo": "assets/uploads/market-2/logo.jpg",
+      "photos": [
+        "assets/uploads/market-2/p1.jpg",
+        "assets/uploads/market-2/p2.jpg",
+        "assets/uploads/market-2/p3.jpg",
+        "assets/uploads/market-2/p4.jpg"
+      ],
+      "verified": true,
+      "updated": "2026-12-17",
+      "about": "يوجد لدينا جميع انواع السجائر والشيش الالكترونيات ومستلزمات الكافيهات"
+    }
+  ],
   "subs": {
     "realestate": {
       "label": "نوع المكتب",
