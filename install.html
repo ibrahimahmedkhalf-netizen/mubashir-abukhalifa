@@ -210,8 +210,13 @@ body{
   btn.addEventListener('click', function(){
     var e=window.__mbInstall; if(!e) return;
     btn.disabled=true;
-    e.prompt();
-    e.userChoice.then(function(r){ btn.disabled=false; if(r&&r.outcome==='accepted'){ btn.hidden=true; hint.textContent='تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'; } else { hint.textContent='معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.'; } });
+    var settled=false;
+    function settle(r){ if(settled) return; settled=true; btn.disabled=false;
+      if(r&&r.outcome==='accepted'){ btn.hidden=true; hint.textContent='تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'; }
+      else { hint.textContent='معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.'; } }
+    try{
+      Promise.resolve(e.prompt()).then(function(){ return e.userChoice; }).then(settle).catch(function(){ settle(null); });
+    }catch(err){ settle(null); }
     window.__mbInstall=null;
   });
   window.addEventListener('appinstalled', function(){ btn.hidden=true; hint.textContent='تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'; });
@@ -231,12 +236,14 @@ body{
   btn.addEventListener('click', function(){
     var d=window.__mbInstall;
     if(d){
+      var settled=false;
+      function settle(r){ if(settled) return; settled=true; btn.disabled=false;
+        if(r&&r.outcome==='accepted'){ say('تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'); }
+        else { say('معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.', true); goSteps(); } }
       try{
-        btn.disabled=true; d.prompt(); window.__mbInstall=null;
-        d.userChoice.then(function(r){ btn.disabled=false;
-          if(r&&r.outcome==='accepted'){ say('تمام، المنصة اتثبتت. هتلاقي أيقونتها على شاشة موبايلك.'); }
-          else { say('معلش، جرب الخطوات اللي تحت حسب نوع موبايلك.', true); goSteps(); }
-        }).catch(function(){ btn.disabled=false; say('متصفحك مش بيسمح بالتثبيت من هنا — كمّل بالخطوات اللي تحت.', true); goSteps(); });
+        btn.disabled=true;
+        Promise.resolve(d.prompt()).then(function(){ return d.userChoice; }).then(settle).catch(function(){ settle(null); });
+        window.__mbInstall=null;
         return;
       }catch(e){ btn.disabled=false; }
     }
