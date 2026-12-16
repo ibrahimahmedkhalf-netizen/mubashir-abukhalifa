@@ -111,3 +111,16 @@ button.chip.spec.on,
   border-color: #7A66D8 !important;
   color: #fff !important;
 }
+
+/* دليل المنطقة (daleel.html): نصوص كانت #7F72C9 على كحلي غامق = ٤.٠:١ */
+.pd-nophone,
+.pd-src { color: var(--muted) !important; }
+.pd-n { color: #F2F5FF !important; font-size: 13px !important; }
+
+/* زرار التثبيت الثانوي: أبيض على تدرّج بنفسجي فاتح = ٣.٦:١ */
+.inst-btn.alt,
+a.inst-btn.alt,
+button.inst-btn.alt {
+  background: linear-gradient(180deg, #5B47BE, #4A37A8) !important;
+  color: #fff !important;
+}
