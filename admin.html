@@ -104,6 +104,28 @@
       <div id="d-list"><p class="muted">جاري التحميل...</p></div>
     </div>
 
+    <div class="card hidden" id="tal-card">
+      <h2>مواهب بلدنا (إضافة وتعديل ومسح)</h2>
+      <div class="notice">التسجيل بيجيلك على واتساب زي ما هو. هنا بتضيف الموهبة بنفسك: الاسم، الموهبة، المنطقة، وأكتر من صورة — والكارت بيظهر في المنصة بنفس شكل كارت الأنشطة بالظبط.</div>
+      <div class="field"><label>نوع الموهبة</label><select id="t-kind"><option value="فنية">مواهب فنية</option><option value="دينية">مواهب دينية</option><option value="حرفية">حرفيين ومهن حرة</option></select></div>
+      <div class="field"><label>الموهبة (بتظهر كتاج على الكارت)</label><input id="t-talent" placeholder="مثال: خط عربي، تلاوة، رسم"></div>
+      <div class="field"><label>الاسم</label><input id="t-name" placeholder="اسم صاحب الموهبة"></div>
+      <div class="field"><label>المنطقة (اختياري)</label><input id="t-area" placeholder="مثال: أبوخليفة، القنطرة غرب"></div>
+      <div class="field"><label>نبذة (اختياري)</label><textarea id="t-about" rows="3" placeholder="اتعلمها فين، من إمتى، وأي تفاصيل مفيدة"></textarea></div>
+      <div class="field"><label>أرقام الموبايل (افصل بينهم بفاصلة)</label><input id="t-phones" dir="ltr"></div>
+      <div class="field"><label>واتساب الموهبة</label><input id="t-wa" dir="ltr"></div>
+      <label class="check"><input type="checkbox" id="t-verified"><span>موثّق ومعتمد (بتظهر له شارة «معتمد»)</span></label>
+      <div class="field"><label>صور (لحد 6 — أول صورة هي الصورة الكبيرة)</label><input id="t-photos" type="file" accept="image/*" multiple></div>
+      <input type="hidden" id="t-edit">
+      <button class="btn green" id="t-approve" type="button">✅ اعتماد الموهبة ونشرها في التطبيق</button>
+      <button class="btn gray hidden" id="t-cancel" type="button">إلغاء التعديل</button>
+      <p class="status" id="t-status"></p>
+      <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
+      <h3 style="margin:0 0 6px">المواهب المنشورة</h3>
+      <div id="t-list"><p class="muted">سجّل الدخول عشان القائمة تتحمّل.</p></div>
+      <button class="btn gray small" id="t-refresh" type="button" style="margin-top:8px">تحديث القائمة</button>
+    </div>
+
     <div class="card hidden" id="rev-card">
       <h2>التقييمات (مراجعة قبل النشر)</h2>
       <div class="notice">التقييمات بتيجي على واتساب من الزوار. اللي بتعتمده هنا بس هو اللي بيظهر في صفحة النشاط، وبعد كده تقدر تمسحه في أي وقت.</div>
@@ -214,5 +236,6 @@
 <script src="assets/js/admin-dir.js?v=20261226"></script>
 <script src="assets/js/admin-reviews.js?v=20261226"></script>
 <script src="assets/js/admin-log.js?v=20261226"></script>
+<script src="assets/js/admin-talents.js?v=20261231"></script>
 </body>
 </html>
