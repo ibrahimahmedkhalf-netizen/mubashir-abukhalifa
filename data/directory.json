@@ -1724,7 +1724,23 @@
       "logo": "gov-mxp6sbuv/p1.jpg",
       "logoLead": true
     }
-  ],
+  ,
+    {
+      "id": "reciters-1",
+      "cat": "reciters",
+      "spec": "قراء القرآن الكريم",
+      "name": "الشيخ شريف خلف",
+      "sub": "قارئ الجيل — قارئ ومحفظ",
+      "address": "أبوخليفة، القرية النموذجية",
+      "hours": "من ٨ ص إلى ١٢ م",
+      "phones": [],
+      "whatsapp": "",
+      "maps": "",
+      "site": "https://www.youtube.com/@sherefkhalaf6188",
+      "verified": true,
+      "updated": "2026-12-16",
+      "about": "قارئ ومحفظ للقرآن الكريم من أبوخليفة.\n\n• بيقرأ من سن ١٣ سنة.\n• عضو نقابة قراء جمهورية مصر العربية.\n• مقرئ مسجد الرحمن بالإسماعيلية.\n\nقناته على يوتيوب: @sherefkhalaf6188 — والأرشيف القديم: @25sheref"
+    }],
   "subs": {
     "realestate": {
       "label": "نوع المكتب",
