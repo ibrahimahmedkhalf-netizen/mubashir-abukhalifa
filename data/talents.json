@@ -1,32 +1,25 @@
 {
-  "note": "قسم «مواهب بلدنا» — كروت المواهب. كل عنصر بنفس شكل عنصر data/directory.json: name، talent (التخصص اللي بيظهر كتاج)، kind، area، phones[]، whatsapp، about، logo، photos[] (أكتر من صورة)، thumbs[] (مصغرة لكل صورة، اختياري)، verified، updated. الصور بتترفع من لوحة الإدارة على assets/img/talents/<id>/.",
-  "section": {
-    "id": "talents",
-    "name": "مواهب بلدنا"
-  },
-  "items": [
-    {
-      "id": "tal-mxqjde2d",
-      "photos": [
-        "assets/img/talents/tal-mxqjde2d/p1.jpg",
-        "assets/img/talents/tal-mxqjde2d/p2.jpg",
-        "assets/img/talents/tal-mxqjde2d/p3.jpg"
-      ],
-      "thumbs": [
-        "assets/img/talents/tal-mxqjde2d/t1.jpg",
-        "assets/img/talents/tal-mxqjde2d/t2.jpg",
-        "assets/img/talents/tal-mxqjde2d/t3.jpg"
-      ],
-      "kind": "فنية",
-      "talent": "خط عربي",
-      "name": "عينة من اللوحة — تُحذف قبل النشر",
-      "area": "أبوخليفة، القنطرة غرب",
-      "about": "عينة اتضافت من لوحة الإدارة للتأكد إن الكارت والصور المتعددة شغالين. مش بيانات شخص حقيقي ولازم تتشال قبل النشر.",
-      "phones": [
-        "01000000000"
-      ],
-      "whatsapp": "01000000000",
-      "updated": "2026-12-16"
-    }
-  ]
+ "note": "قسم «مواهب بلدنا» — كروت تعريفية للمواهب. كل عنصر بنفس شكل عنصر data/directory.json: name، talent (التخصص اللي بيظهر كتاج)، kind، area، about، photos[] (أكتر من صورة)، thumbs[] (مصغرة لكل صورة)، fit (contain للصور اللي مش مربعة)، verified، updated. مفيش أرقام تليفون ولا أزرار اتصال (قرار إبراهيم). الصور بتترفع من لوحة الإدارة على assets/img/talents/<id>/.",
+ "section": {
+  "id": "talents",
+  "name": "مواهب بلدنا"
+ },
+ "items": [
+  {
+   "id": "tal-ilham-abulnaga",
+   "kind": "فنية",
+   "talent": "كتابة والقاء شعر",
+   "name": "إلهام أبو النجا",
+   "area": "ابوطفيلة",
+   "about": "جميع الألوان الشعرية العامية والفصحى",
+   "photos": [
+    "assets/img/talents/tal-ilham-abulnaga/p1.jpg"
+   ],
+   "thumbs": [
+    "assets/img/talents/tal-ilham-abulnaga/t1.jpg"
+   ],
+   "fit": "contain",
+   "updated": "2026-12-16"
+  }
+ ]
 }

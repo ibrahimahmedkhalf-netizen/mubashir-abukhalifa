@@ -1,5 +1,6 @@
 /* talents-cards.js — كروت «مواهب بلدنا» بنفس شكل كارت النشاطات بالظبط.
-   بيقرا data/talents.json ويرسم كروت بنفس أصناف CSS بتاعة الدليل (.entry و.g-gal و.acts)،
+   بيقرا data/talents.json ويرسم كروت بنفس أصناف CSS بتاعة الدليل (.entry و.g-gal)،
+   كارت تعريفي: مفيش أزرار اتصال ولا واتساب.
    وبيعرض الصور المتعددة (صورة كبيرة + شريط مصغرات + تكبير ملء الشاشة زي الأنشطة).
    التفاصيل بتفتح في نفس نافذة الدليل (#dir-modal) عشان الشكل والتكبير يبقوا واحد. */
 (function () {
@@ -21,16 +22,6 @@
     return /^assets\/uploads\//.test(s)
       ? s.replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp')
       : s;
-  }
-  function intl(p) {
-    var d = String(p || '').replace(/\D/g, '');
-    if (d.indexOf('00') === 0) d = d.slice(2);
-    if (d.length === 11 && d.charAt(0) === '0') d = '20' + d.slice(1);
-    return d;
-  }
-  function waHref(p, txt) {
-    var d = intl(p);
-    return d ? 'https://wa.me/' + d + '?text=' + encodeURIComponent(txt || '') : '';
   }
   function fmtDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
@@ -55,7 +46,8 @@
   /* ---------- المعرض: صورة كبيرة + شريط مصغرات (نفس أصناف الأنشطة) ---------- */
   function galBtn(e, p, i, cls, label) {
     var th = (e.thumbs && e.thumbs[i]) || thumbSrc(p);
-    return '<button class="' + cls + '" type="button" data-gal="' + i + '" data-full="' + esc(imgSrc(p)) + '" aria-label="' + esc(label) + '">' +
+    var fit = e.fit === 'contain' ? ' fit-contain' : '';
+    return '<button class="' + cls + fit + '" type="button" data-gal="' + i + '" data-full="' + esc(imgSrc(p)) + '" aria-label="' + esc(label) + '">' +
       '<img src="' + esc(th) + '" data-full="' + esc(imgSrc(p)) + '" alt="' + esc(e.name + ' — صورة ' + (i + 1)) +
       '" loading="lazy" decoding="async" onerror="if(this.dataset.full){this.onerror=null;this.src=this.dataset.full}">' +
       '</button>';
@@ -72,19 +64,8 @@
     return '<div class="g-gal">' + lead + strip + '</div>';
   }
 
-  /* ---------- أزرار التواصل ---------- */
-  function actsHtml(e) {
-    var out = '';
-    var wa = e.whatsapp || (e.phones || [])[0];
-    if (wa) out += '<a class="wa" href="' + esc(waHref(wa, 'السلام عليكم، شفت موهبتك على مباشر من أبوخليفة')) +
-      '" target="_blank" rel="noopener">واتساب</a>';
-    if (e.phones && e.phones.length) out += '<a class="call" href="tel:' + esc(e.phones[0]) + '">اتصال</a>';
-    return out;
-  }
-
   /* ---------- الكارت ---------- */
   function cardHtml(e) {
-    var acts = actsHtml(e);
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
         '<div class="e-title"><h3>' + esc(e.name) + '</h3>' +
@@ -94,7 +75,6 @@
       (e.area ? '<div class="meta">📍 ' + esc(e.area) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       galleryHtml(e) +
-      (acts ? '<div class="acts">' + acts + '</div>' : '') +
       '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
       '</div>';
   }
@@ -108,8 +88,8 @@
     if (!e || !body || !modal) return;
     var photos = (e.photos || []).filter(Boolean);
     var gallery = photos.length
-      ? '<h4>صور من شغله</h4><div class="gallery">' + photos.map(function (p) {
-          return '<img src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" decoding="async" data-zoom="' + esc(imgSrc(p)) + '">';
+      ? '<h4>الصور</h4><div class="gallery">' + photos.map(function (p) {
+          return '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" decoding="async" data-zoom="' + esc(imgSrc(p)) + '">';
         }).join('') + '</div>'
       : '<div class="no-photos">📷 لسه مفيش صور لـ ' + esc(e.name) + '.</div>';
     body.innerHTML =
@@ -118,7 +98,6 @@
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
       (e.area ? '<p class="d-line">📍 ' + esc(e.area) + '</p>' : '') +
       (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
-      '<div class="acts d-acts">' + actsHtml(e) + '</div>' +
       gallery;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';

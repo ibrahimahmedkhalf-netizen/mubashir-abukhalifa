@@ -11,9 +11,6 @@
 
   function mb() { return (window.MB && window.MB.gh && window.MB.commitFile) ? window.MB : null; }
   function st(msg, cls) { var s = $('t-status'); if (!s) return; s.textContent = msg; s.className = 'status ' + (cls || ''); }
-  function NUM(s) {
-    return String(s || '').replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/[^\d+]/g, '');
-  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -57,7 +54,7 @@
   }
 
   function reset() {
-    ['t-name', 't-talent', 't-area', 't-about', 't-phones', 't-wa', 't-edit'].forEach(function (i) {
+    ['t-name', 't-talent', 't-area', 't-about', 't-edit'].forEach(function (i) {
       var el = $(i); if (el) el.value = '';
     });
     var v = $('t-verified'); if (v) v.checked = false;
@@ -83,9 +80,7 @@
       e.name = name;
       e.area = $('t-area').value.trim();
       e.about = $('t-about').value.trim();
-      e.phones = $('t-phones').value.split(/[,،\s]+/).map(NUM).filter(Boolean);
-      e.whatsapp = NUM($('t-wa').value);
-      if ($('t-verified').checked) e.verified = true; else delete e.verified;
+        if ($('t-verified').checked) e.verified = true; else delete e.verified;
       e.updated = new Date().toISOString().slice(0, 10);
 
       var files = Array.prototype.slice.call($('t-photos').files || [], 0, MAXP);
@@ -125,8 +120,6 @@
     $('t-name').value = e.name || '';
     $('t-area').value = e.area || '';
     $('t-about').value = e.about || '';
-    $('t-phones').value = (e.phones || []).join(', ');
-    $('t-wa').value = e.whatsapp || '';
     $('t-verified').checked = !!e.verified;
     $('t-cancel').classList.remove('hidden');
     $('t-approve').textContent = '💾 حفظ التعديل';
