@@ -1809,9 +1809,12 @@
       "verified": false,
       "updated": "2026-12-17",
       "logo": "",
-      "photos": [],
+      "photos": [
+        "assets/img/biz/engineers-1/p1.jpg"
+      ],
       "price": "",
-      "about": ""
+      "about": "",
+      "fit": "contain"
     }
   ],
   "subs": {
