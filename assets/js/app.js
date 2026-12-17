@@ -117,9 +117,12 @@
         '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lang=ar_AR';
       el.dataset.on = '1';
       el.innerHTML = '<div class="fb-skel">جاري تحميل بوستات الصفحة...</div><iframe title="صفحة مباشر من أبوخليفة على فيسبوك" src="' + src +
-        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden;opacity:0;transition:opacity .5s" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+      /* الإطار بيظهر على طول. السطر اللي فوق بيتشال أول ما الإطار يخلص تحميل، أو بعد ٥ ثواني على الأكثر */
       const f = el.querySelector('iframe');
-      f.addEventListener('load', () => { f.style.opacity = 1; const k = el.querySelector('.fb-skel'); if (k) k.remove(); });
+      const clearSkel = () => { const k = el.querySelector('.fb-skel'); if (k) k.remove(); };
+      f.addEventListener('load', clearSkel);
+      setTimeout(clearSkel, 5000);
     });
   }
   MB.mountFb = mountFb;
