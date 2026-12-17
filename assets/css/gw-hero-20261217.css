@@ -20,32 +20,42 @@
 }
 .splash-seal{width:58px;height:auto;display:block}
 
-/* ===== بورتريه الهيدر ===== */
+/* ===== بورتريه الهيدر — الحلقة الذهبية المزخرفة زي اللوجو ===== */
 .hero.royal .photo{
   position:relative;
-  width:168px;height:168px;
-  border-radius:50%;
-  overflow:hidden;
-  background:radial-gradient(circle at 50% 34%,#40376e 0%,#342b59 58%,#2b2447 100%);
-  box-shadow:0 0 0 3px #f2c02a,0 0 0 5.5px rgba(246,197,20,.30),0 18px 34px rgba(0,8,30,.55);
+  width:150px;height:150px;
+  border-radius:0;
+  overflow:visible;
+  background:none;
+  box-shadow:none;
 }
 .hero.royal .photo::before{display:none}
 .hero.royal .photo img{
   position:relative;display:block;
   width:100%;height:100%;
-  border-radius:50%;
-  object-fit:cover;
-  object-position:50% 6%;
-  filter:none;
+  border-radius:0;
+  object-fit:contain;
+  object-position:50% 50%;
+  filter:drop-shadow(0 14px 26px rgba(0,8,30,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 82%,rgba(0,0,0,.9) 90%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 0 82%,rgba(0,0,0,.9) 90%,transparent 99%);
 }
-.hero.royal .nameplate{margin-top:14px}
-.hero.royal .nameplate b{font-family:'Alexandria',"Noto Sans Arabic",system-ui,sans-serif;font-weight:800;font-size:1.2rem}
-.hero.royal .nameplate span{font-family:'Alexandria',"Noto Sans Arabic",system-ui,sans-serif;font-weight:500;font-size:.76rem}
+.hero.royal .nameplate{margin-top:6px}
+.hero.royal .nameplate b{font-family:'Alexandria',"Noto Sans Arabic",system-ui,sans-serif;font-weight:800;font-size:1.02rem}
+.hero.royal .nameplate span{font-family:'Alexandria',"Noto Sans Arabic",system-ui,sans-serif;font-weight:500;font-size:.68rem}
+/* خيار الخط البديل (معاينة) — Cairo */
+html.pv-cairo .hero.royal .nameplate b,
+html.pv-cairo .hero.royal .nameplate span{font-family:'Cairo','Alexandria',system-ui,sans-serif}
 
 @media (min-width:900px){
   .splash-logo{width:380px}
   .splash-org{font-size:.92rem;margin-top:22px}
   .splash-seal{width:66px}
-  .hero.royal .photo{width:196px;height:196px}
-  .hero.royal .nameplate b{font-size:1.26rem}
+  .hero.royal .photo{width:176px;height:176px}
+  .hero.royal .nameplate b{font-size:1.1rem}
+  .hero.royal .nameplate span{font-size:.72rem}
 }
+
+/* ===== ترتيب الرئيسية: فيسبوك بعد الإعلانات المتحركة، وبعده الأخبار ===== */
+#tab-home > .fbcard{order:6}
+#tab-home > .news-hero{order:8}
