@@ -102,16 +102,3 @@ b, strong,
   background: linear-gradient(90deg, transparent, rgba(246,197,20,.75), transparent);
 }
 .hero.royal .brand-issue { position: relative; }
-
-/* اللوجو الجديد مربع (١٠٢٤×١٠٢٤): نحافظ على نفس ارتفاع الهيرو القديم ونخليه في النص */
-.hero.royal .plate { display: flex; justify-content: center; }
-.hero.royal .plate img {
-  width: auto !important;
-  max-height: 226px;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-@media (min-width: 900px) {
-  .hero.royal .plate img { max-height: 300px; }
-}
