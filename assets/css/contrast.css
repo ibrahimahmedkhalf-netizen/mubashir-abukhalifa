@@ -124,3 +124,6 @@ button.inst-btn.alt {
   background: linear-gradient(180deg, #5B47BE, #4A37A8) !important;
   color: #fff !important;
 }
+
+/* زر «تابعنا على فيسبوك»: أبيض على #1877f2 = ٤.٢٣ (أقل من ٤.٥). غمّقنا الأزرق لـ#166fe0 = ٤.٧٩ — نفس علامة فيسبوك. */
+a.btn.wide.fb-open,.fb-open{background:#166fe0!important}
