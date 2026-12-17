@@ -38,3 +38,80 @@ b, strong,
   font-family: 'Alexandria', 'PlexArabic', Tahoma, system-ui, sans-serif !important;
   letter-spacing: 0;
 }
+
+/* ---------- hero-polish: تناسق الخطوط والألوان في الهيرو ---------- */
+/* اسم المؤسس: ألكسندريا ٨٠٠، والمقاس على سلم واحد مع سطر المؤسسة */
+.hero.royal .nameplate b {
+  font-family: 'Alexandria', 'PlexArabic', Tahoma, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  letter-spacing: 0 !important;
+  color: #FFFFFF !important;
+}
+.hero.royal .nameplate span {
+  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  color: #E8E4FF !important;
+}
+/* سطر «تصدر من مؤسسة الضمير الإعلامية»: صغير وهادي ومش بينافس اسم المنصة */
+.hero.royal .brand-issue {
+  gap: 6px !important;
+  margin-top: 10px !important;
+  opacity: 1 !important;
+}
+.hero.royal .brand-issue .bi-seal,
+.hero.royal .brand-issue img {
+  width: 58px !important;
+  height: auto !important;
+  display: block;
+  image-rendering: auto;
+}
+.hero.royal .brand-issue span {
+  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+  color: #D9D4F2 !important;
+  letter-spacing: 0 !important;
+}
+/* الشعار الكبير: يتعرض بأعلى دقة متاحة من غير أي تكبير صناعي */
+.hero.royal .plate img { image-rendering: auto; }
+/* سلم واحد للهيرو: tagline ٧٠٠ ألكسندريا، والسطر التوضيحي ٥٠٠ بلكس */
+.hero.royal .tagline-fix {
+  font-family: 'Alexandria', 'PlexArabic', Tahoma, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 17.5px !important;
+  color: #FFFFFF !important;
+}
+.hero.royal .tagline {
+  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  color: #DED8FF !important;
+}
+
+/* الذهبي أكسنت صغير بس: خط رفيع تحت سطر المؤسسة، والنص كله أبيض/بنفسجي فاتح */
+.hero.royal .brand-issue::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(246,197,20,.75), transparent);
+}
+.hero.royal .brand-issue { position: relative; }
+
+/* اللوجو الجديد مربع (١٠٢٤×١٠٢٤): نحافظ على نفس ارتفاع الهيرو القديم ونخليه في النص */
+.hero.royal .plate { display: flex; justify-content: center; }
+.hero.royal .plate img {
+  width: auto !important;
+  max-height: 226px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (min-width: 900px) {
+  .hero.royal .plate img { max-height: 300px; }
+}
