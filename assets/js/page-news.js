@@ -94,6 +94,17 @@
       '</div>';
   }
 
+  /* كارت البوستات بيقعد فوق إطار فيسبوك، من غير ما يلمس الإطار نفسه */
+  function putCard(el, html) {
+    var host = el.parentNode ? el.parentNode.querySelector('[data-page-card]') : null;
+    if (!host) {
+      host = document.createElement('div');
+      host.setAttribute('data-page-card', '1');
+      el.parentNode.insertBefore(host, el);
+    }
+    host.innerHTML = html;
+  }
+
   function mount(items) {
     if (!items.length) return;
 
@@ -125,24 +136,18 @@
         posts.insertBefore(wrap, posts.firstChild);
       }
 
-      // 3) كارت صفحة فيسبوك بدل الإطار اللي مش بيحمّل
+      // 3) كارت البوستات فوق إطار صفحة فيسبوك — الإطار نفسه بيتحمّل من app.js
       document.querySelectorAll('.fb-embed').forEach(function (el) {
-        el.setAttribute('data-on', '1'); // يمنع app.js إنه يحاول يحمّل إطار فيسبوك
-        var ifr = el.querySelector('iframe');
-        if (ifr) ifr.remove();
-        el.innerHTML = pageCard(items);
+        putCard(el, pageCard(items));
       });
     }, 200);
   }
 
   function fail() {
     document.querySelectorAll('.fb-embed').forEach(function (el) {
-      el.setAttribute('data-on', '1');
-      var ifr = el.querySelector('iframe');
-      if (ifr) ifr.remove();
-      el.innerHTML = '<div class="fbpage"><div class="fbpage-actions">' +
+      putCard(el, '<div class="fbpage"><div class="fbpage-actions">' +
         '<a class="btn wide fb-open" href="' + PAGE_URL + '" target="_blank" rel="noopener">📘 صفحتنا على فيسبوك</a></div>' +
-        '<p class="pn-note">تعذّر تحميل بوستات الصفحة دلوقتي. جرّب تحدّث الصفحة بعد شوية.</p></div>';
+        '<p class="pn-note">تعذّر تحميل بوستات الصفحة دلوقتي. جرّب تحدّث الصفحة بعد شوية.</p></div>');
     });
   }
 
