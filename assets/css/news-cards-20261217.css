@@ -1,0 +1,22 @@
+/* news-cards-20261217.css — صورة لكل خبر في «أحدث الأخبار» + الكروت أكبر والصورة أوضح.
+   الصور من assets/img/news/cards/ (600×750) فمفيش تكبير على شاشة ٣x. الترتيب والمحتوى زي ما هما. */
+.h2-news{gap:12px}
+.h2-nitem{position:relative;padding:10px;border-radius:16px;gap:11px;min-height:168px;align-items:center}
+.h2-nitem>.h2-nimg{flex:0 0 auto;width:118px;height:148px;border-radius:12px;overflow:hidden;display:block;background:linear-gradient(160deg,#2A1A5E,#180E3A);border:1px solid rgba(160,132,255,.26)}
+.h2-nitem>.h2-nimg img{width:100%;height:100%;object-fit:cover;display:block}
+.h2-nitem>span:not(.h2-nd):not(.shr-btn):not(.h2-nimg){min-width:0;flex:1 1 auto}
+.h2-nitem b{font-size:15px;line-height:1.6}
+.h2-nitem small{font-size:12px}
+.h2-nitem .shr-btn{width:32px;height:32px}
+/* التاريخ: شارة صغيرة على ركن الصورة */
+.h2-nitem>.h2-nimg ~ .h2-nd{position:absolute;inset-inline-start:10px;bottom:10px;width:34px;height:34px;font-size:9px;border-radius:9px;background:rgba(12,6,34,.88);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.h2-nitem>.h2-nimg ~ .h2-nd span{font-size:13px}
+@media (min-width:760px){
+  .h2-news{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .h2-nitem{min-height:232px;padding:13px;gap:14px}
+  .h2-nitem>.h2-nimg{width:168px;height:210px;border-radius:13px}
+  .h2-nitem>.h2-nimg ~ .h2-nd{inset-inline-start:12px;bottom:12px;width:40px;height:40px;font-size:10px}
+  .h2-nitem>.h2-nimg ~ .h2-nd span{font-size:15px}
+  .h2-nitem b{font-size:17px;line-height:1.7}
+  .h2-nitem small{font-size:13px}
+}
