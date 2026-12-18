@@ -1,0 +1,304 @@
+/* ============================================================
+   b3d-sections-20261218.css
+   ستايل الأزرار الـ3D لصفحات الأقسام (نفس تفاصيل صورة إبراهيم):
+   حبات ملونة + إطار دهبي متدرّج + إضاءة حواليهم + لمعة من فوق + خط أبيض تقيل.
+   سكين بس: مفيش أي تغيير في المحتوى أو الترتيب أو الوظائف.
+   بيتطبق على: تبويب «الأقسام» في الرئيسية (#tab-dir)، صفحة القسم (section.html)،
+   وصفحة «كل الأقسام» (all-sections.html).
+   ============================================================ */
+
+:root{
+  --b3d-gold-1:#ffeaa6;
+  --b3d-gold-2:#f7c81a;
+  --b3d-gold-3:#a8761b;
+  --b3d-ink:#fff;
+}
+
+/* ---------- الشكل الأساسي: حبة 3D بإطار دهبي ---------- */
+#tab-dir .chip,
+#tab-dir .j-dirlinks .btn,
+#tab-dir .dir-head .btn,
+.sec-page .acts .b,
+.jp .jp-jump a,
+.jp .jp-sec-go{
+  --c1:#a259ff;
+  --c2:#6a1fd0;
+  --rgb:162,89,255;
+  position:relative;
+  border:2px solid transparent !important;
+  border-radius:999px !important;
+  color:var(--b3d-ink) !important;
+  font-weight:900 !important;
+  letter-spacing:.15px;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 48%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.38),
+    0 0 18px 0 rgba(var(--rgb),.55),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -3px 7px rgba(0,0,0,.3) !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.5);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .2s ease, filter .2s ease;
+}
+#tab-dir .chip:hover,
+#tab-dir .j-dirlinks .btn:hover,
+#tab-dir .dir-head .btn:hover,
+.sec-page .acts .b:hover,
+.jp .jp-jump a:hover,
+.jp .jp-sec-go:hover{ filter:brightness(1.07); }
+#tab-dir .chip:active,
+#tab-dir .j-dirlinks .btn:active,
+#tab-dir .dir-head .btn:active,
+.sec-page .acts .b:active,
+.jp .jp-jump a:active,
+.jp .jp-sec-go:active{ transform:scale(.96); }
+
+/* ---------- مقاسات: شرائح الأقسام ---------- */
+#tab-dir .chip{
+  padding:10px 18px !important;
+  font-size:.9rem !important;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+#tab-dir .chip.spec{
+  padding:8px 14px !important;
+  font-size:.82rem !important;
+  min-height:40px;
+}
+
+/* ---------- ألوان الشرائح بالتتابع (زي الصورة) ---------- */
+#tab-dir #dir-chips .chip:nth-child(8n+1),
+#tab-dir #dir-specs .chip:nth-child(8n+1){ --c1:#ff4d9d; --c2:#c2006a; --rgb:255,77,157; }
+#tab-dir #dir-chips .chip:nth-child(8n+2),
+#tab-dir #dir-specs .chip:nth-child(8n+2){ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+#tab-dir #dir-chips .chip:nth-child(8n+3),
+#tab-dir #dir-specs .chip:nth-child(8n+3){ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+#tab-dir #dir-chips .chip:nth-child(8n+4),
+#tab-dir #dir-specs .chip:nth-child(8n+4){ --c1:#34d058; --c2:#0f8a3a; --rgb:52,208,88; }
+#tab-dir #dir-chips .chip:nth-child(8n+5),
+#tab-dir #dir-specs .chip:nth-child(8n+5){ --c1:#16c8b4; --c2:#0a7a71; --rgb:22,200,180; }
+#tab-dir #dir-chips .chip:nth-child(8n+6),
+#tab-dir #dir-specs .chip:nth-child(8n+6){ --c1:#ffa62b; --c2:#cc6408; --rgb:255,166,43; }
+#tab-dir #dir-chips .chip:nth-child(8n+7),
+#tab-dir #dir-specs .chip:nth-child(8n+7){ --c1:#ff4d4d; --c2:#b31212; --rgb:255,77,77; }
+#tab-dir #dir-chips .chip:nth-child(8n+8),
+#tab-dir #dir-specs .chip:nth-child(8n+8){ --c1:#ffd24a; --c2:#c9930a; --rgb:255,210,74; }
+
+/* الشريحة المختارة = دهبي زي الصورة */
+#tab-dir .chip.on,
+#tab-dir .chip.spec.on{
+  --c1:#ffd75e;
+  --c2:#d39506;
+  --rgb:255,205,45;
+  color:#fff !important;
+  box-shadow:
+    0 6px 14px rgba(0,0,0,.42),
+    0 0 22px 0 rgba(255,205,45,.62),
+    inset 0 2px 0 rgba(255,255,255,.7),
+    inset 0 -3px 7px rgba(150,95,0,.38) !important;
+  text-shadow:0 1px 0 rgba(120,70,0,.75),0 2px 5px rgba(0,0,0,.55);
+}
+
+/* ---------- أزرار «كل الأقسام / بحث متقدم / دليلك» ---------- */
+#tab-dir .j-dirlinks{ gap:9px !important; }
+#tab-dir .j-dirlinks .btn{
+  padding:11px 18px !important;
+  font-size:.86rem !important;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+#tab-dir .j-dirlinks .btn:nth-child(1){ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+#tab-dir .j-dirlinks .btn:nth-child(2){ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+#tab-dir .j-dirlinks .btn:nth-child(3){ --c1:#ff4d9d; --c2:#c2006a; --rgb:255,77,157; }
+
+/* ---------- أزرار سطر العدد: «سجّل نشاطك» + «إعادة الضبط» ---------- */
+#tab-dir .dir-head{gap:9px}
+#tab-dir .dir-head .btn{
+  padding:10px 16px !important;
+  font-size:.84rem !important;
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+#tab-dir .dir-head .btn[data-goto="tab-reg"]{ --c1:#ffd75e; --c2:#cf9206; --rgb:255,205,45; }
+#tab-dir .dir-head #dir-reset{ --c1:#16c8b4; --c2:#0a7a71; --rgb:22,200,180; }
+
+/* ---------- خانة البحث: نفس الروح (إطار بنفسجي + وهج) ---------- */
+#tab-dir .dir-search input{
+  border:2px solid transparent !important;
+  border-radius:999px !important;
+  padding:13px 46px 13px 16px !important;
+  font-weight:700 !important;
+  background-image:
+    linear-gradient(180deg,rgba(56,40,116,.92),rgba(26,18,60,.96)),
+    linear-gradient(150deg,#8f74ff 0%,#5b3fd6 45%,var(--b3d-gold-2) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,border-box !important;
+  box-shadow:
+    0 0 18px -2px rgba(122,92,255,.45),
+    inset 0 2px 9px rgba(0,0,0,.5) !important;
+}
+#tab-dir .dir-search .sico{ right:16px; opacity:.85; color:#c9b8ff; }
+
+/* ---------- العنوان والقسم: طابع دهبي + وهج بنفسجي ---------- */
+#tab-dir > .card,
+.sec-page main{
+  border-color:rgba(160,120,255,.26) !important;
+}
+#tab-dir > .card:first-child{
+  box-shadow:0 0 30px -8px rgba(130,90,255,.55), 0 12px 34px rgba(0,0,0,.38) !important;
+}
+#tab-dir > .card:first-child > h2{
+  background:linear-gradient(180deg,#ffefbe 0%,#f7c81a 55%,#c9930a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:#f7c81a;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));
+}
+
+/* ============================================================
+   صفحة القسم (section.html) — أزرار الاتصال والواتساب والخريطة
+   ============================================================ */
+.sec-page .acts{gap:9px}
+.sec-page .acts .b{
+  padding:11px 16px !important;
+  font-size:.86rem !important;
+  min-height:46px;
+}
+.sec-page .acts .b.call{ --c1:#34d058; --c2:#0f8a3a; --rgb:52,208,88; }
+.sec-page .acts .b.wa{ --c1:#25d366; --c2:#0b8a45; --rgb:37,211,102; }
+.sec-page .acts .b.maps{ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+.sec-page .pill{
+  background:linear-gradient(180deg,var(--b3d-gold-1),var(--b3d-gold-2) 55%,var(--b3d-gold-3)) !important;
+  color:#2a1a00 !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+
+/* ============================================================
+   صفحة «كل الأقسام» (all-sections.html)
+   ============================================================ */
+.jp .jp-jump a{
+  padding:10px 16px !important;
+  font-size:.84rem !important;
+  min-height:44px;
+}
+.jp .jp-jump a:nth-child(8n+1){ --c1:#ff4d9d; --c2:#c2006a; --rgb:255,77,157; }
+.jp .jp-jump a:nth-child(8n+2){ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+.jp .jp-jump a:nth-child(8n+3){ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+.jp .jp-jump a:nth-child(8n+4){ --c1:#34d058; --c2:#0f8a3a; --rgb:52,208,88; }
+.jp .jp-jump a:nth-child(8n+5){ --c1:#16c8b4; --c2:#0a7a71; --rgb:22,200,180; }
+.jp .jp-jump a:nth-child(8n+6){ --c1:#ffa62b; --c2:#cc6408; --rgb:255,166,43; }
+.jp .jp-jump a:nth-child(8n+7){ --c1:#ff4d4d; --c2:#b31212; --rgb:255,77,77; }
+.jp .jp-jump a:nth-child(8n+8){ --c1:#ffd24a; --c2:#c9930a; --rgb:255,210,74; }
+.jp .jp-sec-go{
+  padding:10px 16px !important;
+  font-size:.84rem !important;
+  --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246;
+}
+
+/* ---------- شرائح المنطقة (القنطرة غرب / أبوخليفة / كل المنطقة) ---------- */
+#tab-dir .area-row{gap:9px}
+#tab-dir .area-row .area-chip{
+  --c1:#a259ff;
+  --c2:#6a1fd0;
+  --rgb:162,89,255;
+  border:2px solid transparent !important;
+  border-radius:999px !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  font-size:.88rem !important;
+  padding:10px 18px !important;
+  min-height:44px;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 48%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.38),
+    0 0 18px 0 rgba(var(--rgb),.55),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -3px 7px rgba(0,0,0,.3) !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.5);
+  transition:transform .16s ease, filter .2s ease;
+}
+#tab-dir .area-row .area-chip:hover{ background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 48%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important; filter:brightness(1.07); }
+#tab-dir .area-row .area-chip:active{ transform:scale(.96); }
+#tab-dir .area-row .area-chip small{
+  display:inline-block;
+  margin-inline-start:7px;
+  padding:1px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,.28);
+  color:#fff;
+  font-size:.72rem;
+  font-weight:900;
+}
+#tab-dir .area-row .area-chip:nth-child(3n+1){ --c1:#16c8b4; --c2:#0a7a71; --rgb:22,200,180; }
+#tab-dir .area-row .area-chip:nth-child(3n+2){ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+#tab-dir .area-row .area-chip:nth-child(3n+3){ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+#tab-dir .area-row .area-chip.on{
+  --c1:#ffd75e;
+  --c2:#d39506;
+  --rgb:255,205,45;
+  color:#fff !important;
+  box-shadow:
+    0 6px 14px rgba(0,0,0,.42),
+    0 0 22px 0 rgba(255,205,45,.62),
+    inset 0 2px 0 rgba(255,255,255,.7),
+    inset 0 -3px 7px rgba(150,95,0,.38) !important;
+  text-shadow:0 1px 0 rgba(120,70,0,.75),0 2px 5px rgba(0,0,0,.55);
+}
+#tab-dir .area-row .area-chip.on small{ background:rgba(90,60,0,.35); color:#fff; }
+
+/* ---------- أزرار «اعرض اللي في القسم ده بس» + أزرار الكروت ---------- */
+.jp .jp-sec:nth-child(3n+1) .jp-sec-go{ --c1:#3b82f6; --c2:#1a3fb0; --rgb:59,130,246; }
+.jp .jp-sec:nth-child(3n+2) .jp-sec-go{ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+.jp .jp-sec:nth-child(3n+3) .jp-sec-go{ --c1:#ff4d9d; --c2:#c2006a; --rgb:255,77,157; }
+.jp .jp-btn{
+  --c1:#ffd75e; --c2:#cf9206; --rgb:255,205,45;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border:2px solid transparent !important;
+  border-radius:999px !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  min-height:42px;
+  padding:9px 16px !important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 48%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.38),
+    0 0 18px 0 rgba(var(--rgb),.55),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -3px 7px rgba(0,0,0,.3) !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.5);
+}
+.jp .jp-btn.wa{ --c1:#25d366; --c2:#0b8a45; --rgb:37,211,102; }
+.jp .jp-btn.ghost{ --c1:#8b76e8; --c2:#4d3aa6; --rgb:139,118,232; }
+.jp .jp-btn:active{ transform:scale(.96); }
+
+/* موبايل: نفس الحجم، بس مسافات أضيق شوية */
+@media (max-width:420px){
+  #tab-dir .chip{padding:9px 15px !important; font-size:.86rem !important}
+  #tab-dir .j-dirlinks .btn{padding:10px 14px !important; font-size:.82rem !important}
+}
