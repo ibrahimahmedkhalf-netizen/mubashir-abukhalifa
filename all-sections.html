@@ -55,5 +55,23 @@
 </main>
 
 <script src="assets/js/joy-pages.js?v=20261226" defer></script>
+
+<script>
+/* التيست: أي قسم يتداس عليه يفتح صفحة لوحدها (section.html) بدل ما الصفحة تنزل لتحت.
+   الرئيسية شكلها زي ما هو — التغيير في السلوك بس. */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var tile = t && t.closest ? t.closest('.cat-tile[data-cat]') : null;
+    if (!tile) return;
+    var id = tile.getAttribute('data-cat');
+    if (!id) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    try { sessionStorage.setItem('mbNav', String((parseInt(sessionStorage.getItem('mbNav') || '0', 10) || 0) + 1)); } catch (e) {}
+    location.href = 'section.html?cat=' + encodeURIComponent(id);
+  }, true);
+})();
+</script>
 </body>
 </html>
