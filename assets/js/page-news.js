@@ -88,7 +88,7 @@
       '<span>الصفحة الرسمية على فيسبوك · بوستاتها بتظهر هنا أول بأول</span></div>' +
       '</div>' +
       '<div class="fbpage-actions"><a class="btn wide fb-open" href="' + esc(PAGE_URL) +
-      '" target="_blank" rel="noopener">📘 تابعنا على فيسبوك</a></div>' +
+      '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg> تابعنا على فيسبوك</a></div>' +
       (latest.length ? '<div class="pn-list">' + latest.map(row).join('') + '</div>' : '') +
       '<p class="pn-note">البوستات دي منشورة على صفحة فيسبوك الرسمية، وبتظهر هنا بنفس نصها وتاريخها ورابطها.</p>' +
       '</div>';
@@ -146,7 +146,7 @@
   function fail() {
     document.querySelectorAll('.fb-embed').forEach(function (el) {
       putCard(el, '<div class="fbpage"><div class="fbpage-actions">' +
-        '<a class="btn wide fb-open" href="' + PAGE_URL + '" target="_blank" rel="noopener">📘 صفحتنا على فيسبوك</a></div>' +
+        '<a class="btn wide fb-open" href="' + PAGE_URL + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg> صفحتنا على فيسبوك</a></div>' +
         '<p class="pn-note">تعذّر تحميل بوستات الصفحة دلوقتي. جرّب تحدّث الصفحة بعد شوية.</p></div>');
     });
   }

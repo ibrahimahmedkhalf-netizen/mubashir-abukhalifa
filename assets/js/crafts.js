@@ -131,19 +131,19 @@
 
   function factsHtml(e) {
     var f = [];
-    if (e.exp) f.push('<span class="cr-fact exp">🧰 خبرة ' + esc(e.exp) + ' سنة</span>');
-    if (e.homes === true) f.push('<span class="cr-fact home">🏠 بيجي للبيت</span>');
-    if (e.coverage) f.push('<span class="cr-fact zone">🗺️ ' + esc(e.coverage) + '</span>');
+    if (e.exp) f.push('<span class="cr-fact exp"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg> خبرة ' + esc(e.exp) + ' سنة</span>');
+    if (e.homes === true) f.push('<span class="cr-fact home"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M3 10.5 12 3.5l9 7"/><path d="M5.5 10v10h13V10"/></svg> بيجي للبيت</span>');
+    if (e.coverage) f.push('<span class="cr-fact zone"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="m9 4.5 6 2 5.5-2v15l-5.5 2-6-2-5.5 2v-15z"/><path d="M9 4.5v15M15 6.5v15"/></svg> ' + esc(e.coverage) + '</span>');
     return f.length ? '<div class="cr-facts">' + f.join('') + '</div>' : '';
   }
 
   function actsHtml(e) {
     var out = '';
     (e.phones || []).filter(Boolean).forEach(function (p) {
-      out += '<a class="call" href="' + esc(telHref(p)) + '">📞 <bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>';
+      out += '<a class="call" href="' + esc(telHref(p)) + '"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M21.5 16.9v2.6a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.6 4.6 1.9 1.9 0 0 1 4.5 2.5h2.6a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L8.1 9.9a15 15 0 0 0 5.7 5.7l1.1-1.1a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9Z"/></svg> <bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>';
     });
     if (e.whatsapp) out += '<a class="wa" href="' + esc(waHref(e.whatsapp, 'السلام عليكم، جاي من مباشر من أبوخليفة')) + '" target="_blank" rel="noopener">واتساب</a>';
-    if (e.maps) out += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
+    if (e.maps) out += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> الموقع</a>';
     return out ? '<div class="acts">' + out + '</div>' : '';
   }
 
@@ -168,8 +168,8 @@
         (e.verified ? '<span class="v-badge">✔ متأكد من بياناته</span>' : '') + '</div></div>' +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       factsHtml(e) +
-      (e.zone ? '<div class="meta">📍 ' + esc(e.zone) + (e.address ? ' — ' + esc(e.address) : '') + '</div>' : (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '')) +
-      (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
+      (e.zone ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.zone) + (e.address ? ' — ' + esc(e.address) : '') + '</div>' : (e.address ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.address) + '</div>' : '')) +
+      (e.hours ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg> ' + esc(e.hours) + '</div>' : '') +
       galleryHtml(e) +
       actsHtml(e) +
       '<button class="more" type="button" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
@@ -181,11 +181,11 @@
     var msg = S.q || S.tab !== 'all' || S.craft !== 'all' || S.area !== 'all'
       ? 'مفيش حرفي مطابق للفلتر ده. جرّب تشيل الفلتر أو تدور باسم تاني.'
       : 'القسم لسه جديد ومفيش حرفيين مسجلين فيه. أول ما حرفي يسجل، تاب تخصصه بيظهر لوحده.';
-    return '<div class="cr-empty"><div class="big">🛠️</div><h3>المهن الحرة والحرفيون</h3>' +
+    return '<div class="cr-empty"><div class="big"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M15 3.5 20.5 9l-2.5 2.5-5.5-5.5z"/><path d="M12.5 6 3 15.5V21h5.5L18 11.5"/></svg></div><h3>المهن الحرة والحرفيون</h3>' +
       '<p>' + esc(msg) + '</p>' +
       (S.q || S.tab !== 'all' || S.craft !== 'all' || S.area !== 'all' ? '<p><button type="button" class="jp-btn sm ghost" id="cr-reset">✕ شيل الفلتر</button></p>' : '') +
       '<p style="margin-top:10px">التخصصات اللي القسم بيغطيها:</p><div class="cr-trades">' + trades + '</div>' +
-      '<p style="margin-top:12px"><a class="jp-btn sm" href="#cr-reg">➕ سجّل مهنتك</a></p></div>';
+      '<p style="margin-top:12px"><a class="jp-btn sm" href="#cr-reg"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M12 5.5v13M5.5 12h13"/></svg> سجّل مهنتك</a></p></div>';
   }
 
   function render() {
@@ -217,10 +217,10 @@
       factsHtml(e) +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
-      (e.zone ? '<p class="d-line">📍 ' + esc(e.zone) + '</p>' : '') +
+      (e.zone ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.zone) + '</p>' : '') +
       (e.address ? '<p class="d-line">' + esc(e.address) + '</p>' : '') +
-      (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
-      (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(e.updated) + '</p>' : '') +
+      (e.hours ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg> ' + esc(e.hours) + '</p>' : '') +
+      (e.updated ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> آخر تحديث: ' + esc(e.updated) + '</p>' : '') +
       actsHtml(e) +
       (e.photos && e.photos.length ? '<h4>صور من الشغل</h4>' + galleryHtml(e) : '') +
       '<div class="cr-sep"></div>' +

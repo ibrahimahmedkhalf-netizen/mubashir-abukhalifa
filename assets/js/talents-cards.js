@@ -80,7 +80,7 @@
           '<span class="tag">' + esc(e.talent || e.kind || 'موهبة') + '</span>' +
           (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') +
         '</div></div>' +
-      (e.area ? '<div class="meta">📍 ' + esc(e.area) + '</div>' : '') +
+      (e.area ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.area) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       galleryHtml(e) +
       '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
@@ -99,13 +99,13 @@
       ? '<h4>الصور</h4><div class="gallery">' + photos.map(function (p) {
           return '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" decoding="async" data-zoom="' + esc(imgSrc(p)) + '">';
         }).join('') + '</div>'
-      : '<div class="no-photos">📷 لسه مفيش صور لـ ' + esc(e.name) + '.</div>';
+      : '<div class="no-photos"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></svg> لسه مفيش صور لـ ' + esc(e.name) + '.</div>';
     body.innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2>' +
         '<span class="tag">' + esc(e.talent || e.kind || 'موهبة') + '</span></div></div>' +
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
-      (e.area ? '<p class="d-line">📍 ' + esc(e.area) + '</p>' : '') +
-      (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
+      (e.area ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.area) + '</p>' : '') +
+      (e.updated ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
       gallery;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';

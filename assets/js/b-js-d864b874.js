@@ -201,7 +201,7 @@ window.MB = {
   function actsHtml(e) {
     const phones = (e.phones || []).filter(Boolean);
     let acts = phones
-      .map((p) => '<a class="call" href="' + esc(telHref(p)) + '">📞 <bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>')
+      .map((p) => '<a class="call" href="' + esc(telHref(p)) + '"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M21.5 16.9v2.6a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.6 4.6 1.9 1.9 0 0 1 4.5 2.5h2.6a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L8.1 9.9a15 15 0 0 0 5.7 5.7l1.1-1.1a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9Z"/></svg> <bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>')
       .join('');
     const was = waList(e.whatsapp);
     was.forEach((w) => {
@@ -209,8 +209,8 @@ window.MB = {
         (w.label ? ' ' + esc(w.label) : '') +
         ((was.length > 1 || w.label) ? ' <bdi dir="ltr">' + esc(fmtPhone(w.num)) + '</bdi>' : '') + '</a>';
     });
-    if (e.maps && !e.noLoc) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener">📍 الموقع</a>';
-    if (e.site) acts += '<a class="site" href="' + esc(e.site) + '" target="_blank" rel="noopener">🌐 الموقع</a>';
+    if (e.maps && !e.noLoc) acts += '<a href="' + esc(e.maps) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> الموقع</a>';
+    if (e.site) acts += '<a class="site" href="' + esc(e.site) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg> الموقع</a>';
     return acts;
   }
 
@@ -229,8 +229,8 @@ window.MB = {
   /* بيانات الإعلان العقاري: المساحة وعدد الغرف (بتظهر بس لو موجودة) */
   function adBits(e) {
     const bits = [];
-    if (e.area) bits.push('📐 ' + e.area);
-    if (e.rooms) bits.push('🛏️ ' + (/[^\d\s]/.test(e.rooms) ? e.rooms : e.rooms + ' غرف'));
+    if (e.area) bits.push('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M3.5 15.5 15.5 3.5l5 5-12 12z"/><path d="m7 11 2 2M10.5 7.5l2 2"/></svg> ' + e.area);
+    if (e.rooms) bits.push('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M2.5 18.5V8M2.5 12.5h19v6"/><path d="M6.5 12.5V9.5h5.5v3"/></svg> ' + (/[^\d\s]/.test(e.rooms) ? e.rooms : e.rooms + ' غرف'));
     return bits.join(' · ');
   }
 
@@ -345,13 +345,13 @@ window.MB = {
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
       '<div class="e-title"><h3>' + esc(e.name) + '</h3><span class="tag">' + esc(tag) + '</span>' + (e.verified ? '<span class="v-badge">✔ معتمد</span>' : '') + (offerOf(e) ? '<span class="o-pill">عرض</span>' : '') + '</div></div>' +
       offerLine(e) +
-      (e.price ? '<div class="price">💰 ' + esc(e.price) + '</div>' : '') +
+      (e.price ? '<div class="price"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg> ' + esc(e.price) + '</div>' : '') +
       (adBits(e) ? '<div class="meta">' + esc(adBits(e)) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
-      (e.address ? '<div class="meta">📍 ' + esc(e.address) + '</div>' : '') +
-      (e.hours ? '<div class="meta">🕒 ' + esc(e.hours) + '</div>' : '') +
+      (e.address ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.address) + '</div>' : '') +
+      (e.hours ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg> ' + esc(e.hours) + '</div>' : '') +
       svcCard(e) +
-      (e.updated ? '<div class="meta">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</div>' : '') +
+      (e.updated ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> آخر تحديث: ' + esc(fmtDate(e.updated)) + '</div>' : '') +
       gal +
       (acts ? '<div class="acts">' + acts + '</div>' : '') +
       '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
@@ -367,23 +367,23 @@ window.MB = {
     const gallery = photos.length
       ? '<h4>صور من شغلنا</h4><div class="gallery">' + photos.map((p) =>
           '<img class="' + (e.fit === 'contain' ? 'fit-contain' : '') + '" src="' + esc(imgSrc(p)) + '" alt="' + esc(e.name) + '" loading="lazy" decoding="async" data-zoom="' + esc(imgSrc(p)) + '">').join('') + '</div>'
-      : '<div class="no-photos">📷 لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
+      : '<div class="no-photos"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></svg> لسه مفيش صور شغل لـ ' + esc(e.name) + '.<br>صاحب النشاط يقدر يبعت لوجو وصور شغله من تبويب "سجّل".</div>';
     $('dir-modal-body').innerHTML =
       '<div class="d-head">' + logoHtml(e, 'lg') + '<div><h2>' + esc(e.name) + '</h2><span class="tag">' + esc(e.spec || cat.name) + '</span></div></div>' +
       (offerOf(e) ? '<div class="d-offer"><b>عرض ساري</b><span>' + esc(offerOf(e).text) + '</span>' +
         '<small>' + (offerOf(e).until ? 'لحد ' + esc(fmtDate(offerOf(e).until)) : 'لحد إشعار آخر') + '</small></div>' : '') +
-      (e.price ? '<p class="d-line price">💰 ' + esc(e.price) + '</p>' : '') +
+      (e.price ? '<p class="d-line price"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg> ' + esc(e.price) + '</p>' : '') +
       (adBits(e) ? '<p class="d-line">' + esc(adBits(e)) + '</p>' : '') +
       (e.sub ? '<p class="d-line">' + esc(e.sub) + '</p>' : '') +
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
-      (e.address ? '<p class="d-line">📍 ' + esc(e.address) + '</p>' : '') +
-      (e.hours ? '<p class="d-line">🕒 ' + esc(e.hours) + '</p>' : '') +
-      (e.updated ? '<p class="d-line">🗓 آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
+      (e.address ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.address) + '</p>' : '') +
+      (e.hours ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg> ' + esc(e.hours) + '</p>' : '') +
+      (e.updated ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
       svcDetail(e) +
       '<div class="d-extra">' +
-        ((!e.noLoc && (e.maps || !e.site)) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener">🧭 الاتجاهات على الخريطة</a>' : '') +
+        ((!e.noLoc && (e.maps || !e.site)) ? '<a href="' + esc(dirHref(e)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg> الاتجاهات على الخريطة</a>' : '') +
         '<a class="rep" href="' + esc(reportHref(e)) + '" target="_blank" rel="noopener">⚠️ بلّغ عن بيانات غلط</a>' +
-        '<a class="rep" href="remove.html">🗑️ شيل بياناتي</a>' +
+        '<a class="rep" href="remove.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M4 7h16"/><path d="M9.5 4.5h5M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5M13.5 11v5"/></svg> شيل بياناتي</a>' +
       '</div>' +
       '<div class="acts d-acts">' + actsHtml(e) + '</div>' + gallery +
       rvBox(e.id, e.name);
@@ -472,13 +472,13 @@ window.MB = {
   function emptyHtml() {
     const cat = S.cat === 'all' ? null : catOf(S.cat);
     const what = S.q ? 'مفيش نتيجة للبحث ده' : (cat ? 'قسم ' + cat.name + ' لسه فاضي' : 'لسه مفيش حد مسجل');
-    const bigIc = S.q ? '🔍' : (cat ? catIcon(cat, 'empty-ic') : '📭');
+    const bigIc = S.q ? '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>' : (cat ? catIcon(cat, 'empty-ic') : '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M3 13.5 5.5 4.5h13L21 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>');
     return '<div class="empty">' +
       '<div class="big">' + bigIc + '</div>' +
       '<h3>' + esc(what) + '</h3>' +
       (cat && cat.hint ? '<p class="muted">' + esc(cat.hint) + '</p>' : '') +
       '<p>' + (S.q ? 'جرّب تكتب اسم تاني أو تختار قسم تاني.' : (S.cat === 'realestate' || S.cat === 'buysell' ? 'أعلن عن أول عقار أو سلعة، وبعد المراجعة هيظهر هنا برقمك وصورك.' : 'كن أول واحد يسجّل بياناته، وبعد المراجعة هتظهر هنا بصورتك وأرقامك.')) + '</p>' +
-      '<button class="btn yellow" data-goto="tab-reg" style="margin-top:12px">➕ سجّل أو أعلن</button>' +
+      '<button class="btn yellow" data-goto="tab-reg" style="margin-top:12px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M12 5.5v13M5.5 12h13"/></svg> سجّل أو أعلن</button>' +
       '</div>';
   }
 
@@ -1168,14 +1168,15 @@ window.MB = {
 ;
 /* ==== video.js ==== */
 (function () {
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M8 4.5 19.5 12 8 19.5z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>', ICON_MUTE = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M10.5 5 6 9H3v6h3l4.5 4z"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5"/></svg>', ICON_SOUND = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M10.5 5 6 9H3v6h3l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg>';
   const items = document.querySelectorAll('.vid-item'); if (!items.length) return;
   const track = document.getElementById('vid-track');
   const dots = document.querySelectorAll('#vid-dots button');
   const manual = new Map();
   function sync(it) {
     const v = it.querySelector('video');
-    it.querySelector('.vid-play').textContent = v.paused ? '▶' : '❚❚';
-    it.querySelector('.vid-sound').textContent = v.muted ? '🔇' : '🔊';
+    it.querySelector('.vid-play').innerHTML = v.paused ? ICON_PLAY : ICON_PAUSE;
+    it.querySelector('.vid-sound').innerHTML = v.muted ? ICON_MUTE : ICON_SOUND;
   }
   function play(it) {
     const v = it.querySelector('video');
@@ -1326,11 +1327,11 @@ window.MB = {
     { n: 'أبو خليفة', lat: 30.762065, lon: 32.253147 }
   ];
   var WMO = {
-    0: ['☀️', 'صحو'], 1: ['🌤️', 'صحو غالبًا'], 2: ['⛅', 'غيوم متفرقة'], 3: ['☁️', 'غائم'],
-    45: ['🌫️', 'شبورة'], 48: ['🌫️', 'شبورة'], 51: ['🌦️', 'رذاذ'], 53: ['🌦️', 'رذاذ'], 55: ['🌦️', 'رذاذ'],
-    61: ['🌧️', 'مطر خفيف'], 63: ['🌧️', 'مطر'], 65: ['🌧️', 'مطر غزير'], 66: ['🌧️', 'مطر'], 67: ['🌧️', 'مطر'],
-    71: ['🌨️', 'ثلج'], 80: ['🌦️', 'زخات'], 81: ['🌧️', 'زخات'], 82: ['⛈️', 'زخات غزيرة'],
-    95: ['⛈️', 'رعد'], 96: ['⛈️', 'رعد'], 99: ['⛈️', 'رعد']
+    0: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/></svg>', 'صحو'], 1: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2l1 1M11.8 4.2l-1 1"/><path d="M8.5 18.5h10a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2 3.4 3.4 0 0 0-.7 5.8Z"/></svg>', 'صحو غالبًا'], 2: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4"/><path d="M8.5 18.5h10a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2 3.4 3.4 0 0 0-.7 5.8Z"/></svg>', 'غيوم متفرقة'], 3: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 18.5h11a3.75 3.75 0 0 0 .4-7.5 5.5 5.5 0 0 0-10.6 1.2 3.4 3.4 0 0 0-.8 6.3Z"/></svg>', 'غائم'],
+    45: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 14.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M5 18h14M7.5 21h9"/></svg>', 'شبورة'], 48: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 14.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M5 18h14M7.5 21h9"/></svg>', 'شبورة'], 51: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 13.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M9 17v2M13 17v2M17 17v2"/></svg>', 'رذاذ'], 53: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 13.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M9 17v2M13 17v2M17 17v2"/></svg>', 'رذاذ'], 55: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 13.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M9 17v2M13 17v2M17 17v2"/></svg>', 'رذاذ'],
+    61: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'مطر خفيف'], 63: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'مطر'], 65: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'مطر غزير'], 66: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'مطر'], 67: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'مطر'],
+    71: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 17h.01M12 19h.01M15.5 17h.01"/></svg>', 'ثلج'], 80: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 13.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M9 17v2M13 17v2M17 17v2"/></svg>', 'زخات'], 81: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12.5h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1 3.2 3.2 0 0 0-1.3 5.9Z"/><path d="M8.5 16l-1 3.5M12.5 16l-1 3.5M16.5 16l-1 3.5"/></svg>', 'زخات'], 82: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1A3.2 3.2 0 0 0 6.5 12Z"/><path d="m13 14-3 4h3.5l-2 3.5"/></svg>', 'زخات غزيرة'],
+    95: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1A3.2 3.2 0 0 0 6.5 12Z"/><path d="m13 14-3 4h3.5l-2 3.5"/></svg>', 'رعد'], 96: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1A3.2 3.2 0 0 0 6.5 12Z"/><path d="m13 14-3 4h3.5l-2 3.5"/></svg>', 'رعد'], 99: ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M6.5 12h11a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-10 1.1A3.2 3.2 0 0 0 6.5 12Z"/><path d="m13 14-3 4h3.5l-2 3.5"/></svg>', 'رعد']
   };
   var WX_KEY = 'mb_wx_v1';
   var WX_FRESH = 20 * 60 * 1000;
@@ -1361,7 +1362,7 @@ window.MB = {
     if (!box) return;
     box.innerHTML = list.map(function (c, i) {
       var city = CITIES[i] || {};
-      var w = WMO[c.code] || ['🌡️', ''];
+      var w = WMO[c.code] || ['<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M14 14.5V5.5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0Z"/></svg>', ''];
       var temp = okNum(c.temp) ? (Math.round(c.temp) + '°') : '—';
       return '<div class="wx-city"><b>' + esc(city.n || '') + '</b>' +
         '<span class="wx-t"><i>' + w[0] + '</i><span>' + temp + '</span></span>' +
@@ -1589,9 +1590,12 @@ window.MB = {
         '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lang=ar_AR';
       el.dataset.on = '1';
       el.innerHTML = '<div class="fb-skel">جاري تحميل بوستات الصفحة...</div><iframe title="صفحة مباشر من أبوخليفة على فيسبوك" src="' + src +
-        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden;opacity:0;transition:opacity .5s" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+      /* الإطار بيظهر على طول. السطر اللي فوق بيتشال أول ما الإطار يخلص تحميل، أو بعد ٥ ثواني على الأكثر */
       const f = el.querySelector('iframe');
-      f.addEventListener('load', () => { f.style.opacity = 1; const k = el.querySelector('.fb-skel'); if (k) k.remove(); });
+      const clearSkel = () => { const k = el.querySelector('.fb-skel'); if (k) k.remove(); };
+      f.addEventListener('load', clearSkel);
+      setTimeout(clearSkel, 5000);
     });
   }
   MB.mountFb = mountFb;
@@ -1714,7 +1718,7 @@ window.MB = {
     '🔴 عاجل | {topic} — كل التفاصيل أول بأول على مباشر من أبوخليفة.',
     '📢 {topic}: إيه اللي بيحصل دلوقتي وإيه اللي جاي؟ متابعة مستمرة مع إبراهيم خلف.',
     '💬 رأيك يهمنا: قولنا في كومنت إيه اللي عايز تعرفه عن {topic}.',
-    '📍 من قلب أبوخليفة — تغطية خاصة عن {topic}.',
+    '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> من قلب أبوخليفة — تغطية خاصة عن {topic}.',
     '⭐ {topic}: 3 نقط لازم كل أهالي المنطقة يعرفوهم. 1) ... 2) ... 3) ...'
   ];
   document.getElementById('make-ideas').addEventListener('click', () => {
@@ -1905,7 +1909,7 @@ window.MB = {
     bar.innerHTML =
       '<a class="nv-brand" href="#"><picture style="display:contents"><source srcset="assets/img/brand/logo-transparent-256.webp" type="image/webp"><img src="assets/img/brand/logo-transparent-256.webp" alt=""></picture><span>مباشر من أبوخليفة</span></a>' +
       '<div class="nv-links">' + links + '</div>' +
-      '<button class="nv-search" type="button" aria-label="بحث">🔍</button>';
+      '<button class="nv-search" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>';
     document.body.appendChild(bar);
 
     bar.querySelectorAll('[data-tab]').forEach(function (b) {

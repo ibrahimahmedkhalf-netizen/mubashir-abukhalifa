@@ -1342,7 +1342,7 @@ small{color:rgba(228,233,250,.78)}
   <div>
     <h1>دليلك</h1>
     <p>الاسم والنوع والرقم — وصاحب النشاط يسجّله ويبقى نشاط كامل</p>
-    <p class="pd-legend"><span class="pd-star">⭐</span> = النشاط ده صاحبه سجّله بنفسه</p>
+    <p class="pd-legend"><span class="pd-star"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="m12 3 2.9 5.9 6.1.9-4.4 4.3 1 6.4-5.6-2.9-5.6 2.9 1-6.4L3 9.8l6.1-.9z"/></svg></span> = النشاط ده صاحبه سجّله بنفسه</p>
   </div>
 </header>
 
@@ -2762,7 +2762,7 @@ small{color:rgba(228,233,250,.78)}
   function card(it, g, idx) {
     var side, tag = '';
     if (it.own) {
-      tag = '<span class="pd-star" title="النشاط ده صاحبه سجّله على المنصة بنفسه">⭐</span>';
+      tag = '<span class="pd-star" title="النشاط ده صاحبه سجّله على المنصة بنفسه"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="m12 3 2.9 5.9 6.1.9-4.4 4.3 1 6.4-5.6-2.9-5.6 2.9 1-6.4L3 9.8l6.1-.9z"/></svg></span>';
       side = (it.p ? '<a class="pd-tel" href="' + esc(telHref(it.p)) + '">' + ICO_TEL + '<span>' + esc(fmtPhone(it.p)) + '</span></a>' : '<span class="pd-nophone">مفيش رقم</span>') +
         '<a class="pd-open" href="' + esc(it.href || 'index.html') + '">افتح النشاط ‹</a>';
     } else {
@@ -2805,7 +2805,7 @@ small{color:rgba(228,233,250,.78)}
     if (sum) {
       sum.innerHTML = (state.q || state.g !== 'all'
         ? 'بتشوف <b>' + arNum(shown) + ' نشاط</b> من <b>' + arNum(total) + '</b>'
-        : '<b>' + arNum(total) + ' نشاط</b> · <b>' + arNum(groups().length) + '</b> قسم · <b>' + arNum(ownCount) + '</b> <span class="pd-star">⭐</span>') +
+        : '<b>' + arNum(total) + ' نشاط</b> · <b>' + arNum(groups().length) + '</b> قسم · <b>' + arNum(ownCount) + '</b> <span class="pd-star"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="m12 3 2.9 5.9 6.1.9-4.4 4.3 1 6.4-5.6-2.9-5.6 2.9 1-6.4L3 9.8l6.1-.9z"/></svg></span>') +
         (DATA && DATA.updated ? '<span class="pd-upd">آخر تحديث ' + arNum(DATA.updated.split('-')[2]) + ' ديسمبر — <b>' + arNum(newCount) + '</b> أنشطة جديدة</span>' : '');
     }
     renderChips();

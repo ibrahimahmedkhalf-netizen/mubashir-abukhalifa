@@ -1,12 +1,13 @@
 (function () {
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M8 4.5 19.5 12 8 19.5z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>', ICON_MUTE = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M10.5 5 6 9H3v6h3l4.5 4z"/><path d="m16 9.5 4.5 5M20.5 9.5l-4.5 5"/></svg>', ICON_SOUND = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M10.5 5 6 9H3v6h3l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg>';
   const items = document.querySelectorAll('.vid-item'); if (!items.length) return;
   const track = document.getElementById('vid-track');
   const dots = document.querySelectorAll('#vid-dots button');
   const manual = new Map();
   function sync(it) {
     const v = it.querySelector('video');
-    it.querySelector('.vid-play').textContent = v.paused ? '▶' : '❚❚';
-    it.querySelector('.vid-sound').textContent = v.muted ? '🔇' : '🔊';
+    it.querySelector('.vid-play').innerHTML = v.paused ? ICON_PLAY : ICON_PAUSE;
+    it.querySelector('.vid-sound').innerHTML = v.muted ? ICON_MUTE : ICON_SOUND;
   }
   function play(it) {
     const v = it.querySelector('video');
