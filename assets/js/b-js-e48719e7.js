@@ -834,7 +834,7 @@ window.MB = {
     if ($('reg-phone2').value.trim() && !isPhone(localPhone($('reg-phone2').value))) return fail('reg-phone2', 'الرقم التاني مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
     if ($('reg-wa2').value.trim() && !isPhone(localPhone($('reg-wa2').value))) return fail('reg-wa2', 'رقم واتساب النشاط مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
     if ($('reg-addr').value.trim().length < 3) return fail('reg-addr', 'اكتب العنوان.');
-    if (!$('reg-ok').checked) return fail('reg-ok', 'لازم توافق على نص الموافقة اللي فوق (ظهور بياناتك في مباشر من أبوخليفة) عشان ننشر بياناتك.');
+    if (!$('reg-ok').checked) return fail('reg-ok', 'لازم توافق على الإقرار الأول — دوس على إقرار النشر وإخلاء المسؤولية تقراه');
     return true;
   }
 

@@ -2900,7 +2900,7 @@ small{color:rgba(228,233,250,.78)}
     if (!/^01[0125]\d{8}$/.test(v.phone) && !/^0[2-9]\d{7,8}$/.test(v.phone)) {
       err.textContent = 'رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.'; return;
     }
-    if (!$('pd-ok').checked) { err.textContent = 'لازم توافق على نشر البيانات الأول.'; return; }
+    if (!$('pd-ok').checked) { err.textContent = 'لازم توافق على الإقرار الأول — دوس على إقرار النشر وإخلاء المسؤولية تقراه'; return; }
     var msg = buildMsg(v);
     prev.textContent = msg;
     prev.hidden = false;

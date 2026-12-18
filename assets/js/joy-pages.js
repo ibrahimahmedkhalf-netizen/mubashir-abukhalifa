@@ -222,7 +222,7 @@
         if (v) changes.push(m[1] + ': ' + v);
       });
       if (!changes.length) { if (err) err.textContent = 'اكتب حاجة واحدة على الأقل محتاج تعدّلها.'; return; }
-      if (!f['ok'] || !f['ok'].checked) { if (err) err.textContent = 'لازم توافق على الجملة تحت قبل ما تبعت.'; return; }
+      if (!f['ok'] || !f['ok'].checked) { if (err) err.textContent = 'لازم توافق على الإقرار الأول — دوس على إقرار النشر وإخلاء المسؤولية تقراه'; return; }
       var msg = ['طلب تعديل بيانات نشاط في مباشر من أبوخليفة', '',
         'النشاط: ' + e.name, 'الكود: ' + e.id, 'القسم: ' + catOf(d, e.cat).name, '',
         'التعديلات المطلوبة:', changes.map(function (c) { return '- ' + c; }).join('\n'),
