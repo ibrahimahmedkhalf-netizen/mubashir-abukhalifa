@@ -118,3 +118,38 @@
 #tl-cards .tl-entry .biz-logo { background: #0d1b31; color: #ffd24a; }
 #tl-cards .tl-entry .v-badge { background: rgba(31, 78, 140, .12); color: #1f4e8a; border-color: rgba(31, 78, 140, .3); }
 #tl-cards .tl-entry .g-lead, #tl-cards .tl-entry .g-t { background: #0d1b31; }
+
+/* ---------- تصحيحات ٨:٥٠ م: مفيش بنفسجي جوه القسم + الأيقونة واللينك ---------- */
+/* الكارت بياخد رقم لون (jc-*) وواحد منهم بنفسجي — نثبّته أزرق داخل قسم المواهب بس */
+#tab-talents .tl-entry { --jc: 56, 132, 255; }
+#tab-talents .tl-entry::before {
+  background: linear-gradient(90deg, #ffd24a, #1f4e8a 50%, #ffd24a);
+}
+#tab-talents .tl-entry .biz-logo {
+  border-color: rgba(255, 210, 74, .9);
+  box-shadow: 0 0 0 3px rgba(31, 78, 140, .16);
+}
+
+/* أيقونة الهيدر: جوّه الصندوق ومش متقطعة */
+.tl-hero { align-items: center; }
+.tl-hero-ic { position: relative; z-index: 2; margin: 0; overflow: hidden; }
+.tl-hero-ic svg { display: block; width: 30px; height: 30px; }
+
+/* لينك «التفاصيل والصور» ما يتقطعش على الموبايل */
+#tab-talents .tl-entry .more {
+  white-space: normal; overflow-wrap: anywhere; min-width: 0; text-align: center;
+  padding: 9px 10px; line-height: 1.35;
+}
+
+/* مدخل «مواهب بلدنا» في الرئيسية: كحلي/أزرق/دهبي بدل البنفسجي */
+.tl-link {
+  background:
+    radial-gradient(120% 170% at 100% 0%, rgba(255, 210, 74, .26), rgba(56, 132, 255, .16) 46%, rgba(13, 27, 49, 0) 72%),
+    linear-gradient(160deg, #0d1b31, #1f4e8a);
+}
+.tl-link::before { background: linear-gradient(90deg, #ffd24a, #1f4e8a 50%, #ffd24a); }
+
+@media (max-width: 430px) {
+  .tl-hero-ic { width: 44px; height: 44px; border-radius: 14px; }
+  .tl-hero-ic svg { width: 24px; height: 24px; }
+}
