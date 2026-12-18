@@ -1117,6 +1117,11 @@ p { text-wrap: pretty; }
 .jp-prev{white-space:pre-wrap;word-break:break-word;font-size:.84rem;line-height:1.9;color:#eaf0ff;
   background:rgba(0,0,0,.35);border:1px dashed rgba(var(--j-gold),.5);border-radius:14px;padding:12px;display:none}
 .jp-prev.on{display:block}
+
+/* صندوق معاينة رسالة التسجيل في دليلك: يحافظ على سطور الرسالة زي ما هي (كان بيلزقها في باراجراف واحد) */
+.pd-prev{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:12px 14px;margin:12px 0 14px;font-size:.86rem;line-height:1.9;color:#eaf0ff}
+.pd-prev[hidden]{display:none}
 .jp-status{font-size:.85rem;color:#8ef0a8;font-weight:800;min-height:20px}
 @media (max-width:359px){
   .jp-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
