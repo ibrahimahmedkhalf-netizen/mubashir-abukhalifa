@@ -611,7 +611,9 @@ window.MB = {
   function renderAdsMarquee() {
     const track = $('ads-mq-track');
     if (!track) return;
-    if (!mqDone && 'IntersectionObserver' in window) {
+    /* بيتبني على طول — الشريط مكانه محجوز، فما ينفعش يفضل فاضي لحد ما حد ينزل عليه */
+    if (!mqDone) { buildMarquee(track); return; }
+    if (false && !mqDone && 'IntersectionObserver' in window) {
       if (mqWatch) return;
       mqWatch = new IntersectionObserver((ents) => {
         if (ents.some((x) => x.isIntersecting)) { mqWatch.disconnect(); mqWatch = null; buildMarquee(track); }
@@ -1589,13 +1591,18 @@ window.MB = {
       const src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(page) +
         '&tabs=timeline&width=' + w + '&height=' + h + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&lang=ar_AR';
       el.dataset.on = '1';
-      el.innerHTML = '<div class="fb-skel">جاري تحميل بوستات الصفحة...</div><iframe title="صفحة مباشر من أبوخليفة على فيسبوك" src="' + src +
-        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
-      /* الإطار بيظهر على طول. السطر اللي فوق بيتشال أول ما الإطار يخلص تحميل، أو بعد ٥ ثواني على الأكثر */
+      el.innerHTML = '<div class="fb-skel">بوستات الصفحة بتفتح من فيسبوك…</div><iframe title="صفحة مباشر من أبوخليفة على فيسبوك" src="' + src +
+        '" width="' + w + '" height="' + h + '" style="border:0;overflow:hidden;height:0" scrolling="no" loading="lazy" allow="encrypted-media"></iframe>';
+      /* الإطار بيفتح مكانه بس لما يخلص تحميل فعلاً — قبل كده مفيش صندوق أبيض فاضي */
       const f = el.querySelector('iframe');
-      const clearSkel = () => { const k = el.querySelector('.fb-skel'); if (k) k.remove(); };
-      f.addEventListener('load', clearSkel);
-      setTimeout(clearSkel, 5000);
+      let fbOn = false;
+      const showFb = () => {
+        if (fbOn) return; fbOn = true;
+        f.style.height = h + 'px';
+        const k = el.querySelector('.fb-skel'); if (k) k.remove();
+      };
+      f.addEventListener('load', showFb);
+      setTimeout(() => { if (!fbOn) el.classList.add('fb-wait'); }, 8000);
     });
   }
   MB.mountFb = mountFb;

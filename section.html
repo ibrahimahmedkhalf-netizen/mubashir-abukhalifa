@@ -9,7 +9,9 @@
 <link rel="icon" href="assets/icons/favicon-32.png?v=20261226">
 <link rel="stylesheet" href="assets/css/font-hybrid.css?v=20261248">
 <style>
-:root{--deep:#160f30;--card:#241a4d;--line:rgba(160,132,255,.22);--ink:#f2efff;--muted:#b6a9ff;--gold:#f6c514;--green:#25d366}
+:root{--deep:#160f30;--card:#241a4d;--line:rgba(160,132,255,.22);--ink:#f2efff;--muted:#b6a9ff;--gold:#f6c514;--green:#25d366;
+  /* 2026-12-18: القيم الثابتة اللي كانت متكررة في الملف بقت متغيرات (نفس الألوان بالحرف) */
+  --on-gold:#0f0a24;--ink-2:#d8d0ff;--muted-2:#8f83c8;--call:#1f6f4a;--call-ink:#eaffef;--call-line:#2c8f61;--on-green:#062b12}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--deep);color:var(--ink);font-family:"IBM Plex Sans Arabic","Cairo",system-ui,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
@@ -17,23 +19,23 @@ a{color:inherit;text-decoration:none}
 main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
 .list{display:flex;flex-direction:column;gap:12px}
 .e{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
-.e-logo{width:56px;height:56px;border-radius:14px;flex:none;overflow:hidden;background:#160f30;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:20px}
+.e-logo{width:56px;height:56px;border-radius:14px;flex:none;overflow:hidden;background:var(--deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:20px}
 .e-logo img{width:100%;height:100%;object-fit:cover}
 .e-b{min-width:0;flex:1}
 .e-n{font-family:"Alexandria","Cairo",sans-serif;font-size:17px;font-weight:800;margin:0 0 2px;line-height:1.45}
-.pill{display:inline-block;font-size:12px;color:#0f0a24;background:var(--gold);border-radius:8px;padding:1px 9px;font-weight:800;margin:0 0 6px}
+.pill{display:inline-block;font-size:12px;color:var(--on-gold);background:var(--gold);border-radius:8px;padding:1px 9px;font-weight:800;margin:0 0 6px}
 .sub{font-size:13.5px;color:var(--muted);margin:0 0 6px}
-.meta{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;color:#d8d0ff;margin:3px 0}
+.meta{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;color:var(--ink-2);margin:3px 0}
 .meta svg{flex:none;margin-top:3px;opacity:.85}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .b{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:800;border:1px solid transparent}
-.b.call{background:#1f6f4a;color:#eaffef;border-color:#2c8f61}
-.b.wa{background:var(--green);color:#062b12}
+.b.call{background:var(--call);color:var(--call-ink);border-color:var(--call-line)}
+.b.wa{background:var(--green);color:var(--on-green)}
 .b.maps{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
 .b bdi{font-weight:800;letter-spacing:.3px}
 .empty{text-align:center;padding:40px 16px;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px;font-family:"Alexandria",sans-serif}
-.foot{margin:26px auto 0;text-align:center;font-size:12px;color:#8f83c8;max-width:760px;padding:0 16px}
+.foot{margin:26px auto 0;text-align:center;font-size:12px;color:var(--muted-2);max-width:760px;padding:0 16px}
 @media(min-width:760px){.list{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 <link rel="stylesheet" href="assets/css/mb-hdr.css?v=20261261">
@@ -42,6 +44,10 @@ main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
 </head>
 <body class="sec-page">
 <script src="assets/js/mb-hdr.js?v=20261261" data-title="قسم"></script>
+<div class="minihead on" id="minihead">
+  <a class="mh-logo" href="./" aria-label="مباشر من أبوخليفة — الرئيسية"><img src="assets/img/royal/logo-final-600.webp?v=20261226" alt="مباشر من أبوخليفة" width="120" height="86"></a>
+  <span class="mh-name" id="mh-name">القسم</span>
+</div>
 <main>
   <div class="list" id="list"><p class="empty">جاري التحميل…</p></div>
   <p class="foot">منصة مستقلة وغير تابعة لأي جهة حكومية أو حزبية.</p>
@@ -101,5 +107,6 @@ main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
   });
 })();
 </script>
+<script src="assets/js/minihead.js?v=1" defer></script>
 </body>
 </html>

@@ -60,8 +60,33 @@
     load().then(function () { paint(); running = false; });
   }
 
+  /* صور الأخبار بوسترات فيها العنوان مكتوب جوه الصورة، فلو التاريخ فضل فوق
+     الصورة والعنوان مكتوب تحتها بيتلخبط. بننقل شارة التاريخ جوه نص الخبر. */
+  function moveBadges() {
+    var heroes = document.querySelectorAll('.pn-hero');
+    for (var i = 0; i < heroes.length; i++) {
+      var badge = heroes[i].querySelector('.pn-hero-media .pn-badge');
+      var body = heroes[i].querySelector('.pn-hero-body');
+      if (badge && body && badge.parentNode !== body) body.insertBefore(badge, body.firstChild);
+    }
+  }
+
+  var badgeTimer = 0;
+  function queueBadges() {
+    if (badgeTimer) return;
+    badgeTimer = setTimeout(function () { badgeTimer = 0; moveBadges(); }, 120);
+  }
+
   function boot() {
     run();
+    moveBadges();
+    try {
+      new MutationObserver(queueBadges).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+    window.addEventListener('load', moveBadges);
+    setTimeout(moveBadges, 600);
+    setTimeout(moveBadges, 1800);
+    document.addEventListener('click', function () { setTimeout(moveBadges, 80); }, true);
     var host = document.getElementById('h2-more') || document.body;
     try {
       new MutationObserver(function () { run(); }).observe(host, { childList: true, subtree: true });

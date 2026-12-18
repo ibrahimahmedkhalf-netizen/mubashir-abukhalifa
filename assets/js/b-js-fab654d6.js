@@ -789,11 +789,8 @@
   /* الترتيب المطلوب (٩ ديسمبر 2026): زرار «سجل الآن» في المقدمة، وبعده أسعار الذهب والفراخ
      والطقس والدولار، وبعدهم الإعلانات المتحركة — وبعد كده بلوكات الرئيسية.
      الكروت مرتّبة بالترتيب ده في الـHTML؛ السطر ده بيثبّت الإعلانات بعد كارت الدولار لو أي حاجة حرّكتها. */
-  var adsCard = document.getElementById('ads-marquee-card');
-  var usdCard = document.getElementById('usd-card');
-  if (adsCard && usdCard && usdCard.parentNode && usdCard.nextElementSibling !== adsCard) {
-    try { usdCard.parentNode.insertBefore(adsCard, usdCard.nextSibling); } catch (e) {}
-  }
+  /* 2026-12-18: الترتيب بقى في الـHTML — شيلنا نقل كارت الإعلانات بعد كارت الدولار
+     لأنه كان بيحطّه جوه رفّ الجو والأسعار ويكسر تخطيط الديسكتوب. */
 
   var AREAS = [
     { id: 'all', label: 'كل المنطقة' },
@@ -1016,7 +1013,12 @@
     var on = root.querySelector('.h2-area.on');
     var wrap = root.querySelector('.h2-areas');
     if (on && wrap && wrap.scrollWidth > wrap.clientWidth + 4) {
-      try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+      /* بنوسّط الشريحة أفقيًا بس لو الشريط ظاهر في الشاشة — من غير كده
+         scrollIntoView كان بيزوّد سكرول الصفحة لوحدها أول ما الصفحة تفتح. */
+      var wr = wrap.getBoundingClientRect();
+      if (wr.top < (window.innerHeight || 800) && wr.bottom > 0) {
+        try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
     }
   }
 
