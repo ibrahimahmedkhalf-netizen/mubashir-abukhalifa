@@ -73,6 +73,59 @@
   }
 
   /* ---------- الكارت ---------- */
+
+  /* ---------- الفيديو والصفحة الشخصية (بيتفتحوا بالدوس بس) ---------- */
+  function ytId(u) {
+    var m = /(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/.exec(String(u || ''));
+    return m ? m[1] : '';
+  }
+  function isFb(u) { return /^https?:\/\/(?:[a-z0-9-]+\.)?(?:facebook\.com|fb\.watch)\//i.test(String(u || '')); }
+  function playIcon() {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 5.4c0-.9 1-1.5 1.8-1l8 5.6c.7.5.7 1.5 0 2l-8 5.6c-.8.5-1.8-.1-1.8-1z"/></svg>';
+  }
+  function videoHtml(e, big) {
+    var u = String(e.video || '').trim();
+    if (!/^https?:\/\//i.test(u)) return '';
+    var cls = 'tl-vid' + (big ? ' lg' : '');
+    var yt = ytId(u);
+    if (yt) {
+      return '<div class="' + cls + '" data-yt="' + esc(yt) + '">' +
+        '<img class="tl-vid-poster" src="https://i.ytimg.com/vi/' + esc(yt) + '/hqdefault.jpg" alt="فيديو ' + esc(e.name) + '" loading="lazy" decoding="async" onerror="this.remove()">' +
+        '<button type="button" class="tl-vid-play" aria-label="شغّل فيديو ' + esc(e.name) + '">' + playIcon() + '<span>شوف الفيديو</span></button>' +
+        '</div>';
+    }
+    if (isFb(u)) {
+      return '<div class="' + cls + ' fb" data-fb="' + esc(u) + '">' +
+        '<button type="button" class="tl-vid-play" aria-label="شغّل فيديو ' + esc(e.name) + ' على فيسبوك">' + playIcon() + '<span>شوف الفيديو على فيسبوك</span></button>' +
+        '</div>';
+    }
+    return '<a class="tl-vid-link" href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + playIcon() + '<span>افتح الفيديو</span></a>';
+  }
+  /* بيستبدل الغلاف بمشغل حقيقي وقت الدوس بس — مفيش أي طلب للفيديو قبل كده */
+  function playVideo(el) {
+    if (!el || el.getAttribute('data-playing') === '1') return;
+    var yt = el.getAttribute('data-yt');
+    var fb = el.getAttribute('data-fb');
+    var src = yt
+      ? 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'
+      : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(fb || '') + '&show_text=false&autoplay=1';
+    el.setAttribute('data-playing', '1');
+    el.classList.add('playing');
+    el.innerHTML = '<iframe src="' + esc(src) + '" title="فيديو الموهبة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+  document.addEventListener('click', function (ev) {
+    var pb = ev.target.closest('.tl-vid-play');
+    if (pb) { ev.preventDefault(); ev.stopPropagation(); playVideo(pb.closest('.tl-vid')); }
+  }, true);
+  function pageBtn(e, extra) {
+    var u = String(e.page || '').trim();
+    if (!/^https?:\/\//i.test(u)) return '';
+    var host = u.replace(/^https?:\/\//i, '').split('/')[0].replace(/^www\./i, '');
+    return '<a class="tl-page-btn' + (extra ? ' ' + extra : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5"/></svg>' +
+      '<span>صفحته الشخصية' + (host ? ' · ' + esc(host) : '') + '</span></a>';
+  }
+
   function cardHtml(e) {
     return '<div class="entry" data-id="' + esc(e.id) + '">' +
       '<div class="e-head" data-open="' + esc(e.id) + '">' + logoHtml(e, 'sm') +
@@ -83,7 +136,11 @@
       (e.area ? '<div class="meta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.area) + '</div>' : '') +
       (e.sub ? '<div class="meta">' + esc(e.sub) + '</div>' : '') +
       galleryHtml(e) +
-      '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
+      videoHtml(e, false) +
+      ((videoHtml(e, false) || e.page) ? '<div class="tl-cta">' +
+        (e.page ? pageBtn(e, 'sm') : '') +
+        '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>' +
+        '</div>' : '<button class="more" data-open="' + esc(e.id) + '">التفاصيل والصور ‹</button>') +
       '</div>';
   }
 
@@ -105,6 +162,8 @@
         '<span class="tag">' + esc(e.talent || e.kind || 'موهبة') + '</span></div></div>' +
       (e.about ? '<div class="d-about">' + esc(e.about) + '</div>' : '') +
       (e.area ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> ' + esc(e.area) + '</p>' : '') +
+      videoHtml(e, true) +
+      (e.page ? '<div class="tl-cta">' + pageBtn(e, 'lg') + '</div>' : '') +
       (e.updated ? '<p class="d-line"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg> آخر تحديث: ' + esc(fmtDate(e.updated)) + '</p>' : '') +
       gallery;
     modal.classList.add('open');
@@ -113,6 +172,7 @@
 
   box.addEventListener('click', function (ev) {
     if (ev.target.closest('.g-gal [data-gal]')) return;
+    if (ev.target.closest('.tl-vid-play, .tl-vid-link, .tl-page-btn')) return;
     var b = ev.target.closest('[data-open]');
     if (b) { ev.preventDefault(); openDetail(b.getAttribute('data-open')); }
   });

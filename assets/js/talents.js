@@ -1,28 +1,12 @@
-/* talents.js — قسم «مواهب بلدنا»: تجميع بيانات الموهبة/الحرفة وفتح واتساب الإدارة.
+/* talents.js — قسم «مواهب بلدنا»: تجميع بيانات الموهبة وفتح واتساب الإدارة.
    مفيش أي تخزين: البيانات مش بتتحفظ على الموقع ولا في الملفات العامة،
-   بتروح رسالة واتساب على رقم إدارة مباشر من أبوخليفة بس. */
+   بتروح رسالة واتساب على رقم إدارة مباشر من أبوخليفة بس.
+   النوعين: مواهب فنية / مواهب دينية. الحرفيين والمهن الحرة ليهم قسمهم: craftsmen.html */
 (function () {
   'use strict';
 
   var ADMIN_FALLBACK = '201006792727';
   var admin = ADMIN_FALLBACK;
-
-  /* أسماء المهن الاحتياطية لو ملف الحرفيين مفتحش */
-  var FALLBACK_PROFS = {
-    'حرف البناء والتشطيبات': ['بناء', 'مبلط سيراميك وبورسلين', 'محارة وبياض', 'نقاش ودهانات', 'معلم جبس', 'فني جبس بورد', 'فني ديكورات', 'فني رخام', 'فني عزل أسطح'],
-    'النجارة والأخشاب': ['نجار مسلح', 'نجار موبيليا', 'نجار باب وشباك', 'فني ألوميتال', 'فني UPVC'],
-    'الكهرباء والطاقة': ['كهربائي منازل', 'كهربائي مباني', 'فني لوحات كهرباء'],
-    'السباكة والتكييف': ['سباك تأسيس', 'سباك تشطيب', 'فني تكييف وتبريد', 'فني تسليك مجاري'],
-    'الحدادة والمعادن': ['حداد مسلح', 'حداد أبواب وشبابيك', 'حداد كريتال'],
-    'السيارات والمركبات': ['ميكانيكي سيارات', 'كهربائي سيارات', 'سمكري سيارات', 'دوكو سيارات'],
-    'الخياطة والملابس': ['ترزي رجالي', 'ترزي حريمي'],
-    'الحرف اليدوية والإنتاج': ['صانع مشغولات خشبية', 'صانع فخار'],
-    'الزراعة والري': ['فني شبكات ري', 'عامل زراعي'],
-    'الصيانة والخدمات المنزلية': ['فني كهرباء منزلية', 'فني سباكة منزلية', 'عامل نظافة'],
-    'الحلاقة والتجميل': ['حلاق رجالي', 'كوافير حريمي'],
-    'المهن الفنية والتقنية': ['فني كمبيوتر', 'فني موبايلات'],
-    'خدمات النقل والأعمال الميدانية': ['سائق نقل ثقيل', 'سائق نقل عفش']
-  };
 
   function intl(p) {
     var n = String(p || '').replace(/\D/g, '');
@@ -38,7 +22,7 @@
     var el = document.querySelector('#tab-talents input[name="tl-type"]:checked');
     return el ? el.value : '';
   }
-  function isCraft() { return typeVal() === 'حرفيين'; }
+  function isHttp(u) { return /^https?:\/\/[^\s]+\.[^\s]+$/i.test(u); }
 
   /* رقم الإدارة من نفس مصدر بيانات الموقع (data/data.json → settings.phone1) */
   function loadAdmin() {
@@ -53,54 +37,27 @@
     } catch (e) { }
   }
 
-  /* قائمة المهن من ملف الحرفيين نفسه (data/craftsmen.json) — نفس قائمة المنصة،
-     فأي مهنة تتضاف هناك بتظهر هنا لوحدها */
-  function fillProfs(groups) {
-    var sel = $('tl-prof');
-    if (!sel) return;
-    var html = '<option value="">— اختار المهنة —</option>';
-    groups.forEach(function (g) {
-      if (!g || !g.items || !g.items.length) return;
-      html += '<optgroup label="' + String(g.name || '').replace(/"/g, '&quot;') + '">';
-      g.items.forEach(function (it) {
-        var v = String(it).replace(/"/g, '&quot;');
-        html += '<option value="' + v + '">' + v + '</option>';
-      });
-      html += '</optgroup>';
-    });
-    html += '<option value="مهنة تانية (هكتبها بنفسي)">مهنة تانية (هكتبها بنفسي)</option>';
-    sel.innerHTML = html;
-  }
-
-  function loadProfs() {
-    try {
-      fetch('data/craftsmen.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (d && d.groups && d.groups.length) { fillProfs(d.groups); return; }
-          fallbackProfs();
-        })
-        .catch(fallbackProfs);
-    } catch (e) { fallbackProfs(); }
-  }
-  function fallbackProfs() {
-    var groups = Object.keys(FALLBACK_PROFS).map(function (k) { return { name: k, items: FALLBACK_PROFS[k] }; });
-    fillProfs(groups);
-  }
-
+  /* ---------- الرسالة اللي بتتبعت على واتساب ---------- */
   function buildMsg() {
     var name = val('tl-name');
     var talent = val('tl-talent');
     var desc = val('tl-desc');
     var phone = val('tl-phone');
     var area = val('tl-area');
-    var lines = [isCraft() ? 'تسجيل حرفي — مواهب بلدنا' : 'تسجيل موهبة — مواهب بلدنا'];
-    if (typeVal()) lines.push('النوع: ' + typeVal());
+    var video = val('tl-video');
+    var page = val('tl-page');
+    var kind = typeVal() || 'مواهب فنية';
+    var lines = [kind === 'مواهب دينية' ? 'تسجيل موهبة دينية — مواهب بلدنا' : 'تسجيل موهبة فنية — مواهب بلدنا'];
+    lines.push('النوع: ' + kind);
     lines.push('الاسم: ' + (name || '—'));
-    lines.push((isCraft() ? 'المهنة: ' : 'الموهبة: ') + (talent || '—'));
+    lines.push('الموهبة: ' + (talent || '—'));
     lines.push('الوصف: ' + (desc || '—'));
     if (phone) lines.push('الموبايل: ' + phone);
     if (area) lines.push('المنطقة: ' + area);
+    if (video) lines.push('رابط الفيديو: ' + video);
+    if (page) lines.push('رابط الصفحة الشخصية: ' + page);
+    lines.push('');
+    lines.push('الصور: هبعت صور الموهبة على واتساب إدارة مباشر من أبوخليفة بعد الرسالة دي، واسمي مكتوب معاها.');
     return lines.join('\n');
   }
 
@@ -115,21 +72,6 @@
     var msg = buildMsg();
     box.textContent = msg;
     btn.href = waUrl(msg);
-  }
-
-  /* شكل الحقول بيتغيّر حسب النوع: الحرفي بيختار مهنته من قائمة المنصة */
-  function syncType() {
-    var craft = isCraft();
-    var wrap = $('tl-prof-wrap');
-    if (wrap) wrap.classList.toggle('hidden', !craft);
-    var lbl = $('tl-talent-label');
-    if (lbl) lbl.textContent = craft ? 'المهنة والتخصص' : 'الموهبة';
-    var inp = $('tl-talent');
-    if (inp) inp.placeholder = craft ? 'مثال: كهربائي منازل، سباك تشطيب، نجار موبيليا' : 'مثال: تلاوة، رسم، إنشاد، خط عربي';
-    var d = $('tl-desc');
-    if (d) d.placeholder = craft
-      ? 'اكتب شغلك بالتفصيل: بتعمل إيه بالظبط، سنين الخبرة، بتشتغل باليومية ولا بالمقاولة، ومناطق شغلك'
-      : 'اكتب بالتفصيل: اتعلمتها فين، من إمتى، وعندك أعمال أو فيديوهات جاهزة ولا لأ';
   }
 
   function fail(msg) {
@@ -148,27 +90,14 @@
   function init() {
     if (!$('tab-talents')) return;
     loadAdmin();
-    loadProfs();
-    syncType();
     refresh();
 
-    ['tl-name', 'tl-talent', 'tl-desc', 'tl-phone', 'tl-area'].forEach(function (id) {
+    ['tl-name', 'tl-talent', 'tl-desc', 'tl-phone', 'tl-area', 'tl-video', 'tl-page'].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener('input', function () { clearFail(); refresh(); });
     });
     Array.prototype.forEach.call(document.querySelectorAll('#tab-talents input[name="tl-type"]'), function (r) {
-      r.addEventListener('change', function () { clearFail(); syncType(); refresh(); });
-    });
-
-    var prof = $('tl-prof');
-    if (prof) prof.addEventListener('change', function () {
-      var v = prof.value;
-      if (!v) return;
-      var inp = $('tl-talent');
-      if (inp && v.indexOf('مهنة تانية') !== 0) { inp.value = v; }
-      if (inp && v.indexOf('مهنة تانية') === 0) { inp.value = ''; inp.focus(); }
-      clearFail();
-      refresh();
+      r.addEventListener('change', function () { clearFail(); refresh(); });
     });
 
     /* أزرار «سجّل» جنب كل نوع: بتختار النوع وتنزّل على الفورم */
@@ -179,7 +108,6 @@
           r.checked = (r.value === kind);
         });
         clearFail();
-        syncType();
         refresh();
         var card = $('tl-form-card');
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -192,8 +120,10 @@
     if (btn) btn.addEventListener('click', function (ev) {
       var missing = null;
       if (!val('tl-name')) missing = ['tl-name', 'اكتب اسمك الأول.'];
-      else if (!val('tl-talent')) missing = ['tl-talent', isCraft() ? 'اكتب المهنة أو اختارها من القائمة.' : 'اكتب اسم الموهبة (مثال: تلاوة، رسم، إنشاد).'];
+      else if (!val('tl-talent')) missing = ['tl-talent', 'اكتب اسم الموهبة (مثال: تلاوة، رسم، إنشاد).'];
       else if (!val('tl-desc')) missing = ['tl-desc', 'اكتب وصف بسيط للموهبة.'];
+      else if (val('tl-video') && !isHttp(val('tl-video'))) missing = ['tl-video', 'رابط الفيديو لازم يبدأ بـ https:// (يوتيوب أو فيسبوك).'];
+      else if (val('tl-page') && !isHttp(val('tl-page'))) missing = ['tl-page', 'رابط الصفحة الشخصية لازم يبدأ بـ https://'];
       if (missing) {
         ev.preventDefault();
         fail(missing[1]);

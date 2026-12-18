@@ -1380,7 +1380,14 @@ small{color:rgba(228,233,250,.78)}
         <label for="pd-f-notes">حاجة تحب تضيفها؟ (اختياري)</label>
         <textarea id="pd-f-notes" name="notes" placeholder="مواعيد العمل، خدمات، أو أي تفاصيل"></textarea>
       </div>
-      <label class="pd-check"><input type="checkbox" id="pd-ok"><span>أنا صاحب النشاط، وأوافق إن مباشر من أبوخليفة تنشر بياناته (الاسم، النوع، المنطقة، الأرقام، الصور والمواعيد)، وليا الحق أطلب تعديلها أو شيلها في أي وقت.</span></label>
+            <div class="ack-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 2px">
+        <label class="pd-check"><input type="checkbox" id="pd-ok"><span>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي</span></label>
+        <button type="button" class="ack-btn" data-ack="pd-ack" aria-expanded="false" aria-controls="pd-ack" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.8rem;font-weight:700;color:#ffd75e;text-decoration:underline;cursor:pointer">إقرار النشر وإخلاء المسؤولية <span class="ack-arrow" aria-hidden="true">⌄</span></button>
+      </div>
+      <div class="ack-box" id="pd-ack" hidden style="margin:10px 0 8px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);font-size:.8rem;line-height:1.9;color:#dfe6f5">
+        <b style="display:block;margin:0 0 6px;color:#ffd75e;font-size:.86rem">إقرار الموافقة وإخلاء المسؤولية</b>
+        <p style="margin:0 0 6px">أقر أنا صاحب النشاط أو المفوض عنه بصحة جميع البيانات المقدمة، وأوافق على نشرها عبر منصة «مباشر من أبوخليفة – دليلك».</p><p style="margin:0 0 6px">وأقر بأن دور المنصة يقتصر على عرض البيانات وتسهيل التواصل بين العملاء وأصحاب الأنشطة، ولا تتحمل المنصة مسؤولية أي اتفاقات أو تعاملات أو معاملات أو خلافات تنشأ بين الطرفين، وتظل المسؤولية على أطراف التعامل، كلٌ فيما يخصه، وفقًا للقانون.</p><p style="margin:0 0 6px">كما أوافق على الاحتفاظ بطلب التسجيل كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال مدة أقصاها 3 أيام عمل من تقديم الطلب.</p><p style="margin:0 0 6px">أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.</p>
+      </div>
       <p class="pd-err" id="pd-err" role="alert" aria-live="polite"></p>
       <button class="jp-btn" type="submit">مراجعة البيانات</button>
       <div class="pd-prev" id="pd-prev" hidden></div>
@@ -1532,6 +1539,8 @@ small{color:rgba(228,233,250,.78)}
     return g ? g.name : '';
   }
 
+  var ACK = '*إقرار الموافقة وإخلاء المسؤولية*\n\nأقر أنا صاحب النشاط أو المفوض عنه بصحة جميع البيانات المقدمة، وأوافق على نشرها عبر منصة «مباشر من أبوخليفة – دليلك».\n\nوأقر بأن دور المنصة يقتصر على عرض البيانات وتسهيل التواصل بين العملاء وأصحاب الأنشطة، ولا تتحمل المنصة مسؤولية أي اتفاقات أو تعاملات أو معاملات أو خلافات تنشأ بين الطرفين، وتظل المسؤولية على أطراف التعامل، كلٌ فيما يخصه، وفقًا للقانون.\n\nكما أوافق على الاحتفاظ بطلب التسجيل كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال مدة أقصاها 3 أيام عمل من تقديم الطلب.\n\nأوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.';
+
   function buildMsg(v) {
     return 'تسجيل نشاط في مباشر من أبوخليفة\n(دليلك)\n\n' +
       'اسم النشاط: ' + v.name + '\n' +
@@ -1539,7 +1548,7 @@ small{color:rgba(228,233,250,.78)}
       'المنطقة: ' + v.area + '\n' +
       'رقم الموبايل: ' + v.phone + '\n' +
       (v.notes ? 'ملاحظات: ' + v.notes + '\n' : '') +
-      '\nأنا صاحب النشاط، وموافق على نشر بياناته على المنصة زي ما هي مكتوبة فوق.';
+      '\n' + ACK;
   }
 
   function onSubmit(ev) {
@@ -1560,7 +1569,7 @@ small{color:rgba(228,233,250,.78)}
     if (!/^01[0125]\d{8}$/.test(v.phone) && !/^0[2-9]\d{7,8}$/.test(v.phone)) {
       err.textContent = 'رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.'; return;
     }
-    if (!$('pd-ok').checked) { err.textContent = 'لازم توافق على نشر البيانات الأول.'; return; }
+    if (!$('pd-ok').checked) { err.textContent = 'لازم توافق على الإقرار الأول — دوس على إقرار النشر وإخلاء المسؤولية تقراه'; return; }
     var msg = buildMsg(v);
     prev.textContent = msg;
     prev.hidden = false;
@@ -1616,5 +1625,6 @@ small{color:rgba(228,233,250,.78)}
 })();
 
 </script>
+<script src="assets/js/ack-20261218.js?v=20261290"></script>
 </body>
 </html>

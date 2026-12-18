@@ -57,7 +57,7 @@ window.MB = {
   const isPhone = (d) => isMobile(d) || isLandline(d);
 
   /* نص الموافقة المعتمد — نفسه اللي في edit.html و assets/js/joy-pages.js */
-  const CONSENT = 'أوافق إن منصة مباشر من أبوخليفة تنشر بيانات نشاطي اللي كتبتها (الاسم، الأرقام، العنوان، المواعيد، الصور واللوجو)، وإن أي زائر يقدر يشوفها ويتصل بيا. وأوافق إنكم تحتفظوا برسالة التسجيل دي كإثبات إني موافق. وأعرف إن ليا الحق أطلب تعديل بياناتي أو شيلها في أي وقت، وتتنفذ في مدة أقصاها 3 أيام عمل.';
+  const ACK = '*إقرار الموافقة وإخلاء المسؤولية*\n\nأقر أنا صاحب النشاط أو المفوض عنه بصحة جميع البيانات المقدمة، وأوافق على نشرها عبر منصة «مباشر من أبوخليفة – دليلك».\n\nوأقر بأن دور المنصة يقتصر على عرض البيانات وتسهيل التواصل بين العملاء وأصحاب الأنشطة، ولا تتحمل المنصة مسؤولية أي اتفاقات أو تعاملات أو معاملات أو خلافات تنشأ بين الطرفين، وتظل المسؤولية على أطراف التعامل، كلٌ فيما يخصه، وفقًا للقانون.\n\nكما أوافق على الاحتفاظ بطلب التسجيل كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال مدة أقصاها 3 أيام عمل من تقديم الطلب.\n\nأوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.';
 
   function fmtDate(v) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
@@ -774,7 +774,7 @@ window.MB = {
       'ملاحظات: ' + ($('reg-notes').value.trim() || '-'),
       'الصور: ' + ($('reg-pics').checked ? 'هبعت اللوجو والصور على واتساب إدارة مباشر من أبوخليفة بعد الرسالة دي، واسم النشاط مكتوب معاها' : 'مفيش صور دلوقتي'),
       '',
-      'الموافقة: ' + CONSENT
+      'الموافقة: ' + ACK
     ];
     return lines.join('\n');
   }
@@ -832,7 +832,7 @@ window.MB = {
     if ($('reg-phone2').value.trim() && !isPhone(localPhone($('reg-phone2').value))) return fail('reg-phone2', 'الرقم التاني مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
     if ($('reg-wa2').value.trim() && !isPhone(localPhone($('reg-wa2').value))) return fail('reg-wa2', 'رقم واتساب النشاط مش مظبوط. اكتبه 11 رقم، أو أرضي مع كود المحافظة.');
     if ($('reg-addr').value.trim().length < 3) return fail('reg-addr', 'اكتب العنوان.');
-    if (!$('reg-ok').checked) return fail('reg-ok', 'لازم توافق على نص الموافقة اللي فوق (ظهور بياناتك في مباشر من أبوخليفة) عشان ننشر بياناتك.');
+    if (!$('reg-ok').checked) return fail('reg-ok', 'لازم توافق على الإقرار الأول — دوس على إقرار النشر وإخلاء المسؤولية تقراه');
     return true;
   }
 
@@ -1718,7 +1718,7 @@ window.MB = {
     '🔴 عاجل | {topic} — كل التفاصيل أول بأول على مباشر من أبوخليفة.',
     '📢 {topic}: إيه اللي بيحصل دلوقتي وإيه اللي جاي؟ متابعة مستمرة مع إبراهيم خلف.',
     '💬 رأيك يهمنا: قولنا في كومنت إيه اللي عايز تعرفه عن {topic}.',
-    '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><path d="M20 10.5c0 5.5-8 11.5-8 11.5S4 16 4 10.5a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.5" r="2.8"/></svg> من قلب أبوخليفة — تغطية خاصة عن {topic}.',
+    '📍 من قلب أبوخليفة — تغطية خاصة عن {topic}.',
     '⭐ {topic}: 3 نقط لازم كل أهالي المنطقة يعرفوهم. 1) ... 2) ... 3) ...'
   ];
   document.getElementById('make-ideas').addEventListener('click', () => {
@@ -1872,6 +1872,7 @@ window.MB = {
     { tab: 'tab-news', label: 'الأخبار' },
     { tab: 'tab-dir', label: 'الأقسام' },
     { tab: 'tab-reg', label: 'سجّل' },
+    { tab: 'tab-studio', label: 'التصميم' },
     { tab: 'tab-ai', label: 'المساعد' },
     { tab: 'tab-contact', label: 'تواصل' }
   ];
@@ -1908,7 +1909,7 @@ window.MB = {
     bar.innerHTML =
       '<a class="nv-brand" href="#"><picture style="display:contents"><source srcset="assets/img/brand/logo-transparent-256.webp" type="image/webp"><img src="assets/img/brand/logo-transparent-256.webp" alt=""></picture><span>مباشر من أبوخليفة</span></a>' +
       '<div class="nv-links">' + links + '</div>' +
-      '<button class="nv-search" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.15em;flex:none"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>';
+      '<button class="nv-search" type="button" aria-label="بحث">🔍</button>';
     document.body.appendChild(bar);
 
     bar.querySelectorAll('[data-tab]').forEach(function (b) {
