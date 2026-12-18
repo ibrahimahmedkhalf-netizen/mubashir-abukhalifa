@@ -153,3 +153,19 @@
   .tl-hero-ic { width: 44px; height: 44px; border-radius: 14px; }
   .tl-hero-ic svg { width: 24px; height: 24px; }
 }
+
+/* Keep the registration controls legible on the light cards. */
+#tab-talents .tl-kind { border-color: #dbe5f0; }
+#tab-talents .tl-kind-tx b, #tab-talents .tl-note b { color: #0d1b31; }
+#tab-talents .tl-kind-tx span, #tab-talents .tl-note, #tab-talents .tl-prev-lbl { color: #46576e; }
+#tab-talents .tl-type .tl-chip input:not(:checked) + span { color: #1f4e8a; }
+#tab-talents #tl-form-card .field input,
+#tab-talents #tl-form-card .field textarea {
+  background: #f4f8fd; color: #0d1b31; border-color: #9bb4d0; box-shadow: none;
+}
+#tab-talents #tl-form-card .field :is(input, textarea)::placeholder { color: #526782; opacity: 1; }
+#tab-talents #tl-form-card .field :is(input, textarea):focus-visible { outline: 2px solid #1f4e8a; outline-offset: 2px; }
+#tab-talents #tl-form-card .tl-prev { background: #f4f8fd; color: #0d1b31; border-color: #9bb4d0; }
+#tab-talents #tl-form-card .tl-err { background: #fff3f2; color: #8c212b; }
+#tab-talents .tl-page-btn { color: #17457f; }
+#tab-talents .tl-vid-link { color: #624506; }
