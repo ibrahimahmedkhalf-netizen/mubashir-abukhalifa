@@ -124,3 +124,11 @@
   .mb-nav .nv-links button{padding:6px 7px !important; font-size:.75rem !important}
   .mb-nav .nv-search{width:38px !important; height:38px !important}
 }
+
+/* موبايلات الأندرويد الصغيرة (360px وأقل): نفس التابات الستة بمساحة أضيق */
+@media (max-width:370px){
+  .mb-nav{padding:7px 6px !important; padding-top:calc(7px + env(safe-area-inset-top,0px)) !important; gap:4px !important}
+  .mb-nav .nv-links{gap:4px !important}
+  .mb-nav .nv-links button{padding:6px 5px !important; font-size:.72rem !important}
+  .mb-nav .nv-search{width:34px !important; height:34px !important}
+}
