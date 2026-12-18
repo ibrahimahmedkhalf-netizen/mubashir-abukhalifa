@@ -1872,7 +1872,6 @@ window.MB = {
     { tab: 'tab-news', label: 'الأخبار' },
     { tab: 'tab-dir', label: 'الأقسام' },
     { tab: 'tab-reg', label: 'سجّل' },
-    { tab: 'tab-studio', label: 'التصميم' },
     { tab: 'tab-ai', label: 'المساعد' },
     { tab: 'tab-contact', label: 'تواصل' }
   ];
