@@ -14,17 +14,6 @@
 html,body{margin:0;padding:0}
 body{background:var(--deep);color:var(--ink);font-family:"IBM Plex Sans Arabic","Cairo",system-ui,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
-.sh{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(29,20,64,.98),rgba(26,18,56,.96));border-bottom:1px solid var(--line);padding:7px 10px;box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
-.sh-row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
-.back{display:inline-flex;align-items:center;gap:2px;min-height:40px;padding:0 11px 0 8px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13.5px;font-weight:700;flex:none;color:#e9e3ff}
-.back span{font-size:20px;line-height:1;margin-top:-2px}
-.back:active{transform:scale(.97)}
-.sh-t{min-width:0;flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sh h1{font-family:"Alexandria","Cairo",system-ui,Tahoma,sans-serif;font-size:18px;font-weight:800;margin:0;line-height:1.3;display:flex;align-items:center;gap:7px;min-width:0}
-.sh h1 img{width:24px;height:24px;flex:none}
-.sh h1 #sec-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cnt{font-size:11.5px;color:#0f0a24;background:var(--gold);border-radius:999px;padding:1px 9px;font-weight:800;white-space:nowrap}
-@media(min-width:560px){.sh h1{font-size:20px}.sh{padding:9px 14px}}
 main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
 .list{display:flex;flex-direction:column;gap:12px}
 .e{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
@@ -47,17 +36,10 @@ main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
 .foot{margin:26px auto 0;text-align:center;font-size:12px;color:#8f83c8;max-width:760px;padding:0 16px}
 @media(min-width:760px){.list{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
+<link rel="stylesheet" href="assets/css/mb-hdr.css?v=20261261">
 </head>
 <body>
-<header class="sh">
-  <div class="sh-row">
-    <a class="back" id="sec-back" href="index.html" aria-label="رجوع"><span aria-hidden="true">‹</span> الرئيسية</a>
-    <div class="sh-t">
-      <h1 id="sec-name"><span id="sec-ic"></span><span id="sec-t"></span></h1>
-      <span class="cnt" id="sec-c">…</span>
-    </div>
-  </div>
-</header>
+<script src="assets/js/mb-hdr.js?v=20261261" data-title="قسم"></script>
 <main>
   <div class="list" id="list"><p class="empty">جاري التحميل…</p></div>
   <p class="foot">منصة مستقلة وغير تابعة لأي جهة حكومية أو حزبية.</p>
@@ -77,21 +59,6 @@ main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
   var fmtPhone = function (p) { var s = String(p || '').replace(/\D/g, ''); return s.length === 11 ? s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7) : s; };
   var cat = new URLSearchParams(location.search).get('cat') || '';
 
-  /* الرجوع: يرجع للصفحة اللي جيت منها جوه المنصة، ولو مفيش تاريخ يروح للرئيسية */
-  var prevNav = 0;
-  try {
-    prevNav = parseInt(sessionStorage.getItem('mbNav') || '0', 10) || 0;
-    sessionStorage.setItem('mbNav', String(prevNav + 1));
-  } catch (e) { prevNav = 0; }
-  (function () {
-    var a = document.getElementById('sec-back');
-    if (!a) return;
-    a.addEventListener('click', function (ev) {
-      var ref = document.referrer || '', same = false;
-      try { same = !!ref && new URL(ref).origin === location.origin; } catch (e) { same = false; }
-      if ((same || prevNav >= 1) && history.length > 1) { ev.preventDefault(); history.back(); }
-    });
-  })();
 
   function card(e) {
     var logo = e.logo ? '<img src="' + esc(e.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + esc((e.name || '?').trim().charAt(0)) + '\'">' : esc((e.name || '?').trim().charAt(0));
@@ -117,10 +84,9 @@ main{padding:12px 12px 40px;max-width:760px;margin:0 auto}
     var cats = d.categories || [];
     var c = cats.filter(function (x) { return x.id === cat; })[0] || null;
     var list = (d.entries || []).filter(function (e) { return e.cat === cat; });
-    document.getElementById('sec-t').textContent = c ? c.name : 'قسم';
+    if (window.mbHdr) window.mbHdr.set({ title: c ? c.name : 'قسم' });
     document.title = (c ? c.name : 'قسم') + ' — مباشر من أبوخليفة';
-    if (c) document.getElementById('sec-ic').innerHTML = '<img src="assets/img/cat/' + encodeURIComponent(c.id) + '.svg" alt="" width="30" height="30">';
-    document.getElementById('sec-c').textContent = list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل';
+    if (window.mbHdr) window.mbHdr.set({ pill: list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل' });
     var box = document.getElementById('list');
     if (!list.length) {
       box.innerHTML = '<div class="empty"><b>القسم ده لسه فاضي</b>مفيش نشاط مسجل فيه لحد الآن. تقدر تسجل نشاطك من الرئيسية في دقيقة.</div>';
