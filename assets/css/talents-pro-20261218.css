@@ -161,7 +161,7 @@
 #tab-talents .tl-type .tl-chip input:not(:checked) + span { color: #1f4e8a; }
 #tab-talents #tl-form-card .field input,
 #tab-talents #tl-form-card .field textarea {
-  background: #f4f8fd; color: #0d1b31; border-color: #9bb4d0; box-shadow: none;
+  background: #f4f8fd !important; color: #0d1b31 !important; border-color: #9bb4d0 !important; box-shadow: none;
 }
 #tab-talents #tl-form-card .field :is(input, textarea)::placeholder { color: #526782; opacity: 1; }
 #tab-talents #tl-form-card .field :is(input, textarea):focus-visible { outline: 2px solid #1f4e8a; outline-offset: 2px; }
