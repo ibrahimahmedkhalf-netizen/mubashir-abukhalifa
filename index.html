@@ -523,17 +523,38 @@
         </ul>
         <label class="check pics-check"><input type="checkbox" id="reg-pics"><span>هبعت لوجو أو صور (الشغل أو العقار أو السلعة) على واتساب.</span></label>
       </div>
-      <div class="ack-box" style="margin:10px 0 8px;padding:10px 12px;border:1px solid rgba(124,92,255,.28);border-radius:12px;background:rgba(124,92,255,.07);font-size:.8rem;line-height:1.9;color:#33414f">
+      <div class="ack-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 2px">
+        <label class="check">
+        <input type="checkbox" id="reg-ok">
+        <span>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي</span>
+        </label>
+        <button type="button" class="ack-btn" data-ack="reg-ack" aria-expanded="false" aria-controls="reg-ack" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.8rem;font-weight:700;color:#5b46c9;text-decoration:underline;cursor:pointer">إقرار النشر وإخلاء المسؤولية <span class="ack-arrow" aria-hidden="true">⌄</span></button>
+      </div>
+      <div class="ack-box" id="reg-ack" hidden style="margin:10px 0 8px;padding:10px 12px;border:1px solid rgba(124,92,255,.28);border-radius:12px;background:rgba(124,92,255,.07);font-size:.8rem;line-height:1.9;color:#33414f">
         <b style="display:block;margin:0 0 6px;color:#5b46c9;font-size:.86rem">إقرار الموافقة وإخلاء المسؤولية</b>
         <p style="margin:0 0 6px">أقر أنا صاحب النشاط أو المفوض عنه بصحة جميع البيانات المقدمة، وأوافق على نشرها عبر منصة «مباشر من أبوخليفة – دليلك».</p>
         <p style="margin:0 0 6px">وأقر بأن دور المنصة يقتصر على عرض البيانات وتسهيل التواصل بين العملاء وأصحاب الأنشطة، ولا تتحمل المنصة مسؤولية أي اتفاقات أو تعاملات أو معاملات أو خلافات تنشأ بين الطرفين، وتظل المسؤولية على أطراف التعامل، كلٌ فيما يخصه، وفقًا للقانون.</p>
         <p style="margin:0 0 6px">كما أوافق على الاحتفاظ بطلب التسجيل كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال مدة أقصاها 3 أيام عمل من تقديم الطلب.</p>
         <p style="margin:0 0 6px">أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.</p>
       </div>
-      <label class="check">
-        <input type="checkbox" id="reg-ok">
-        <span>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي</span>
-      </label>
+
+<script>
+/* الإقرار مخفي افتراضيًا وبيتفتح بالزر — النص الكامل بيفضل زي ما هو في رسالة واتساب */
+(function () {
+  var btns = document.querySelectorAll('.ack-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var box = document.getElementById(this.getAttribute('data-ack'));
+      if (!box) return;
+      var open = box.hidden;
+      box.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var a = this.querySelector('.ack-arrow');
+      if (a) a.textContent = open ? '\u2303' : '\u2304';
+    });
+  }
+})();
+</script>
       <p class="terms-hint" style="margin:8px 0 0;font-size:.82rem;line-height:1.8;color:#8C77EA">قبل ما تبعت، اقرأ <a href="terms.html" style="color:#ffd75e;font-weight:700;text-decoration:underline">شروط الاستخدام وسياسة الخصوصية</a>.</p>
       <p class="status err" id="reg-err" role="alert" aria-live="polite"></p>
       <button class="btn wide" id="reg-review">مراجعة البيانات</button>

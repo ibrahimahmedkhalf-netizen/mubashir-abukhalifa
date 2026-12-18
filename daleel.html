@@ -1385,14 +1385,35 @@ small{color:rgba(228,233,250,.78)}
         <label for="pd-f-notes">حاجة تحب تضيفها؟ (اختياري)</label>
         <textarea id="pd-f-notes" name="notes" placeholder="مواعيد العمل، خدمات، أو أي تفاصيل"></textarea>
       </div>
-      <div class="ack-box" style="margin:10px 0 8px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);font-size:.8rem;line-height:1.9;color:#dfe6f5">
+      <div class="ack-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 2px">
+        <label class="pd-check"><input type="checkbox" id="pd-ok"><span>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي</span></label>
+        <button type="button" class="ack-btn" data-ack="pd-ack" aria-expanded="false" aria-controls="pd-ack" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.8rem;font-weight:700;color:#ffd75e;text-decoration:underline;cursor:pointer">إقرار النشر وإخلاء المسؤولية <span class="ack-arrow" aria-hidden="true">⌄</span></button>
+      </div>
+      <div class="ack-box" id="pd-ack" hidden style="margin:10px 0 8px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);font-size:.8rem;line-height:1.9;color:#dfe6f5">
         <b style="display:block;margin:0 0 6px;color:#ffd75e;font-size:.86rem">إقرار الموافقة وإخلاء المسؤولية</b>
         <p style="margin:0 0 6px">أقر أنا صاحب النشاط أو المفوض عنه بصحة جميع البيانات المقدمة، وأوافق على نشرها عبر منصة «مباشر من أبوخليفة – دليلك».</p>
         <p style="margin:0 0 6px">وأقر بأن دور المنصة يقتصر على عرض البيانات وتسهيل التواصل بين العملاء وأصحاب الأنشطة، ولا تتحمل المنصة مسؤولية أي اتفاقات أو تعاملات أو معاملات أو خلافات تنشأ بين الطرفين، وتظل المسؤولية على أطراف التعامل، كلٌ فيما يخصه، وفقًا للقانون.</p>
         <p style="margin:0 0 6px">كما أوافق على الاحتفاظ بطلب التسجيل كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال مدة أقصاها 3 أيام عمل من تقديم الطلب.</p>
         <p style="margin:0 0 6px">أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.</p>
       </div>
-      <label class="pd-check"><input type="checkbox" id="pd-ok"><span>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي</span></label>
+
+<script>
+/* الإقرار مخفي افتراضيًا وبيتفتح بالزر — النص الكامل بيفضل زي ما هو في رسالة واتساب */
+(function () {
+  var btns = document.querySelectorAll('.ack-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var box = document.getElementById(this.getAttribute('data-ack'));
+      if (!box) return;
+      var open = box.hidden;
+      box.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var a = this.querySelector('.ack-arrow');
+      if (a) a.textContent = open ? '\u2303' : '\u2304';
+    });
+  }
+})();
+</script>
       <p class="pd-err" id="pd-err" role="alert" aria-live="polite"></p>
       <button class="jp-btn" type="submit">مراجعة البيانات</button>
       <div class="pd-prev" id="pd-prev" hidden></div>
