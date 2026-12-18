@@ -54,7 +54,7 @@
   }
 
   function reset() {
-    ['t-name', 't-talent', 't-area', 't-about', 't-edit'].forEach(function (i) {
+    ['t-name', 't-talent', 't-area', 't-about', 't-video', 't-page', 't-edit'].forEach(function (i) {
       var el = $(i); if (el) el.value = '';
     });
     var v = $('t-verified'); if (v) v.checked = false;
@@ -80,6 +80,10 @@
       e.name = name;
       e.area = $('t-area').value.trim();
       e.about = $('t-about').value.trim();
+      var vid = $('t-video') ? $('t-video').value.trim() : '';
+      var pg = $('t-page') ? $('t-page').value.trim() : '';
+      if (vid) e.video = vid; else delete e.video;
+      if (pg) e.page = pg; else delete e.page;
         if ($('t-verified').checked) e.verified = true; else delete e.verified;
       e.updated = new Date().toISOString().slice(0, 10);
 
@@ -120,6 +124,8 @@
     $('t-name').value = e.name || '';
     $('t-area').value = e.area || '';
     $('t-about').value = e.about || '';
+    $('t-video').value = e.video || '';
+    $('t-page').value = e.page || '';
     $('t-verified').checked = !!e.verified;
     $('t-cancel').classList.remove('hidden');
     $('t-approve').textContent = '💾 حفظ التعديل';
