@@ -10,7 +10,7 @@ run_worker_first = true
 
 [[kv_namespaces]]
 binding = "TEST_RL"
-id = "c9635d4e5de64ec2a7bfc1b32c8c67ea"
+id = "31c4e46132d84ccb96c04053c8e4d84c"
 
 # كائن مخصص لكل رابط دخول (SQLite-backed: ده المسموح على الخطة المجانية)
 [[durable_objects.bindings]]
