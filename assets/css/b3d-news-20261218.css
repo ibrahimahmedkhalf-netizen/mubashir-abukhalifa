@@ -21,6 +21,8 @@
   --rgb:162,89,255;
   width:32px !important;
   height:32px !important;
+  min-width:32px !important;
+  min-height:32px !important;
   border-radius:10px !important;
   border:2px solid transparent !important;
   color:#fff !important;
@@ -51,6 +53,8 @@
 .shr-row-art .shr-i{
   width:38px !important;
   height:38px !important;
+  min-width:38px !important;
+  min-height:38px !important;
   border-radius:12px !important;
   box-shadow:
     0 5px 12px rgba(0,0,0,.45),
