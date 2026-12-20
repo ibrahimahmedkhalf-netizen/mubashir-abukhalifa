@@ -399,6 +399,43 @@
   ],
   "projects": [
     {
+      "id": "shops-mxabr26",
+      "ownerId": "legacy",
+      "ownerName": "معرض الأبرار للمراتب",
+      "name": "معرض الأبرار للمراتب",
+      "categorySlug": "shops",
+      "categoryName": "محلات وتجارة",
+      "description": "مراتب وكفرات ومخدات وخداديات بسعر مغري، ضمان ١٠ سنوات، جودة عالية، وسعر المصنع، وعرض خاص للعرسان.",
+      "phone": "01090885691",
+      "whatsapp": "01010106778",
+      "address": "القنطرة غرب — شارع المطافي، بجوار المعهد الديني الأزهري بنين",
+      "lat": null,
+      "lng": null,
+      "logoUrl": "",
+      "galleryUrls": [
+        "assets/uploads/shops-mxabr26/cover.jpg"
+      ],
+      "workingHoursText": "من ١٠ صباحًا لـ ٩:٣٠ مساءً",
+      "status": "approved",
+      "isVerified": false,
+      "isFeatured": false,
+      "isPinned": false,
+      "views": 0,
+      "createdAt": "2026-12-20T14:20:00.000Z",
+      "updatedAt": "2026-12-20T14:20:00.000Z",
+      "legacySpec": "مفروشات",
+      "legacySub": "مراتب وكفرات ومخدات — المسؤول: أحمد عواد",
+      "legacyPhones": [
+        "01090885691"
+      ],
+      "legacyMaps": "https://www.google.com/maps?q=30.857287,32.311571",
+      "legacyPrice": "",
+      "legacyCat": "shops",
+      "legacyPhotos": [
+        "shops-mxabr26/cover.jpg"
+      ]
+    },
+    {
       "id": "other-5",
       "ownerId": "legacy",
       "ownerName": "محل المستر",
