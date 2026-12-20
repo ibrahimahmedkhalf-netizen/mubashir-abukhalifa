@@ -358,3 +358,8 @@ html[data-theme="light"] .hero .sub{color:#CBD5E1}
 html[data-theme="light"] .founder-role{color:#94A3B8}
 html[data-theme="light"] .qbtn-grp{background:#0A192F;color:#F8FAFC;border-color:#0A192F}
 html[data-theme="light"] .hero .chip{background:rgba(255,248,225,.95)}
+
+.dlegend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 10px;color:#94a3b8;font-size:.76rem}
+.dlegend .star{color:#F5D061}
+.star{color:#F5D061;font-weight:900;margin-inline-start:4px}
+.dreg{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);color:#F5D061;font-size:.68rem;font-weight:800;text-decoration:none;white-space:nowrap}

@@ -22,13 +22,13 @@
   </div>
   <a class="hd-logo" href=""><img src="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة"></a>
 </div>
-<div class="wrap navrow"><a class="navlink on" href="">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليل المشروعات</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink" href="all-sections.html">كل الأقسام</a></div>
+<div class="wrap navrow"><a class="navlink" href="">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليل المشروعات</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink" href="all-sections.html">كل الأقسام</a></div>
 </header>
 <main><section class="wrap article"><h1>سجل نشاطك على المنصة</h1>
 <p class="muted">املأ البيانات وابعت الطلب على واتساب — بيتراجع وبينشر بعد الموافقة، والظهور مجاني.</p>
 <div class="card" style="margin-top:12px">
   <div class="frow"><label>اسم النشاط</label><input id="r-name" placeholder="مثال: معرض الأبرار للمراتب"></div>
-  <div class="frow"><label>القسم</label><select id="r-cat">{''.join(f'<option>{e(c.get("name"))}</option>' for c in cats)}</select></div>
+  <div class="frow"><label>القسم</label><select id="r-cat"><option>مكاتب العقارات</option><option>إعلانات عقارية</option><option>محلات وتجارة</option><option>الأقمشة</option><option>سيارات وصيانة</option><option>كوافير</option><option>اكسسوارات</option><option>عطور</option><option>ماركت</option><option>منظفات وأدوات منزلية</option><option>محلات الموبايلات</option><option>محلات أجهزة كهربائية</option><option>بيع وشراء ومقايضة</option><option>صحة وعلاج</option><option>مهندسين</option><option>محامين</option><option>معامل تحاليل</option><option>صيدليات</option><option>مطاعم وكافيهات</option><option>رياضة ومواهب</option><option>مقاولات وتشطيبات وخدمات منزلية</option><option>مصانع وورش وصيانة</option><option>خدمات التوصيل</option><option>شركات الشحن</option><option>السياحة</option><option>خدمات شخصية</option><option>الأزياء</option><option>الشعر</option><option>ميكب ارتيست</option><option>البشرة</option><option>زراعة ومستلزمات</option><option>دعاية وإعلان</option><option>المصممين</option><option>جهات ومؤسسات وتعليم وأرقام الخدمات</option><option>النقابات</option><option>خدمات أخرى</option><option>قراء وصوتيات</option><option>الحرفيين والمهن الحرة</option></select></div>
   <div class="frow"><label>اسم المسؤول</label><input id="r-owner" placeholder="اسم صاحب النشاط"></div>
   <div class="frow"><label>رقم الموبايل</label><input id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
   <div class="frow"><label>رقم واتساب (اختياري)</label><input id="r-wa" inputmode="tel" placeholder="01xxxxxxxxx"></div>
@@ -37,16 +37,24 @@
   <div class="frow"><label>نبذة عن النشاط</label><textarea id="r-about" rows="3" placeholder="الخدمات والمنتجات"></textarea></div>
   <button class="btn btn-gold" onclick="sendReg()">ابعت الطلب على واتساب</button>
   <p id="reg-msg" class="muted" style="margin-top:8px"></p>
-</div></section>
-<script>
-function sendReg(){{
-  var v=function(id){{return (document.getElementById(id).value||'').trim();}};
-  if(!v('r-name')||!v('r-phone')){{document.getElementById('reg-msg').textContent='الاسم ورقم الموبايل مطلوبين';return;}}
-  var msg=['طلب تسجيل نشاط — مباشر من أبوخليفة','','النشاط: '+v('r-name'),'القسم: '+v('r-cat'),'المسؤول: '+v('r-owner'),'الموبايل: '+v('r-phone'),'واتساب: '+v('r-wa'),'العنوان: '+v('r-addr'),'المواعيد: '+v('r-hours'),'نبذة: '+v('r-about')].join('
-');
-  window.open('https://wa.me/201006792727?text='+encodeURIComponent(msg),'_blank','noopener');
-  document.getElementById('reg-msg').textContent='فتحنا واتساب — ابعت الرسالة وهنراجعها.';
-}}
+</div></section><script>
+function sendReg(){
+  var v=function(id){return (document.getElementById(id).value||'').trim();};
+  var msgEl=document.getElementById('reg-msg');
+  if(!v('r-name')||!v('r-phone')){msgEl.textContent='الاسم ورقم الموبايل مطلوبين';return;}
+  var lines=['طلب تسجيل نشاط — مباشر من أبوخليفة','',
+    'النشاط: '+v('r-name'),
+    'القسم: '+v('r-cat'),
+    'المسؤول: '+v('r-owner'),
+    'الموبايل: '+v('r-phone'),
+    'واتساب: '+v('r-wa'),
+    'العنوان: '+v('r-addr'),
+    'المواعيد: '+v('r-hours'),
+    'نبذة: '+v('r-about')];
+  var url='https://wa.me/201006792727?text='+encodeURIComponent(lines.join('\n'));
+  window.open(url,'_blank','noopener');
+  msgEl.textContent='فتحنا واتساب — ابعت الرسالة ومعاها صور النشاط واللوجو، وهنراجعها.';
+}
 </script></main>
 <footer><div class="wrap fgrid">
   <div><h4>مباشر من أبوخليفة</h4><p>دليلك الشامل. أبوخليفه - القنطرة غرب - المناطق المجاورة — المنصة الإخبارية والخدمية والتجارية الأولى لخدمة أهالي مدينة أبو خليفة.</p><p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> 01006792727 · ✉️ Ibrahim.ahmed.khalf@gmail.com</p></div>
