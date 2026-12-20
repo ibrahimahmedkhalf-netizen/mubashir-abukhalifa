@@ -119,8 +119,8 @@ body {
 
 :root{
   /* هوية المنصة الثابتة */
-  --mb-violet: #3B2380;
-  --mb-navy:   #0A1B57;
+  --mb-violet: #112A4E;
+  --mb-navy:   #0A192F;
   --mb-gold:   #D4AF37;
   --mb-gold-soft: #F5D061;
   --mb-radius: 1rem;
@@ -139,63 +139,52 @@ body {
    --mb-gold      الذهبي (عناوين وأرقام مهمة)
 */
 
-/* 1) هوية مباشر — بنفسجي/ذهبي (الهيدر والفوتر) */
+/* 1) الهوية الأساسية — باليتة المنصة المعتمدة (كحلي + ذهبي) */
 [data-mb-theme="brand"]{
-  --mb-bg:#0A1B57; --mb-surface:#221A5E; --mb-surface-2:#2E2472;
-  --mb-border:#4A3F8F; --mb-text:#F2F4FB; --mb-muted:#C3C9E8;
-  --mb-accent:#F5C13B; --mb-accent-fg:#0A192F; --mb-link:#FFD966;
-  --mb-gold:#F5C13B;
+  --mb-bg:#0A192F; --mb-surface:#112A4E; --mb-surface-2:#16345C;
+  --mb-border:#1E3A5F; --mb-text:#F8FAFC; --mb-muted:#94A3B8;
+  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#F5D061;
+  --mb-gold:#D4AF37;
 }
 
-/* ===== معاينة: باليتة الهيدر مستخرجة من اللوجو الرسمي =====
-   الأكواد مأخوذة من بكسلات اللوجو نفسه (public/images/brand/logo-official.png):
-   كحلي #071735 · أزرق #1F63AB · ذهبي #CCA14F (لمعة #EAC368) · أحمر #A5181F · أبيض #EDEFF2 · فضي #D6DBE0
-   مقتصرة على الهيدر فقط، واللوجو نفسه مااتعدلش. */
-header[data-mb-theme="brand"]{
-  --mb-bg:#071735; --mb-surface:#0B2547; --mb-surface-2:#123A6B;
-  --mb-border:#1F63AB; --mb-text:#EDEFF2; --mb-muted:#D6DBE0;
-  --mb-accent:#CCA14F; --mb-accent-fg:#071735; --mb-link:#EAC368;
-  --mb-gold:#CCA14F;
-}
-
-/* 2) أزرق ليلي — Midnight Blue (كارت «ألوان المنصة 2.0» حرفيًا) */
+/* 2) أزرق ليلي — نفس الباليتة بدرجة أغمق */
 [data-mb-theme="midnight"]{
-  --mb-bg:#02060E; --mb-surface:#021B3E; --mb-surface-2:#052A5C;
-  --mb-border:#0B3A72; --mb-text:#EAF2FF; --mb-muted:#A9C2E4;
-  --mb-accent:#0356C5; --mb-accent-fg:#EAF2FF; --mb-link:#6FB0FF;
+  --mb-bg:#060E1A; --mb-surface:#0D1C33; --mb-surface-2:#112A4E;
+  --mb-border:#1B3350; --mb-text:#F8FAFC; --mb-muted:#94A3B8;
+  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#F5D061;
   --mb-gold:#F5D061;
 }
 
-/* 3) ليلكي */
+/* 3) كحلي فاتح — نفس الباليتة بدرجة أفتح */
 [data-mb-theme="lilac"]{
-  --mb-bg:#0B0720; --mb-surface:#25134D; --mb-surface-2:#331C66;
-  --mb-border:#4B2C8F; --mb-text:#F2E9FF; --mb-muted:#D1B8FF;
-  --mb-accent:#9D71E8; --mb-accent-fg:#0B0720; --mb-link:#C9AEFF;
+  --mb-bg:#0D1C33; --mb-surface:#112A4E; --mb-surface-2:#16345C;
+  --mb-border:#1E3A5F; --mb-text:#F8FAFC; --mb-muted:#94A3B8;
+  --mb-accent:#F5D061; --mb-accent-fg:#0A192F; --mb-link:#D4AF37;
   --mb-gold:#F5D061;
 }
 
-/* 4) تركواز/برتقالي */
+/* 4) كحلي غامق — للفوتر والأقسام الهادية */
 [data-mb-theme="teal"]{
-  --mb-bg:#0A0F14; --mb-surface:#0F3D3E; --mb-surface-2:#155052;
-  --mb-border:#2E6F73; --mb-text:#EADCC8; --mb-muted:#A8C9CB;
-  --mb-accent:#C6601F; --mb-accent-fg:#0A0F14; --mb-link:#FFC08A;
-  --mb-gold:#EADCC8;
+  --mb-bg:#071121; --mb-surface:#0D1C33; --mb-surface-2:#112A4E;
+  --mb-border:#1B3350; --mb-text:#F8FAFC; --mb-muted:#94A3B8;
+  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#F5D061;
+  --mb-gold:#D4AF37;
 }
 
-/* 5) بنفسجي ملكي/ذهبي */
+/* 5) كحلي مرتفع — أفتح درجة في العائلة */
 [data-mb-theme="violet-gold"]{
-  --mb-bg:#1A1A1F; --mb-surface:#2D2B55; --mb-surface-2:#3A3769;
-  --mb-border:#4A4580; --mb-text:#F0D9B5; --mb-muted:#C0A6D8;
-  --mb-accent:#F4A62A; --mb-accent-fg:#1A1A1F; --mb-link:#F4A62A;
-  --mb-gold:#F4A62A;
+  --mb-bg:#112A4E; --mb-surface:#16345C; --mb-surface-2:#1E3A5F;
+  --mb-border:#2A4A73; --mb-text:#F8FAFC; --mb-muted:#B6C2D2;
+  --mb-accent:#F5D061; --mb-accent-fg:#0A192F; --mb-link:#F5D061;
+  --mb-gold:#F5D061;
 }
 
-/* 6) رمادي/وردي */
+/* 6) قسم فاتح — خلفية بيضاء وكروت بيضاء */
 [data-mb-theme="slate-rose"]{
-  --mb-bg:#121212; --mb-surface:#1F2937; --mb-surface-2:#273445;
-  --mb-border:#334155; --mb-text:#F1F5F9; --mb-muted:#94A3B8;
-  --mb-accent:#EC4899; --mb-accent-fg:#121212; --mb-link:#F9A8D4;
-  --mb-gold:#F5D061;
+  --mb-bg:#F8FAFC; --mb-surface:#FFFFFF; --mb-surface-2:#EEF2F7;
+  --mb-border:#DCE3EC; --mb-text:#0A192F; --mb-muted:#475569;
+  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#112A4E;
+  --mb-gold:#8A6A12;
 }
 
 /* تطبيق الأدوار */
@@ -227,7 +216,26 @@ footer[data-mb-theme] {
   color: var(--mb-muted);
 }
 footer[data-mb-theme] h3, footer[data-mb-theme] .mb-gold { color: var(--mb-gold); }
-[data-mb-theme].mb-section { border-radius: 1.25rem; padding: 1.25rem 1rem; }
+[data-mb-theme].mb-section {
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem) clamp(1rem, 2.6vw, 1.75rem);
+}
+main > section { scroll-margin-top: 5rem; }
+@media (max-width: 640px) {
+  [data-mb-theme].mb-section { border-radius: 1rem; }
+}
+[data-mb-theme] .mb-card {
+  display: flex; flex-direction: column; height: 100%;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+[data-mb-theme] .mb-card:hover {
+  border-color: color-mix(in srgb, var(--mb-gold) 55%, var(--mb-border));
+  transform: translateY(-2px);
+}
+:where(a, button, [role="button"], input, textarea, select):focus-visible {
+  outline: 2px solid #D4AF37; outline-offset: 2px; border-radius: 6px;
+}
+[data-mb-theme] h1, [data-mb-theme] h2, [data-mb-theme] h3 { line-height: 1.35; letter-spacing: 0; }
 [data-mb-theme] h1, [data-mb-theme] h2, [data-mb-theme] h3 { color: var(--mb-text); }
 [data-mb-theme] .mb-heading { color: var(--mb-gold); }
 [data-mb-theme] .mb-muted { color: var(--mb-muted); }

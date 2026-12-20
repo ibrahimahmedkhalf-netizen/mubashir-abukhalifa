@@ -25,12 +25,13 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { LazyVideoPlayer } from "@/components/LazyVideoPlayer";
 import { FacebookPageWidget } from "@/components/FacebookPageWidget";
 import { SocialLogo } from "@/components/SocialIcons";
+import { getCurrentUser } from "@/lib/auth";
 import { ActivitySlider } from "@/components/ActivitySlider";
-import { OwnerVisitorCard } from "@/components/OwnerVisitorCard";
 import sliderFallback from "../../data/slider-items.json";
 import { pickSliderItems } from "@/lib/activity-slider";
+import { cookies } from "next/headers";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [db, weather, economy] = await Promise.all([
@@ -97,6 +98,9 @@ export default async function HomePage() {
     };
   }).legacy;
   const slides = legacy?.slides || [];
+  const currentUser = await getCurrentUser();
+  const ownerCookie = (await cookies()).get("ak_owner")?.value === "1";
+  const isOwner = currentUser?.role === "admin" || (ownerCookie && Boolean(currentUser));
   const talents = legacy?.talents?.items || [];
 
   const publicNews = db.news.filter((a) => !(a as unknown as { legacyArchived?: boolean }).legacyArchived);
@@ -237,7 +241,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/map"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#112A4E]/95 hover:bg-[#16345C] text-[#F8FAFC] border border-[#D4AF37]/45 font-bold text-sm sm:text-base transition-colors"
                 >
                   <MapPin className="w-5 h-5" />
                   <span>خريطة المدينة</span>
@@ -249,7 +253,21 @@ export default async function HomePage() {
 
           {/* 4 بطاقات مؤشرات حية جنباً إلى جنب في أسفل الهيرو */}
           <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-            <OwnerVisitorCard />
+            {isOwner && (
+              <Link
+                href="/admin"
+                className="rounded-2xl bg-[#D4AF37]/15 backdrop-blur-md border border-[#D4AF37]/60 p-3.5 sm:p-4 hover:border-[#D4AF37] transition-colors"
+              >
+                <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
+                  <Eye className="w-4 h-4 shrink-0" />
+                  <span>عدد زوار المنصة</span>
+                </div>
+                <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
+                  {Number(db.settings.visitsCount || 0).toLocaleString("ar-EG")}
+                </div>
+                <div className="text-[11px] text-slate-300 mt-0.5">ظاهر لك وحدك</div>
+              </Link>
+            )}
             {/* 1. الطقس */}
             <Link
               href="/weather"
@@ -257,7 +275,7 @@ export default async function HomePage() {
               className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors flex items-center justify-between gap-2"
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs text-sky-300 font-bold">
+                <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
                   <CloudSun className="w-4 h-4 shrink-0" />
                   <span className="truncate">طقس أبو خليفة</span>
                 </div>
@@ -303,7 +321,7 @@ export default async function HomePage() {
               data-mb-theme="violet-gold"
               className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
             >
-              <div className="flex items-center gap-1.5 text-xs text-emerald-300 font-bold">
+              <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
                 <DollarSign className="w-4 h-4 shrink-0" />
                 <span>الدولار (USD)</span>
               </div>
@@ -851,7 +869,7 @@ export default async function HomePage() {
                 href={ad.targetUrl || "/directory"}
                 target={ad.targetUrl?.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="rounded-2xl overflow-hidden border border-[#D4AF37]/45 bg-gradient-to-br from-[#221A5E] to-[#0C0B2E] text-white"
+                className="rounded-2xl overflow-hidden border border-[#D4AF37]/45 bg-gradient-to-br from-[#112A4E] to-[#060E1A] text-white"
               >
                 {ad.bannerUrl && (
                   <img src={ad.bannerUrl} alt={ad.businessName} className="w-full h-40 object-cover" />
