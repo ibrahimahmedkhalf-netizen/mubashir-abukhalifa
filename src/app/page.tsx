@@ -27,6 +27,8 @@ import { FacebookPageWidget } from "@/components/FacebookPageWidget";
 import { SocialLogo } from "@/components/SocialIcons";
 import { getCurrentUser } from "@/lib/auth";
 import { ActivitySlider } from "@/components/ActivitySlider";
+import { HomeQuickButtons } from "@/components/HomeQuickButtons";
+import { HomeVideos } from "@/components/HomeVideos";
 import sliderFallback from "../../data/slider-items.json";
 import { pickSliderItems } from "@/lib/activity-slider";
 import { cookies } from "next/headers";
@@ -275,6 +277,8 @@ export default async function HomePage() {
           </div>
         </form>
       </section>
+
+      <HomeQuickButtons />
 
       {/* سلايدر الأنشطة — بعد كروت المعلومات مباشرة */}
       <ActivitySlider items={sliderItems} />
@@ -864,6 +868,9 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* فيديوهات مباشر من أبوخليفة */}
+      <HomeVideos />
 
       {/* و. جولة في المنصة */}
       <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
