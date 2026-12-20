@@ -29,7 +29,7 @@ export function ActivitySlider({ items }: { items: SliderItem[] }) {
       </div>
 
       <div
-        className="overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white dark:bg-[#0D1C33] py-3"
+        className="overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white dark:bg-[#0D1C33] py-3 mb-panel"
         dir="ltr"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}

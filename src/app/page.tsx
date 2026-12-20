@@ -362,7 +362,7 @@ export default async function HomePage() {
 
       {/* بتدور على إيه؟ — بحث سريع */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6">
-        <form action="/search" method="get" className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 shadow-sm">
+        <form action="/search" method="get" className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 shadow-sm mb-panel">
           <label htmlFor="home-q" className="block text-sm font-extrabold">بتدور على إيه؟</label>
           <div className="flex gap-2">
             <input
@@ -406,7 +406,7 @@ export default async function HomePage() {
           </div>
 
           {/* الأخبار الأكثر قراءة */}
-          <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-5 shadow-sm h-fit">
+          <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-5 shadow-sm h-fit mb-panel">
             <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
               <Flame className="w-5 h-5 text-[#DC2626]" />
               <h3 className="font-extrabold text-lg">الأخبار الأكثر قراءة</h3>
@@ -772,7 +772,7 @@ export default async function HomePage() {
             <Link
               key={a.id}
               href={a.id === "all" ? "/directory" : `/directory?area=${a.id}`}
-              className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 hover:border-[#D4AF37] transition-colors text-center"
+              className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 hover:border-[#D4AF37] transition-colors text-center mb-panel"
             >
               <div className="text-2xl font-black text-[#0A192F] dark:text-[#F5D061]">{countArea(a.id)}</div>
               <div className="text-xs font-bold text-slate-600 dark:text-slate-300 mt-1">{a.label}</div>
@@ -784,7 +784,7 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/directory?category=${cat.slug}`}
-              className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-[11px] sm:text-xs font-bold transition-colors"
+              className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-[11px] sm:text-xs font-bold transition-colors mb-panel"
             >
               {cat.name}
             </Link>
@@ -904,7 +904,7 @@ export default async function HomePage() {
             <Link
               key={t.href}
               href={t.href}
-              className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 text-center font-bold text-sm hover:border-[#D4AF37] transition-colors"
+              className="rounded-2xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-4 text-center font-bold text-sm hover:border-[#D4AF37] transition-colors mb-panel"
             >
               {t.label}
             </Link>
@@ -923,7 +923,7 @@ export default async function HomePage() {
             <Link
               key={`all-${cat.id}`}
               href={`/directory?category=${cat.slug}`}
-              className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-[11px] sm:text-xs font-bold transition-colors"
+              className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-[11px] sm:text-xs font-bold transition-colors mb-panel"
             >
               {cat.name}
             </Link>
@@ -955,7 +955,7 @@ export default async function HomePage() {
 
       {/* ط. ثبّت المنصة على موبايلك */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="rounded-3xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 mb-panel">
           <div className="text-center sm:text-right">
             <h2 className="text-xl sm:text-2xl font-black">ثبّت المنصة على موبايلك</h2>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
