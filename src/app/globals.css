@@ -189,6 +189,11 @@ body {
 
 /* تطبيق الأدوار */
 [data-mb-theme]{ background-color:var(--mb-bg); color:var(--mb-text); }
+/* كروت الخدمات جوه الترويسة: بتاخد لون الثيم بس بتبقى شفافة زي التصميم */
+.ak-hero-card[data-mb-theme] {
+  background-color: color-mix(in srgb, var(--mb-surface) 62%, transparent);
+  border-color: color-mix(in srgb, var(--mb-border) 80%, transparent);
+}
 [data-mb-theme] .mb-card{ background-color:var(--mb-surface); border:1px solid var(--mb-border); color:var(--mb-text); }
 [data-mb-theme] .mb-card:hover{ background-color:var(--mb-surface-2); }
 [data-mb-theme] .mb-heading{ color:var(--mb-text); }
@@ -220,6 +225,14 @@ footer[data-mb-theme] h3, footer[data-mb-theme] .mb-gold { color: var(--mb-gold)
 [data-mb-theme] .mb-card:hover { background-color: var(--mb-surface-2); }
 [data-mb-theme] .mb-card h3, [data-mb-theme] .mb-card b { color: var(--mb-text); }
 [data-mb-theme] .mb-card p, [data-mb-theme] .mb-card small { color: var(--mb-muted); }
+/* كارت جوه قسم متلوّن: ياخد سطح الثيم ونصّه، عشان مايبقاش أبيض على قسم غامق */
+[data-mb-theme] .mb-panel {
+  background-color: var(--mb-surface);
+  border-color: var(--mb-border);
+  color: var(--mb-text);
+}
+[data-mb-theme] .mb-panel h2, [data-mb-theme] .mb-panel h3, [data-mb-theme] .mb-panel b { color: var(--mb-text); }
+[data-mb-theme] .mb-panel p, [data-mb-theme] .mb-panel small, [data-mb-theme] .mb-panel .mb-muted { color: var(--mb-muted); }
 
 [data-mb-theme] .mb-chip { background-color: var(--mb-surface-2); border-color: var(--mb-border); color: var(--mb-text); }
 [data-mb-theme] .mb-chip:hover { border-color: var(--mb-gold); color: var(--mb-gold); }

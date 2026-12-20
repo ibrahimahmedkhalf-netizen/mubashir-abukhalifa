@@ -271,7 +271,8 @@ export default async function HomePage() {
             {/* 1. الطقس */}
             <Link
               href="/weather"
-              className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors flex items-center justify-between gap-2"
+              data-mb-theme="midnight"
+              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors flex items-center justify-between gap-2"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-xs text-sky-300 font-bold">
@@ -295,7 +296,8 @@ export default async function HomePage() {
             {/* 2. الذهب */}
             <Link
               href="/economy"
-              className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
+              data-mb-theme="violet-gold"
+              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
             >
               <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
                 <Coins className="w-4 h-4 shrink-0" />
@@ -316,7 +318,8 @@ export default async function HomePage() {
             {/* 3. الدولار */}
             <Link
               href="/economy"
-              className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
+              data-mb-theme="violet-gold"
+              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
             >
               <div className="flex items-center gap-1.5 text-xs text-emerald-300 font-bold">
                 <DollarSign className="w-4 h-4 shrink-0" />
@@ -433,6 +436,50 @@ export default async function HomePage() {
               ))}
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* 5. دليل مشروعات أبو خليفة + الأقسام */}
+      <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto sm:px-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Store className="w-6 h-6 text-[#D4AF37]" />
+            <h2 className="text-2xl sm:text-3xl font-black">دليل مشروعات أبو خليفة</h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/add-project"
+              className="px-4 py-2 rounded-xl bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-xs sm:text-sm font-bold"
+            >
+              + أضف مشروعك
+            </Link>
+            <Link
+              href="/directory"
+              className="mb-link text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline inline-flex items-center gap-1"
+            >
+              <span>الدليل الكامل</span>
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* شريط الأقسام */}
+        <div className="flex flex-wrap gap-2">
+          {projectCategories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/directory?category=${cat.slug}`}
+              className="mb-chip px-3.5 py-2 rounded-xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-xs sm:text-sm font-bold transition-colors shadow-xs"
+            >
+              {cat.name}
+            </Link>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {directoryProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </div>
       </section>
 
@@ -560,52 +607,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 5. دليل مشروعات أبو خليفة + الأقسام */}
-      <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto sm:px-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Store className="w-6 h-6 text-[#D4AF37]" />
-            <h2 className="text-2xl sm:text-3xl font-black">دليل مشروعات أبو خليفة</h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/add-project"
-              className="px-4 py-2 rounded-xl bg-[#0A192F] dark:bg-[#D4AF37] text-white dark:text-[#0A192F] text-xs sm:text-sm font-bold"
-            >
-              + أضف مشروعك
-            </Link>
-            <Link
-              href="/directory"
-              className="mb-link text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline inline-flex items-center gap-1"
-            >
-              <span>الدليل الكامل</span>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* شريط الأقسام */}
-        <div className="flex flex-wrap gap-2">
-          {projectCategories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/directory?category=${cat.slug}`}
-              className="mb-chip px-3.5 py-2 rounded-xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 hover:border-[#D4AF37] text-xs sm:text-sm font-bold transition-colors shadow-xs"
-            >
-              {cat.name}
-            </Link>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {directoryProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-      </section>
-
       {/* 6. أحدث الصور والفيديوهات (صور المدينة المعتمدة فقط) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <section data-mb-theme="teal" className="mb-section max-w-7xl mx-auto sm:px-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <ImageIcon className="w-6 h-6 text-[#D4AF37]" />
@@ -620,7 +623,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/gallery"
-              className="text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline inline-flex items-center gap-1"
+              className="mb-link text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline inline-flex items-center gap-1"
             >
               <span>كل الصور</span>
               <ArrowLeft className="w-4 h-4" />
@@ -631,7 +634,7 @@ export default async function HomePage() {
           {approvedMedia.slice(0, 6).map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl overflow-hidden bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 shadow-sm"
+              className="mb-panel rounded-2xl overflow-hidden bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 shadow-sm"
             >
               <div className="h-48 bg-[#0A192F]">
                 {item.type === "video" ? (
@@ -653,7 +656,7 @@ export default async function HomePage() {
               <div className="p-3.5 flex items-center justify-between">
                 <span className="font-bold text-sm">{item.title}</span>
                 {item.category && (
-                  <span className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
+                  <span className="mb-chip text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
                     {item.category}
                   </span>
                 )}
@@ -665,7 +668,7 @@ export default async function HomePage() {
 
       {/* مواهب بلدنا */}
       {talents.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section data-mb-theme="violet-gold" className="mb-section max-w-7xl mx-auto sm:px-6 space-y-6">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-6 h-6 text-[#D4AF37]" />
             <h2 className="text-2xl sm:text-3xl font-black">مواهب بلدنا</h2>
@@ -674,7 +677,7 @@ export default async function HomePage() {
             {talents.map((t) => (
               <article
                 key={t.id}
-                className="rounded-2xl overflow-hidden bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 shadow-sm"
+                className="mb-panel rounded-2xl overflow-hidden bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 shadow-sm"
               >
                 <div className="h-56 bg-[#0A192F]">
                   <img
@@ -710,8 +713,8 @@ export default async function HomePage() {
       )}
 
       {/* 7. شكاوى ومقترحات المواطنين */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+      <section data-mb-theme="slate-rose" className="mb-section max-w-7xl mx-auto sm:px-6">
+        <div className="mb-panel rounded-3xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-900/30 text-[#DC2626] flex items-center justify-center shrink-0">
