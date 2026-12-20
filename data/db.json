@@ -19,6 +19,18 @@
       ],
       "active": true,
       "createdAt": "2026-12-19T00:00:00.000Z"
+    },
+    {
+      "id": "usr-mxvig5c7-i05xx",
+      "name": "اختبار أدمن GitHub",
+      "email": "gh-admin-test@abukhalifa.live",
+      "phone": "01000000022",
+      "passwordHash": "829018d0a2b703f9ba8b3784da841990:9a69f8d578e864d7a1462ce3bc63ab4032de99fb1bf6667b4eeea7491bd031b90abfdbfdda93d16fa3226eb302b2d864bde3850c8f2acfd4bc4bbe9bc68438c8",
+      "staffVisiblePassword": "TestGhPass2026",
+      "role": "admin",
+      "permissions": [],
+      "active": true,
+      "createdAt": "2026-12-20T07:14:25.185Z"
     }
   ],
   "categories": [
