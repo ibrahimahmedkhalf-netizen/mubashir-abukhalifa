@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function RootLayout({
   children,
@@ -54,9 +54,16 @@ export default async function RootLayout({
       lang="ar"
       dir="rtl"
       suppressHydrationWarning
-      className="h-full antialiased"
+      className="h-full antialiased dark"
+      data-palette="night"
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('ak_theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.dataset.palette='day';}else{document.documentElement.classList.add('dark');document.documentElement.dataset.palette='night';}}catch(e){}",
+          }}
+        />
         <link rel="icon" href={faviconHref} />
         <link rel="shortcut icon" href={faviconHref} />
         <link rel="apple-touch-icon" href={faviconHref} />

@@ -24,16 +24,12 @@ function applyTheme(t: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
 
   useEffect(() => {
     const saved = localStorage.getItem("ak_theme") as Theme | null;
-    const initial: Theme =
-      saved === "dark" || saved === "light"
-        ? saved
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+    /* الوضع الغامق هو الافتراضي على المنصة؛ النهاري بس لو الزائر اختاره بنفسه */
+    const initial: Theme = saved === "light" ? "light" : "dark";
     setThemeState(initial);
     applyTheme(initial);
   }, []);
