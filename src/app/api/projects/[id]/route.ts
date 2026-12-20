@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDataAdapter } from "@/lib/storage";
 import { getCurrentUser, hasPermission } from "@/lib/auth";
 import { makeId } from "@/lib/utils";
+import { logAdmin } from "@/lib/admin-log";
 import { Project } from "@/types";
 
 export async function GET(
@@ -142,6 +143,7 @@ export async function PATCH(
       return { db, result: nextProject };
     });
 
+    await logAdmin("تعديل/مراجعة مشروع", updated.name || updated.id, `الحالة: ${updated.status}`);
     return NextResponse.json({ project: updated });
   } catch (err) {
     if (err instanceof Error && err.message === "NOT_FOUND") {

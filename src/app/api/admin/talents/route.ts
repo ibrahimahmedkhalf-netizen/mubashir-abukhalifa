@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 import { getCurrentUser, isStaff } from "@/lib/auth";
 import { getDataAdapter } from "@/lib/storage";
+import { logAdmin } from "@/lib/admin-log";
 
 type TalentItem = {
   id: string;
@@ -61,6 +65,7 @@ export async function POST(req: NextRequest) {
   };
   (db as unknown as LegacyShape).legacy = { ...legacy, talents: { ...talents, items: [item, ...items] } };
   await adapter.writeAll(db);
+  await logAdmin("إضافة موهبة", item.name, item.talent);
   return NextResponse.json({ item }, { status: 201 });
 }
 
@@ -76,6 +81,7 @@ export async function PATCH(req: NextRequest) {
   if (idx < 0) return NextResponse.json({ error: "الموهبة مش موجودة" }, { status: 404 });
   items[idx] = { ...items[idx], ...body, id: items[idx].id, updated: new Date().toISOString() };
   await adapter.writeAll(db);
+  await logAdmin("تعديل موهبة", items[idx].name, items[idx].talent);
   return NextResponse.json({ item: items[idx] });
 }
 
@@ -95,5 +101,6 @@ export async function DELETE(req: NextRequest) {
     talents: { items: next },
   };
   await adapter.writeAll(db);
+  await logAdmin("مسح موهبة", id);
   return NextResponse.json({ ok: true, count: next.length });
 }

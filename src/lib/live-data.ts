@@ -78,7 +78,7 @@ export async function getLiveWeather(): Promise<WeatherData> {
   try {
     const url =
       "https://api.open-meteo.com/v1/forecast?latitude=30.7867&longitude=32.2667&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Africa%2FCairo&forecast_days=6";
-    const res = await fetch(url, { signal: AbortSignal.timeout(7000), next: { revalidate: 60 } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(7000), cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const json = (await res.json()) as {
@@ -155,11 +155,11 @@ export async function getLiveEconomy(): Promise<EconomyData> {
     const [fxRes, goldRes] = await Promise.all([
       fetch("https://open.er-api.com/v6/latest/USD", {
         signal: AbortSignal.timeout(7000),
-        next: { revalidate: 60 },
+        cache: "no-store",
       }),
       fetch("https://api.gold-api.com/price/XAU", {
         signal: AbortSignal.timeout(7000),
-        next: { revalidate: 60 },
+        cache: "no-store",
       }).catch(() => null),
     ]);
 

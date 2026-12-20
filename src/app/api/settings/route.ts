@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logAdmin } from "@/lib/admin-log";
 import { getDataAdapter } from "@/lib/storage";
 import { getCurrentUser, hasPermission } from "@/lib/auth";
 import { connectionConfig } from "@/config/connection";
@@ -33,6 +34,7 @@ export async function PATCH(req: NextRequest) {
     return { db, result: db.settings };
   });
 
+  await logAdmin("حفظ إعدادات المنصة", "الإعدادات", Object.keys(body).slice(0, 6).join(", "));
   return NextResponse.json({ settings: updated });
 }
 

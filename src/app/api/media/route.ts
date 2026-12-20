@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDataAdapter } from "@/lib/storage";
 import { getCurrentUser, hasPermission } from "@/lib/auth";
+import { logAdmin } from "@/lib/admin-log";
 import { makeId } from "@/lib/utils";
 import { MediaItem } from "@/types";
 
@@ -88,6 +89,7 @@ export async function PATCH(req: NextRequest) {
     return { db, result: db.media[idx] };
   });
 
+  await logAdmin("مراجعة صورة معرض", updated.title || updated.id, `الحالة: ${updated.status}`);
   return NextResponse.json({ item: updated });
 }
 

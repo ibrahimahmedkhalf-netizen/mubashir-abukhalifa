@@ -28,6 +28,7 @@ import {
   Users,
   X,
   Sparkles,
+  History,
 } from "lucide-react";
 import {
   AdRequest,
@@ -48,6 +49,7 @@ import {
 import { formatArabicDate } from "@/lib/utils";
 import { uploadOptimizedImage } from "@/lib/image-optimize";
 import { TalentsAdmin } from "@/components/TalentsAdmin";
+import { AdminLog } from "@/components/AdminLog";
 import { LazyVideoPlayer } from "@/components/LazyVideoPlayer";
 
 const ALL_PERMISSIONS: { key: Permission; label: string }[] = [
@@ -69,6 +71,7 @@ type TabKey =
   | "news"
   | "categories"
   | "talents"
+  | "log"
   | "ads"
   | "complaints"
   | "ratings"
@@ -597,6 +600,7 @@ function AdminContent() {
     },
     { key: "news", label: "الأخبار والعاجل", icon: <Newspaper className="w-4 h-4" /> },
     { key: "talents", label: "مواهب بلدنا", icon: <Sparkles className="w-4 h-4" /> },
+    { key: "log", label: "السجل والتعديلات", icon: <History className="w-4 h-4" /> },
     { key: "categories", label: "الأقسام", icon: <FolderPlus className="w-4 h-4" /> },
     {
       key: "ads",
@@ -2133,6 +2137,8 @@ function AdminContent() {
 
       {/* 5. الأقسام */}
       {tab === "talents" && <TalentsAdmin />}
+
+      {tab === "log" && <AdminLog />}
 
       {tab === "categories" && (
         <div className="space-y-6">
