@@ -19,17 +19,6 @@
       ],
       "active": true,
       "createdAt": "2026-12-19T00:00:00.000Z"
-    },
-    {
-      "id": "usr-mxvik02m-wpb2z",
-      "name": "اختبار تلقائي - للحذف",
-      "email": "autotest-20261220@example.com",
-      "phone": "01000000099",
-      "passwordHash": "5bebeaf97c0674c62150a1506c175706:7fdce635b5892266d9827dc6b1e9b920efac2aff9a7a00bcb55cb7f75a485dbc24e2564ff9c9c93816001033bf7d3cc18b43dd91cdd2f844d108afb7ecae8c71",
-      "role": "user",
-      "permissions": [],
-      "active": true,
-      "createdAt": "2026-12-20T07:17:24.958Z"
     }
   ],
   "categories": [
