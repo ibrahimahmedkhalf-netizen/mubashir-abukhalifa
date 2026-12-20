@@ -375,3 +375,7 @@ html[data-theme="light"] .hero .chip{background:rgba(255,248,225,.95)}
 html[data-theme="light"] .ack-wrap{background:#F8FAFC;border-color:#E5C86A}
 html[data-theme="light"] .ack-body h3,html[data-theme="light"] .ack-row{color:#0A192F}
 html[data-theme="light"] .ack-body p{color:#475569}
+
+/* نسبة الأبعاد: نخلي المتصفح يحسب البُعد التاني من نسبة الصورة بدل سمة width/height */
+img{height:auto}
+.hd-logo img,.hero-line img{width:auto}
