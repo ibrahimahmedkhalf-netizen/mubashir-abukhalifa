@@ -186,3 +186,7 @@ a.dname:hover{color:#F5D061}
 .tal-talent{color:#F5D061;font-weight:800;font-size:.84rem}
 .tal-area{color:#94a3b8;font-size:.78rem;margin-top:2px}
 .tal-tx p{margin:6px 0 0;color:#cbd5e1;font-size:.84rem;line-height:1.6}
+
+/* الحرفيين والمهن الحرة */
+.cm-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cm-item{padding:7px 12px;border-radius:999px;background:rgba(17,42,78,.95);border:1px solid rgba(148,163,184,.22);color:#e2e8f0;font-size:.84rem;font-weight:700}
