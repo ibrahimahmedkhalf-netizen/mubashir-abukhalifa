@@ -19,17 +19,6 @@
       ],
       "active": true,
       "createdAt": "2026-12-19T00:00:00.000Z"
-    },
-    {
-      "id": "usr-mxvipvnf-judxo",
-      "name": "اختبار دخول - للحذف",
-      "email": "logintest-20261220@example.com",
-      "phone": "01000000077",
-      "passwordHash": "877841d8d20ac6d1297ed21101cee763:77d6c6951f59e7ccff410d6fe95571ce77b87a7850ada4361bf9de12e374f0ea5261af823b9e12723329751191a9370216e5aaa900b82f4d9ea6d4115e9361a0",
-      "role": "user",
-      "permissions": [],
-      "active": true,
-      "createdAt": "2026-12-20T07:21:59.163Z"
     }
   ],
   "categories": [
