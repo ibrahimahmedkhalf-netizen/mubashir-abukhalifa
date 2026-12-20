@@ -51,18 +51,17 @@ def page(title, body, active='', desc=''):
 <meta name="description" content="{e(desc or "مباشر من أبوخليفة — دليلك الشامل لأبوخليفة والقنطرة غرب والمناطق المجاورة.")}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261220b">
 <script src="/assets/widgets.js" defer></script>
 </head>
 <body>
-<div class="preview-flag">معاينة تصميم — الصفحات الثابتة (نسخة تجريبية، مش المنصة الحية)</div>
 <header><div class="wrap hd">
   <div class="icons">
     <a class="ico" href="/all-sections.html" aria-label="الأقسام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
     <a class="ico" href="/admin.html" aria-label="حسابي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></a>
     <a class="ico" href="/search.html" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
   </div>
-  <a class="hd-logo" href="/"><img src="{B}assets/img/royal/logo-20261217-1024.webp" alt="مباشر من أبوخليفة"></a>
+  <a class="hd-logo" href="/"><img src="{B}assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة"></a>
 </div>
 <div class="wrap navrow">{links}</div>
 </header>
@@ -109,33 +108,40 @@ shutil.copy('/downloads/work/live/data/prices.json', os.path.join(ROOT, 'data/pr
 # ---------- الرئيسية ----------
 acts = ''.join(entry_card(x) for x in entries[:10])
 cards = ''.join(news_card(n) for n in news[:6])
-cards_grid = ''.join(entry_card(x) for x in entries[10:22])
+with_photos = [x for x in entries if (x.get('photos') or []) and img((x.get('photos') or [''])[0])]
+cards_grid = ''.join(entry_card(x) for x in with_photos[:12])
 home = f'''
 <div class="hero"><div class="hero-bg"></div><div class="wrap hero-in">
-  <img class="hero-logo" src="{B}assets/img/royal/logo-20261217-1024.webp" alt="مباشر من أبوخليفة">
+  <div class="hero-brand">
+    <img class="hero-logo" src="{B}assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة">
+    <div class="founder"><img src="{B}assets/img/royal/founder-ring-536.webp" alt="إبراهيم خلف"></div>
+    <div class="founder-name">إبراهيم خلف</div>
+    <div class="founder-role">مؤسس ومشرف المنصة</div>
+  </div>
   <div><span class="hero-line"><img src="{B}assets/img/eldameer-red-plate-soft.webp" alt="الضمير"> تصدر من مؤسسة الضمير الإعلامية</span></div>
   <h1>دليلك الشامل لأبوخليفة والقنطرة غرب</h1>
   <p class="sub">كل اللي بتدور عليه في منطقتك.. بين إيديك — أخبار، دليل مشروعات، خريطة، صور، أسعار وطقس.</p>
   <div><span class="chip">📍 مدينة أبو خليفة — القنطرة غرب — محافظة الإسماعيلية</span></div>
-  <div class="cta-row"><a class="btn btn-gold" href="/directory.html">تصفح دليل المشروعات</a>
-    <a class="btn btn-ghost" href="/install.html">أضف مشروعك مجاناً</a>
-    <a class="btn btn-ghost" href="/gallery.html">خريطة المدينة</a></div>
-</div></div>
-<div class="wrap"><div class="searchbox"><label for="q">بتدور على إيه؟</label>
-  <form class="srow" action="/search.html"><input id="q" name="q" type="search" placeholder="محل، دكتور، خدمة أو منتج…"><button>ابحث</button></form></div>
+  <div class="searchbox hero-search"><form class="srow" action="/search.html"><input name="q" type="search" placeholder="محل، دكتور، خدمة أو منتج…" aria-label="بحث"><button>ابحث</button></form></div>
   <div class="quick"><a class="qbtn qbtn-inst" href="/install.html">حمّل التطبيق</a>
-    <a class="qbtn qbtn-grp" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener">جروب القرية</a></div></div>
+    <a class="qbtn qbtn-grp" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener">جروب القرية</a></div>
+</div></div>
+
+<section class="wrap"><a class="reg-cta" href="/register.html">
+  <span class="reg-ic">＋</span>
+  <span><b>سجل نشاطك أو أعلن على المنصة</b><small>مجانًا — وبيظهر بعد المراجعة</small></span>
+</a></section>
+
+<section class="wrap"><div class="info">
+  <a class="card" href="/economy.html"><div class="lbl">بورصة الدواجن</div><div class="val" id="v-poultry">80–85 ج</div><div class="hint">كيلو الفراخ البيضاء</div></a>
+  <a class="card" href="/economy.html"><div class="lbl">ذهب عيار 21</div><div class="val" id="v-gold">٥٬٦٢٧ ج</div><div class="hint">رادار الذهب</div></a>
+  <a class="card" href="/economy.html"><div class="lbl">الدولار (USD)</div><div class="val" id="v-usd">54.22 ج</div><div class="hint">البنك المركزي المصري</div></a>
+  <a class="card" href="/weather.html"><div class="lbl">حالة الطقس</div><div class="val" id="v-weather">صحو 19°</div><div class="hint">تحديث تلقائي</div></a>
+</div></section>
+
 <section class="wrap"><div class="sec-head"><h2>أنشطة من البلد</h2><a class="more" href="/directory.html">كل الأنشطة ‹</a></div>
   <div class="act-track">{acts}</div></section>
-<section class="wrap"><div class="sec-head"><h2>أقسام وأنشطة الدليل</h2><a class="more" href="/all-sections.html">كل الأقسام ‹</a></div>
-  <div class="act-grid">{cards_grid}</div>
-  <div style="text-align:center;margin-top:14px"><a class="btn btn-gold" href="/directory.html">تصفح الدليل كامل</a></div></section>
-<section class="wrap"><div class="info">
-  <div class="card"><div class="lbl">طقس أبوخليفة</div><div class="val" id="v-weather">سماء صافية 19°</div><div class="hint">تحديث تلقائي من مصدر الطقس</div></div>
-  <div class="card"><div class="lbl">ذهب عيار 21</div><div class="val" id="v-gold">٥٬٥٧٢ ج</div><div class="hint">رادار الذهب</div></div>
-  <div class="card"><div class="lbl">الدولار (USD)</div><div class="val" id="v-usd">54.15 ج</div><div class="hint">البنك المركزي المصري</div></div>
-  <div class="card"><div class="lbl">بورصة الدواجن</div><div class="val" id="v-poultry">80–85 ج</div><div class="hint">جريدة المال — بورصة الدواجن</div></div>
-</div></section>
+
 <section class="wrap"><div class="sec-head"><h2>أحدث أخبار أبو خليفة</h2><a class="more" href="/news.html">كل الأخبار ‹</a></div>
   <div class="news-grid">{cards}</div></section>'''
 write('/index.html', page('الرئيسية', home, active=''))
@@ -256,5 +262,30 @@ const r=IDX.filter(x=>x.t.includes(q)||(x.k||'').includes(q)).slice(0,40);
 box.innerHTML=r.length?r.map(x=>`<a class="card res" href="${{x.u}}"><b>${{x.t}}</b><span>${{x.k||''}}</span></a>`).join(''):'<p class="muted">مفيش نتائج.</p>';}}
 document.getElementById('sq').addEventListener('input',doSearch);</script>'''
 write('/search.html', page('بحث', search, active='search.html'))
+
+reg = '''<section class="wrap article"><h1>سجل نشاطك على المنصة</h1>
+<p class="muted">املأ البيانات وابعت الطلب على واتساب — بيتراجع وبينشر بعد الموافقة، والظهور مجاني.</p>
+<div class="card" style="margin-top:12px">
+  <div class="frow"><label>اسم النشاط</label><input id="r-name" placeholder="مثال: معرض الأبرار للمراتب"></div>
+  <div class="frow"><label>القسم</label><select id="r-cat">{''.join(f'<option>{e(c.get("name"))}</option>' for c in cats)}</select></div>
+  <div class="frow"><label>اسم المسؤول</label><input id="r-owner" placeholder="اسم صاحب النشاط"></div>
+  <div class="frow"><label>رقم الموبايل</label><input id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  <div class="frow"><label>رقم واتساب (اختياري)</label><input id="r-wa" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  <div class="frow"><label>العنوان</label><input id="r-addr" placeholder="الشارع والعلامة المميزة"></div>
+  <div class="frow"><label>المواعيد</label><input id="r-hours" placeholder="من ١٠ ص لـ ١٠ م"></div>
+  <div class="frow"><label>نبذة عن النشاط</label><textarea id="r-about" rows="3" placeholder="الخدمات والمنتجات"></textarea></div>
+  <button class="btn btn-gold" onclick="sendReg()">ابعت الطلب على واتساب</button>
+  <p id="reg-msg" class="muted" style="margin-top:8px"></p>
+</div></section>
+<script>
+function sendReg(){{
+  var v=function(id){{return (document.getElementById(id).value||'').trim();}};
+  if(!v('r-name')||!v('r-phone')){{document.getElementById('reg-msg').textContent='الاسم ورقم الموبايل مطلوبين';return;}}
+  var msg=['طلب تسجيل نشاط — مباشر من أبوخليفة','','النشاط: '+v('r-name'),'القسم: '+v('r-cat'),'المسؤول: '+v('r-owner'),'الموبايل: '+v('r-phone'),'واتساب: '+v('r-wa'),'العنوان: '+v('r-addr'),'المواعيد: '+v('r-hours'),'نبذة: '+v('r-about')].join('\n');
+  window.open('https://wa.me/201006792727?text='+encodeURIComponent(msg),'_blank','noopener');
+  document.getElementById('reg-msg').textContent='فتحنا واتساب — ابعت الرسالة وهنراجعها.';
+}}
+</script>'''
+write('/register.html', page('سجل نشاطك', reg))
 
 print('pages written to', ROOT)
