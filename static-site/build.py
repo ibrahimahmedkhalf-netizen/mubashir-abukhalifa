@@ -53,6 +53,7 @@ def page(title, body, active='', desc=''):
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=20261220b">
 <script src="/assets/widgets.js" defer></script>
+<script src="/assets/slider.js" defer></script>
 </head>
 <body>
 <header><div class="wrap hd">
@@ -102,6 +103,7 @@ os.makedirs(ROOT, exist_ok=True)
 os.makedirs(os.path.join(ROOT,'assets'), exist_ok=True)
 shutil.copy('/downloads/work/static-site/style.css', os.path.join(ROOT, 'assets/style.css'))
 shutil.copy('/downloads/work/static-site/widgets.js', os.path.join(ROOT, 'assets/widgets.js'))
+shutil.copy('/downloads/work/static-site/slider.js', os.path.join(ROOT, 'assets/slider.js'))
 os.makedirs(os.path.join(ROOT,'data'), exist_ok=True)
 shutil.copy('/downloads/work/live/data/prices.json', os.path.join(ROOT, 'data/prices.json'))
 
@@ -128,8 +130,14 @@ home = f'''
 </div></div>
 
 <section class="wrap"><a class="reg-cta" href="/register.html">
-  <span class="reg-ic">＋</span>
+  <span class="reg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A192F" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
   <span><b>سجل نشاطك أو أعلن على المنصة</b><small>مجانًا — وبيظهر بعد المراجعة</small></span>
+</a></section>
+
+<section class="wrap"><a class="dir-block" href="/directory.html">
+  <span class="dir-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l2.5-3h5L13 7"/><path d="M9 12h6"/></svg></span>
+  <span class="dir-tx"><b>دليل المشروعات</b><small>{len(entries)} نشاط في {len(cats)} قسم — محلات وخدمات وأطباء ومعامل ومصانع</small></span>
+  <span class="dir-go">افتح الدليل ‹</span>
 </a></section>
 
 <section class="wrap"><div class="info">
@@ -140,7 +148,7 @@ home = f'''
 </div></section>
 
 <section class="wrap"><div class="sec-head"><h2>أنشطة من البلد</h2><a class="more" href="/directory.html">كل الأنشطة ‹</a></div>
-  <div class="act-track">{acts}</div></section>
+  <div class="act-track" data-marquee>{acts}</div></section>
 
 <section class="wrap"><div class="sec-head"><h2>أحدث أخبار أبو خليفة</h2><a class="more" href="/news.html">كل الأخبار ‹</a></div>
   <div class="news-grid">{cards}</div></section>'''
@@ -169,7 +177,7 @@ for n in news:
 
 # ---------- الدليل ----------
 ecards = ''.join(entry_card(x) for x in entries)
-write('/directory.html', page('دليل المشروعات', f'<section class="wrap"><div class="sec-head"><h2>دليل مشروعات أبو خليفة</h2><span class="more">{len(entries)} نشاط</span></div><div class="act-track wrap-track">{ecards}</div></section>', active='directory.html'))
+write('/directory.html', page('دليل المشروعات', f'<section class="wrap"><div class="sec-head"><h2>دليل مشروعات أبو خليفة</h2><span class="more">{len(entries)} نشاط</span></div><div class="act-track" data-marquee>{ecards}</div></section>', active='directory.html'))
 
 for x in entries:
     photos = ''.join(f'<img src="{img(p)}" alt="" loading="lazy">' for p in (x.get('photos') or [])[:8])

@@ -41,9 +41,9 @@ section{padding:26px 0}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sec-head h2{margin:0;font-size:clamp(1.12rem,3.4vw,1.55rem);font-weight:900}
 .sec-head .more{color:var(--gold2);font-weight:800;font-size:.84rem}
-.act-track{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.act-track{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:none}
 .wrap-track{flex-wrap:wrap;overflow:visible}
-.act{flex:0 0 auto;width:190px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);scroll-snap-align:start;display:flex;flex-direction:column}
+.act{flex:0 0 auto;width:190px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .act-img{height:112px;background:#0A192F;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .act-img img{width:100%;height:100%;object-fit:cover;display:block}
 .act-img .ph{color:#334155;font-size:28px}
@@ -136,3 +136,12 @@ footer li{margin:4px 0}
 .frow{margin-bottom:10px}
 .frow label{display:block;font-size:.8rem;font-weight:800;color:var(--gold2);margin-bottom:4px}
 .frow input,.frow select,.frow textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0A192F;color:var(--txt);font-family:inherit;font-size:.9rem}
+
+.act-track{scrollbar-width:none;-ms-overflow-style:none}
+.act-track::-webkit-scrollbar{display:none}
+.dir-block{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#112A4E,#0D1C33);border:1px solid rgba(212,175,55,.5);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.dir-block .dir-ic{width:46px;height:46px;border-radius:14px;background:rgba(212,175,55,.16);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.dir-block .dir-tx{flex:1;min-width:0}
+.dir-block b{display:block;font-size:1.02rem;font-weight:900}
+.dir-block small{display:block;font-size:.78rem;color:var(--muted);line-height:1.5}
+.dir-block .dir-go{flex:0 0 auto;color:var(--gold2);font-weight:900;font-size:.86rem}
