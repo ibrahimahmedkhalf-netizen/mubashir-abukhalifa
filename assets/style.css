@@ -115,7 +115,7 @@ footer h4{margin:0 0 8px;font-size:.95rem;color:var(--gold2)}
 footer p,footer li{font-size:.82rem;color:var(--muted)}
 footer ul{list-style:none;padding:0;margin:0}
 footer li{margin:4px 0}
-.copy{margin-top:18px;padding-top:12px;border-top:1px solid #14273F;font-size:.75rem;color:#94A3B8;text-align:center}
+.copy{margin-top:18px;padding-top:12px;border-top:1px solid #14273F;font-size:.75rem;color:#64748B;text-align:center}
 
 .act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:760px){.act-grid{grid-template-columns:repeat(3,1fr)}}
@@ -376,6 +376,6 @@ html[data-theme="light"] .ack-wrap{background:#F8FAFC;border-color:#E5C86A}
 html[data-theme="light"] .ack-body h3,html[data-theme="light"] .ack-row{color:#0A192F}
 html[data-theme="light"] .ack-body p{color:#475569}
 
-/* نسبة الأبعاد: نخلي المتصفح يحسب البُعد التاني من نسبة الصورة بدل سمة width/height */
-img{height:auto}
-.hd-logo img,.hero-line img{width:auto}
+.dreport{margin-inline-start:auto;color:#F5D061;font-weight:800;font-size:.76rem;text-decoration:none;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:3px 10px}
+.dreport:hover{background:rgba(212,175,55,.12)}
+.prefill-note{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:#F5D061;font-size:.82rem;font-weight:800}

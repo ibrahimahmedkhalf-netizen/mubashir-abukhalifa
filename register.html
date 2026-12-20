@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="assets/img/royal/logo-final-600.webp"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mb_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
-<link rel="stylesheet" href="assets/style.css?v=20261220f">
+<link rel="stylesheet" href="assets/style.css?v=20261220d">
 <script src="assets/widgets.js" defer></script>
 <script src="assets/slider.js" defer></script>
 </head>
@@ -20,7 +20,7 @@
     <a class="ico" href="admin.html" aria-label="حسابي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></a>
     <a class="ico" href="search.html" aria-label="بحث"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
   </div>
-  <a class="hd-logo" href=""><img src="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة" width="600" height="429" decoding="async"></a>
+  <a class="hd-logo" href=""><img src="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assets/img/royal/logo-final-600.webp" alt="مباشر من أبوخليفة"></a>
 </div>
 <div class="wrap navrow"><a class="navlink" href="">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليل المشروعات</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink" href="all-sections.html">كل الأقسام</a></div>
 </header>
@@ -28,6 +28,7 @@
 <section class="wrap article"><h1>سجل نشاطك على المنصة</h1>
 <p class="muted">املأ البيانات وابعت الطلب على واتساب — بيتراجع وبينشر بعد الموافقة، والظهور مجاني.</p>
 <div class="card" style="margin-top:12px">
+  <p class="prefill-note" id="prefill-note" hidden></p>
   <div class="frow"><label for="r-name">اسم النشاط</label><input id="r-name" placeholder="مثال: معرض الأبرار للمراتب"></div>
   <div class="frow"><label for="r-cat">القسم</label><select id="r-cat"><option>مكاتب العقارات</option><option>إعلانات عقارية</option><option>محلات وتجارة</option><option>الأقمشة</option><option>سيارات وصيانة</option><option>كوافير</option><option>اكسسوارات</option><option>عطور</option><option>ماركت</option><option>منظفات وأدوات منزلية</option><option>محلات الموبايلات</option><option>محلات أجهزة كهربائية</option><option>بيع وشراء ومقايضة</option><option>صحة وعلاج</option><option>مهندسين</option><option>محامين</option><option>معامل تحاليل</option><option>صيدليات</option><option>مطاعم وكافيهات</option><option>رياضة ومواهب</option><option>مقاولات وتشطيبات وخدمات منزلية</option><option>مصانع وورش وصيانة</option><option>خدمات التوصيل</option><option>شركات الشحن</option><option>السياحة</option><option>خدمات شخصية</option><option>الأزياء</option><option>الشعر</option><option>ميكب ارتيست</option><option>البشرة</option><option>زراعة ومستلزمات</option><option>دعاية وإعلان</option><option>المصممين</option><option>جهات ومؤسسات وتعليم وأرقام الخدمات</option><option>النقابات</option><option>خدمات أخرى</option><option>قراء وصوتيات</option><option>الحرفيين والمهن الحرة</option></select></div>
   <div class="frow"><label for="r-owner">اسم المسؤول</label><input id="r-owner" placeholder="اسم صاحب النشاط"></div>
@@ -64,6 +65,29 @@
     if (a) a.textContent = open ? '⌃' : '⌄';
   });
   function v(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+
+  /* تعبئة تلقائية من لينك «ده نشاطك؟ سجّله» */
+  (function prefill() {
+    var q = new URLSearchParams(location.search);
+    var nm = q.get('name') || '', area = q.get('area') || '', grp = q.get('group') || '';
+    if (!nm && !area && !grp) return;
+    if (nm) { var n = document.getElementById('r-name'); if (n) n.value = nm; }
+    if (area) { var a = document.getElementById('r-addr'); if (a && !a.value) a.value = area; }
+    if (grp) {
+      var sel = document.getElementById('r-cat');
+      if (sel) {
+        var opts = [].slice.call(sel.options);
+        var hit = opts.filter(function (o) { return o.text.trim() === grp; })[0] ||
+                  opts.filter(function (o) { return o.text.trim().indexOf(grp) > -1 || grp.indexOf(o.text.trim()) > -1; })[0];
+        if (hit) sel.value = hit.value;
+      }
+    }
+    var note = document.getElementById('prefill-note');
+    if (note) {
+      note.hidden = false;
+      note.textContent = 'عبّينا لك بيانات النشاط اللي اخترته' + (nm ? ' («' + nm + '») ' : ' ') + '— راجعها وكمّل الباقي.';
+    }
+  })();
   function sendReg() {
     var msgEl = document.getElementById('reg-msg');
     if (!v('r-name') || !v('r-phone')) { msgEl.textContent = 'الاسم ورقم الموبايل مطلوبين'; return; }
