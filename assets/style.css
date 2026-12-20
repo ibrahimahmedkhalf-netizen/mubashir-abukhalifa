@@ -309,3 +309,51 @@ a.dname:hover{color:#F5D061}
 .fb-tx b{color:#F8FAFC;font-size:.92rem;font-weight:900}
 .fb-tx small{color:#94a3b8;font-size:.76rem}
 .fb-card .dir-go{margin-inline-start:auto;color:#F5D061;font-weight:800;font-size:.82rem;white-space:nowrap}
+
+.fb-wrap{width:100%;max-width:500px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.3);background:#0A192F}
+.fb-frame{display:block;width:100%;height:560px;border:0;background:#0A192F}
+@media(max-width:420px){.fb-frame{height:520px}}
+
+/* ===== الوضع الفاتح ===== */
+html[data-theme="light"]{--bg:#F1F5F9;--bg2:#FFFFFF;--card:#FFFFFF;--card2:#FFFFFF;--line:#D8E0EA;--txt:#0A192F;--muted:#475569;--gold:#B8912A;--gold2:#8A6A16}
+html[data-theme="light"] body{background:#F1F5F9;color:#0A192F}
+html[data-theme="light"] header{background:rgba(255,255,255,.96);border-bottom:1px solid #E2E8F0}
+html[data-theme="light"] .ico{background:#FFFFFF;border-color:#D8E0EA;color:#8A6A16}
+html[data-theme="light"] .navlink{background:#FFFFFF;border-color:#D8E0EA;color:#334155}
+html[data-theme="light"] .navlink.on{background:#B8912A;color:#FFFFFF;border-color:#B8912A}
+html[data-theme="light"] .sec-head h2,html[data-theme="light"] .sec-head .more{color:#0A192F}
+html[data-theme="light"] .sec-head .more{color:#8A6A16}
+html[data-theme="light"] .card,html[data-theme="light"] .dgroup,html[data-theme="light"] .news-card,html[data-theme="light"] .act,html[data-theme="light"] .rv-box,html[data-theme="light"] .fb-card,html[data-theme="light"] .dir-block,html[data-theme="light"] .hot,html[data-theme="light"] .tal-card{background:#FFFFFF;border-color:#D8E0EA;box-shadow:0 1px 2px rgba(10,25,47,.05)}
+html[data-theme="light"] .act-tx b,html[data-theme="light"] .news-card b,html[data-theme="light"] .dname,html[data-theme="light"] .dgroup h3,html[data-theme="light"] .rv-box h3,html[data-theme="light"] .plan h3,html[data-theme="light"] .tal-tx h3,html[data-theme="light"] .fb-tx b{color:#0A192F}
+html[data-theme="light"] .act-tx span,html[data-theme="light"] .darea,html[data-theme="light"] .muted,html[data-theme="light"] .tal-area,html[data-theme="light"] .tal-tx p,html[data-theme="light"] .fb-tx small{color:#475569}
+html[data-theme="light"] .drow{border-bottom-color:#E2E8F0}
+html[data-theme="light"] .dchip{background:#FFFFFF;border-color:#D8E0EA;color:#0A192F}
+html[data-theme="light"] .dchip.on{background:#B8912A;color:#FFFFFF;border-color:#B8912A}
+html[data-theme="light"] .dsearch input,html[data-theme="light"] .jp-field input,html[data-theme="light"] .jp-field select,html[data-theme="light"] .jp-field textarea,html[data-theme="light"] .rv-form input,html[data-theme="light"] .rv-form textarea,html[data-theme="light"] .frow input,html[data-theme="light"] .frow select,html[data-theme="light"] .frow textarea{background:#FFFFFF;border-color:#D8E0EA;color:#0A192F}
+html[data-theme="light"] .dbar{background:linear-gradient(180deg,#F1F5F9 70%,rgba(241,245,249,0))}
+html[data-theme="light"] .btn-ghost{background:#FFFFFF;color:#0A192F;border-color:#D8E0EA}
+html[data-theme="light"] .chip{background:#FFF8E1;border-color:#E5C86A;color:#7A5C0E}
+html[data-theme="light"] .pill{background:#F1F5F9;border-color:#D8E0EA;color:#0A192F}
+html[data-theme="light"] .cm-item{background:#FFFFFF;border-color:#D8E0EA;color:#0A192F}
+html[data-theme="light"] .plan-feats li,html[data-theme="light"] .jp-note,html[data-theme="light"] .jp-hint{color:#475569}
+html[data-theme="light"] .vid-tt{color:#475569}
+html[data-theme="light"] footer{background:#FFFFFF;border-top:1px solid #E2E8F0}
+html[data-theme="light"] footer h4{color:#0A192F}
+html[data-theme="light"] footer a,html[data-theme="light"] footer p,html[data-theme="light"] .copy{color:#475569}
+html[data-theme="light"] .hero-line{background:rgba(6,14,26,.72);color:#F8FAFC}
+html[data-theme="light"] .ico-sun{display:block}
+html[data-theme="light"] .ico-moon{display:none}
+html[data-theme="light"] .reg-cta{background:#FFFFFF;border-color:#E5C86A}
+html[data-theme="light"] .reg-cta b{color:#0A192F}
+html[data-theme="light"] .reg-cta small{color:#475569}
+html[data-theme="light"] .rate small{color:#475569}
+html[data-theme="light"] .assistant-out{background:#F8FAFC;border-color:#D8E0EA;color:#0A192F}
+html[data-theme="light"] .jp-now,html[data-theme="light"] .jp-prev{background:#F8FAFC;border-color:#D8E0EA;color:#0A192F}
+.ico-sun{display:none}
+
+/* الوضع الفاتح: الهيرو يفضل غامق، فنصوصه تفضل فاتحة */
+html[data-theme="light"] .hero h1,html[data-theme="light"] .hero .sub,html[data-theme="light"] .founder-name{color:#F8FAFC}
+html[data-theme="light"] .hero .sub{color:#CBD5E1}
+html[data-theme="light"] .founder-role{color:#94A3B8}
+html[data-theme="light"] .qbtn-grp{background:#0A192F;color:#F8FAFC;border-color:#0A192F}
+html[data-theme="light"] .hero .chip{background:rgba(255,248,225,.95)}

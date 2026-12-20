@@ -46,3 +46,40 @@ document.addEventListener('click', function (ev) {
   v.hidden = false;
   var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
 });
+
+/* الثيم: فاتح/غامق — الافتراضي غامق، والاختيار محفوظ في المتصفح */
+(function () {
+  var K = 'mb_theme';
+  function get() { try { return localStorage.getItem(K) || 'dark'; } catch (e) { return 'dark'; } }
+  function paint() {
+    var b = document.getElementById('theme-btn');
+    if (b) b.setAttribute('aria-pressed', get() === 'light' ? 'true' : 'false');
+  }
+  function wire() {
+    paint();
+    var b = document.getElementById('theme-btn');
+    if (!b || b.dataset.wired) return;
+    b.dataset.wired = '1';
+    b.addEventListener('click', function () {
+      var next = get() === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem(K, next); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', next);
+      paint();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
+
+/* إطار فيسبوك: بنحدد العرض بالمقاس الفعلي عشان مايبقاش أوسع من الشاشة */
+(function () {
+  function fit() {
+    var f = document.querySelector('.fb-frame');
+    if (!f || !f.dataset.fb) return;
+    var w = Math.min(500, Math.max(280, Math.round(f.parentNode.clientWidth)));
+    var src = 'https://www.facebook.com/plugins/page.php?href=' + f.dataset.fb +
+      '&tabs=timeline&width=' + w + '&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+    if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
+  window.addEventListener('resize', function () { setTimeout(fit, 250); });
+})();
