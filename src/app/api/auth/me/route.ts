@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { getCurrentUser, toPublicUser } from "@/lib/auth";
 import { getDataAdapter } from "@/lib/storage";
 import { hashPassword } from "@/lib/auth-crypto";
 
 export async function GET() {
   const user = await getCurrentUser();
+  const ownerCookie = (await cookies()).get("ak_owner")?.value === "1";
+  const isOwner = user?.role === "admin" || (ownerCookie && Boolean(user));
   if (!user) {
-    return NextResponse.json({ user: null });
+    return NextResponse.json({ user: null, isOwner: false });
   }
   const db = await getDataAdapter().readAll();
   const unreadNotifications = db.notifications.filter(
@@ -17,7 +20,7 @@ export async function GET() {
       !n.readByUserIds.includes(user.id)
   ).length;
 
-  return NextResponse.json({ user, unreadNotifications });
+  return NextResponse.json({ user, unreadNotifications, isOwner });
 }
 
 export async function PATCH(req: NextRequest) {
