@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Code2, ExternalLink } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { SiteSettings } from "@/types";
 import { SocialLogo, SocialPlatform } from "@/components/SocialIcons";
 import { InstallAppFooterButton } from "@/components/InstallAppFooterButton";
@@ -169,23 +169,6 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
         <div className="text-xs text-slate-500">
           جميع الحقوق محفوظة © {new Date().getFullYear()} منصة «مباشر من أبو خليفة | Abu Khalifa Live» — محافظة الإسماعيلية، مصر.
-        </div>
-        <div>
-          <a
-            href="https://abdelrahman-abo-omar.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#D4AF37]/60 text-xs transition-all"
-          >
-            <Code2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-            <span className="text-slate-400">تصميم وتطوير</span>
-            <span className="font-extrabold text-white">عبدالرحمن أبو عمر</span>
-            <span className="text-white/25">|</span>
-            <span className="inline-flex items-center gap-1 font-bold text-[#D4AF37]">
-              <span>معرض الأعمال</span>
-              <ExternalLink className="w-3 h-3" />
-            </span>
-          </a>
         </div>
       </div>
     </footer>
