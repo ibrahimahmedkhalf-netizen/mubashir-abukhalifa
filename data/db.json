@@ -8922,44 +8922,8 @@
       "facebookPage": "https://www.facebook.com/qaryetabokhalifa",
       "breaking": ""
     },
-    "removalRequests": [
-      {
-        "id": "rm-mxvx7bvq",
-        "at": "2026-12-20T14:07:27.974Z",
-        "projectName": "اختبار QA — طلب شيل",
-        "reason": "تجربة",
-        "phone": "01000000000",
-        "status": "open"
-      },
-      {
-        "id": "rm-mxvx5fzz",
-        "at": "2026-12-20T14:05:59.999Z",
-        "projectName": "اختبار QA — طلب شيل",
-        "reason": "تجربة",
-        "phone": "01000000000",
-        "status": "open"
-      }
-    ],
-    "adminLog": [
-      {
-        "id": "log-mxvx7d11-9ozu",
-        "at": "2026-12-20T14:07:29.461Z",
-        "byName": "حساب اختبار الأدمن",
-        "byId": "usr-mxvkgo4i-fbd1v",
-        "action": "طلب شيل جديد",
-        "target": "اختبار QA — طلب شيل",
-        "note": "سجّله: حساب اختبار الأدمن"
-      },
-      {
-        "id": "log-mxvx5hdh-c93y",
-        "at": "2026-12-20T14:06:01.781Z",
-        "byName": "حساب اختبار الأدمن",
-        "byId": "usr-mxvkgo4i-fbd1v",
-        "action": "طلب شيل جديد",
-        "target": "اختبار QA — طلب شيل",
-        "note": "سجّله: حساب اختبار الأدمن"
-      }
-    ]
+    "removalRequests": [],
+    "adminLog": []
   },
   "ratings": []
 }
