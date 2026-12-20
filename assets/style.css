@@ -145,3 +145,24 @@ footer li{margin:4px 0}
 .dir-block b{display:block;font-size:1.02rem;font-weight:900}
 .dir-block small{display:block;font-size:.78rem;color:var(--muted);line-height:1.5}
 .dir-block .dir-go{flex:0 0 auto;color:var(--gold2);font-weight:900;font-size:.86rem}
+
+/* دليلك — قائمة الأنشطة الكاملة */
+.dbar{position:sticky;top:56px;z-index:5;background:linear-gradient(180deg,#071121 70%,rgba(7,17,33,0));padding:8px 0 10px}
+.dsearch input{width:100%;padding:13px 16px;border-radius:14px;background:#0A192F;border:1px solid rgba(212,175,55,.35);color:#F8FAFC;font-family:inherit;font-size:.95rem}
+.dsearch input::placeholder{color:#64748b}
+.dchips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.dchips::-webkit-scrollbar{display:none}
+.dchip{white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(17,42,78,.95);border:1px solid rgba(212,175,55,.28);color:#F8FAFC;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
+.dchip small{opacity:.7;font-size:.72rem}
+.dchip.on{background:linear-gradient(180deg,#F5D061,#D4AF37);color:#0A192F;border-color:transparent}
+.dgroup h3{margin:0 0 10px;font-size:1rem;font-weight:900;color:#F5D061}
+.dgroup h3 small{color:#94a3b8;font-weight:700}
+.dlist{list-style:none;margin:0;padding:0}
+.drow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+.drow:last-child{border-bottom:0}
+.dname{font-weight:800;color:#F8FAFC;font-size:.93rem}
+a.dname{text-decoration:none}
+a.dname:hover{color:#F5D061}
+.dtag{font-size:.66rem;font-weight:900;color:#0A192F;background:linear-gradient(180deg,#F5D061,#D4AF37);border-radius:999px;padding:1px 7px;vertical-align:middle}
+.darea{color:#94a3b8;font-size:.8rem}
+.dtel{margin-inline-start:auto;color:#F5D061;font-weight:800;font-size:.84rem;text-decoration:none;direction:ltr}
