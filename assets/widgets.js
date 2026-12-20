@@ -6,7 +6,7 @@
 
   function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
 
-  fetch('data/prices.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch(new URL('../data/prices.json', document.currentScript.src).href + '?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (p) {
       if (p.gold && p.gold.k21) set('v-gold', fmt(p.gold.k21) + ' ج');
