@@ -6725,6 +6725,18 @@
       },
       "items": [
         {
+          "id": "tal-qa-test",
+          "name": "اختبار QA",
+          "talent": "اختبار",
+          "kind": "فنية",
+          "area": "أبوخليفة",
+          "about": "عنصر تجربة",
+          "photos": [],
+          "thumbs": [],
+          "verified": false,
+          "updated": "2026-12-20T13:43:37.604Z"
+        },
+        {
           "id": "tal-ilham-abulnaga",
           "kind": "فنية",
           "talent": "كتابة والقاء شعر",
