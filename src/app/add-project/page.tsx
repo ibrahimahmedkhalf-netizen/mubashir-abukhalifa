@@ -124,7 +124,7 @@ export default function AddProjectPage() {
     setError("");
     if (!accepted) {
       setAckError(true);
-      setError("لازم توافق على إخلاء المسؤولية والإقرار قبل إرسال الطلب.");
+      setError("لازم توافق على الإقرار قبل إرسال الطلب.");
       return;
     }
     setAckError(false);

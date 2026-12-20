@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
 
     if (body.declarationAccepted !== true) {
       return NextResponse.json(
-        { error: "لازم توافق على إخلاء المسؤولية والإقرار قبل إرسال الطلب" },
+        { error: "لازم توافق على الإقرار قبل إرسال الطلب" },
         { status: 400 }
       );
     }
