@@ -235,15 +235,15 @@
     if (!card) return;
     if (!mb()) { st('سجّل الدخول الأول عشان التحكم يشتغل.', 'err'); return; }
     loadPrices(); loadHot(); loadPlans(); loadVideos(); loadReviews();
-    $('cx-save-prices').addEventListener('click', savePrices);
-    $('cx-add-hot').addEventListener('click', addHot);
-    $('cx-save-hot').addEventListener('click', saveHot);
-    $('cx-save-plans').addEventListener('click', savePlans);
-    $('cx-add-vid').addEventListener('click', addVideo);
-    $('cx-save-vid').addEventListener('click', saveVideos);
+    var _b = $('cx-save-prices'); if (_b) _b.addEventListener('click', savePrices);
+    var _b = $('cx-add-hot'); if (_b) _b.addEventListener('click', addHot);
+    var _b = $('cx-save-hot'); if (_b) _b.addEventListener('click', saveHot);
+    var _b = $('cx-save-plans'); if (_b) _b.addEventListener('click', savePlans);
+    var _b = $('cx-add-vid'); if (_b) _b.addEventListener('click', addVideo);
+    var _b = $('cx-save-vid'); if (_b) _b.addEventListener('click', saveVideos);
     $('cx-load-craftsmen').addEventListener('click', function () { loadJsonFile('data/craftsmen.json', 'cx-craftsmen-json'); });
     $('cx-save-craftsmen').addEventListener('click', function () { saveJsonFile('data/craftsmen.json', 'cx-craftsmen-json', 'تعديل الحرفيين'); });
-    $('cx-save-rev').addEventListener('click', saveReviews);
+    var _sr = $('cx-save-rev'); if (_sr) _sr.addEventListener('click', saveReviews);
     $('cx-load-crafts').addEventListener('click', function () { loadJsonFile('data/crafts.json', 'cx-crafts-json'); });
     $('cx-save-crafts').addEventListener('click', function () { saveJsonFile('data/crafts.json', 'cx-crafts-json', 'تعديل الحرف'); });
   }
