@@ -89,3 +89,42 @@ document.addEventListener('click', function (ev) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
   window.addEventListener('resize', function () { setTimeout(fit, 250); });
 })();
+
+/* محتوى بيتقرا من JSON وقت التحميل: أرقام الطوارئ، الخطط، الفيديوهات
+   (لو الملف مش موجود بيفضل المحتوى المطبوع في الصفحة زي ما هو) */
+(function () {
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function getJSON(u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+
+  var hot = document.querySelector('[data-hot]');
+  if (hot) getJSON('data/hotlines.json').then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    hot.innerHTML = j.items.map(function (h) {
+      return '<a class="hot" href="tel:' + esc(h.num) + '"><b>' + esc(h.num) + '</b><span>' + esc(h.label) + '</span></a>';
+    }).join('');
+  });
+
+  var plans = document.querySelector('[data-plans]');
+  if (plans) getJSON('data/plans.json').then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    plans.innerHTML = j.items.map(function (p) {
+      var feats = (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      return '<article class="card plan"><h3>' + esc(p.name) + '</h3>' +
+        '<div class="plan-price">' + esc(p.price) + ' <small>/ ' + esc(p.unit) + '</small></div>' +
+        '<ul class="plan-feats">' + feats + '</ul>' +
+        '<a class="btn btn-ghost" href="https://wa.me/201006792727?text=' + encodeURIComponent('استفسار عن ' + (p.name || '')) + '" target="_blank" rel="noopener">استفسر على واتساب</a></article>';
+    }).join('');
+  });
+
+  var vids = document.querySelector('[data-videos]');
+  if (vids) getJSON('data/videos.json').then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    vids.innerHTML = j.items.map(function (v) {
+      var k = esc(v.key), t = esc(v.title);
+      return '<div class="vid-card"><div class="vid-box" data-src="assets/video/' + k + '.mp4">' +
+        '<img class="vid-poster" src="assets/video/' + k + '.jpg" alt="' + t + '" loading="lazy" decoding="async">' +
+        '<button class="vid-play" type="button" aria-label="تشغيل ' + t + '"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>' +
+        '<video class="vid-el" controls playsinline preload="none" hidden></video></div><p class="vid-tt">' + t + '</p></div>';
+    }).join('');
+  });
+})();

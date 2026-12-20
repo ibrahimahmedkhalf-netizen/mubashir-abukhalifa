@@ -247,5 +247,49 @@
 
 
 
+
+<section id="cx-card" style="max-width:820px;margin:18px auto;padding:14px;border-radius:16px;background:#fff;border:1px solid #e2e8f0;font-family:inherit">
+  <h2 style="margin:0 0 6px;font-size:1.05rem">تحكم المحتوى الإضافي</h2>
+  <p style="margin:0 0 12px;font-size:.82rem;color:#475569">الأسعار · أرقام الطوارئ · الخطط · الفيديوهات · الحرفيين · الحرف. كل تعديل بيتحفظ في ملف JSON على المستودع وبينزل على المنصة في أقل من دقيقة.</p>
+  <h3 style="font-size:.92rem;margin:12px 0 6px">الأسعار</h3>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+    <label>ذهب 21 <input id="cx-gold21" dir="ltr" style="width:100%"></label>
+    <label>ذهب 24 <input id="cx-gold24" dir="ltr" style="width:100%"></label>
+    <label>دولار بيع <input id="cx-usd-sell" dir="ltr" style="width:100%"></label>
+    <label>دولار شراء <input id="cx-usd-buy" dir="ltr" style="width:100%"></label>
+    <label>فراخ أقل <input id="cx-p-low" dir="ltr" style="width:100%"></label>
+    <label>فراخ أعلى <input id="cx-p-high" dir="ltr" style="width:100%"></label>
+  </div>
+  <button type="button" id="cx-save-prices" class="btn">حفظ الأسعار</button>
+
+  <h3 style="font-size:.92rem;margin:16px 0 6px">أرقام الطوارئ</h3>
+  <div id="cx-hot-list"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><button type="button" id="cx-add-hot" class="btn">إضافة رقم</button><button type="button" id="cx-save-hot" class="btn">حفظ الأرقام</button></div>
+
+  <h3 style="font-size:.92rem;margin:16px 0 6px">الخطط</h3>
+  <textarea id="cx-plans-json" rows="8" style="width:100%;font-family:monospace;direction:ltr" placeholder="مصفوفة الباقات"]></textarea>
+  <button type="button" id="cx-save-plans" class="btn">حفظ الخطط</button>
+
+  <h3 style="font-size:.92rem;margin:16px 0 6px">الفيديوهات</h3>
+  <div id="cx-vid-list"></div>
+  <div style="display:flex;gap:8px;margin-top:6px"><button type="button" id="cx-add-vid" class="btn">إضافة فيديو</button><button type="button" id="cx-save-vid" class="btn">حفظ الفيديوهات</button></div>
+
+  <h3 style="font-size:.92rem;margin:16px 0 6px">الحرفيين والمهن</h3>
+  <div style="display:flex;gap:8px;margin-bottom:6px"><button type="button" id="cx-load-craftsmen" class="btn">تحميل</button><button type="button" id="cx-save-craftsmen" class="btn">حفظ</button></div>
+  <textarea id="cx-craftsmen-json" rows="8" style="width:100%;font-family:monospace;direction:ltr"></textarea>
+
+  <h3 style="font-size:.92rem;margin:16px 0 6px">الحرف</h3>
+  <div style="display:flex;gap:8px;margin-bottom:6px"><button type="button" id="cx-load-crafts" class="btn">تحميل</button><button type="button" id="cx-save-crafts" class="btn">حفظ</button></div>
+  <textarea id="cx-crafts-json" rows="6" style="width:100%;font-family:monospace;direction:ltr"></textarea>
+
+  <p id="cx-status" class="status"></p>
+  <style>
+    #cx-card input,#cx-card textarea{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+    #cx-card .btn{margin-top:8px;padding:9px 14px;border-radius:10px;border:1px solid #0A192F;background:#0A192F;color:#fff;font-weight:800;cursor:pointer}
+    #cx-card .cx-row{display:grid;grid-template-columns:1fr 140px 64px;gap:6px;margin-bottom:6px}
+    #cx-card .cx-del{border:1px solid #fecaca;background:#fff1f2;color:#b91c1c;border-radius:8px;cursor:pointer}
+  </style>
+</section>
+<script src="assets/js/admin-content.js?v=1"></script>
 </body>
 </html>
