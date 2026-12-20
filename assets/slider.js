@@ -2,7 +2,15 @@
 (function () {
   'use strict';
   document.querySelectorAll('[data-marquee]').forEach(function (el) {
-    var paused = false, resumeTimer = null, dir = -1, last = 0;
+    var reverse = el.getAttribute('data-marquee') === 'reverse';
+    var paused = false, resumeTimer = null, last = 0;
+    /* الاتجاه: العادي بيبدأ من اليمين للشمال (dir = -1)، والعكسي بيبدأ من الشمال لليمين (dir = 1) */
+    var dir = reverse ? 1 : -1;
+    /* العكسي بيبدأ من أول الشريط، والعادي من آخره — عشان الاتنين يتحركوا في اتجاهين متعاكسين من أول لحظة */
+    requestAnimationFrame(function () {
+      var mx = el.scrollWidth - el.clientWidth;
+      if (mx > 4) el.scrollLeft = reverse ? 0 : mx;
+    });
     el.setAttribute('dir', 'ltr');
     function step(t) {
       if (!paused && t - last > 16) {
@@ -10,8 +18,8 @@
         var max = el.scrollWidth - el.clientWidth;
         if (max > 4) {
           el.scrollLeft += dir * 0.7;
-          if (el.scrollLeft <= 0) { el.scrollLeft = 0; dir = 1; }
-          if (el.scrollLeft >= max - 1) { el.scrollLeft = max; dir = -1; }
+          if (dir < 0 && el.scrollLeft <= 0) { el.scrollLeft = 0; dir = 1; }
+          else if (dir > 0 && el.scrollLeft >= max) { el.scrollLeft = max; dir = -1; }
         }
       }
       requestAnimationFrame(step);
