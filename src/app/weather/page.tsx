@@ -2,7 +2,7 @@ import { CloudSun, Droplets, Wind, Thermometer, Calendar, RefreshCw } from "luci
 import { getLiveWeather } from "@/lib/live-data";
 import { formatArabicDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function WeatherPage() {
   const weather = await getLiveWeather();

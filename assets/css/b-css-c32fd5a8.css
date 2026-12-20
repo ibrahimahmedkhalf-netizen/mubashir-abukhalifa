@@ -1,0 +1,377 @@
+/* bundle css: 4 files, generated 2026-12-16 */
+/* ==== purple-theme.css ==== */
+/* بالِت كحلي + بنفسجي + ذهبي — مستخرج من صورة المآذن (فرع تجريبي)
+   تغيير ألوان بس. مفيش أي حذف ولا أي تغيير في اللوجو أو الصورة أو النصوص.
+   الذهبي زي ما هو، والأبيض لسه للنصوص الأساسية. */
+
+:root{
+  --th-0:#070818;      /* أغمق درجة في الصفحة */
+  --th-1:#0C0B2E;      /* كحلي بنفسجي متوسط */
+  --th-2:#1A1358;      /* بنفسجي كحلي */
+  --th-3:#2A1E6E;      /* بنفسجي أوضح */
+  --th-p1:#6C55D6;     /* بنفسجي */
+  --th-p2:#8B76E8;     /* بنفسجي فاتح */
+  --th-p3:#4B36B8;     /* بنفسجي غامق */
+  --th-line:rgba(152,130,255,.24);
+  --th-line-2:rgba(152,130,255,.42);
+
+  /* المتغيّرات القديمة بتاعة الموقع */
+  --line:rgba(152,130,255,.24);
+  --card:#191354;
+  --blue:#8B76E8;
+  --h2-line:rgba(152,130,255,.24);
+}
+
+/* خلفية الصفحة */
+body{
+  background:
+    radial-gradient(900px 480px at 85% -60px, rgba(108,85,214,.45), transparent 70%),
+    radial-gradient(700px 400px at 0% 30%, rgba(160,90,255,.16), transparent 70%),
+    linear-gradient(180deg,#070818 0%,#0C0B2E 55%,#070818 100%);
+}
+
+/* البطاقات والأقسام */
+.card{
+  background:linear-gradient(180deg,rgba(56,42,126,.74),rgba(24,18,72,.88));
+  border-color:var(--th-line);
+}
+.card.news-hero{border-top-color:var(--red)}
+.area-cats{background:rgba(108,85,214,.14);border-color:var(--th-line)}
+.ad{background:rgba(108,85,214,.10);border-color:var(--th-line)}
+.sf-issue{background:linear-gradient(180deg,rgba(108,85,214,.18),rgba(108,85,214,.07));border-color:rgba(246,197,60,.26)}
+.slideshow{background:#150F46;border-color:rgba(246,197,20,.35)}
+.pn-hero,.pn-row{background:#150F46;border-color:var(--th-line)}
+.pn-hero-media{background:linear-gradient(135deg,#150F46,#2A1E6E)}
+.vid-card,.ad-card,.ad-card.promo{background:linear-gradient(160deg,#221A5E,#0C0B2E)}
+.h2-cta{background:linear-gradient(160deg,#2A1E6E,#4B36B8);border-color:rgba(246,197,20,.28)}
+.h2-wrap{--h2-surf:linear-gradient(180deg,rgba(56,42,126,.74),rgba(24,18,72,.88))}
+
+/* الفوتر */
+.site-footer{
+  background:linear-gradient(180deg,rgba(48,34,112,.80),rgba(18,14,56,.92));
+  border-top-color:var(--th-line);
+}
+
+/* شريط التنقّل تحت */
+.tabbar{background:rgba(10,8,34,.94);border-top-color:var(--th-line)}
+.mb-nav{background:rgba(10,8,34,.96);border-top-color:var(--th-line)}
+.tabbar button{color:#9C93D6}
+
+/* اللينكات */
+a{color:#A99BFF}
+
+/* أزرار/شرائح بالبنفسجي بدل الأزرق */
+.chip,.h2-nitem,.h2-card{border-color:var(--th-line)}
+.chip:hover,.h2-nitem:hover,.h2-card:hover{border-color:var(--th-line-2)}
+
+/* مناطق صورة/أيقونة الكروت: من الأزرق للبنفسجي (كانت #06164a → #0a3fc2) */
+.h2-tile .h2-im,.h2-card .h2-th,.h2-empty .h2-im{
+  background:linear-gradient(160deg,#1A1256 0%,#3A2A8E 100%)!important;
+}
+
+/* ===== بالِت ميكس ج (قرار إبراهيم): تدرّج أزرق ملكي ← بنفسجي + أبيض خفيف =====
+   الذهبي والأحمر ولوجو مؤسسة الضمير ما اتلمسوش. */
+.hero.royal{
+  background:
+    radial-gradient(760px 460px at 50% -14%,rgba(18,52,150,.50),transparent 66%),
+    radial-gradient(620px 380px at 104% 14%,rgba(90,60,190,.34),transparent 72%),
+    linear-gradient(180deg,#0A1B57 0%,#1B2A7E 34%,#3B2380 78%,rgba(8,12,40,0) 100%);
+}
+.card{background:linear-gradient(165deg,rgba(26,40,120,.86),rgba(59,35,128,.86));border-color:rgba(126,140,232,.30)}
+.area-cats{background:rgba(18,52,150,.22);border-color:rgba(126,140,232,.26)}
+.ad{background:rgba(18,52,150,.18);border-color:rgba(126,140,232,.26)}
+.slideshow{background:#14205F;border-color:rgba(246,197,20,.35)}
+.pn-hero,
+.pn-row{background:#14205F;border-color:rgba(126,140,232,.28)}
+.pn-hero-media{background:linear-gradient(135deg,#0A1B57,#3B2380)}
+.vid-card,
+.ad-card,
+.ad-card.promo{background:linear-gradient(160deg,#1B2A7E,#2A1B6B)}
+.h2-cta{background:linear-gradient(160deg,#1B2A7E,#3B2380);border-color:rgba(246,197,20,.28)}
+.h2-wrap{--h2-surf:linear-gradient(165deg,rgba(26,40,120,.86),rgba(59,35,128,.86))}
+.h2-tile .h2-im,
+.h2-card .h2-th,
+.h2-empty .h2-im{background:linear-gradient(160deg,#0A1B57,#3B2380)!important}
+.site-footer{background:linear-gradient(180deg,rgba(27,42,126,.78),rgba(10,19,56,.94))}
+.tabbar,
+.mb-nav{background:rgba(10,19,56,.95);border-top-color:rgba(126,140,232,.28)}
+a{color:#B7C2FF}
+.sf-issue{background:linear-gradient(180deg,rgba(18,52,150,.26),rgba(59,35,128,.18));border-color:rgba(246,197,60,.26)}
+.card,
+.h2-card,
+.pn-row{color:inherit}
+.card{
+  box-shadow:0 16px 38px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.075);
+  position:relative;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%);
+}
+.h2-card,
+.pn-row,
+.vid-card{
+  box-shadow:0 10px 26px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.site-footer{
+  box-shadow:0 -14px 34px rgba(0,0,0,.34);
+}
+.tabbar,
+.mb-nav{
+  box-shadow:0 -10px 26px rgba(0,0,0,.42);
+}
+small{color:rgba(228,233,250,.78)}
+
+
+/* ==== fonts.css ==== */
+/* Self-hosted Arabic and Latin fonts. Font licenses are in assets/fonts. */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(../fonts/cairo-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(../fonts/cairo-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url(../fonts/cairo-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/noto-sans-arabic-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/noto-sans-arabic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(../fonts/noto-sans-arabic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ==== share.css ==== */
+/* share.css — ستايل زرار المشاركة وصف أيقونات التواصل والقائمة البديلة.
+   إضافة بس: مابيغيّرش أي ستايل موجود. */
+
+/* ---------- زرار المشاركة المختصر ---------- */
+.shr-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:28px;height:28px;border-radius:9px;background:rgba(44,38,74,.74);border:1px solid rgba(255,255,255,.2);color:#ffd85c;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+.shr-btn:hover{background:rgba(116,99,194,.88)}
+.shr-btn:active{transform:scale(.94)}
+.shr-btn:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+.shr-btn svg{display:block}
+
+.shr-btn.shr-inline{width:auto;height:auto;min-height:34px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:rgba(246,197,20,.14);border-color:rgba(246,197,20,.4);color:#ffd85c;margin-top:8px}
+.shr-btn.shr-inline:hover{background:rgba(246,197,20,.24)}
+.shr-btn.shr-inline span{line-height:1}
+
+/* كارت النشاط في الرئيسية: الزرار فوق صورة الكارت */
+a.h2-card{position:relative}
+a.h2-card .shr-btn{position:absolute;top:6px;left:6px;z-index:3;background:rgba(3,10,32,.8)}
+
+/* بند الخبر في الرئيسية */
+.h2-nitem .shr-btn{margin-inline-start:auto;flex:0 0 auto}
+
+/* زرار مشاركة التطبيق في الهيدر */
+.shr-app{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:8px 14px;border-radius:12px;background:rgba(246,197,20,.12);border:1px solid rgba(246,197,20,.42);color:#ffd85c;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.shr-app:hover{background:rgba(246,197,20,.22)}
+.shr-app:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+
+/* ---------- صف أيقونات التواصل ---------- */
+.shr-wrap{display:flex;flex-direction:column;min-width:0}
+.shr-wrap>.pn-row,.shr-wrap>.pn-hero{flex:1 1 auto}
+
+.shr-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;padding:0 2px}
+.shr-i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e6edfb;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease;padding:0;font:inherit}
+.shr-i:hover{transform:translateY(-1px)}
+.shr-i:active{transform:scale(.94)}
+.shr-i:focus-visible{outline:2px solid #ffd85c;outline-offset:2px}
+.shr-i svg{display:block;pointer-events:none}
+.shr-i-wa{color:#63f094;border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.13)}
+.shr-i-wa:hover{background:rgba(37,211,102,.24)}
+.shr-i-fb{color:#9cc0ff;border-color:rgba(59,120,255,.45);background:rgba(59,120,255,.13)}
+.shr-i-fb:hover{background:rgba(59,120,255,.24)}
+.shr-i-tg{color:#8fd6ff;border-color:rgba(0,160,240,.45);background:rgba(0,160,240,.13)}
+.shr-i-tg:hover{background:rgba(0,160,240,.24)}
+.shr-i-cp{color:#ffd85c;border-color:rgba(246,197,20,.42);background:rgba(246,197,20,.11)}
+.shr-i-cp:hover{background:rgba(246,197,20,.22)}
+.shr-i-cp.on{background:rgba(246,197,20,.3);border-color:rgba(246,197,20,.75)}
+.shr-i-nat{color:#e6edfb;border-color:rgba(153,130,255,.45);background:rgba(153,130,255,.14)}
+.shr-i-nat:hover{background:rgba(153,130,255,.26)}
+
+/* صف الأيقونات جوه كارت النشاط */
+.entry .shr-row{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+/* صف الأيقونات جوه الإعلان */
+.ad-body .shr-row{margin-top:10px}
+/* صف الأيقونات جوه نتايج البحث */
+.jp-acts .shr-row{margin:0;padding:0;width:100%}
+
+/* ---------- صفحة الخبر ---------- */
+.shr-row-art{margin:2px 0 16px;gap:8px}
+.shr-row-art .shr-i{width:38px;height:38px;border-radius:12px}
+
+/* ---------- رسالة النسخ ---------- */
+.shr-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:10000;background:#2C264A;color:#ffe27a;border:1px solid rgba(246,197,20,.5);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.shr-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- القائمة البديلة ---------- */
+.shr-back{position:fixed;inset:0;background:rgba(2,6,20,.62);z-index:9998}
+.shr-menu{position:fixed;z-index:9999;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,92vw);background:#2C264A;border:1px solid rgba(246,197,20,.35);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:12px;display:flex;flex-direction:column;gap:8px}
+.shr-mh{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:14px;padding:0 4px 2px}
+.shr-x{background:none;border:0;color:#7F6CD4;font:inherit;font-size:16px;cursor:pointer;padding:2px 6px}
+.shr-mi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.shr-mi:hover{background:rgba(255,255,255,.12)}
+.shr-wa{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.45);color:#c8ffd8}
+.shr-fb{background:rgba(59,120,255,.16);border-color:rgba(59,120,255,.45);color:#cfe0ff}
+.shr-tg{background:rgba(144,122,240,.16);border-color:rgba(144,122,240,.45);color:#9982FF}
+.shr-cp.on{background:rgba(246,197,20,.22);border-color:rgba(246,197,20,.6);color:#ffe27a}
+.shr-url{font-size:11px;color:#7F6CD4;text-align:center;word-break:break-all;padding:2px 4px 0;direction:ltr}
+
+/* الخبر اللي اتفتح من لينك مشاركة */
+.shr-flash{animation:shrFlash 2.2s ease-out 1}
+@keyframes shrFlash{0%{box-shadow:0 0 0 0 rgba(246,197,20,.7)}100%{box-shadow:0 0 0 14px rgba(246,197,20,0)}}
+
+
+/* ==== quality.css ==== */
+/* quality.css — أرضيات القراءة واللمس (طلب إبراهيم ١٦ ديسمبر ٢٠٢٦)
+   الهدف: مفيش نص أصغر من ١٣ بكسل، والنصوص التفصيلية ١٤، ومساحة اللمس ٤٠ بكسل على الأقل.
+   الملف ده بيحمّل بعد كل ملفات الستايل عشان يغلبها من غير ما نلمس أي ملف تصميم قديم. */
+
+/* ---------- ١) أحجام النصوص ---------- */
+.ad-tag,
+.tag,
+.v-badge,
+.svc-chips span,
+.pn-row-meta span,
+.has-ph b,
+.h2-cnt,
+.h2-nd,
+.h2-tile b,
+.h2-soon,
+.h2-note,
+.h2-sum,
+.sf-credit,
+.sf-credit a,
+.wx-c,
+.wx-when,
+.wx-src,
+.usd-sub,
+.usd-cur,
+.usd-time,
+.ac-sum,
+.vid-badge,
+.pt-badge,
+.badge,
+.tabbar button,
+.nv-links button,
+small { font-size: 13px !important; line-height: 1.45; }
+
+.ad-meta,
+.pn-row-body p,
+.ac-item small,
+.h2-card small { font-size: 14px !important; line-height: 1.5; }
+
+/* ---------- ٢) مساحة اللمس ٤٠ بكسل ---------- */
+.shr-i-wa,
+.shr-i-fb,
+.shr-i-tg,
+.shr-i-cp,
+.shr-btn,
+.vid-sound,
+.vid-play,
+.h2-more,
+.more,
+.wa,
+.call,
+.acts a,
+.nv-search { min-height: 40px; min-width: 40px; }
+
+.shr-i-wa,
+.shr-i-fb,
+.shr-i-tg,
+.shr-i-cp,
+.vid-sound,
+.vid-play,
+.h2-more,
+.nv-search { display: inline-flex; align-items: center; justify-content: center; }
+
+.wa,
+.call,
+.acts a,
+.more { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- ٣) نقط الكاروسيل: مساحة لمس ٤٠ بكسل والشكل زي ما هو ---------- */
+.ss-dots button,
+.vid-dots button {
+  box-sizing: content-box;
+  height: 5px;
+  padding: 18px 0;
+  background-clip: content-box;
+}
+.ss-dots button u,
+.vid-dots button u { inset: 18px 0; }
+
+/* ---------- ٤) الدفعة التانية: أزرار المشاركة الصغيرة والنصوص الفاضلة ---------- */
+.shr-inline { min-height: 40px; }
+.shr-inline span { font-size: 13px !important; line-height: 1.4; }
+
+.hot a span,
+.wx-city b,
+.wx-p b,
+.cat-tile b,
+.tl-kind-tx span,
+.tl-badge,
+.pn-badge,
+.pn-note,
+.pt-sub,
+.pt-note,
+.grp-link { font-size: 13px !important; line-height: 1.45; }
+
+.ss-dots button { min-width: 40px; padding-left: 7px; padding-right: 7px; }
+.vid-dots button { min-width: 40px; padding-left: 11px; padding-right: 11px; }
+
+.link,
+.promo-go,
+.btn,
+.nv-brand { min-height: 40px; }
+
+/* ---------- ٥) نصوص الفوتر والملاحظات ---------- */
+.j-disc,
+.sf-bottom,
+.visit-hint,
+.footer-note { font-size: 13px !important; line-height: 1.5; }
+
+

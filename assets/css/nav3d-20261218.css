@@ -1,0 +1,6 @@
+/* أيقونات الشريط السفلي 3D — 18 ديسمبر 2026 */
+.tabbar .tbi{width:32px;height:32px;display:block;margin:0 auto;object-fit:contain}
+.tabbar button span{line-height:0;margin-bottom:3px}
+.tabbar button .tbi{filter:saturate(.92) brightness(.94)}
+.tabbar button.active .tbi{filter:none}
+.tabbar button.active span{transform:translateY(-2px) scale(1.06)}

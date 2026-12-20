@@ -1,0 +1,129 @@
+/* contrast.css — رفع تباين النصوص على الوضع الداكن لحد WCAG AA (٤.٥:١ للنص العادي، ٣:١ للنص الكبير)
+   السبب: ألوان النص الثانوي كانت بنفسجي غامق (#7F6CD4 وأغمق) على خلفية كحلي غامق = تباين ٣–٤:١،
+   وإبراهيم شافها «باهتة» أكتر من مرة. هنا بنرفع لون النص الثانوي ونشيل أي شفافية مخففة.
+   الملف بيتحمّل آخر ملف ستايل عشان يغلب اللي قبله. */
+
+:root {
+  --muted: #B6A9FF;          /* كان #7F6CD4 — تباين ٣.٨ على الكحلي و٢.٩ على الكروت */
+  --ink: #F2F5FF;            /* كان #e6edfb */
+  --line: rgba(153, 130, 255, .22);
+}
+
+/* النص الثانوي اللي كان مكتوب بلون ثابت (مش متغير) */
+.ad-meta,
+.pn-note,
+.pn-src,
+.sf-credit,
+.sf-credit a,
+.sf-bottom,
+.visit-hint,
+.footer-note,
+.wx-when,
+.wx-src,
+.wx-c,
+.usd-time,
+.usd-sub,
+.usd-cur,
+.h2-note,
+.h2-sum,
+.h2-welcome,
+.pt-note,
+.pt-sub,
+.ac-sum,
+.d-line,
+.d-meta,
+.d-sub,
+.svc-note,
+.srv-sub,
+.srv-note,
+.post .date,
+.muted,
+.card p.muted,
+.no-photos,
+.dir-search .sico,
+.tag,
+.ad-tag + .ad-meta,
+.pn-row-meta span,
+.has-ph b {
+  color: var(--muted) !important;
+}
+
+/* الشفافية كانت بتخفّض التباين أكتر */
+.sf-credit,
+.sf-credit a,
+.sf-bottom,
+.visit-hint,
+.footer-note,
+.ac-sum,
+.pt-note,
+.h2-note,
+.h2-welcome { opacity: 1 !important; }
+
+/* النصوص الصغيرة الثانوية تخش ٥٠٠ وزن مش ٤٠٠ — أسمك شوية وبتتقرأ أوضح على الغامق */
+.ad-meta,
+.pn-note,
+.sf-credit,
+.sf-bottom,
+.visit-hint,
+.footer-note,
+.wx-when,
+.wx-src,
+.wx-c,
+.usd-time,
+.usd-sub,
+.usd-cur,
+.h2-note,
+.h2-sum,
+.h2-welcome,
+.pt-note,
+.pt-sub,
+.ac-sum,
+.d-line,
+.d-meta,
+.svc-note,
+.srv-sub,
+.srv-note,
+.post .date,
+.tag,
+.pn-row-meta span { font-weight: 500 !important; }
+
+/* نصوص على خلفيات كروت فاتحة شوية: تتأكد إنها فاتحة برضه */
+.card small,
+.h2-card small,
+.pn-row-body p,
+.ac-item small,
+.srv-note,
+.pt-note,
+.h2-note { color: var(--muted) !important; }
+
+/* أيقونة البحث جوه الخانة: كانت شفافة ٦٥٪ */
+.sico,
+.sico svg,
+.dir-search .sico,
+.dir-search .sico svg { opacity: 1 !important; }
+
+/* الشيب المختار: أبيض على بنفسجي فاتح = ٣.٦:١ — نغامق البنفسجي شوية */
+button.chip.on,
+button.chip.spec.on,
+.chip.on,
+.dir-chips .chip.on {
+  background: #5B47BE !important;
+  border-color: #7A66D8 !important;
+  color: #fff !important;
+}
+
+/* دليل المنطقة (daleel.html): نصوص كانت #7F72C9 على كحلي غامق = ٤.٠:١ */
+.pd-nophone,
+.pd-src { color: var(--muted) !important; }
+.pd-n { color: #F2F5FF !important; font-size: 13px !important; }
+
+/* زرار التثبيت الثانوي: أبيض على تدرّج بنفسجي فاتح = ٣.٦:١ */
+.inst-btn.alt,
+a.inst-btn.alt,
+button.inst-btn.alt {
+  background: linear-gradient(180deg, #5B47BE, #4A37A8) !important;
+  color: #fff !important;
+}
+
+/* زر «تابعنا على فيسبوك»: أبيض على #1877f2 = ٤.٢٣ (أقل من ٤.٥). غمّقنا الأزرق لـ#166fe0 = ٤.٧٩ — نفس علامة فيسبوك. */
+a.btn.wide.fb-open,.fb-open{background:#166fe0!important}

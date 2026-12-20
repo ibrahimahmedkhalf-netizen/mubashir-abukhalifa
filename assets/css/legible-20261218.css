@@ -1,0 +1,247 @@
+/* ============================================================
+   legible-20261218.css — الكتابة الصغيرة بقت أوضح (طلب إبراهيم، ١٨ ديسمبر ٢٠٢٦)
+   «عاوز الكتابه الصغيره بخط أوضح شويه»
+
+   الطريقة: النص الثانوي يفضل ثانوي زي ما هو، بس يتقرا من غير تعب:
+   ١) اللي كان أصغر من ١٣px بقى ١٣px (ومفيش أي نص أقل من كده).
+   ٢) وزن أعلى: ٤٠٠ ← ٥٠٠/٦٠٠ عشان الحروف تبان.
+   ٣) تباين أقوى: البنفسجي الغامق اللي كان بيغرق في الخلفية بقى فاتح.
+   ٤) ارتفاع سطر أريح للنصوص الطويلة.
+   مفيش أي تغيير في المحتوى ولا الترتيب ولا الوظائف — ستايل بس،
+   والملف بيتحمّل آخر ملف ستايل عشان يغلب اللي قبله.
+   ============================================================ */
+
+/* ---------- ١) لون النص الثانوي ---------- */
+:root{
+  --muted:#D8D1F8;        /* كان #B6A9FF */
+  --h2-mut:#D8D1F8;       /* كان #7F6CD4 */
+  --lg-2:#D8D1F8;         /* نص ثانوي */
+  --lg-3:#CBC2F0;         /* نص ثانوي أهدى شوية */
+}
+
+/* ---------- ٢) اللي كان أصغر من ١٣px ---------- */
+.jp-badge,
+.jp-badge.empty,
+.mb-pill,
+.cm-meta,
+.cm-n,
+.cm-photo-cnt,
+.visit-hint,
+.h2-note,
+.jp-total,
+.nf-time,
+.nf-src,
+.nf-byline,
+.by,
+.slogan,
+.gal-c,
+.note,
+.figcaption,
+figure figcaption,
+.install-note,
+.pt-note,
+.wx-src,
+.sf-credit,
+.sf-credit a{
+  font-size:13px !important;
+  line-height:1.6 !important;
+  font-weight:600 !important;
+}
+
+/* النصوص الطويلة: وزن أهدى شوية وارتفاع سطر أريح */
+.jp-note,
+.jp-empty,
+.jp-foot,
+.jp-hint,
+.jp-bar,
+.pd-sub,
+.footer-note,
+.visit-hint,
+.j-disc,
+.sf-bottom,
+.sf-credit,
+.mb-sub,
+.nf-src,
+.h2-note,
+.wx-src,
+.usd-time,
+.usd-sub,
+.usd-cur,
+.pt-note,
+.pt-sub,
+.ac-sum,
+.h2-sum,
+.h2-welcome,
+.note,
+.gal-c,
+.slogan,
+.figcaption,
+figure figcaption,
+.inst-tip,
+.foot,
+.d-meta,
+.d-sub,
+.svc-note,
+.srv-sub,
+.srv-note,
+.post .date,
+.no-photos,
+.promo-week,
+.offer-foot,
+.tagline{
+  font-weight:500 !important;
+  color:var(--lg-2) !important;
+}
+
+/* ---------- ٣) اللابلز القصيرة اللي ليها مساحة: ١٣.٥ ---------- */
+.wx-city b,
+.wx-p b,
+.tabbar button,
+.h2-cnt,
+.h2-nd,
+.h2-soon,
+.ad-tag,
+.visit-pill,
+.area-chip,
+.h2-area,
+.h2-more,
+.badge,
+.v-badge,
+.vid-badge,
+.pt-badge,
+.pn-badge,
+.pn-note,
+.tl-badge,
+.shr-app{
+  font-size:13.5px !important;
+  line-height:1.45 !important;
+}
+
+/* لابلز كروت الأقسام: المقاس زي ما هو (النص بيلفّ سطرين) — بس وزن ولون أوضح */
+.h2-tile b,
+.has-ph b,
+.pn-row-meta span{
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.45 !important;
+  color:#F2F5FF !important;
+}
+
+/* سطر عنوان الصفحة (mb-sub): المقاس زي ما هو بالظبط عشان عنوان الصفحة
+   ما يتقصّش، والوضوح هنا من الوزن واللون */
+.mb-sub{
+  font-size:12px !important;
+  font-weight:600 !important;
+  line-height:1.5 !important;
+  color:var(--lg-2) !important;
+}
+
+/* كروت «دليل بلدك»: المقاسات زي ما هي بالظبط (الاسم بيلفّ جنبها)،
+   والوضوح من الوزن واللون */
+.pd-new, .pd-idx, .pd-src, .pd-own, .pd-open, .pd-cnt, .pd-nophone, .pd-chip{
+  font-weight:600 !important;
+  color:var(--lg-2) !important;
+}
+.pd-sub{ font-weight:inherit !important; }
+.pd-open{ color:#7EF0B0 !important; }
+.pd-new, .pd-own{ color:#FFD75E !important; }
+.pd-chip.on{ color:#241A00 !important; }
+
+/* ---------- ٤) البنفسجي الغامق اللي كان بيغرق في الخلفية ---------- */
+.wx-city b,
+.wx-p b,
+.jp-cat-sub,
+.jp-total,
+.jp-badge.empty,
+.cm-meta,
+.cm-cross,
+.cm-photo-cnt,
+.pd-sub,
+.pd-idx,
+.nf-time,
+.nf-src,
+.sig,
+.tags,
+.visit-hint,
+.footer-note,
+.foot,
+.sf-credit,
+.sf-credit a,
+.sf-bottom,
+.muted,
+.card p.muted,
+label,
+legend,
+.jp-note,
+.jp-empty,
+.jp-bar,
+.jp-hint,
+.jp-foot,
+.pd-note,
+.inst-tip{
+  color:var(--lg-2) !important;
+}
+
+/* اللينكات جوه النصوص دي بتفضل ذهبي زي ما هي */
+.wx-src a,
+.jp-note a,
+.jp-empty a,
+.jp-foot a,
+.jp-hint a,
+.sf-credit a,
+.nf-src,
+.pd-open,
+.j-disc a{
+  color:#FFD75E !important;
+}
+
+/* ---------- ٥) الهيدر: سطر المؤسسة واسم المؤسس ---------- */
+.hero.royal .brand-issue span{
+  font-size:12.5px !important;
+  font-weight:600 !important;
+  line-height:1.55 !important;
+  color:#E4DFF9 !important;
+}
+.hero.royal .nameplate span{
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1.45 !important;
+  color:#EFEBFF !important;
+}
+
+/* ---------- ٦) الشريط السفلي ---------- */
+.tabbar button{
+  font-weight:600 !important;
+  line-height:1.3 !important;
+  color:#CFC7F1 !important;
+}
+.tabbar button.active{
+  font-weight:800 !important;
+  color:#F6C514 !important;
+}
+
+/* ---------- ٧) الشريط العلوي 3D: ظل أقوى للنص الأبيض ---------- */
+.mb-nav .nv-links button{
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 1px 5px rgba(0,0,0,.6) !important;
+}
+
+/* ---------- ٨) شبكة أمان: أي <small> في المنصة ---------- */
+small{
+  font-size:13px !important;
+  line-height:1.5 !important;
+  font-weight:600 !important;
+}
+
+/* ---------- ٩) الأسطر الطويلة ---------- */
+.jp-note,
+.jp-foot,
+.jp-hint,
+.footer-note,
+.visit-hint,
+.nf-src,
+.j-disc,
+.h2-note,
+.wx-src,
+.usd-time{
+  overflow-wrap:break-word;
+}

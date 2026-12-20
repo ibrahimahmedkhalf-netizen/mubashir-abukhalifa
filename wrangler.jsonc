@@ -9,6 +9,12 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "940dc11b5e8445aaa182a03f5b9c37bc"
+    }
+  ],
   "vars": {
     "ABU_KHALIFA_STORAGE_DRIVER": "github",
     "ABU_KHALIFA_GITHUB_OWNER": "ibrahimahmedkhalf-netizen",

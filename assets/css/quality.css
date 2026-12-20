@@ -1,0 +1,107 @@
+/* quality.css — أرضيات القراءة واللمس (طلب إبراهيم ١٦ ديسمبر ٢٠٢٦)
+   الهدف: مفيش نص أصغر من ١٣ بكسل، والنصوص التفصيلية ١٤، ومساحة اللمس ٤٠ بكسل على الأقل.
+   الملف ده بيحمّل بعد كل ملفات الستايل عشان يغلبها من غير ما نلمس أي ملف تصميم قديم. */
+
+/* ---------- ١) أحجام النصوص ---------- */
+.ad-tag,
+.tag,
+.v-badge,
+.svc-chips span,
+.pn-row-meta span,
+.has-ph b,
+.h2-cnt,
+.h2-nd,
+.h2-tile b,
+.h2-soon,
+.h2-note,
+.h2-sum,
+.sf-credit,
+.sf-credit a,
+.wx-c,
+.wx-when,
+.wx-src,
+.usd-sub,
+.usd-cur,
+.usd-time,
+.ac-sum,
+.vid-badge,
+.pt-badge,
+.badge,
+.tabbar button,
+.nv-links button,
+small { font-size: 13px !important; line-height: 1.45; }
+
+.ad-meta,
+.pn-row-body p,
+.ac-item small,
+.h2-card small { font-size: 14px !important; line-height: 1.5; }
+
+/* ---------- ٢) مساحة اللمس ٤٠ بكسل ---------- */
+.shr-i-wa,
+.shr-i-fb,
+.shr-i-tg,
+.shr-i-cp,
+.shr-btn,
+.vid-sound,
+.vid-play,
+.h2-more,
+.more,
+.wa,
+.call,
+.acts a,
+.nv-search { min-height: 40px; min-width: 40px; }
+
+.shr-i-wa,
+.shr-i-fb,
+.shr-i-tg,
+.shr-i-cp,
+.vid-sound,
+.vid-play,
+.h2-more,
+.nv-search { display: inline-flex; align-items: center; justify-content: center; }
+
+.wa,
+.call,
+.acts a,
+.more { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- ٣) نقط الكاروسيل: مساحة لمس ٤٠ بكسل والشكل زي ما هو ---------- */
+.ss-dots button,
+.vid-dots button {
+  box-sizing: content-box;
+  height: 5px;
+  padding: 18px 0;
+  background-clip: content-box;
+}
+.ss-dots button u,
+.vid-dots button u { inset: 18px 0; }
+
+/* ---------- ٤) الدفعة التانية: أزرار المشاركة الصغيرة والنصوص الفاضلة ---------- */
+.shr-inline { min-height: 40px; }
+.shr-inline span { font-size: 13px !important; line-height: 1.4; }
+
+.hot a span,
+.wx-city b,
+.wx-p b,
+.cat-tile b,
+.tl-kind-tx span,
+.tl-badge,
+.pn-badge,
+.pn-note,
+.pt-sub,
+.pt-note,
+.grp-link { font-size: 13px !important; line-height: 1.45; }
+
+.ss-dots button { min-width: 40px; padding-left: 7px; padding-right: 7px; }
+.vid-dots button { min-width: 40px; padding-left: 11px; padding-right: 11px; }
+
+.link,
+.promo-go,
+.btn,
+.nv-brand { min-height: 40px; }
+
+/* ---------- ٥) نصوص الفوتر والملاحظات ---------- */
+.j-disc,
+.sf-bottom,
+.visit-hint,
+.footer-note { font-size: 13px !important; line-height: 1.5; }

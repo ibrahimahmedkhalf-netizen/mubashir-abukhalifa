@@ -1,0 +1,242 @@
+/* ============================================================
+   b3d-news-20261218.css
+   ستايل صفحات الخبر + صفوف المشاركة في كل القوائم:
+   أيقونات المشاركة الـ3D + زرّي «الرئيسية» و«الأخبار».
+   سكين بس: مفيش أي تغيير في الترتيب أو الروابط أو الوظائف.
+   كل المحددات محصورة في .shr-row (صفوف المشاركة) و .mb-back / .art .back.
+   ============================================================ */
+
+:root{
+  --b3d-gold-1:#ffeaa6;
+  --b3d-gold-2:#f7c81a;
+  --b3d-gold-3:#a8761b;
+}
+
+/* ---------- أيقونات المشاركة: مربعات 3D بإطار دهبي ---------- */
+/* الافتراضي = الصفوف اللي جوه الكروت والقوائم (مقاس أصغر عشان تريّح جوه الكارت) */
+.shr-row{gap:8px !important}
+.shr-row .shr-i{
+  --c1:#a259ff;
+  --c2:#6a1fd0;
+  --rgb:162,89,255;
+  width:32px !important;
+  height:32px !important;
+  border-radius:10px !important;
+  border:2px solid transparent !important;
+  color:#fff !important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 3px 8px rgba(0,0,0,.4),
+    0 0 10px -1px rgba(var(--rgb),.45),
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -2px 5px rgba(0,0,0,.3) !important;
+  transition:transform .16s ease, filter .2s ease;
+}
+.shr-row .shr-i svg{
+  width:15px;
+  height:15px;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));
+}
+.shr-row .shr-i:hover{transform:translateY(-1px); filter:brightness(1.08)}
+.shr-row .shr-i:active{transform:scale(.94)}
+.shr-row .shr-i:focus-visible{outline:2px solid #ffd85c;outline-offset:3px}
+
+/* صف صفحة الخبر نفسها: أكبر شوية من صفوف القوائم */
+.shr-row-art{gap:9px !important}
+.shr-row-art .shr-i{
+  width:38px !important;
+  height:38px !important;
+  border-radius:12px !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.45),
+    0 0 16px 0 rgba(var(--rgb),.55),
+    inset 0 2px 0 rgba(255,255,255,.55),
+    inset 0 -3px 7px rgba(0,0,0,.34) !important;
+}
+.shr-row-art .shr-i svg{
+  width:17px;
+  height:17px;
+}
+
+/* ألوان كل منصة (نفس ترتيب الصورة) */
+.shr-row .shr-i-cp{ --c1:#ffd75e; --c2:#c98a06; --rgb:255,205,45; }
+.shr-row .shr-i-tg{ --c1:#4ab3ff; --c2:#1064c8; --rgb:74,179,255; }
+.shr-row .shr-i-fb{ --c1:#4a8bff; --c2:#1240a8; --rgb:74,139,255; }
+.shr-row .shr-i-wa{ --c1:#3ddc63; --c2:#0b8a45; --rgb:61,220,99; }
+.shr-row .shr-i-nat{ --c1:#a259ff; --c2:#6a1fd0; --rgb:162,89,255; }
+
+/* نسخ الرابط بعد النسخ: علامة صح دهبية */
+.shr-row .shr-i-cp.on{
+  --c1:#ffe27a;
+  --c2:#d39506;
+  --rgb:255,205,45;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.45),
+    0 0 20px 2px rgba(255,205,45,.7),
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -2px 5px rgba(150,95,0,.4) !important;
+}
+
+/* ---------- زر المشاركة المختصر على الكروت (مربع صغير أو «مشاركة») ---------- */
+.shr-btn{
+  border:2px solid transparent !important;
+  border-radius:9px !important;
+  color:#fff !important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#8b76e8 0%,#4d3aa6 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 3px 8px rgba(0,0,0,.4),
+    0 0 10px -1px rgba(139,118,232,.5),
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 5px rgba(0,0,0,.3) !important;
+}
+.shr-btn svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.shr-btn:hover{filter:brightness(1.08)}
+.shr-btn:active{transform:scale(.95)}
+.shr-btn.shr-inline{
+  border-radius:999px !important;
+  padding:7px 14px !important;
+  min-height:34px;
+  font-weight:900 !important;
+  color:#fff !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.45);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,#ffd75e 0%,#d39506 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.4),
+    0 0 12px -1px rgba(255,205,45,.55),
+    inset 0 2px 0 rgba(255,255,255,.6),
+    inset 0 -2px 5px rgba(150,95,0,.35) !important;
+}
+
+/* ---------- أزرار «اتصل» و«واتساب» على كروت الأنشطة (زي صفحة القسم) ---------- */
+.entry .acts a,
+.d-acts a{
+  --c1:#34d058;
+  --c2:#0f8a3a;
+  --rgb:52,208,88;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:40px;
+  padding:9px 15px !important;
+  border:2px solid transparent !important;
+  border-radius:999px !important;
+  color:#fff !important;
+  font-size:.84rem !important;
+  font-weight:900 !important;
+  text-decoration:none;
+  text-shadow:0 1px 0 rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.45);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,.4),
+    0 0 12px -1px rgba(var(--rgb),.5),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -2px 6px rgba(0,0,0,.3) !important;
+  transition:transform .16s ease, filter .2s ease;
+}
+.entry .acts a svg,
+.d-acts a svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.entry .acts a.call,
+.d-acts a.call{ --c1:#34d058; --c2:#0f8a3a; --rgb:52,208,88; }
+.entry .acts a.wa,
+.d-acts a.wa{ --c1:#25d366; --c2:#0b8a45; --rgb:37,211,102; }
+.entry .acts a:hover,
+.d-acts a:hover{filter:brightness(1.08)}
+.entry .acts a:active,
+.d-acts a:active{transform:scale(.96)}
+
+/* ---------- زرارين الرجوع: نفس المقاس والشكل والمعالجة الـ3D، وكل واحد بلونه ---------- */
+/* «الرئيسية» فوق = دهبي */
+.mb-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:40px;
+  min-height:40px;
+  padding:0 13px;
+  border:2px solid transparent !important;
+  border-radius:12px !important;
+  color:#fff !important;
+  font-size:13.5px !important;
+  font-weight:800 !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.5);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,#ffd75e 0%,#d39506 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.4),
+    0 0 16px 0 rgba(255,205,45,.55),
+    inset 0 2px 0 rgba(255,255,255,.6),
+    inset 0 -3px 7px rgba(140,90,0,.4) !important;
+  text-decoration:none;
+  transition:transform .16s ease, filter .2s ease;
+}
+.mb-back svg{
+  width:16px;
+  height:16px;
+  flex:none;
+  color:#fff;
+  filter:drop-shadow(0 1px 0 rgba(110,70,0,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.6));
+}
+.mb-back:hover{filter:brightness(1.07)}
+.mb-back:active{transform:scale(.97)}
+
+/* «الأخبار» تحت = برتقالي */
+.art .back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:40px;
+  min-height:40px;
+  padding:0 13px;
+  border:2px solid transparent !important;
+  border-radius:12px !important;
+  color:#fff !important;
+  font-size:13.5px !important;
+  font-weight:800 !important;
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.5);
+  margin-top:16px;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,0) 50%),
+    linear-gradient(180deg,#ffa62b 0%,#cc6408 100%),
+    linear-gradient(155deg,var(--b3d-gold-1) 0%,var(--b3d-gold-2) 34%,var(--b3d-gold-3) 60%,var(--b3d-gold-1) 100%) !important;
+  background-origin:border-box !important;
+  background-clip:padding-box,padding-box,border-box !important;
+  box-shadow:
+    0 5px 12px rgba(0,0,0,.4),
+    0 0 16px 0 rgba(255,140,30,.55),
+    inset 0 2px 0 rgba(255,255,255,.6),
+    inset 0 -3px 7px rgba(150,70,0,.4) !important;
+  text-decoration:none;
+  transition:transform .16s ease, filter .2s ease;
+}
+.art .back svg{
+  width:16px;
+  height:16px;
+  flex:none;
+  color:#fff;
+  filter:drop-shadow(0 1px 0 rgba(120,50,0,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.6));
+}
+.art .back:hover{filter:brightness(1.07)}
+.art .back:active{transform:scale(.97)}

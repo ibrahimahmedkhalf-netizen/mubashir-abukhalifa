@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, MessageSquareWarning, Phone } from "lucide-react";
 import { getDataAdapter } from "@/lib/storage";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ContactPage() {
   const db = await getDataAdapter().readAll();

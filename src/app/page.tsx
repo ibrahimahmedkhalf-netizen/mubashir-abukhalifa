@@ -25,13 +25,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { LazyVideoPlayer } from "@/components/LazyVideoPlayer";
 import { FacebookPageWidget } from "@/components/FacebookPageWidget";
 import { SocialLogo } from "@/components/SocialIcons";
-import { getCurrentUser } from "@/lib/auth";
 import { ActivitySlider } from "@/components/ActivitySlider";
+import { OwnerVisitorCard } from "@/components/OwnerVisitorCard";
 import sliderFallback from "../../data/slider-items.json";
 import { pickSliderItems } from "@/lib/activity-slider";
-import { cookies } from "next/headers";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [db, weather, economy] = await Promise.all([
@@ -98,9 +97,6 @@ export default async function HomePage() {
     };
   }).legacy;
   const slides = legacy?.slides || [];
-  const currentUser = await getCurrentUser();
-  const ownerCookie = (await cookies()).get("ak_owner")?.value === "1";
-  const isOwner = currentUser?.role === "admin" || (ownerCookie && Boolean(currentUser));
   const talents = legacy?.talents?.items || [];
 
   const publicNews = db.news.filter((a) => !(a as unknown as { legacyArchived?: boolean }).legacyArchived);
@@ -253,21 +249,7 @@ export default async function HomePage() {
 
           {/* 4 بطاقات مؤشرات حية جنباً إلى جنب في أسفل الهيرو */}
           <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-            {isOwner && (
-              <Link
-                href="/admin"
-                className="rounded-2xl bg-[#D4AF37]/15 backdrop-blur-md border border-[#D4AF37]/60 p-3.5 sm:p-4 hover:border-[#D4AF37] transition-colors"
-              >
-                <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
-                  <Eye className="w-4 h-4 shrink-0" />
-                  <span>عدد زوار المنصة</span>
-                </div>
-                <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
-                  {Number(db.settings.visitsCount || 0).toLocaleString("ar-EG")}
-                </div>
-                <div className="text-[11px] text-slate-300 mt-0.5">ظاهر لك وحدك</div>
-              </Link>
-            )}
+            <OwnerVisitorCard />
             {/* 1. الطقس */}
             <Link
               href="/weather"

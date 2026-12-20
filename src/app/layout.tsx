@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function RootLayout({
   children,

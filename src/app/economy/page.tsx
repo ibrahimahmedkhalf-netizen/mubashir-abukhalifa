@@ -3,7 +3,7 @@ import { getLiveEconomy } from "@/lib/live-data";
 import { getDataAdapter } from "@/lib/storage";
 import { formatArabicDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function EconomyPage() {
   const [economy, db] = await Promise.all([getLiveEconomy(), getDataAdapter().readAll()]);

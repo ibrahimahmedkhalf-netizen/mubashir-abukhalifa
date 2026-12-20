@@ -1,0 +1,38 @@
+/* talents-vid-20261218.css — مشغل فيديو الموهبة وزر الصفحة الشخصية داخل كارت الموهبة.
+   ألوان المنصة: دهبي #ffd24a وكحلي #0d1b31. مفيش أي قاعدة قديمة اتغيرت. */
+.tl-vid {
+  position: relative; margin-top: 10px; border-radius: 14px; overflow: hidden;
+  background: #0d1b31; border: 1px solid rgba(255, 255, 255, .14); aspect-ratio: 16 / 9;
+}
+.tl-vid .tl-vid-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .94; }
+.tl-vid.fb { background: radial-gradient(120% 130% at 50% 0%, #16273f, #0d1b31 72%); }
+.tl-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tl-vid-play {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; border: 0; cursor: pointer; color: #fff; font-size: .84rem; font-weight: 900;
+  background: linear-gradient(180deg, rgba(6, 14, 26, .16), rgba(6, 14, 26, .60));
+}
+.tl-vid-play svg {
+  width: 46px; height: 46px; padding: 12px; border-radius: 999px; color: #3a2c00;
+  background: linear-gradient(150deg, #ffe98a, #ffd24a 60%, #e8b000);
+  box-shadow: 0 8px 22px rgba(246, 197, 20, .34);
+}
+.tl-vid.playing .tl-vid-play { display: none; }
+.tl-vid-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 14px;
+  border-radius: 12px; border: 1px solid rgba(255, 210, 74, .5); background: rgba(255, 210, 74, .10);
+  color: #ffe9a8; font-size: .84rem; font-weight: 800; text-decoration: none;
+}
+.tl-cta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.tl-cta .more { flex: 1 1 140px; margin: 0; }
+.tl-page-btn {
+  flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 42px; padding: 9px 13px; border-radius: 12px; text-decoration: none;
+  border: 1px solid rgba(255, 210, 74, .55); background: rgba(255, 210, 74, .12);
+  color: #ffe9a8; font-size: .84rem; font-weight: 800; line-height: 1.3;
+}
+.tl-page-btn.lg { flex: 0 0 auto; margin: 6px 0; }
+#dir-modal-body .tl-vid { max-width: 560px; margin: 12px auto; }
+@media (max-width: 430px) {
+  .tl-cta .more, .tl-page-btn { flex: 1 1 100%; }
+}

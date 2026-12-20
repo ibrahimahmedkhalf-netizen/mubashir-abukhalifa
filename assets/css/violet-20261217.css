@@ -1,0 +1,44 @@
+/* violet-20261217.css — بالِت بنفسجي على الرئيسية بس: أزرق أقل بكتير، بنفسجي أكتر.
+   الذهبي زي ما هو، والنصوص البيضا زي ما هي، مفيش أي تغيير في المقاسات أو الترتيب. */
+:root{
+  --line:rgba(160,132,255,.26);
+  --h2-line:rgba(160,132,255,.26);
+  --card:#221247;
+  --th-line:rgba(160,132,255,.26);
+  --th-line-2:rgba(160,132,255,.44);
+}
+body{
+  background:
+    radial-gradient(900px 480px at 85% -60px, rgba(128,82,226,.42), transparent 70%),
+    radial-gradient(700px 400px at 0% 30%, rgba(152,96,255,.20), transparent 70%),
+    linear-gradient(180deg,#0B0722 0%,#150C33 55%,#0B0722 100%);
+}
+/* الهيدر الملكي: بنفسجي بدل الكحلي الأزرق */
+.hero.royal{
+  background:
+    radial-gradient(760px 460px at 50% -14%, rgba(112,64,202,.48), transparent 66%),
+    radial-gradient(620px 380px at 104% 14%, rgba(152,92,255,.30), transparent 72%),
+    linear-gradient(180deg,#170C3C 0%,#251556 34%,#3C2382 78%, rgba(9,5,28,0) 100%);
+}
+/* الكروت والأقسام */
+.card{background:linear-gradient(165deg,rgba(78,46,158,.88),rgba(50,28,106,.90));border-color:rgba(160,132,255,.30)}
+.area-cats{background:rgba(120,72,210,.22);border-color:rgba(160,132,255,.26)}
+.ad{background:rgba(120,72,210,.18);border-color:rgba(160,132,255,.26)}
+.sf-issue{background:linear-gradient(180deg,rgba(120,72,210,.24),rgba(80,50,160,.16));border-color:rgba(246,197,60,.26)}
+.slideshow{background:#221247;border-color:rgba(246,197,20,.35)}
+.pn-hero,.pn-row{background:#221247;border-color:rgba(160,132,255,.28)}
+.pn-hero-media{background:linear-gradient(135deg,#1A0F3E,#3C2382)}
+.vid-card,.ad-card,.ad-card.promo{background:linear-gradient(160deg,#2C1A60,#180E3A)}
+.h2-cta{background:linear-gradient(160deg,#2F1C68,#4E31AC);border-color:rgba(246,197,20,.28)}
+.h2-wrap{--h2-surf:linear-gradient(165deg,rgba(78,46,158,.88),rgba(50,28,106,.90))}
+.h2-tile .h2-im,.h2-card .h2-th,.h2-empty .h2-im{background:linear-gradient(160deg,#1C1044,#3C2382)!important}
+.site-footer{background:linear-gradient(180deg,rgba(62,38,126,.80),rgba(20,12,48,.94));border-top-color:rgba(160,132,255,.26)}
+.tabbar,.mb-nav{background:rgba(20,12,48,.96);border-top-color:rgba(160,132,255,.28)}
+a{color:#C2B2FF}
+/* طبقة بنفسجي فوق صورة الترويسة نفسها (الصورة أزرقها كتير) — الصورة تفضل باينة، واللون يروح للبنفسجي */
+body.hv-b .hero.royal{
+  --hero-scrim:linear-gradient(180deg, rgba(72,38,148,.52) 0%, rgba(56,28,118,.46) 38%, rgba(34,17,78,.52) 72%, rgba(14,7,36,.60) 100%);
+}
+body.hv-a .hero.royal{
+  --hero-scrim:linear-gradient(180deg, rgba(72,38,148,.50) 0%, rgba(34,17,78,.55) 100%);
+}
