@@ -37,6 +37,18 @@
       ],
       "active": true,
       "createdAt": "2026-12-20T08:10:48.738Z"
+    },
+    {
+      "id": "usr-mxvkl5es-42qh3",
+      "name": "مستخدم اختبار",
+      "email": "qa-user@abukhalifa.test",
+      "phone": "01000000998",
+      "passwordHash": "d95503be5652852e20ad1f29f49474d9:46806bb7ab10f4b6eaee1bdbd992918aa7d81cbd481c25ce30db367d3e7f50ad58929162a353085cf912fc2241a0ec797daf5ea6197580518c5c2cf2607f0522",
+      "staffVisiblePassword": "QaUser-2026x",
+      "role": "editor",
+      "permissions": [],
+      "active": true,
+      "createdAt": "2026-12-20T08:14:17.764Z"
     }
   ],
   "categories": [
