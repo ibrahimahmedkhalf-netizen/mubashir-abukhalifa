@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDataAdapter } from "@/lib/storage";
 import { getCurrentUser, hasPermission } from "@/lib/auth";
+import { logAdmin } from "@/lib/admin-log";
 import { makeId, makeSlug } from "@/lib/utils";
 import { NewsArticle } from "@/types";
 
@@ -101,6 +102,7 @@ export async function POST(req: NextRequest) {
       return { db, result: article };
     });
 
+    await logAdmin("نشر خبر", created.title || created.id);
     return NextResponse.json({ article: created }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "تعذر نشر الخبر" }, { status: 500 });

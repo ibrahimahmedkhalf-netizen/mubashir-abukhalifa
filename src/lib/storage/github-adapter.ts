@@ -57,6 +57,11 @@ export class GitHubAdapter implements DataAdapter {
     return { data: JSON.parse(decoded) as DatabaseSchema, sha: json.sha };
   }
 
+  /** بيمسح كاش القراءة — للصفحات اللي لازم تشوف آخر كتابة فورًا (السجل). */
+  clearCache() {
+    readCache = null;
+  }
+
   async readAll(): Promise<DatabaseSchema> {
     if (readCache && Date.now() - readCache.at < READ_TTL_MS) {
       return readCache.data;

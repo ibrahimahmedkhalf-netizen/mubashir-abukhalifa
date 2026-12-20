@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDataAdapter } from "@/lib/storage";
 import { getCurrentUser, hasPermission } from "@/lib/auth";
+import { logAdmin } from "@/lib/admin-log";
 import { NewsArticle } from "@/types";
 
 export async function GET(
@@ -48,6 +49,7 @@ export async function PATCH(
       };
       return { db, result: db.news[idx] };
     });
+    await logAdmin("تعديل خبر", updated.title || updated.id);
     return NextResponse.json({ article: updated });
   } catch {
     return NextResponse.json({ error: "تعذر تحديث الخبر" }, { status: 500 });
@@ -69,5 +71,6 @@ export async function DELETE(
     return { db, result: true };
   });
 
+  await logAdmin("مسح خبر", id);
   return NextResponse.json({ ok: true });
 }

@@ -30,7 +30,9 @@ async function guard() {
 export async function GET() {
   const denied = await guard();
   if (denied) return denied;
-  const db = await getDataAdapter().readAll();
+  const adapter0 = getDataAdapter();
+  (adapter0 as unknown as { clearCache?: () => void }).clearCache?.();
+  const db = await adapter0.readAll();
   const items = (db as unknown as LegacyShape).legacy?.talents?.items || [];
   return NextResponse.json({ items });
 }

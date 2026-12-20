@@ -15,7 +15,9 @@ async function guard() {
 export async function GET() {
   const denied = await guard();
   if (denied) return denied;
-  const db = await getDataAdapter().readAll();
+  const adapter = getDataAdapter();
+  (adapter as unknown as { clearCache?: () => void }).clearCache?.();
+  const db = await adapter.readAll();
   return NextResponse.json({ log: readLog(db), removals: readRemovals(db) });
 }
 
