@@ -8931,6 +8931,17 @@
         "phone": "01000000000",
         "status": "open"
       }
+    ],
+    "adminLog": [
+      {
+        "id": "log-mxvx5hdh-c93y",
+        "at": "2026-12-20T14:06:01.781Z",
+        "byName": "حساب اختبار الأدمن",
+        "byId": "usr-mxvkgo4i-fbd1v",
+        "action": "طلب شيل جديد",
+        "target": "اختبار QA — طلب شيل",
+        "note": "سجّله: حساب اختبار الأدمن"
+      }
     ]
   },
   "ratings": []
