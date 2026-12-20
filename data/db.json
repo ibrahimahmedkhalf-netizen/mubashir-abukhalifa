@@ -437,7 +437,7 @@
       "tiktokUrl": "",
       "websiteUrl": "",
       "notes": "",
-      "status": "pending",
+      "status": "approved",
       "isVerified": false,
       "declarationAccepted": true,
       "declarationAcceptedAt": "2026-12-20T08:14:07.380Z",
@@ -445,7 +445,7 @@
       "isPinned": false,
       "views": 0,
       "createdAt": "2026-12-20T08:14:07.380Z",
-      "updatedAt": "2026-12-20T08:14:07.380Z"
+      "updatedAt": "2026-12-20T08:14:11.378Z"
     },
     {
       "id": "other-5",
@@ -5198,6 +5198,17 @@
   ],
   "complaints": [],
   "notifications": [
+    {
+      "id": "ntf-mxvkl0nm-1uap0",
+      "title": "تمت الموافقة على مشروعك",
+      "body": "تمت الموافقة على نشر مشروع «مشروع اختبار الجاهزية» وأصبح ظاهراً الآن في دليل أبو خليفة.",
+      "type": "project_approved",
+      "target": "user",
+      "targetUserId": "usr-mxvkgo4i-fbd1v",
+      "linkUrl": "/directory/prj-mxvkkxn0-2k0j9",
+      "readByUserIds": [],
+      "createdAt": "2026-12-20T08:14:11.378Z"
+    },
     {
       "id": "ntf-mxvkkxn0-c5f5m",
       "title": "طلب مشروع جديد للمراجعة",
