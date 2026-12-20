@@ -118,7 +118,7 @@ export default function StudioPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <section data-mb-theme="brand" className="mb-section max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl bg-[#0A192F] text-[#F5D061] flex items-center justify-center">
           <Frame className="w-6 h-6" />
@@ -196,6 +196,6 @@ export default function StudioPage() {
           </ul>
         )}
       </div>
-    </div>
+    </section>
   );
 }

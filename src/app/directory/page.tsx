@@ -97,7 +97,7 @@ export default async function DirectoryPage({
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-[#0A192F] text-[#F5D061] flex items-center justify-center">
@@ -262,6 +262,6 @@ export default async function DirectoryPage({
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }

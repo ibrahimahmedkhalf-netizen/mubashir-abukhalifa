@@ -45,7 +45,7 @@ export default function InstallPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <section data-mb-theme="brand" className="mb-section max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="rounded-3xl bg-gradient-to-br from-[#0A192F] to-[#143360] text-white p-8 border border-[#D4AF37]/40 text-center space-y-5 shadow-xl">
         <img
           src={appIconUrl}
@@ -122,6 +122,6 @@ export default function InstallPage() {
           </ol>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

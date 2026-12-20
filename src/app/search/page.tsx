@@ -77,7 +77,7 @@ export default async function SearchPage({
   const total = projects.length + news.length + daleel.length + crafts.length;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <section data-mb-theme="lilac" className="mb-section max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl bg-[#0A192F] text-[#F5D061] flex items-center justify-center shrink-0">
           <SearchIcon className="w-5 h-5" />
@@ -208,6 +208,6 @@ export default async function SearchPage({
           </Link>
         </section>
       )}
-    </div>
+    </section>
   );
 }

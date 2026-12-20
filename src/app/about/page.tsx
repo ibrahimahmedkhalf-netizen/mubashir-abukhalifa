@@ -3,7 +3,7 @@ import { MapPin, Newspaper, ShieldCheck, Store } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <section data-mb-theme="brand" className="mb-section max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="rounded-3xl bg-[#0A192F] text-white p-8 border border-[#D4AF37]/40 space-y-3">
         <h1 className="text-3xl font-black text-[#F5D061]">من نحن — مباشر من أبو خليفة</h1>
         <p className="text-slate-200 leading-relaxed">
@@ -50,6 +50,6 @@ export default function AboutPage() {
           تواصل معنا
         </Link>
       </div>
-    </div>
+    </section>
   );
 }

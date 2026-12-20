@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Mail, MapPin, MessageSquareWarning, Phone } from "lucide-react";
 import { getDataAdapter } from "@/lib/storage";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
   const db = await getDataAdapter().readAll();
   const { settings } = db;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <section data-mb-theme="brand" className="mb-section max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <h1 className="text-3xl font-black">اتصل بنا</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -61,6 +61,6 @@ export default async function ContactPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

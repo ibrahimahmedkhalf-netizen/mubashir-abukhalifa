@@ -13,23 +13,15 @@ import {
   Star,
 } from "lucide-react";
 import { getDataAdapter } from "@/lib/storage";
+import { recordProjectView } from "@/lib/analytics";
+import { getCurrentUser, hasPermission } from "@/lib/auth";
 import { isProjectOpenNow } from "@/lib/utils";
 import { DynamicMap } from "@/components/MapLoader";
 import { ProjectReviews } from "@/components/ProjectReviews";
 import { ShareButtons } from "@/components/ShareButtons";
 import { SocialLogo } from "@/components/SocialIcons";
-import { ViewPing } from "@/components/ViewPing";
 
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  try {
-    const db = await getDataAdapter().readAll();
-    return db.projects.filter((p) => p.status === "approved").map((p) => ({ id: p.id }));
-  } catch {
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 export default async function ProjectDetailPage({
   params,
@@ -37,17 +29,26 @@ export default async function ProjectDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const user = await getCurrentUser();
 
   const db = await getDataAdapter().readAll();
   const project = db.projects.find((p) => p.id === id);
   if (!project) notFound();
-  if (project.status !== "approved") notFound();
+
+  const canViewUnapproved =
+    project.ownerId === user?.id || hasPermission(user, "manage_projects");
+  if (project.status !== "approved" && !canViewUnapproved) {
+    notFound();
+  }
+
+  if (project.status === "approved") {
+    await recordProjectView(id);
+  }
 
   const openNow = isProjectOpenNow(project.workingHours);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-      <ViewPing kind="project" id={project.id} />
+    <section data-mb-theme="lilac" className="mb-section max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <Link
         href="/directory"
         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline"
@@ -313,6 +314,6 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

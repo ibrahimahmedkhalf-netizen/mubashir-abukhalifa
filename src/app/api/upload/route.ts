@@ -63,6 +63,8 @@ export async function POST(req: NextRequest) {
             Authorization: `Bearer ${token}`,
             Accept: "application/vnd.github+json",
             "Content-Type": "application/json",
+            /* جيتهاب بيرفض الطلبات من غير User-Agent (403 administrative rules) */
+            "User-Agent": "abu-khalifa-live/1.0",
           },
           body: JSON.stringify({
             message: `chore(uploads): add ${safeName}`,

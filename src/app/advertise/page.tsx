@@ -70,7 +70,7 @@ export default function AdvertisePage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <section data-mb-theme="brand" className="mb-section max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="w-14 h-14 rounded-2xl bg-[#0A192F] text-[#F5D061] flex items-center justify-center mx-auto">
           <Megaphone className="w-7 h-7" />
@@ -219,6 +219,6 @@ export default function AdvertisePage() {
           </button>
         </form>
       )}
-    </div>
+    </section>
   );
 }

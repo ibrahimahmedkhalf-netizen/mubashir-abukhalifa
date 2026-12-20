@@ -88,7 +88,7 @@ export default function CityGalleryPage() {
     activeCat === "الكل" ? items : items.filter((m) => (m.category || "عام") === activeCat);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <section data-mb-theme="teal" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* العنوان */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -271,6 +271,6 @@ export default function CityGalleryPage() {
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

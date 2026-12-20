@@ -27,7 +27,7 @@ export default async function CraftsmenPage({
   const totalSpecs = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <section data-mb-theme="teal" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl bg-[#0A192F] text-[#F5D061] flex items-center justify-center">
           <Hammer className="w-6 h-6" />
@@ -136,6 +136,6 @@ export default async function CraftsmenPage({
           سجّل نشاطك
         </Link>
       </div>
-    </div>
+    </section>
   );
 }

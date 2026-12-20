@@ -89,7 +89,7 @@ export default function ComplaintsPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <section data-mb-theme="slate-rose" className="mb-section max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-2xl bg-[#DC2626] text-white flex items-center justify-center">
           <MessageSquareWarning className="w-6 h-6" />
@@ -257,6 +257,6 @@ export default function ComplaintsPage() {
           </div>
         </section>
       )}
-    </div>
+    </section>
   );
 }

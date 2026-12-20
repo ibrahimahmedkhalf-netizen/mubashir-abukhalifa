@@ -120,7 +120,7 @@ const SECTIONS: Section[] = [
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <section data-mb-theme="brand" className="mb-section max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-2xl bg-[#D4AF37] text-[#0A192F] flex items-center justify-center shrink-0">
           <ShieldCheck className="w-6 h-6" />
@@ -180,6 +180,6 @@ export default function PrivacyPage() {
           واتساب الإدارة: ٠١٠٠ ٦٧٩ ٢٧٢٧
         </p>
       </div>
-    </div>
+    </section>
   );
 }

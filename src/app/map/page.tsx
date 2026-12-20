@@ -45,7 +45,7 @@ function MapContent() {
   }, [projects, category, q]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <section data-mb-theme="midnight" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2.5">
@@ -163,7 +163,7 @@ function MapContent() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

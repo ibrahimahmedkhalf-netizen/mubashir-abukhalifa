@@ -2,21 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Calendar, Eye, Megaphone, User } from "lucide-react";
 import { getDataAdapter } from "@/lib/storage";
+import { recordNewsView } from "@/lib/analytics";
 import { formatArabicDate } from "@/lib/utils";
 import { ShareButtons } from "@/components/ShareButtons";
 import { NewsCard } from "@/components/NewsCard";
-import { ViewPing } from "@/components/ViewPing";
 
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  try {
-    const db = await getDataAdapter().readAll();
-    return db.news.map((n) => ({ id: n.id }));
-  } catch {
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 export default async function NewsDetailPage({
   params,
@@ -25,6 +16,7 @@ export default async function NewsDetailPage({
 }) {
   const { id } = await params;
 
+  await recordNewsView(id);
   const db = await getDataAdapter().readAll();
 
   const article = db.news.find((n) => n.id === id);
@@ -39,8 +31,7 @@ export default async function NewsDetailPage({
   );
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-      <ViewPing kind="news" id={article.id} />
+    <section data-mb-theme="midnight" className="mb-section max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       <Link
         href="/news"
         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A192F] dark:text-[#F5D061] hover:underline"
@@ -145,6 +136,6 @@ export default async function NewsDetailPage({
           </div>
         </section>
       )}
-    </div>
+    </section>
   );
 }

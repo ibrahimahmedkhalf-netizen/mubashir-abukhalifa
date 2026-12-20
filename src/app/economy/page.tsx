@@ -3,7 +3,7 @@ import { getLiveEconomy } from "@/lib/live-data";
 import { getDataAdapter } from "@/lib/storage";
 import { formatArabicDate } from "@/lib/utils";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function EconomyPage() {
   const [economy, db] = await Promise.all([getLiveEconomy(), getDataAdapter().readAll()]);
@@ -14,7 +14,7 @@ export default async function EconomyPage() {
   const minUsd = Math.min(...points.map((p) => p.usdEgp), maxUsd);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <section data-mb-theme="violet-gold" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2.5">
@@ -226,6 +226,6 @@ export default async function EconomyPage() {
           </div>
         </section>
       )}
-    </div>
+    </section>
   );
 }

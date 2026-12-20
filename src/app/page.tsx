@@ -251,114 +251,8 @@ export default async function HomePage() {
 
           </div>
 
-          {/* 4 بطاقات مؤشرات حية جنباً إلى جنب في أسفل الهيرو */}
-          <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-            {isOwner && (
-              <Link
-                href="/admin"
-                className="rounded-2xl bg-[#D4AF37]/15 backdrop-blur-md border border-[#D4AF37]/60 p-3.5 sm:p-4 hover:border-[#D4AF37] transition-colors"
-              >
-                <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
-                  <Eye className="w-4 h-4 shrink-0" />
-                  <span>عدد زوار المنصة</span>
-                </div>
-                <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
-                  {Number(db.settings.visitsCount || 0).toLocaleString("ar-EG")}
-                </div>
-                <div className="text-[11px] text-slate-300 mt-0.5">ظاهر لك وحدك</div>
-              </Link>
-            )}
-            {/* 1. الطقس */}
-            <Link
-              href="/weather"
-              data-mb-theme="midnight"
-              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors flex items-center justify-between gap-2"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
-                  <CloudSun className="w-4 h-4 shrink-0" />
-                  <span className="truncate">طقس أبو خليفة</span>
-                </div>
-                <div className="mt-1.5 font-extrabold text-sm sm:text-base text-white truncate">
-                  {weather.sourceStatus === "unavailable" ? "غير متاح" : weather.conditionAr}
-                </div>
-                <div className="text-[11px] text-slate-300 mt-0.5 truncate">
-                  {weather.sourceStatus !== "unavailable"
-                    ? `رطوبة ${weather.humidity}% • رياح ${weather.windSpeedKmh} كم/س`
-                    : "تعذر الاتصال"}
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-black text-[#F5D061] shrink-0">
-                {weather.sourceStatus === "unavailable" ? "--" : `${weather.currentTemp}°`}
-              </div>
-            </Link>
-
-            {/* 2. الذهب */}
-            <Link
-              href="/economy"
-              data-mb-theme="violet-gold"
-              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
-            >
-              <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
-                <Coins className="w-4 h-4 shrink-0" />
-                <span>ذهب عيار 21</span>
-              </div>
-              <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
-                {economy.gold ? `${economy.gold.karat21Egp.toLocaleString("ar-EG")} ج` : "غير متاح"}
-              </div>
-              <div className="text-[11px] text-slate-300 mt-0.5">
-                {economy.sourceStatus === "live"
-                  ? "مباشر"
-                  : economy.sourceStatus === "cached"
-                  ? "آخر تحديث"
-                  : "غير متصل"}
-              </div>
-            </Link>
-
-            {/* 3. الدولار */}
-            <Link
-              href="/economy"
-              data-mb-theme="violet-gold"
-              className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
-            >
-              <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
-                <DollarSign className="w-4 h-4 shrink-0" />
-                <span>الدولار (USD)</span>
-              </div>
-              <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
-                {usdRate ? `${usdRate} ج` : "غير متاح"}
-              </div>
-              <div className="text-[11px] text-slate-300 mt-0.5">
-                {economy.sourceStatus === "live" ? "سعر الصرف الرسمي" : "اضغط للتفاصيل"}
-              </div>
-            </Link>
-
-            {/* 4. بورصة الدواجن */}
-            <Link
-              href="/economy#poultry"
-              className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
-            >
-              <div className="flex items-center gap-1.5 text-xs text-amber-300 font-bold">
-                <Drumstick className="w-4 h-4 shrink-0" />
-                <span>بورصة الدواجن</span>
-              </div>
-              <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
-                {db.settings.poultryPrices?.whiteChickenEgp?.trim()
-                  ? `${db.settings.poultryPrices.whiteChickenEgp} ج`
-                  : "اضغط للتفاصيل"}
-              </div>
-              <div className="text-[11px] text-slate-300 mt-0.5 truncate">
-                {db.settings.poultryPrices?.whiteChickenEgp?.trim()
-                  ? "كيلو الفراخ البيضاء"
-                  : "أسعار الدواجن والبيض اليوم"}
-              </div>
-            </Link>
-          </div>
         </div>
       </section>
-
-      {/* سلايدر الأنشطة — بعد كروت المعلومات مباشرة */}
-      <ActivitySlider items={sliderItems} />
 
       {/* بتدور على إيه؟ — بحث سريع */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6">
@@ -380,6 +274,115 @@ export default async function HomePage() {
             </button>
           </div>
         </form>
+      </section>
+
+      {/* سلايدر الأنشطة — بعد كروت المعلومات مباشرة */}
+      <ActivitySlider items={sliderItems} />
+
+      {/* أسعار وطقس اليوم */}
+      <section data-mb-theme="violet-gold" className="mb-section max-w-7xl mx-auto sm:px-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {isOwner && (
+            <Link
+              href="/admin"
+              className="rounded-2xl bg-[#D4AF37]/15 backdrop-blur-md border border-[#D4AF37]/60 p-3.5 sm:p-4 hover:border-[#D4AF37] transition-colors"
+            >
+              <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
+                <Eye className="w-4 h-4 shrink-0" />
+                <span>عدد زوار المنصة</span>
+              </div>
+              <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
+                {Number(db.settings.visitsCount || 0).toLocaleString("ar-EG")}
+              </div>
+              <div className="text-[11px] text-slate-300 mt-0.5">ظاهر لك وحدك</div>
+            </Link>
+          )}
+          {/* 1. الطقس */}
+          <Link
+            href="/weather"
+            data-mb-theme="midnight"
+            className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors flex items-center justify-between gap-2"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
+                <CloudSun className="w-4 h-4 shrink-0" />
+                <span className="truncate">طقس أبو خليفة</span>
+              </div>
+              <div className="mt-1.5 font-extrabold text-sm sm:text-base text-white truncate">
+                {weather.sourceStatus === "unavailable" ? "غير متاح" : weather.conditionAr}
+              </div>
+              <div className="text-[11px] text-slate-300 mt-0.5 truncate">
+                {weather.sourceStatus !== "unavailable"
+                  ? `رطوبة ${weather.humidity}% • رياح ${weather.windSpeedKmh} كم/س`
+                  : "تعذر الاتصال"}
+              </div>
+            </div>
+            <div className="text-2xl sm:text-3xl font-black text-[#F5D061] shrink-0">
+              {weather.sourceStatus === "unavailable" ? "--" : `${weather.currentTemp}°`}
+            </div>
+          </Link>
+
+          {/* 2. الذهب */}
+          <Link
+            href="/economy"
+            data-mb-theme="violet-gold"
+            className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
+          >
+            <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
+              <Coins className="w-4 h-4 shrink-0" />
+              <span>ذهب عيار 21</span>
+            </div>
+            <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
+              {economy.gold ? `${economy.gold.karat21Egp.toLocaleString("ar-EG")} ج` : "غير متاح"}
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              {economy.sourceStatus === "live"
+                ? "مباشر"
+                : economy.sourceStatus === "cached"
+                ? "آخر تحديث"
+                : "غير متصل"}
+            </div>
+          </Link>
+
+          {/* 3. الدولار */}
+          <Link
+            href="/economy"
+            data-mb-theme="violet-gold"
+            className="ak-hero-card rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
+          >
+            <div className="flex items-center gap-1.5 text-xs text-[#F5D061] font-bold">
+              <DollarSign className="w-4 h-4 shrink-0" />
+              <span>الدولار (USD)</span>
+            </div>
+            <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
+              {usdRate ? `${usdRate} ج` : "غير متاح"}
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5">
+              {economy.sourceStatus === "live" ? "سعر الصرف الرسمي" : "اضغط للتفاصيل"}
+            </div>
+          </Link>
+
+          {/* 4. بورصة الدواجن */}
+          <Link
+            href="/economy#poultry"
+            className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 hover:border-[#D4AF37]/60 transition-colors"
+          >
+            <div className="flex items-center gap-1.5 text-xs text-amber-300 font-bold">
+              <Drumstick className="w-4 h-4 shrink-0" />
+              <span>بورصة الدواجن</span>
+            </div>
+            <div className="mt-1.5 text-xl sm:text-2xl font-black text-white">
+              {db.settings.poultryPrices?.whiteChickenEgp?.trim()
+                ? `${db.settings.poultryPrices.whiteChickenEgp} ج`
+                : "اضغط للتفاصيل"}
+            </div>
+            <div className="text-[11px] text-slate-300 mt-0.5 truncate">
+              {db.settings.poultryPrices?.whiteChickenEgp?.trim()
+                ? "كيلو الفراخ البيضاء"
+                : "أسعار الدواجن والبيض اليوم"}
+            </div>
+          </Link>
+        </div>
       </section>
 
       {/* 2. أحدث أخبار المدينة + الأكثر قراءة */}
@@ -484,7 +487,7 @@ export default async function HomePage() {
       </section>
 
       {/* قسم متابعة صفحة أبو خليفة على فيسبوك (بحجم الهاتف) */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6">
+      <section data-mb-theme="brand" className="mb-section max-w-7xl mx-auto px-3 sm:px-6">
         <div className="rounded-3xl bg-gradient-to-br from-[#0A192F] via-[#0F2442] to-[#081528] text-white border border-[#D4AF37]/40 p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center shadow-xl">
           <div className="lg:col-span-6 space-y-5 text-center lg:text-right">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/50 text-sky-300 text-xs font-bold">
@@ -530,62 +533,40 @@ export default async function HomePage() {
       </section>
 
       {/* 3. الإعلانات المحلية المعتمدة */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        {activeBannerAds.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {activeBannerAds.slice(0, 2).map((ad) => (
-              <a
-                key={ad.id}
-                href={ad.targetUrl || "/directory"}
-                target={ad.targetUrl?.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="rounded-3xl bg-gradient-to-l from-[#0A192F] to-[#132F57] text-white p-7 sm:p-10 border border-[#D4AF37]/60 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-8 hover:shadow-xl transition-shadow min-h-[240px]"
-              >
-                <div className="flex-1 text-center sm:text-right">
-                  <span className="text-[11px] px-2.5 py-1 rounded bg-[#D4AF37] text-[#0A192F] font-bold">
-                    إعلان مميز
-                  </span>
-                  <h3 className="font-black text-2xl sm:text-3xl mt-3">{ad.businessName}</h3>
-                  {ad.notes && <p className="text-sm text-slate-300 mt-2 leading-relaxed">{ad.notes}</p>}
-                </div>
-                {ad.bannerUrl && (
-                  <img
-                    src={ad.bannerUrl}
-                    alt={ad.businessName}
-                    className="w-full sm:w-64 h-40 sm:h-52 object-cover rounded-2xl shrink-0 border border-white/10"
-                  />
-                )}
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl bg-gradient-to-l from-[#0A192F] via-[#112A4E] to-[#0A192F] text-white p-8 sm:p-10 border border-[#D4AF37]/40 flex flex-col sm:flex-row items-center justify-between gap-5 min-h-[200px]">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/20 flex items-center justify-center text-[#F5D061] shrink-0">
-                <Megaphone className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-extrabold text-lg sm:text-xl">
-                  مساحة إعلانية محلية — أعلن لمشروعك في أبو خليفة
-                </h3>
-                <p className="text-sm text-slate-300 mt-1">
-                  اوصل لآلاف من أهالي مدينة أبو خليفة يومياً عبر الباقات الإعلانية المميزة.
-                </p>
-              </div>
+      {activeBannerAds.length > 0 && (
+        <section data-mb-theme="brand" className="mb-section max-w-7xl mx-auto sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {activeBannerAds.slice(0, 2).map((ad) => (
+                <a
+                  key={ad.id}
+                  href={ad.targetUrl || "/directory"}
+                  target={ad.targetUrl?.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="rounded-3xl bg-gradient-to-l from-[#0A192F] to-[#132F57] text-white p-7 sm:p-10 border border-[#D4AF37]/60 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-8 hover:shadow-xl transition-shadow min-h-[240px]"
+                >
+                  <div className="flex-1 text-center sm:text-right">
+                    <span className="text-[11px] px-2.5 py-1 rounded bg-[#D4AF37] text-[#0A192F] font-bold">
+                      إعلان مميز
+                    </span>
+                    <h3 className="font-black text-2xl sm:text-3xl mt-3">{ad.businessName}</h3>
+                    {ad.notes && <p className="text-sm text-slate-300 mt-2 leading-relaxed">{ad.notes}</p>}
+                  </div>
+                  {ad.bannerUrl && (
+                    <img
+                      src={ad.bannerUrl}
+                      alt={ad.businessName}
+                      className="w-full sm:w-64 h-40 sm:h-52 object-cover rounded-2xl shrink-0 border border-white/10"
+                    />
+                  )}
+                </a>
+              ))}
             </div>
-            <Link
-              href="/advertise"
-              className="shrink-0 px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F5D061] text-[#0A192F] font-extrabold text-sm transition-colors"
-            >
-              اسعار الباقات الإعلانية
-            </Link>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {/* 4. المشروعات المميزة */}
       {featuredProjects.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <section data-mb-theme="violet-gold" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-6 h-6 text-[#D4AF37]" />
@@ -762,7 +743,7 @@ export default async function HomePage() {
       {/* ===== البلوكات الناقصة من الرئيسية (اتضافت زي ما هي في الحي) ===== */}
 
       {/* أ. المناطق والاختصارات */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <section data-mb-theme="midnight" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center gap-2.5">
           <MapPin className="w-6 h-6 text-[#D4AF37]" />
           <h2 className="text-2xl sm:text-3xl font-black">اختار منطقتك</h2>
@@ -793,7 +774,7 @@ export default async function HomePage() {
       </section>
 
       {/* ب. أحدث ما اتضاف */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-6 h-6 text-[#D4AF37]" />
@@ -812,7 +793,7 @@ export default async function HomePage() {
 
       {/* ج. أطباء ومعامل وصيدليات */}
       {healthProjects.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+        <section data-mb-theme="teal" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Store className="w-6 h-6 text-[#D4AF37]" />
@@ -832,7 +813,7 @@ export default async function HomePage() {
 
       {/* د. محلات وخدمات */}
       {shopProjects.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+        <section data-mb-theme="midnight" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Store className="w-6 h-6 text-[#D4AF37]" />
@@ -852,7 +833,7 @@ export default async function HomePage() {
 
       {/* هـ. أحدث الإعلانات */}
       {activeBannerAds.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+        <section data-mb-theme="brand" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Megaphone className="w-6 h-6 text-[#D4AF37]" />
@@ -885,7 +866,7 @@ export default async function HomePage() {
       )}
 
       {/* و. جولة في المنصة */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <section data-mb-theme="lilac" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center gap-2.5">
           <Sparkles className="w-6 h-6 text-[#D4AF37]" />
           <h2 className="text-2xl sm:text-3xl font-black">جولة في المنصة</h2>
@@ -913,7 +894,7 @@ export default async function HomePage() {
       </section>
 
       {/* ز. كل الأقسام */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <section data-mb-theme="brand" className="mb-section max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
         <div className="flex items-center gap-2.5">
           <Store className="w-6 h-6 text-[#D4AF37]" />
           <h2 className="text-2xl sm:text-3xl font-black">كل الأقسام</h2>
@@ -932,7 +913,7 @@ export default async function HomePage() {
       </section>
 
       {/* ح. عن التطبيق */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section data-mb-theme="brand" className="mb-section max-w-7xl mx-auto px-4 sm:px-6">
         <div className="rounded-3xl bg-gradient-to-l from-[#0A192F] via-[#112A4E] to-[#0A192F] text-white p-6 sm:p-8 border border-[#D4AF37]/40 space-y-3">
           <h2 className="text-2xl font-black text-[#F5D061]">عن التطبيق</h2>
           <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
@@ -954,7 +935,7 @@ export default async function HomePage() {
       </section>
 
       {/* ط. ثبّت المنصة على موبايلك */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section data-mb-theme="violet-gold" className="mb-section max-w-7xl mx-auto px-4 sm:px-6">
         <div className="rounded-3xl bg-white dark:bg-[#0D1C33] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 mb-panel">
           <div className="text-center sm:text-right">
             <h2 className="text-xl sm:text-2xl font-black">ثبّت المنصة على موبايلك</h2>

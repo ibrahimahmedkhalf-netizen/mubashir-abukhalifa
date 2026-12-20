@@ -31,6 +31,7 @@ export async function GET(
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github.raw+json",
+        "User-Agent": "abu-khalifa-live/1.0",
       },
       cache: "force-cache",
     });
