@@ -8,6 +8,11 @@ import { createInitialDatabase } from "@/lib/storage/seed";
  * يتم تفعيله عند ضبط ABU_KHALIFA_STORAGE_DRIVER=github
  * وتوفير ABU_KHALIFA_GITHUB_OWNER و ABU_KHALIFA_GITHUB_REPO و ABU_KHALIFA_GITHUB_TOKEN في .env.local
  */
+/* كاش قراءة قصير داخل نفس الـisolate: يمنع قراءة db.json (٤٣٣ كيلو) من GitHub
+   وحلّها JSON مع كل طلب. بيتم تصفيره فورًا بعد أي كتابة. */
+const READ_TTL_MS = 30_000;
+let readCache: { data: DatabaseSchema; at: number } | null = null;
+
 export class GitHubAdapter implements DataAdapter {
   readonly driverName = "github";
 
@@ -53,7 +58,11 @@ export class GitHubAdapter implements DataAdapter {
   }
 
   async readAll(): Promise<DatabaseSchema> {
+    if (readCache && Date.now() - readCache.at < READ_TTL_MS) {
+      return readCache.data;
+    }
     const { data } = await this.fetchWithSha();
+    readCache = { data, at: Date.now() };
     return data;
   }
 
@@ -72,8 +81,10 @@ export class GitHubAdapter implements DataAdapter {
       }),
     });
     if (!res.ok) {
+      readCache = null;
       throw new Error(`فشل الحفظ على GitHub: ${res.status}`);
     }
+    readCache = { data, at: Date.now() };
   }
 
   async update<T>(

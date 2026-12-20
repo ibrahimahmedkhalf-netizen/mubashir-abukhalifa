@@ -8,5 +8,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "vars": {
+    "ABU_KHALIFA_STORAGE_DRIVER": "github",
+    "ABU_KHALIFA_GITHUB_OWNER": "ibrahimahmedkhalf-netizen",
+    "ABU_KHALIFA_GITHUB_REPO": "mubashir-abukhalifa",
+    "ABU_KHALIFA_GITHUB_BRANCH": "test-merge-20261220",
+    "ABU_KHALIFA_GITHUB_FILE_PATH": "data/db.json"
+  }
 }

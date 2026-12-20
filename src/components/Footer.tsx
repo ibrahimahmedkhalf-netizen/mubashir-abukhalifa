@@ -16,6 +16,16 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   ];
   const socials = allSocials.filter((s) => Boolean(s.url && s.url.trim()));
 
+  /* بعض الروابط بتتخزن كأرقام أو من غير https (زي واتساب) — نصلّحها قبل العرض
+     عشان ما تتحولش لمسار داخلي وترجع 404 */
+  const socialHref = (key: string, raw: string) => {
+    const u = (raw || "").trim();
+    if (!u) return u;
+    if (/^https?:\/\//i.test(u)) return u;
+    if (key === "whatsapp") return "https://wa.me/" + u.replace(/[^0-9]/g, "");
+    return "https://" + u.replace(/^\/+/, "");
+  };
+
   return (
     <footer data-mb-theme="brand" className="border-t mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center sm:text-right">
@@ -53,7 +63,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             {socials.map((s) => (
               <a
                 key={s.key}
-                href={s.url}
+                href={socialHref(s.key, s.url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
