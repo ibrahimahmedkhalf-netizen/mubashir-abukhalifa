@@ -190,7 +190,7 @@ export default async function HomePage() {
                 <img
                   src="/images/brand/founder-ring-536.webp"
                   alt="إبراهيم خلف"
-                  className="block w-24 sm:w-28 h-auto drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)]"
+                  className="block w-[150px] min-[900px]:w-[176px] h-auto drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)]"
                 />
                 <div className="space-y-1">
                   <div className="text-[11px] sm:text-xs text-white font-bold tracking-wide [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_10px_rgba(0,0,0,0.85)]">
