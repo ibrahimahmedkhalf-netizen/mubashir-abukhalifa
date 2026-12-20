@@ -1,5 +1,6 @@
 :root{--bg:#060E1A;--bg2:#0A192F;--card:#0D1C33;--card2:#112A4E;--line:#1E3A5F;--gold:#D4AF37;--gold2:#F5D061;--red:#DC2626;--txt:#F8FAFC;--muted:#94A3B8}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:"Cairo",system-ui,-apple-system,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
@@ -253,3 +254,18 @@ a.dname:hover{color:#F5D061}
 .vcard .vid-box{aspect-ratio:3/4}
 .dgroup{content-visibility:auto;contain-intrinsic-size:auto 320px}
 @media(max-width:400px){.act{height:222px}}
+
+/* خريطة */
+.map-box{height:min(60vh,420px);width:100%;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.35);background:#0A192F}
+.leaflet-container{background:#0A192F;font-family:inherit}
+/* خطط */
+.plans-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.plan h3{margin:0 0 6px;font-size:1.02rem;font-weight:900;color:#F8FAFC}
+.plan-price{font-size:1.5rem;font-weight:900;color:#F5D061;margin-bottom:8px}
+.plan-price small{font-size:.78rem;color:#94a3b8;font-weight:700}
+.plan-feats{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.plan-feats li{position:relative;padding-inline-start:18px;color:#cbd5e1;font-size:.86rem}
+.plan-feats li::before{content:"✓";position:absolute;inset-inline-start:0;color:#F5D061;font-weight:900}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.assistant-out{white-space:pre-wrap;background:rgba(17,42,78,.6);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:12px;color:#e2e8f0;font-size:.9rem;line-height:1.8;margin-top:10px}
+@media(min-width:700px){.plans-grid{grid-template-columns:repeat(3,1fr)}}
