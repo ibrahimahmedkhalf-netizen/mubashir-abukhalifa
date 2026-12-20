@@ -8924,6 +8924,14 @@
     },
     "removalRequests": [
       {
+        "id": "rm-mxvx7bvq",
+        "at": "2026-12-20T14:07:27.974Z",
+        "projectName": "اختبار QA — طلب شيل",
+        "reason": "تجربة",
+        "phone": "01000000000",
+        "status": "open"
+      },
+      {
         "id": "rm-mxvx5fzz",
         "at": "2026-12-20T14:05:59.999Z",
         "projectName": "اختبار QA — طلب شيل",
