@@ -190,3 +190,51 @@ a.dname:hover{color:#F5D061}
 /* الحرفيين والمهن الحرة */
 .cm-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .cm-item{padding:7px 12px;border-radius:999px;background:rgba(17,42,78,.95);border:1px solid rgba(148,163,184,.22);color:#e2e8f0;font-size:.84rem;font-weight:700}
+
+/* صفحات قديمة اتحولت للتصميم الجديد: section / edit / remove */
+.jp-wrap{max-width:760px;margin:0 auto;padding:0 0 30px}
+.jp-sec{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.jp-sec-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.jp-sec-h h2{margin:0;font-size:1.05rem;font-weight:900;color:#F8FAFC}
+.jp-num{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(212,175,55,.16);color:#F5D061;font-weight:900}
+.jp-note{color:#94a3b8;font-size:.84rem;line-height:1.75;margin:0 0 10px}
+.jp-form{display:flex;flex-direction:column;gap:10px}
+.jp-field label{display:block;font-size:.8rem;font-weight:800;color:#F5D061;margin-bottom:5px}
+.jp-field input,.jp-field select,.jp-field textarea{width:100%;padding:11px 13px;border-radius:12px;background:#0A192F;border:1px solid rgba(212,175,55,.28);color:#F8FAFC;font-family:inherit;font-size:.92rem}
+.jp-field textarea{min-height:76px;resize:vertical}
+.jp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:900;font-size:.9rem;border:1px solid transparent;cursor:pointer;background:linear-gradient(180deg,#F5D061,#D4AF37);color:#0A192F;font-family:inherit}
+.jp-btn.ghost{background:rgba(17,42,78,.95);color:#F8FAFC;border-color:rgba(212,175,55,.45)}
+.jp-btn.wa{background:#25D366;color:#052e16}
+.jp-btn.sm{padding:8px 12px;font-size:.8rem}
+.jp-ok{display:flex;align-items:center;gap:8px;font-size:.84rem;color:#cbd5e1}
+.jp-status{font-size:.84rem;margin-top:8px;color:#cbd5e1}
+.jp-err{font-size:.84rem;margin-top:8px;color:#fca5a5}
+.jp-empty,.jp-hint{color:#94a3b8;font-size:.86rem}
+.jp-now,.jp-prev{background:rgba(17,42,78,.6);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px;font-size:.82rem;color:#cbd5e1;margin:6px 0}
+.jp-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(212,175,55,.18);color:#F5D061;font-size:.72rem;font-weight:800}
+.jp-hot-row{display:flex;flex-wrap:wrap;gap:8px}
+.jp-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jp-cat-h{font-weight:800;color:#F8FAFC}
+.jp-cat-sub{color:#94a3b8;font-size:.78rem}
+.jp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.jp-ic{color:#F5D061}
+.jp-em{color:#F5D061;font-weight:800}
+.jp-sec-go{color:#F5D061;font-weight:800;font-size:.84rem}
+.jp-input{width:100%;padding:11px 13px;border-radius:12px;background:#0A192F;border:1px solid rgba(212,175,55,.28);color:#F8FAFC;font-family:inherit}
+.list{display:flex;flex-direction:column;gap:12px}
+.e{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.e-logo{width:52px;height:52px;border-radius:12px;background:#0A192F;border:1px solid rgba(212,175,55,.3);display:grid;place-items:center;overflow:hidden;font-weight:900;color:#F5D061;flex:0 0 52px}
+.e-logo img{width:100%;height:100%;object-fit:cover}
+.e-name{font-weight:900;color:#F8FAFC;font-size:.95rem}
+.e-meta{color:#94a3b8;font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px}
+.b{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.8rem;background:rgba(17,42,78,.95);color:#F8FAFC;border:1px solid rgba(212,175,55,.3);margin:4px 4px 0 0;text-decoration:none}
+.b.call{color:#F5D061}
+.b.wa{background:#25D366;color:#052e16;border-color:transparent}
+.b.map{color:#cbd5e1}
+.empty{color:#94a3b8;text-align:center;padding:18px}
+.e-b{flex:1;min-width:0}
+.e-n{margin:0 0 4px;font-size:.95rem;font-weight:900;color:#F8FAFC}
+.e .sub{margin:2px 0;color:#94a3b8;font-size:.82rem}
+.e .meta{display:flex;align-items:center;gap:6px;color:#94a3b8;font-size:.8rem;margin-top:3px}
+.b.maps{color:#cbd5e1}
+.e .pill{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.35);color:#F5D061;font-size:.72rem;font-weight:800;margin:2px 0 4px}
