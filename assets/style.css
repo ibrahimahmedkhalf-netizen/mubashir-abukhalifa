@@ -310,9 +310,10 @@ a.dname:hover{color:#F5D061}
 .fb-tx small{color:#94a3b8;font-size:.76rem}
 .fb-card .dir-go{margin-inline-start:auto;color:#F5D061;font-weight:800;font-size:.82rem;white-space:nowrap}
 
-.fb-wrap{width:100%;max-width:500px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.3);background:#0A192F}
-.fb-frame{display:block;width:100%;height:560px;border:0;background:#0A192F}
-@media(max-width:420px){.fb-frame{height:520px}}
+.fb-wrap{display:none;width:100%;max-width:520px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.3);background:#0A192F}
+@media(min-width:700px){.fb-wrap{display:block}}
+.fb-frame{display:block;border:0;background:#0A192F}
+
 
 /* ===== الوضع الفاتح ===== */
 html[data-theme="light"]{--bg:#F1F5F9;--bg2:#FFFFFF;--card:#FFFFFF;--card2:#FFFFFF;--line:#D8E0EA;--txt:#0A192F;--muted:#475569;--gold:#B8912A;--gold2:#8A6A16}

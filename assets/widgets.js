@@ -70,15 +70,21 @@ document.addEventListener('click', function (ev) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
 
-/* إطار فيسبوك: بنحدد العرض بالمقاس الفعلي عشان مايبقاش أوسع من الشاشة */
+/* إطار فيسبوك: عرض ثابت 340 (أقل من 500 اللي فيسبوك بتحسبه) عشان مايتقصّش على الموبايل */
 (function () {
+  var W = 340, H = 560;
   function fit() {
     var f = document.querySelector('.fb-frame');
-    if (!f || !f.dataset.fb) return;
-    var w = Math.min(500, Math.max(280, Math.round(f.parentNode.clientWidth)));
-    var src = 'https://www.facebook.com/plugins/page.php?href=' + f.dataset.fb +
-      '&tabs=timeline&width=' + w + '&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
-    if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+    if (!f) return;
+    var wrap = f.parentNode;
+    var avail = Math.max(300, Math.round(wrap.clientWidth));
+    var w = Math.min(500, avail);
+    if (!f.getAttribute('src') && f.dataset.fb) {
+      f.setAttribute('src', 'https://www.facebook.com/plugins/page.php?href=' + f.dataset.fb +
+        '&tabs=timeline&width=' + w + '&height=' + H + '&small_header=true&adapt_container_width=false&hide_cover=false&show_facepile=false');
+    }
+    f.style.width = w + 'px';
+    f.style.height = H + 'px';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
   window.addEventListener('resize', function () { setTimeout(fit, 250); });
