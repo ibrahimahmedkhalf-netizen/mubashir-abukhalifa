@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1B57"><link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20261226">
 <title>مراجعة الأخبار — مباشر من أبوخليفة</title>
 <meta name="description" content="مراجعة الأخبار الواردة قبل النشر على منصة مباشر من أبوخليفة.">
 <meta property="og:type" content="website">
@@ -201,5 +202,6 @@ $('load').onclick = () => { load(); };
 $('save').onclick = () => { $('login-status').textContent = 'مش محتاج تحفظ حاجة: الدخول بقى من بوابة الحماية.'; };
 if (DEMO) load(); else load();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
