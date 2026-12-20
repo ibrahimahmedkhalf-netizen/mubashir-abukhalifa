@@ -128,3 +128,31 @@ document.addEventListener('click', function (ev) {
     }).join('');
   });
 })();
+
+/* التقييمات: بتتقري من data/reviews.json وقت التحميل — اللي حالته pending أو rejected مابيظهرش */
+(function () {
+  var box = document.querySelector('.rv-box[data-reviews]');
+  if (!box) return;
+  var BASE = (function () {
+    var sc = document.currentScript;
+    try { return sc ? new URL('../', sc.src).href : ''; } catch (e) { return ''; }
+  })();
+  var id = box.getAttribute('data-reviews');
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function stars(n) { n = Math.max(0, Math.min(5, Math.round(+n || 0))); return new Array(n + 1).join('\u2605') + new Array(6 - n).join('\u2606'); }
+  fetch(BASE + 'data/reviews.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.reviews) return;
+    var list = j.reviews.filter(function (r) { return r.entry === id && r.status !== 'pending' && r.status !== 'rejected'; });
+    var live = box.querySelector('.rv-live');
+    if (!live) return;
+    if (!list.length) { live.innerHTML = '<p class="muted">لسه مفيش تقييمات منشورة للنشاط ده.</p>'; return; }
+    var sum = list.reduce(function (a, r) { return a + (+r.stars || 0); }, 0), avg = sum / list.length;
+    live.innerHTML = '<div class="rv-avg"><b>' + avg.toFixed(1) + '</b><span class="rv-stars-txt">' + stars(avg) + '</span>' +
+      '<i>' + list.length + ' تقييم منشور</i></div><div class="rv-list">' + list.map(function (r) {
+        return '<div class="rv-item">' + (r.name ? '<b class="rv-n">' + esc(r.name) + '</b>' : '') +
+          '<span class="rv-s">' + stars(r.stars) + '</span>' +
+          (r.text ? '<p>' + esc(r.text) + '</p>' : '') +
+          (r.date ? '<i>' + esc(r.date) + '</i>' : '') + '</div>';
+      }).join('') + '</div>';
+  }).catch(function () {});
+})();

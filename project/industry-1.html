@@ -35,7 +35,7 @@
         <div><b>العنوان</b><span>الجباسة</span></div>
         <div><b>التواصل</b><span><a class="pill" href="tel:01017574818">01017574818</a><a class="pill" href="tel:01063495625">01063495625</a></span></div></div>
       <div class="cta-row"><a class="btn btn-gold" href="https://wa.me/01017574818" target="_blank" rel="noopener">واتساب</a></div>
-      <div class="rv-box"><h3>تقييمات النشاط</h3><p class="muted">لسه مفيش تقييمات منشورة للنشاط ده.</p><div class="rv-form"><h4>قيّم النشاط</h4><div class="rv-pick" role="group" aria-label="اختر عدد النجوم"><button type="button" class="rv-st" data-s="1" aria-label="1 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="2" aria-label="2 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="3" aria-label="3 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="4" aria-label="4 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="5" aria-label="5 نجوم">&#9733;</button></div><input id="rv-name" placeholder="اسمك (اختياري)"><textarea id="rv-text" rows="2" maxlength="300" placeholder="اكتب تعليقك (اختياري)"></textarea><button type="button" class="btn btn-gold" id="rv-send">ابعت التقييم على واتساب</button><p class="muted" style="font-size:.78rem;margin-top:6px">التقييم بيتراجع قبل النشر.</p></div></div><script>
+      <div class="rv-box" data-reviews="industry-1"><h3>تقييمات النشاط</h3><div class="rv-live"><p class="muted">لسه مفيش تقييمات منشورة للنشاط ده.</p></div><div class="rv-form"><h4>قيّم النشاط</h4><div class="rv-pick" role="group" aria-label="اختر عدد النجوم"><button type="button" class="rv-st" data-s="1" aria-label="1 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="2" aria-label="2 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="3" aria-label="3 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="4" aria-label="4 نجوم">&#9733;</button><button type="button" class="rv-st" data-s="5" aria-label="5 نجوم">&#9733;</button></div><input id="rv-name" placeholder="اسمك (اختياري)"><textarea id="rv-text" rows="2" maxlength="300" placeholder="اكتب تعليقك (اختياري)"></textarea><button type="button" class="btn btn-gold" id="rv-send">ابعت التقييم على واتساب</button><p class="muted" style="font-size:.78rem;margin-top:6px">التقييم بيتراجع قبل النشر.</p></div></div><script>
 (function(){
   var box=document.querySelector('.rv-box'); if(!box) return;
   var sel=0, id="industry-1", nm="\u062d\u0633\u064a\u0646 \u0627\u0644\u062d\u062f\u0627\u062f";
@@ -50,8 +50,7 @@
     var st=new Array(sel+1).join('★')+new Array(6-sel).join('☆');
     var msg=['تقييم نشاط — مباشر من أبوخليفة','','النشاط: '+nm+' (كود: '+id+')','النجوم: '+st,
       'الاسم: '+((box.querySelector('#rv-name').value||'').trim()||'—'),
-      'التعليق: '+((box.querySelector('#rv-text').value||'').trim()||'—')].join('
-');
+      'التعليق: '+((box.querySelector('#rv-text').value||'').trim()||'—')].join(String.fromCharCode(10));
     window.open('https://wa.me/201006792727?text='+encodeURIComponent(msg),'_blank','noopener');
   });
 })();

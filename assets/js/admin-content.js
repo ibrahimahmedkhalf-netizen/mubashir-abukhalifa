@@ -177,12 +177,64 @@
     } catch (e) { st('فشل: ' + e.message, 'err'); }
   }
 
+
+  /* ---------- التقييمات: اعتماد / رفض ---------- */
+  async function loadReviews() {
+    try {
+      var c = await loadFile('data/reviews.json');
+      renderReviews();
+    } catch (e) { st('تعذر تحميل التقييمات: ' + e.message, 'err'); }
+  }
+  function revStatus(r) { return r.status || 'published'; }
+  function renderReviews() {
+    var j = cache['data/reviews.json'].json;
+    var list = j.reviews || [];
+    var box = $('cx-rev-list');
+    if (!list.length) { box.innerHTML = '<p class="muted">مفيش تقييمات.</p>'; return; }
+    box.innerHTML = list.map(function (r, i) {
+      var stt = revStatus(r);
+      var color = stt === 'published' ? '#166534' : (stt === 'rejected' ? '#b91c1c' : '#92400e');
+      var label = stt === 'published' ? 'منشور' : (stt === 'rejected' ? 'مرفوض' : 'مستني المراجعة');
+      return '<div class="cx-row" style="grid-template-columns:1fr 150px 90px 90px 90px">' +
+        '<span>' + esc(r.name || 'بدون اسم') + ' — ' + esc(r.text || '') + ' <b style="color:' + color + '">(' + label + ')</b></span>' +
+        '<span dir="ltr">' + '★'.repeat(+r.stars || 0) + '</span>' +
+        '<button type="button" class="cx-ok" data-i="' + i + '">اعتماد</button>' +
+        '<button type="button" class="cx-no" data-i="' + i + '">رفض</button>' +
+        '<button type="button" class="cx-del" data-i="' + i + '">حذف</button></div>';
+    }).join('');
+    box.querySelectorAll('.cx-ok').forEach(function (b) {
+      b.addEventListener('click', function () { setRev(+b.dataset.i, 'published'); });
+    });
+    box.querySelectorAll('.cx-no').forEach(function (b) {
+      b.addEventListener('click', function () { setRev(+b.dataset.i, 'rejected'); });
+    });
+    box.querySelectorAll('.cx-del').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var j2 = cache['data/reviews.json'].json;
+        j2.reviews.splice(+b.dataset.i, 1);
+        renderReviews();
+      });
+    });
+  }
+  function setRev(i, status) {
+    var j = cache['data/reviews.json'].json;
+    j.reviews[i].status = status;
+    renderReviews();
+    st('التغيير محفوظ في الشاشة — دوس «حفظ التقييمات» عشان ينزل على المنصة.', '');
+  }
+  async function saveReviews() {
+    try {
+      var j = cache['data/reviews.json'].json;
+      await saveFile('data/reviews.json', j, 'اعتماد/رفض التقييمات');
+    } catch (e) { st('فشل: ' + e.message, 'err'); }
+  }
+
   /* ---------- التشغيل ---------- */
   function boot() {
     var card = $('cx-card');
     if (!card) return;
     if (!mb()) { st('سجّل الدخول الأول عشان التحكم يشتغل.', 'err'); return; }
-    loadPrices(); loadHot(); loadPlans(); loadVideos();
+    loadPrices(); loadHot(); loadPlans(); loadVideos(); loadReviews();
     $('cx-save-prices').addEventListener('click', savePrices);
     $('cx-add-hot').addEventListener('click', addHot);
     $('cx-save-hot').addEventListener('click', saveHot);
@@ -191,6 +243,7 @@
     $('cx-save-vid').addEventListener('click', saveVideos);
     $('cx-load-craftsmen').addEventListener('click', function () { loadJsonFile('data/craftsmen.json', 'cx-craftsmen-json'); });
     $('cx-save-craftsmen').addEventListener('click', function () { saveJsonFile('data/craftsmen.json', 'cx-craftsmen-json', 'تعديل الحرفيين'); });
+    $('cx-save-rev').addEventListener('click', saveReviews);
     $('cx-load-crafts').addEventListener('click', function () { loadJsonFile('data/crafts.json', 'cx-crafts-json'); });
     $('cx-save-crafts').addEventListener('click', function () { saveJsonFile('data/crafts.json', 'cx-crafts-json', 'تعديل الحرف'); });
   }
