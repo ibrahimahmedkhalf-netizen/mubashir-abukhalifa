@@ -89,7 +89,7 @@ export function Navbar({
 
   return (
     <>
-    <header data-mb-theme="brand" className="sticky top-0 z-50 backdrop-blur-md text-white border-b shadow-lg">
+    <header data-mb-theme="brand" className="sticky top-0 z-50 backdrop-blur-md text-[#EDEFF2] border-b shadow-lg">
       <div className="max-w-7xl mx-auto px-3 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-18 gap-2">
           {/* الشعار */}
@@ -105,26 +105,26 @@ export function Navbar({
                 className="h-11 w-auto max-w-[150px] object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform"
               />
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#112A4E] to-[#0A192F] border border-[#D4AF37]/70 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                <span className="text-[#F5D061] font-extrabold text-lg">{logoShortText}</span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B2547] to-[#071735] border border-[#CCA14F]/70 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <span className="text-[#EAC368] font-extrabold text-lg">{logoShortText}</span>
               </div>
             )}
             <div className={logoUrl ? "hidden" : "leading-tight"}>
-              <div className="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+              <div className="font-extrabold text-base sm:text-lg tracking-tight text-[#EDEFF2] flex items-center gap-1.5">
                 <span>
                   {siteName.includes("مباشر")
                     ? siteName.split("مباشر").map((part, i, arr) => (
                         <React.Fragment key={i}>
                           {part}
-                          {i < arr.length - 1 && <span className="text-red-500">مباشر</span>}
+                          {i < arr.length - 1 && <span className="text-[#A5181F]">مباشر</span>}
                         </React.Fragment>
                       ))
                     : siteName}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#A5181F] animate-pulse" />
               </div>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-[10px] sm:text-xs text-[#F5D061] font-medium whitespace-nowrap">
+                <span className="text-[10px] sm:text-xs text-[#EAC368] font-medium whitespace-nowrap">
                   Abu Khalifa Live
                 </span>
                 <img
@@ -147,8 +147,8 @@ export function Navbar({
                     href={link.href}
                     className={`px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-[#D4AF37] text-[#0A192F]"
-                        : "text-slate-200 hover:bg-white/10 hover:text-[#F5D061]"
+                        ? "bg-[#CCA14F] text-[#071735]"
+                        : "text-slate-200 hover:bg-white/10 hover:text-[#EAC368]"
                     }`}
                   >
                     {link.label}
@@ -167,7 +167,7 @@ export function Navbar({
                 onClick={() => window.dispatchEvent(new CustomEvent("ak:admin-save"))}
                 aria-label="حفظ التعديلات"
                 title="حفظ التعديلات"
-                className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-lg bg-[#D4AF37] hover:bg-[#F5D061] text-[#0A192F] text-xs font-extrabold whitespace-nowrap transition-colors shadow cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-lg bg-[#CCA14F] hover:bg-[#EAC368] text-[#071735] text-xs font-extrabold whitespace-nowrap transition-colors shadow cursor-pointer disabled:opacity-60"
               >
                 <Save className="w-4 h-4 shrink-0" />
                 <span className="hidden sm:inline">
@@ -178,7 +178,7 @@ export function Navbar({
               <>
                 <Link
                   href="/add-project"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#D4AF37] hover:bg-[#F5D061] text-[#0A192F] text-xs font-extrabold whitespace-nowrap transition-colors shadow"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#CCA14F] hover:bg-[#EAC368] text-[#071735] text-xs font-extrabold whitespace-nowrap transition-colors shadow"
                 >
                   <PlusCircle className="w-4 h-4 shrink-0" />
                   <span>أضف مشروعك</span>
@@ -188,7 +188,7 @@ export function Navbar({
                   <button
                     onClick={handleInstallClick}
                     title="ثبّت التطبيق"
-                    className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#F5D061] border border-[#D4AF37]/40 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer"
+                    className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#EAC368] border border-[#CCA14F]/40 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     <span>ثبّت التطبيق</span>
@@ -212,7 +212,7 @@ export function Navbar({
               className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 transition-colors cursor-pointer"
             >
               {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-[#F5D061]" />
+                <Sun className="w-4 h-4 text-[#EAC368]" />
               ) : (
                 <Moon className="w-4 h-4" />
               )}
@@ -225,7 +225,7 @@ export function Navbar({
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#DC2626] text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#A5181F] text-[10px] font-bold flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}
@@ -235,7 +235,7 @@ export function Navbar({
               href={user ? "/account" : "/login"}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition-colors"
             >
-              <User className="w-4 h-4 text-[#F5D061]" />
+              <User className="w-4 h-4 text-[#EAC368]" />
               <span className="hidden sm:inline">
                 {user ? user.name.split(" ")[0] : "دخول"}
               </span>
@@ -245,7 +245,7 @@ export function Navbar({
               <button
                 onClick={() => setMenuOpen(true)}
                 aria-label="فتح القائمة"
-                className="xl:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                className="xl:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#EDEFF2] cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -262,9 +262,9 @@ export function Navbar({
             className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           />
-          <div className="relative w-80 max-w-[85vw] bg-[#0A192F] text-white h-full shadow-2xl border-l border-[#D4AF37]/30 flex flex-col p-5 overflow-y-auto z-10">
+          <div className="relative w-80 max-w-[85vw] bg-[#071735] text-[#EDEFF2] h-full shadow-2xl border-l border-[#CCA14F]/30 flex flex-col p-5 overflow-y-auto z-10">
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <span className="font-extrabold text-lg text-[#F5D061]">
+              <span className="font-extrabold text-lg text-[#EAC368]">
                 مباشر من أبو خليفة
               </span>
               <button
@@ -285,7 +285,7 @@ export function Navbar({
                     onClick={() => setMenuOpen(false)}
                     className={`px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-colors ${
                       active
-                        ? "bg-[#D4AF37] text-[#0A192F]"
+                        ? "bg-[#CCA14F] text-[#071735]"
                         : "hover:bg-white/10 text-slate-200"
                     }`}
                   >
@@ -297,7 +297,7 @@ export function Navbar({
               <Link
                 href="/add-project"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 px-3.5 py-3 rounded-xl bg-[#D4AF37] text-[#0A192F] font-bold text-sm flex items-center gap-2"
+                className="mt-2 px-3.5 py-3 rounded-xl bg-[#CCA14F] text-[#071735] font-bold text-sm flex items-center gap-2"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>أضف مشروعك إلى الدليل</span>
@@ -307,7 +307,7 @@ export function Navbar({
                 <Link
                   href="/install"
                   onClick={() => setMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-white/10 text-[#F5D061] font-bold text-sm flex items-center gap-2"
+                  className="px-3.5 py-2.5 rounded-xl bg-white/10 text-[#EAC368] font-bold text-sm flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   <span>حمّل التطبيق (PWA)</span>

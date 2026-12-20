@@ -147,6 +147,17 @@ body {
   --mb-gold:#F5C13B;
 }
 
+/* ===== معاينة: باليتة الهيدر مستخرجة من اللوجو الرسمي =====
+   الأكواد مأخوذة من بكسلات اللوجو نفسه (public/images/brand/logo-official.png):
+   كحلي #071735 · أزرق #1F63AB · ذهبي #CCA14F (لمعة #EAC368) · أحمر #A5181F · أبيض #EDEFF2 · فضي #D6DBE0
+   مقتصرة على الهيدر فقط، واللوجو نفسه مااتعدلش. */
+header[data-mb-theme="brand"]{
+  --mb-bg:#071735; --mb-surface:#0B2547; --mb-surface-2:#123A6B;
+  --mb-border:#1F63AB; --mb-text:#EDEFF2; --mb-muted:#D6DBE0;
+  --mb-accent:#CCA14F; --mb-accent-fg:#071735; --mb-link:#EAC368;
+  --mb-gold:#CCA14F;
+}
+
 /* 2) أزرق ليلي — Midnight Blue (كارت «ألوان المنصة 2.0» حرفيًا) */
 [data-mb-theme="midnight"]{
   --mb-bg:#02060E; --mb-surface:#021B3E; --mb-surface-2:#052A5C;
