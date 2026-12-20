@@ -8923,7 +8923,17 @@
       "breaking": ""
     },
     "removalRequests": [],
-    "adminLog": []
+    "adminLog": [
+      {
+        "id": "log-mxvxa1r8-nwla",
+        "at": "2026-12-20T14:09:34.820Z",
+        "byName": "حساب اختبار الأدمن",
+        "byId": "usr-mxvkgo4i-fbd1v",
+        "action": "حفظ إعدادات المنصة",
+        "target": "الإعدادات",
+        "note": "siteTagline"
+      }
+    ]
   },
   "ratings": []
 }
