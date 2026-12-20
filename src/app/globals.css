@@ -179,12 +179,12 @@ body {
   --mb-gold:#F5D061;
 }
 
-/* 6) قسم فاتح — خلفية بيضاء وكروت بيضاء */
+/* 6) قسم كحلي فاتح جدًا — نسخة غامقة متناسقة مع باقي المنصة */
 [data-mb-theme="slate-rose"]{
-  --mb-bg:#F8FAFC; --mb-surface:#FFFFFF; --mb-surface-2:#EEF2F7;
-  --mb-border:#DCE3EC; --mb-text:#0A192F; --mb-muted:#475569;
-  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#112A4E;
-  --mb-gold:#8A6A12;
+  --mb-bg:#0D1C33; --mb-surface:#112A4E; --mb-surface-2:#16345C;
+  --mb-border:#1E3A5F; --mb-text:#F8FAFC; --mb-muted:#94A3B8;
+  --mb-accent:#D4AF37; --mb-accent-fg:#0A192F; --mb-link:#F5D061;
+  --mb-gold:#D4AF37;
 }
 
 /* تطبيق الأدوار */
@@ -256,3 +256,13 @@ main > section { scroll-margin-top: 5rem; }
 [data-mb-theme] .mb-chip { background-color: var(--mb-surface-2); border-color: var(--mb-border); color: var(--mb-text); }
 [data-mb-theme] .mb-chip:hover { border-color: var(--mb-gold); color: var(--mb-gold); }
 
+
+/* أدوات الخريطة: نفس الباليتة الغامقة */
+.leaflet-control-zoom a, .leaflet-bar a {
+  background-color: #0D1C33 !important;
+  color: #F8FAFC !important;
+  border-color: #1B3350 !important;
+}
+.leaflet-control-zoom a:hover, .leaflet-bar a:hover { background-color: #112A4E !important; }
+.leaflet-control-attribution { background: rgba(6,14,26,.8) !important; color: #94A3B8 !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0D1C33 !important; color: #F8FAFC !important; }
