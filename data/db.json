@@ -19,6 +19,17 @@
       ],
       "active": true,
       "createdAt": "2026-12-19T00:00:00.000Z"
+    },
+    {
+      "id": "usr-mxvkgo4i-fbd1v",
+      "name": "حساب اختبار الأدمن",
+      "email": "qa-admin@abukhalifa.test",
+      "phone": "01000000999",
+      "passwordHash": "dcb86c2e36826bff773272dcc3d38d37:f502ca916eab9c590e8e1414481ca63699c33d4ad37531731e5a5c4ae28e853961f7c65d759125fcaefdf50151487049329457b3d54a1a10b55fe84c6b77f15d",
+      "role": "user",
+      "permissions": [],
+      "active": true,
+      "createdAt": "2026-12-20T08:10:48.738Z"
     }
   ],
   "categories": [
