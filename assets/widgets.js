@@ -33,3 +33,16 @@
     })
     .catch(function () {});
 })();
+
+/* فيديوهات: مش بيتحمّل أي فيديو غير لما الزائر يدوس */
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.vid-play') : null;
+  if (!b) return;
+  var box = b.closest('.vid-box'); if (!box) return;
+  var v = box.querySelector('video'); if (!v) return;
+  if (!v.getAttribute('src')) v.setAttribute('src', box.getAttribute('data-src') || '');
+  b.style.display = 'none';
+  var p = box.querySelector('.vid-poster'); if (p) p.style.display = 'none';
+  v.hidden = false;
+  var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+});
