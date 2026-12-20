@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(6,14,26,.95);backdrop-fi
 section{padding:26px 0}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sec-head h2{margin:0;font-size:clamp(1.12rem,3.4vw,1.55rem);font-weight:900}
-.sec-head .more{color:var(--gold2);font-weight:800;font-size:.84rem}
+.sec-head .more{color:var(--gold2);font-weight:800;font-size:.84rem;white-space:nowrap}
 .act-track{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:none}
 .wrap-track{flex-wrap:wrap;overflow:visible}
 .act{flex:0 0 auto;width:190px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -166,3 +166,13 @@ a.dname:hover{color:#F5D061}
 .dtag{font-size:.66rem;font-weight:900;color:#0A192F;background:linear-gradient(180deg,#F5D061,#D4AF37);border-radius:999px;padding:1px 7px;vertical-align:middle}
 .darea{color:#94a3b8;font-size:.8rem}
 .dtel{margin-inline-start:auto;color:#F5D061;font-weight:800;font-size:.84rem;text-decoration:none;direction:ltr}
+
+/* فيديوهات مباشر من أبوخليفة */
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#DC2626;margin-inline-end:8px;vertical-align:middle;animation:mbpulse 1.6s ease-in-out infinite}
+@keyframes mbpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.vid-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.vid-track::-webkit-scrollbar{display:none}
+.vid-card{flex:0 0 auto;width:min(70vw,230px);scroll-snap-align:start}
+.vid-box{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.4);background:#060E1A;aspect-ratio:3/4}
+.vid-box video{width:100%;height:100%;object-fit:cover;display:block;background:#060E1A}
+.vid-tt{margin:8px 0 0;font-size:.76rem;font-weight:800;color:#cbd5e1;line-height:1.45}
