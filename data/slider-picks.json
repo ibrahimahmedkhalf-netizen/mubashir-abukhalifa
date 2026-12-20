@@ -1,0 +1,77 @@
+{
+  "note": "صور مختارة بالعين لكروت سلايدر الأنشطة — الأنشطة اللي صورها حقيقية وواضحة (مكان/شغل)، من غير وجوه مقربة ومن غير بوسترات دعائية. أي نشاط جديد بيضاف تلقائيًا بترتيب التقييم.",
+  "picks": [
+    {
+      "id": "trade-2",
+      "image": "/assets/uploads/trade-2/p1.jpg"
+    },
+    {
+      "id": "clothes-2",
+      "image": "/assets/uploads/clothes-2/p1.jpg"
+    },
+    {
+      "id": "textiles-1",
+      "image": "/assets/uploads/textiles-1/p1.jpg"
+    },
+    {
+      "id": "shops-1",
+      "image": "/assets/uploads/shops-1/p1.jpg"
+    },
+    {
+      "id": "hair-1",
+      "image": "/assets/uploads/hair-1/p1.jpg"
+    },
+    {
+      "id": "other-6",
+      "image": "/assets/uploads/other-6/p1.jpg"
+    },
+    {
+      "id": "mobiles-5",
+      "image": "/assets/uploads/mobiles-5/p1.jpg"
+    },
+    {
+      "id": "shops-2",
+      "image": "/assets/uploads/shops-2/p1.jpg"
+    },
+    {
+      "id": "perfume-1",
+      "image": "/assets/uploads/perfume-1/p1.jpg"
+    },
+    {
+      "id": "restaurants-4",
+      "image": "/assets/uploads/restaurants-4/p1.jpg"
+    },
+    {
+      "id": "other-8",
+      "image": "/assets/uploads/other-8/p1.jpg"
+    },
+    {
+      "id": "other-mxoxihyu",
+      "image": "/images/biz/other-mxoxihyu/p1.jpg"
+    },
+    {
+      "id": "market-2",
+      "image": "/assets/uploads/market-2/p1.jpg"
+    },
+    {
+      "id": "re-3",
+      "image": "/assets/uploads/re-3/p1.jpg"
+    },
+    {
+      "id": "mobiles-4",
+      "image": "/assets/uploads/mobiles-4/p1.jpg"
+    },
+    {
+      "id": "re-2",
+      "image": "/assets/uploads/re-2/p1.jpg"
+    },
+    {
+      "id": "sports-2",
+      "image": "/assets/uploads/sports-2/p1.jpg"
+    },
+    {
+      "id": "contracting-1",
+      "image": "/assets/uploads/contracting-1/p1.jpg"
+    }
+  ]
+}

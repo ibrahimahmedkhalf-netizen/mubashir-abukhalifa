@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0a192f;
+  --text-secondary: #475569;
+  --navy: #0a192f;
+  --navy-light: #112a4e;
+  --gold: #d4af37;
+  --gold-bright: #f5d061;
+  --crimson: #dc2626;
+}
+
+.dark {
+  --bg-primary: #060e1a;
+  --bg-card: #0d1c33;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* تحسين شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 25, 47, 0.06);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* شريط الإعلانات المتحرك */
+@keyframes ak-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ak-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ak-marquee 48s linear infinite;
+  will-change: transform;
+}
+.ak-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ===== متغيرات الألوان (هيكل الثيمات) =====
+   نهاري/ليلي بألوان المنصة الحالية. أي باليت جديدة بتتضاف هنا كبلوك جديد
+   وبيتغيّر الـ data-palette من سويتشر الثيمات، من غير أي تعديل في المكونات. */
+:root,
+[data-palette="day"] {
+  --ak-bg: #F8FAFC;
+  --ak-surface: #FFFFFF;
+  --ak-ink: #0A192F;
+  --ak-muted: #64748B;
+  --ak-navy: #0A192F;
+  --ak-gold: #D4AF37;
+  --ak-gold-soft: #F5D061;
+  --ak-border: #E2E8F0;
+}
+[data-palette="night"] {
+  --ak-bg: #060E1A;
+  --ak-surface: #0D1C33;
+  --ak-ink: #E2E8F0;
+  --ak-muted: #94A3B8;
+  --ak-navy: #0A192F;
+  --ak-gold: #D4AF37;
+  --ak-gold-soft: #F5D061;
+  --ak-border: #1E293B;
+}
+
+
+/* ===== الثيمات الستة (themes.css من إدارة المنصة) ===== */
+/* ============================================================
+   مباشر من أبوخليفة — نظام ألوان الأقسام (v1)
+   كل قسم بياخد ثيم بـ data-mb-theme. الوضع النهاري والليلي
+   الحاليين زي ما هما؛ الثيمات دي طبقة إضافية فوقهم.
+   الهوية الثابتة: بنفسجي + ذهبي (بتفضل موجودة في كل الثيمات
+   في الأكسنت الذهبي والعناوين).
+   ============================================================ */
+
+:root{
+  /* هوية المنصة الثابتة */
+  --mb-violet: #3B2380;
+  --mb-navy:   #0A1B57;
+  --mb-gold:   #D4AF37;
+  --mb-gold-soft: #F5D061;
+  --mb-radius: 1rem;
+}
+
+/* أدوار كل ثيم:
+   --mb-bg        خلفية القسم
+   --mb-surface   الكارت
+   --mb-surface-2 الكارت المرتفع / hover
+   --mb-border    الحدود
+   --mb-text      النص الأساسي
+   --mb-muted     النص الثانوي
+   --mb-accent    الأكسنت (زرار/شريط)
+   --mb-accent-fg النص فوق الأكسنت
+   --mb-link      لون اللينكات والنص المميز على الغامق
+   --mb-gold      الذهبي (عناوين وأرقام مهمة)
+*/
+
+/* 1) هوية مباشر — بنفسجي/ذهبي (الهيدر والفوتر) */
+[data-mb-theme="brand"]{
+  --mb-bg:#0A1B57; --mb-surface:#221A5E; --mb-surface-2:#2E2472;
+  --mb-border:#4A3F8F; --mb-text:#F2F4FB; --mb-muted:#C3C9E8;
+  --mb-accent:#F5C13B; --mb-accent-fg:#0A192F; --mb-link:#FFD966;
+  --mb-gold:#F5C13B;
+}
+
+/* 2) أزرق ليلي — Midnight Blue (كارت «ألوان المنصة 2.0» حرفيًا) */
+[data-mb-theme="midnight"]{
+  --mb-bg:#02060E; --mb-surface:#021B3E; --mb-surface-2:#052A5C;
+  --mb-border:#0B3A72; --mb-text:#EAF2FF; --mb-muted:#A9C2E4;
+  --mb-accent:#0356C5; --mb-accent-fg:#EAF2FF; --mb-link:#6FB0FF;
+  --mb-gold:#F5D061;
+}
+
+/* 3) ليلكي */
+[data-mb-theme="lilac"]{
+  --mb-bg:#0B0720; --mb-surface:#25134D; --mb-surface-2:#331C66;
+  --mb-border:#4B2C8F; --mb-text:#F2E9FF; --mb-muted:#D1B8FF;
+  --mb-accent:#9D71E8; --mb-accent-fg:#0B0720; --mb-link:#C9AEFF;
+  --mb-gold:#F5D061;
+}
+
+/* 4) تركواز/برتقالي */
+[data-mb-theme="teal"]{
+  --mb-bg:#0A0F14; --mb-surface:#0F3D3E; --mb-surface-2:#155052;
+  --mb-border:#2E6F73; --mb-text:#EADCC8; --mb-muted:#A8C9CB;
+  --mb-accent:#C6601F; --mb-accent-fg:#0A0F14; --mb-link:#FFC08A;
+  --mb-gold:#EADCC8;
+}
+
+/* 5) بنفسجي ملكي/ذهبي */
+[data-mb-theme="violet-gold"]{
+  --mb-bg:#1A1A1F; --mb-surface:#2D2B55; --mb-surface-2:#3A3769;
+  --mb-border:#4A4580; --mb-text:#F0D9B5; --mb-muted:#C0A6D8;
+  --mb-accent:#F4A62A; --mb-accent-fg:#1A1A1F; --mb-link:#F4A62A;
+  --mb-gold:#F4A62A;
+}
+
+/* 6) رمادي/وردي */
+[data-mb-theme="slate-rose"]{
+  --mb-bg:#121212; --mb-surface:#1F2937; --mb-surface-2:#273445;
+  --mb-border:#334155; --mb-text:#F1F5F9; --mb-muted:#94A3B8;
+  --mb-accent:#EC4899; --mb-accent-fg:#121212; --mb-link:#F9A8D4;
+  --mb-gold:#F5D061;
+}
+
+/* تطبيق الأدوار */
+[data-mb-theme]{ background-color:var(--mb-bg); color:var(--mb-text); }
+[data-mb-theme] .mb-card{ background-color:var(--mb-surface); border:1px solid var(--mb-border); color:var(--mb-text); }
+[data-mb-theme] .mb-card:hover{ background-color:var(--mb-surface-2); }
+[data-mb-theme] .mb-heading{ color:var(--mb-text); }
+[data-mb-theme] .mb-muted{ color:var(--mb-muted); }
+[data-mb-theme] .mb-link{ color:var(--mb-link); }
+[data-mb-theme] .mb-gold{ color:var(--mb-gold); }
+[data-mb-theme] .mb-btn{ background-color:var(--mb-accent); color:var(--mb-accent-fg); }
+[data-mb-theme] .mb-btn-ghost{ border:1px solid var(--mb-border); color:var(--mb-text); }
+
+/* ===== طبقة تكييف الثيمات على مكوّنات المنصة ===== */
+[data-mb-theme] { background-color: var(--mb-bg); color: var(--mb-text); }
+header[data-mb-theme] {
+  background-color: color-mix(in srgb, var(--mb-bg) 94%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--mb-gold) 45%, transparent);
+}
+header[data-mb-theme] a, header[data-mb-theme] span, header[data-mb-theme] button { color: inherit; }
+footer[data-mb-theme] {
+  background-color: var(--mb-bg);
+  border-top-color: color-mix(in srgb, var(--mb-gold) 45%, transparent);
+  color: var(--mb-muted);
+}
+footer[data-mb-theme] h3, footer[data-mb-theme] .mb-gold { color: var(--mb-gold); }
+[data-mb-theme].mb-section { border-radius: 1.25rem; padding: 1.25rem 1rem; }
+[data-mb-theme] h1, [data-mb-theme] h2, [data-mb-theme] h3 { color: var(--mb-text); }
+[data-mb-theme] .mb-heading { color: var(--mb-gold); }
+[data-mb-theme] .mb-muted { color: var(--mb-muted); }
+[data-mb-theme] .mb-link { color: var(--mb-link); }
+[data-mb-theme] .mb-card { background-color: var(--mb-surface); border-color: var(--mb-border); color: var(--mb-text); }
+[data-mb-theme] .mb-card:hover { background-color: var(--mb-surface-2); }
+[data-mb-theme] .mb-card h3, [data-mb-theme] .mb-card b { color: var(--mb-text); }
+[data-mb-theme] .mb-card p, [data-mb-theme] .mb-card small { color: var(--mb-muted); }
+
+[data-mb-theme] .mb-chip { background-color: var(--mb-surface-2); border-color: var(--mb-border); color: var(--mb-text); }
+[data-mb-theme] .mb-chip:hover { border-color: var(--mb-gold); color: var(--mb-gold); }
+

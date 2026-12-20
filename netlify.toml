@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "ABU_KHALIFA_STORAGE_DRIVER,ABU_KHALIFA_GITHUB_OWNER,ABU_KHALIFA_GITHUB_REPO,ABU_KHALIFA_GITHUB_BRANCH"
+
+[context.data]
+  ignore = "exit 0"

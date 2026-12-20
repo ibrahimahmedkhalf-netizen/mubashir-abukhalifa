@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071324" />
+      <stop offset="50%" stop-color="#0A192F" />
+      <stop offset="100%" stop-color="#15325B" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5D061" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#AA841B" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="980" cy="140" r="180" fill="#D4AF37" opacity="0.08" />
+  <circle cx="180" cy="520" r="220" fill="#DC2626" opacity="0.08" />
+  <path d="M0 500 Q 300 440 600 490 T 1200 470 L 1200 630 L 0 630 Z" fill="#06101F" opacity="0.8" />
+  <path d="M0 540 Q 400 500 800 545 T 1200 520 L 1200 630 L 0 630 Z" fill="#D4AF37" opacity="0.14" />
+  <rect x="80" y="130" width="1040" height="330" rx="28" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.35" />
+  <text x="600" y="255" font-family="Arial, sans-serif" font-weight="bold" font-size="68" fill="#FFFFFF" text-anchor="middle"><tspan fill="#EF4444">مباشر</tspan> من أبو خليفة</text>
+  <text x="600" y="325" font-family="Arial, sans-serif" font-weight="bold" font-size="30" fill="#F5D061" text-anchor="middle">ABU KHALIFA LIVE — الإسماعيلية، مصر</text>
+  <text x="600" y="385" font-family="Arial, sans-serif" font-size="24" fill="#CBD5E1" text-anchor="middle">الأخبار • دليل المشروعات • الخدمات • الخريطة التفاعلية</text>
+</svg>

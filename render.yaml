@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: abu-khalifa-live
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    branch: main
+    envVars:
+      - key: ABU_KHALIFA_STORAGE_DRIVER
+        value: github
+      - key: ABU_KHALIFA_GITHUB_OWNER
+        value: AMK500
+      - key: ABU_KHALIFA_GITHUB_REPO
+        value: abu-khalifa
+      - key: ABU_KHALIFA_GITHUB_BRANCH
+        value: data
+      - key: ABU_KHALIFA_GITHUB_TOKEN
+        sync: false
+      - key: ABU_KHALIFA_SESSION_SECRET
+        generateValue: true

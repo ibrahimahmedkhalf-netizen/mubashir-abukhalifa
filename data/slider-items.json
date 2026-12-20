@@ -1,0 +1,114 @@
+[
+ {
+  "id": "trade-2",
+  "name": "زين لخدماتك المحمول",
+  "categoryName": "محلات الموبايلات",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/trade-2/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "clothes-2",
+  "name": "العايدى ستور",
+  "categoryName": "الأزياء",
+  "area": "أبوخليفة",
+  "image": "/assets/uploads/clothes-2/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "textiles-1",
+  "name": "أم عمرو حمام",
+  "categoryName": "محلات وتجارة",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/textiles-1/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "shops-1",
+  "name": "محل العالمية للأقمشة المستوردة",
+  "categoryName": "محلات وتجارة",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/shops-1/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "hair-1",
+  "name": "معالجات الشعر والبشرة",
+  "categoryName": "الشعر",
+  "area": "أبوخليفة",
+  "image": "/assets/uploads/hair-1/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "other-6",
+  "name": "MK Flights",
+  "categoryName": "خدمات أخرى",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/other-6/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "mobiles-5",
+  "name": "حسان فون",
+  "categoryName": "محلات الموبايلات",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/mobiles-5/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "shops-2",
+  "name": "النسر براند",
+  "categoryName": "محلات وتجارة",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/shops-2/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "perfume-1",
+  "name": "المحمدي للعطور",
+  "categoryName": "عطور",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/perfume-1/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "restaurants-4",
+  "name": "مطعم أولاد أبو النجا",
+  "categoryName": "مطاعم وكافيهات",
+  "area": "أبوخليفة",
+  "image": "/assets/uploads/restaurants-4/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "other-8",
+  "name": "مناحل دهب",
+  "categoryName": "خدمات أخرى",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/other-8/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "other-mxoxihyu",
+  "name": "البلدى الاصلى",
+  "categoryName": "خدمات أخرى",
+  "area": "القرى والضواحي",
+  "image": "/images/biz/other-mxoxihyu/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "market-2",
+  "name": "دخان زمان",
+  "categoryName": "ماركت",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/market-2/p1.jpg",
+  "score": 1000
+ },
+ {
+  "id": "re-3",
+  "name": "العشري للعقارات",
+  "categoryName": "مكاتب العقارات",
+  "area": "القرى والضواحي",
+  "image": "/assets/uploads/re-3/p1.jpg",
+  "score": 1000
+ }
+]
