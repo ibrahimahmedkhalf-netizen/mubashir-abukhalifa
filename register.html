@@ -24,37 +24,69 @@
 </div>
 <div class="wrap navrow"><a class="navlink" href="">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليل المشروعات</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink" href="all-sections.html">كل الأقسام</a></div>
 </header>
-<main><section class="wrap article"><h1>سجل نشاطك على المنصة</h1>
+<main>
+<section class="wrap article"><h1>سجل نشاطك على المنصة</h1>
 <p class="muted">املأ البيانات وابعت الطلب على واتساب — بيتراجع وبينشر بعد الموافقة، والظهور مجاني.</p>
 <div class="card" style="margin-top:12px">
-  <div class="frow"><label>اسم النشاط</label><input id="r-name" placeholder="مثال: معرض الأبرار للمراتب"></div>
-  <div class="frow"><label>القسم</label><select id="r-cat"><option>مكاتب العقارات</option><option>إعلانات عقارية</option><option>محلات وتجارة</option><option>الأقمشة</option><option>سيارات وصيانة</option><option>كوافير</option><option>اكسسوارات</option><option>عطور</option><option>ماركت</option><option>منظفات وأدوات منزلية</option><option>محلات الموبايلات</option><option>محلات أجهزة كهربائية</option><option>بيع وشراء ومقايضة</option><option>صحة وعلاج</option><option>مهندسين</option><option>محامين</option><option>معامل تحاليل</option><option>صيدليات</option><option>مطاعم وكافيهات</option><option>رياضة ومواهب</option><option>مقاولات وتشطيبات وخدمات منزلية</option><option>مصانع وورش وصيانة</option><option>خدمات التوصيل</option><option>شركات الشحن</option><option>السياحة</option><option>خدمات شخصية</option><option>الأزياء</option><option>الشعر</option><option>ميكب ارتيست</option><option>البشرة</option><option>زراعة ومستلزمات</option><option>دعاية وإعلان</option><option>المصممين</option><option>جهات ومؤسسات وتعليم وأرقام الخدمات</option><option>النقابات</option><option>خدمات أخرى</option><option>قراء وصوتيات</option><option>الحرفيين والمهن الحرة</option></select></div>
-  <div class="frow"><label>اسم المسؤول</label><input id="r-owner" placeholder="اسم صاحب النشاط"></div>
-  <div class="frow"><label>رقم الموبايل</label><input id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-  <div class="frow"><label>رقم واتساب (اختياري)</label><input id="r-wa" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-  <div class="frow"><label>العنوان</label><input id="r-addr" placeholder="الشارع والعلامة المميزة"></div>
-  <div class="frow"><label>المواعيد</label><input id="r-hours" placeholder="من ١٠ ص لـ ١٠ م"></div>
-  <div class="frow"><label>نبذة عن النشاط</label><textarea id="r-about" rows="3" placeholder="الخدمات والمنتجات"></textarea></div>
-  <button class="btn btn-gold" onclick="sendReg()">ابعت الطلب على واتساب</button>
+  <div class="frow"><label for="r-name">اسم النشاط</label><input id="r-name" placeholder="مثال: معرض الأبرار للمراتب"></div>
+  <div class="frow"><label for="r-cat">القسم</label><select id="r-cat"><option>مكاتب العقارات</option><option>إعلانات عقارية</option><option>محلات وتجارة</option><option>الأقمشة</option><option>سيارات وصيانة</option><option>كوافير</option><option>اكسسوارات</option><option>عطور</option><option>ماركت</option><option>منظفات وأدوات منزلية</option><option>محلات الموبايلات</option><option>محلات أجهزة كهربائية</option><option>بيع وشراء ومقايضة</option><option>صحة وعلاج</option><option>مهندسين</option><option>محامين</option><option>معامل تحاليل</option><option>صيدليات</option><option>مطاعم وكافيهات</option><option>رياضة ومواهب</option><option>مقاولات وتشطيبات وخدمات منزلية</option><option>مصانع وورش وصيانة</option><option>خدمات التوصيل</option><option>شركات الشحن</option><option>السياحة</option><option>خدمات شخصية</option><option>الأزياء</option><option>الشعر</option><option>ميكب ارتيست</option><option>البشرة</option><option>زراعة ومستلزمات</option><option>دعاية وإعلان</option><option>المصممين</option><option>جهات ومؤسسات وتعليم وأرقام الخدمات</option><option>النقابات</option><option>خدمات أخرى</option><option>قراء وصوتيات</option><option>الحرفيين والمهن الحرة</option></select></div>
+  <div class="frow"><label for="r-owner">اسم المسؤول</label><input id="r-owner" placeholder="اسم صاحب النشاط"></div>
+  <div class="frow"><label for="r-phone">رقم الموبايل</label><input id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  <div class="frow"><label for="r-wa">رقم واتساب (اختياري)</label><input id="r-wa" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  <div class="frow"><label for="r-addr">العنوان</label><input id="r-addr" placeholder="الشارع والعلامة المميزة"></div>
+  <div class="frow"><label for="r-hours">المواعيد</label><input id="r-hours" placeholder="من ١٠ ص لـ ١٠ م"></div>
+  <div class="frow"><label for="r-about">نبذة عن النشاط</label><textarea id="r-about" rows="3" placeholder="الخدمات والمنتجات"></textarea></div>
+
+  <div class="ack-wrap">
+    <button type="button" class="ack-btn" id="ack-toggle" aria-expanded="false" data-ack="ack-box">اقرأ الإقرار كامل <span class="ack-arrow">⌄</span></button>
+    <div class="ack-body" id="ack-box" hidden>
+      <h3>إقرار قبل النشر</h3>
+      <p>أقر أنا صاحب النشاط أو المفوض عنه بصحة البيانات والصور المقدمة، وأني أملك حق نشرها على منصة «مباشر من أبوخليفة».</p><p>دور المنصة عرض البيانات وتسهيل التواصل بس. مش مسؤولة عن أي اتفاق أو تعامل أو خلاف بيني وبين العميل، ولا عن جودة الخدمة أو الأسعار، والمسؤولية على أطراف التعامل كلٌ فيما يخصه وفقًا للقانون.</p><p>وأنا مسؤول عن كل اللي بنشره، ومفيش فيه حاجة مخالفة للقانون أو الآداب أو حقوق حد، وأتحمل المسؤولية القانونية عن أي مخالفة.</p><p>المنصة تصدر عن مؤسسة الضمير الإعلامية، وده مش معناه إن المؤسسة مسؤولة عن تعاملي مع العملاء.</p><p>وبوافق إن المنصة تحتفظ بالطلب كإثبات للموافقة، ويحق لي طلب تعديل بياناتي أو حذفها خلال ٣ أيام عمل، وللمنصة شيل أي محتوى مخالف.</p><p>أوافق على ما سبق وأتحمل مسؤولية صحة بياناتي.</p>
+    </div>
+    <label class="ack-row"><input type="checkbox" id="r-ok"> <span>أوافق على الإقرار</span></label>
+    <p class="muted" style="font-size:.76rem;margin:6px 0 0">بإرسال الطلب أنت موافق على <a href="terms.html">الشروط والخصوصية</a>.</p>
+  </div>
+
+  <button class="btn btn-gold" id="reg-send" type="button">ابعت الطلب على واتساب</button>
   <p id="reg-msg" class="muted" style="margin-top:8px"></p>
 </div></section><script>
-function sendReg(){
-  var v=function(id){return (document.getElementById(id).value||'').trim();};
-  var msgEl=document.getElementById('reg-msg');
-  if(!v('r-name')||!v('r-phone')){msgEl.textContent='الاسم ورقم الموبايل مطلوبين';return;}
-  var lines=['طلب تسجيل نشاط — مباشر من أبوخليفة','',
-    'النشاط: '+v('r-name'),
-    'القسم: '+v('r-cat'),
-    'المسؤول: '+v('r-owner'),
-    'الموبايل: '+v('r-phone'),
-    'واتساب: '+v('r-wa'),
-    'العنوان: '+v('r-addr'),
-    'المواعيد: '+v('r-hours'),
-    'نبذة: '+v('r-about')];
-  var url='https://wa.me/201006792727?text='+encodeURIComponent(lines.join('\n'));
-  window.open(url,'_blank','noopener');
-  msgEl.textContent='فتحنا واتساب — ابعت الرسالة ومعاها صور النشاط واللوجو، وهنراجعها.';
-}
+(function () {
+  var WA = '201006792727';
+  var DECL_MSG = "\u0625\u0642\u0631\u0627\u0631 \u0642\u0628\u0644 \u0627\u0644\u0646\u0634\u0631:\n\n1) \u0623\u0642\u0631 \u0623\u0646\u0627 \u0635\u0627\u062d\u0628 \u0627\u0644\u0646\u0634\u0627\u0637 \u0623\u0648 \u0627\u0644\u0645\u0641\u0648\u0636 \u0639\u0646\u0647 \u0628\u0635\u062d\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u0645\u0642\u062f\u0645\u0629\u060c \u0648\u0623\u0646\u064a \u0623\u0645\u0644\u0643 \u062d\u0642 \u0646\u0634\u0631\u0647\u0627 \u0639\u0644\u0649 \u0645\u0646\u0635\u0629 \u00ab\u0645\u0628\u0627\u0634\u0631 \u0645\u0646 \u0623\u0628\u0648\u062e\u0644\u064a\u0641\u0629\u00bb.\n\n2) \u062f\u0648\u0631 \u0627\u0644\u0645\u0646\u0635\u0629 \u0639\u0631\u0636 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u062a\u0633\u0647\u064a\u0644 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0628\u0633. \u0645\u0634 \u0645\u0633\u0624\u0648\u0644\u0629 \u0639\u0646 \u0623\u064a \u0627\u062a\u0641\u0627\u0642 \u0623\u0648 \u062a\u0639\u0627\u0645\u0644 \u0623\u0648 \u062e\u0644\u0627\u0641 \u0628\u064a\u0646\u064a \u0648\u0628\u064a\u0646 \u0627\u0644\u0639\u0645\u064a\u0644\u060c \u0648\u0644\u0627 \u0639\u0646 \u062c\u0648\u062f\u0629 \u0627\u0644\u062e\u062f\u0645\u0629 \u0623\u0648 \u0627\u0644\u0623\u0633\u0639\u0627\u0631\u060c \u0648\u0627\u0644\u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0639\u0644\u0649 \u0623\u0637\u0631\u0627\u0641 \u0627\u0644\u062a\u0639\u0627\u0645\u0644 \u0643\u0644\u064c \u0641\u064a\u0645\u0627 \u064a\u062e\u0635\u0647 \u0648\u0641\u0642\u064b\u0627 \u0644\u0644\u0642\u0627\u0646\u0648\u0646.\n\n3) \u0648\u0623\u0646\u0627 \u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0643\u0644 \u0627\u0644\u0644\u064a \u0628\u0646\u0634\u0631\u0647\u060c \u0648\u0645\u0641\u064a\u0634 \u0641\u064a\u0647 \u062d\u0627\u062c\u0629 \u0645\u062e\u0627\u0644\u0641\u0629 \u0644\u0644\u0642\u0627\u0646\u0648\u0646 \u0623\u0648 \u0627\u0644\u0622\u062f\u0627\u0628 \u0623\u0648 \u062d\u0642\u0648\u0642 \u062d\u062f\u060c \u0648\u0623\u062a\u062d\u0645\u0644 \u0627\u0644\u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a\u0629 \u0639\u0646 \u0623\u064a \u0645\u062e\u0627\u0644\u0641\u0629.\n\n4) \u0627\u0644\u0645\u0646\u0635\u0629 \u062a\u0635\u062f\u0631 \u0639\u0646 \u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u0636\u0645\u064a\u0631 \u0627\u0644\u0625\u0639\u0644\u0627\u0645\u064a\u0629\u060c \u0648\u062f\u0647 \u0645\u0634 \u0645\u0639\u0646\u0627\u0647 \u0625\u0646 \u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0645\u0633\u0624\u0648\u0644\u0629 \u0639\u0646 \u062a\u0639\u0627\u0645\u0644\u064a \u0645\u0639 \u0627\u0644\u0639\u0645\u0644\u0627\u0621.\n\n5) \u0648\u0628\u0648\u0627\u0641\u0642 \u0625\u0646 \u0627\u0644\u0645\u0646\u0635\u0629 \u062a\u062d\u062a\u0641\u0638 \u0628\u0627\u0644\u0637\u0644\u0628 \u0643\u0625\u062b\u0628\u0627\u062a \u0644\u0644\u0645\u0648\u0627\u0641\u0642\u0629\u060c \u0648\u064a\u062d\u0642 \u0644\u064a \u0637\u0644\u0628 \u062a\u0639\u062f\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u064a \u0623\u0648 \u062d\u0630\u0641\u0647\u0627 \u062e\u0644\u0627\u0644 \u0663 \u0623\u064a\u0627\u0645 \u0639\u0645\u0644\u060c \u0648\u0644\u0644\u0645\u0646\u0635\u0629 \u0634\u064a\u0644 \u0623\u064a \u0645\u062d\u062a\u0648\u0649 \u0645\u062e\u0627\u0644\u0641.\n\n6) \u0623\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0645\u0627 \u0633\u0628\u0642 \u0648\u0623\u062a\u062d\u0645\u0644 \u0645\u0633\u0624\u0648\u0644\u064a\u0629 \u0635\u062d\u0629 \u0628\u064a\u0627\u0646\u0627\u062a\u064a.";
+  var tg = document.getElementById('ack-toggle');
+  if (tg) tg.addEventListener('click', function () {
+    var box = document.getElementById(tg.getAttribute('data-ack'));
+    if (!box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var a = tg.querySelector('.ack-arrow');
+    if (a) a.textContent = open ? '⌃' : '⌄';
+  });
+  function v(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function sendReg() {
+    var msgEl = document.getElementById('reg-msg');
+    if (!v('r-name') || !v('r-phone')) { msgEl.textContent = 'الاسم ورقم الموبايل مطلوبين'; return; }
+    var ok = document.getElementById('r-ok');
+    if (!ok || !ok.checked) { msgEl.textContent = 'لازم توافق على الإقرار الأول قبل إرسال الطلب.'; return; }
+    var lines = ['طلب تسجيل نشاط — مباشر من أبوخليفة', '',
+      'النشاط: ' + v('r-name'),
+      'القسم: ' + v('r-cat'),
+      'المسؤول: ' + v('r-owner'),
+      'الموبايل: ' + v('r-phone'),
+      'واتساب: ' + v('r-wa'),
+      'العنوان: ' + v('r-addr'),
+      'المواعيد: ' + v('r-hours'),
+      'نبذة: ' + v('r-about'),
+      '', DECL_MSG];
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join(String.fromCharCode(10)));
+    window.open(url, '_blank', 'noopener');
+    msgEl.textContent = 'فتحنا واتساب — ابعت الرسالة وهنراجعها.';
+  }
+  window.sendReg = sendReg;
+  var b = document.getElementById('reg-send');
+  if (b) b.addEventListener('click', sendReg);
+})();
 </script></main>
 <footer><div class="wrap fgrid">
   <div><h4>مباشر من أبوخليفة</h4><p>دليلك الشامل. أبوخليفه - القنطرة غرب - المناطق المجاورة — المنصة الإخبارية والخدمية والتجارية الأولى لخدمة أهالي مدينة أبو خليفة.</p><p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> 01006792727 · ✉️ Ibrahim.ahmed.khalf@gmail.com</p></div>
