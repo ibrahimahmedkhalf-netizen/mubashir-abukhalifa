@@ -30,6 +30,11 @@ CAIRO = timezone(timedelta(hours=2))
 PAGE = "facebook.com/qaryetabokhalifa"
 PAGE_URL_RE = re.compile(r"^https://(www\.|m\.)?facebook\.com/qaryetabokhalifa/(posts|videos|reel|photos)/", re.I)
 REEL_RE = re.compile(r"^https://(www\.)?facebook\.com/reel/\d+/?$", re.I)
+# Graph API بيرجّع لينك البوست بالشكل: facebook.com/<id الصفحة>/posts/<id البوست>
+# (1597245509098586 هو نفس صفحته، بيظهر في لينك البوستات الجديدة). مقبول للصفحة دي بس.
+PAGE_IDS = {"306729716337524", "1597245509098586"}
+NUMERIC_POST_RE = re.compile(
+    r"^https://(www\.|m\.|web\.)?facebook\.com/(\d{6,})/(posts|videos|photos)/", re.I)
 ACCUSATION_WORDS = [
     "اتهام", "متهم", "سرق", "حرامي", "فساد", "مرتشي", "رشوة", "نصب", "نصاب",
     "تحرش", "قتل", "جريمة", "بلطجة", "خان", "كذب", "مزور", "مزيفة",
@@ -111,7 +116,11 @@ def save(path, obj):
 
 
 def own_post(url):
-    return bool(PAGE_URL_RE.match(url or "") or REEL_RE.match(url or ""))
+    u = (url or "").strip()
+    if PAGE_URL_RE.match(u) or REEL_RE.match(u):
+        return True
+    m = NUMERIC_POST_RE.match(u)
+    return bool(m and m.group(2) in PAGE_IDS)
 
 
 def looks_accusatory(text):
