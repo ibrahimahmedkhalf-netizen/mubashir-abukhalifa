@@ -229,24 +229,79 @@
     } catch (e) { st('فشل: ' + e.message, 'err'); }
   }
 
-  /* ---------- التشغيل ---------- */
-  function boot() {
+  /* ---------- التشغيل: بيربط الأزرار فورًا، وبيحمّل البيانات أول ما الجلسة تبقى جاهزة ---------- */
+  var wired = false, loading = false, tries = 0;
+
+  function wire() {
+    if (wired) return;
+    wired = true;
+    var map = {
+      'cx-save-prices': savePrices,
+      'cx-add-hot': addHot,
+      'cx-save-hot': saveHot,
+      'cx-save-plans': savePlans,
+      'cx-add-vid': addVideo,
+      'cx-save-vid': saveVideos,
+      'cx-save-rev': saveReviews,
+      'cx-load-craftsmen': function () { loadJsonFile('data/craftsmen.json', 'cx-craftsmen-json'); },
+      'cx-save-craftsmen': function () { saveJsonFile('data/craftsmen.json', 'cx-craftsmen-json', 'تعديل الحرفيين'); },
+      'cx-load-crafts': function () { loadJsonFile('data/crafts.json', 'cx-crafts-json'); },
+      'cx-save-crafts': function () { saveJsonFile('data/crafts.json', 'cx-crafts-json', 'تعديل الحرف'); }
+    };
+    Object.keys(map).forEach(function (id) {
+      var b = $(id);
+      if (b) b.addEventListener('click', map[id]);
+    });
+  }
+
+  function ready() {
+    var m = mb();
+    return !!(m && window.MB.gh && window.MB.enc && window.MB.dec);
+  }
+
+  async function loadAll() {
+    if (loading) return;
+    if (!ready()) { st('مستنيين الدخول… أول ما تسجّل الدخول الأقسام هتتحمّل لوحدها.', ''); return; }
+    loading = true;
+    try {
+      await Promise.all([loadPrices(), loadHot(), loadPlans(), loadVideos(), loadReviews()]);
+      st('', '');
+    } catch (e) {
+      st('تعذر التحميل: ' + (e && e.message ? e.message : 'خطأ') + ' — بنحاول تاني…', 'err');
+    } finally {
+      loading = false;
+    }
+  }
+
+  function tick() {
     var card = $('cx-card');
     if (!card) return;
-    if (!mb()) { st('سجّل الدخول الأول عشان التحكم يشتغل.', 'err'); return; }
-    loadPrices(); loadHot(); loadPlans(); loadVideos(); loadReviews();
-    var _b = $('cx-save-prices'); if (_b) _b.addEventListener('click', savePrices);
-    var _b = $('cx-add-hot'); if (_b) _b.addEventListener('click', addHot);
-    var _b = $('cx-save-hot'); if (_b) _b.addEventListener('click', saveHot);
-    var _b = $('cx-save-plans'); if (_b) _b.addEventListener('click', savePlans);
-    var _b = $('cx-add-vid'); if (_b) _b.addEventListener('click', addVideo);
-    var _b = $('cx-save-vid'); if (_b) _b.addEventListener('click', saveVideos);
-    $('cx-load-craftsmen').addEventListener('click', function () { loadJsonFile('data/craftsmen.json', 'cx-craftsmen-json'); });
-    $('cx-save-craftsmen').addEventListener('click', function () { saveJsonFile('data/craftsmen.json', 'cx-craftsmen-json', 'تعديل الحرفيين'); });
-    var _sr = $('cx-save-rev'); if (_sr) _sr.addEventListener('click', saveReviews);
-    $('cx-load-crafts').addEventListener('click', function () { loadJsonFile('data/crafts.json', 'cx-crafts-json'); });
-    $('cx-save-crafts').addEventListener('click', function () { saveJsonFile('data/crafts.json', 'cx-crafts-json', 'تعديل الحرف'); });
+    wire();
+    if (!ready()) {
+      if (tries % 5 === 0) st('مستنيين الدخول… أول ما تسجّل الدخول الأقسام هتتحمّل لوحدها.', '');
+      tries++;
+      return;
+    }
+    if (!card.dataset.loaded) {
+      card.dataset.loaded = '1';
+      loadAll();
+    }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 1200); });
-  else setTimeout(boot, 1200);
+
+  function start() {
+    if (!$('cx-card')) return;
+    wire();
+    tick();
+    var iv = setInterval(function () {
+      var card = $('cx-card');
+      if (!card) { clearInterval(iv); return; }
+      tick();
+      if (card.dataset.loaded) clearInterval(iv);
+      if (tries > 600) clearInterval(iv);
+    }, 1000);
+    document.addEventListener('mb:login', function () { var c = $('cx-card'); if (c) delete c.dataset.loaded; tick(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
