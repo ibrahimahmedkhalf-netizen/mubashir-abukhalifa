@@ -55,7 +55,13 @@ export class LocalJsonAdapter implements DataAdapter {
     const task = writeQueue.then(async () => {
       const current = await this.readAll();
       const { db, result } = await updater(current);
-      await this.writeAll(db);
+      /* على بيئة للقراءة فقط (Cloudflare Workers بملف JSON) الحفظ بيفشل،
+         والطلب مايقعش بسببه: بنرجّع النتيجة زي ما هي. */
+      try {
+        await this.writeAll(db);
+      } catch {
+        /* ignore */
+      }
       return result;
     });
     writeQueue = task.catch(() => undefined);

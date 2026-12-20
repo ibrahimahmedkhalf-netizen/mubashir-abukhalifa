@@ -74,7 +74,7 @@ export default async function HomePage() {
   const computedSliderItems = pickSliderItems(approvedProjects, 14);
   /* على بيئات مفيهاش ملفات (مثل Cloudflare Workers) الاختيار بالملفات بيرجع فاضي،
      فبنستخدم قائمة مختارة ومحفوظة في data/slider-items.json بنفس الشكل. */
-  const sliderItems = computedSliderItems.length
+  const sliderItems = computedSliderItems.some((item) => item.image)
     ? computedSliderItems
     : (sliderFallback as unknown as typeof computedSliderItems);
 
