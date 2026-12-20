@@ -52,6 +52,7 @@ def page(title, body, active='', desc=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/widgets.js" defer></script>
 </head>
 <body>
 <div class="preview-flag">معاينة تصميم — الصفحات الثابتة (نسخة تجريبية، مش المنصة الحية)</div>
@@ -101,10 +102,14 @@ shutil.rmtree(ROOT, ignore_errors=True)
 os.makedirs(ROOT, exist_ok=True)
 os.makedirs(os.path.join(ROOT,'assets'), exist_ok=True)
 shutil.copy('/downloads/work/static-site/style.css', os.path.join(ROOT, 'assets/style.css'))
+shutil.copy('/downloads/work/static-site/widgets.js', os.path.join(ROOT, 'assets/widgets.js'))
+os.makedirs(os.path.join(ROOT,'data'), exist_ok=True)
+shutil.copy('/downloads/work/live/data/prices.json', os.path.join(ROOT, 'data/prices.json'))
 
 # ---------- الرئيسية ----------
 acts = ''.join(entry_card(x) for x in entries[:10])
 cards = ''.join(news_card(n) for n in news[:6])
+cards_grid = ''.join(entry_card(x) for x in entries[10:22])
 home = f'''
 <div class="hero"><div class="hero-bg"></div><div class="wrap hero-in">
   <img class="hero-logo" src="{B}assets/img/royal/logo-20261217-1024.webp" alt="مباشر من أبوخليفة">
@@ -122,11 +127,14 @@ home = f'''
     <a class="qbtn qbtn-grp" href="https://www.facebook.com/share/g/14yh98PvfrP/" target="_blank" rel="noopener">جروب القرية</a></div></div>
 <section class="wrap"><div class="sec-head"><h2>أنشطة من البلد</h2><a class="more" href="/directory.html">كل الأنشطة ‹</a></div>
   <div class="act-track">{acts}</div></section>
+<section class="wrap"><div class="sec-head"><h2>أقسام وأنشطة الدليل</h2><a class="more" href="/all-sections.html">كل الأقسام ‹</a></div>
+  <div class="act-grid">{cards_grid}</div>
+  <div style="text-align:center;margin-top:14px"><a class="btn btn-gold" href="/directory.html">تصفح الدليل كامل</a></div></section>
 <section class="wrap"><div class="info">
-  <div class="card"><div class="lbl">طقس أبوخليفة</div><div class="val">سماء صافية 19°</div><div class="hint">رطوبة 38% • رياح 13 كم/س</div></div>
-  <div class="card"><div class="lbl">ذهب عيار 21</div><div class="val">٥٬٥٧٢ ج</div><div class="hint">مباشر</div></div>
-  <div class="card"><div class="lbl">الدولار (USD)</div><div class="val">54.15 ج</div><div class="hint">سعر الصرف الرسمي</div></div>
-  <div class="card"><div class="lbl">بورصة الدواجن</div><div class="val">80–85 ج</div><div class="hint">كيلو الفراخ البيضاء</div></div>
+  <div class="card"><div class="lbl">طقس أبوخليفة</div><div class="val" id="v-weather">سماء صافية 19°</div><div class="hint">تحديث تلقائي من مصدر الطقس</div></div>
+  <div class="card"><div class="lbl">ذهب عيار 21</div><div class="val" id="v-gold">٥٬٥٧٢ ج</div><div class="hint">رادار الذهب</div></div>
+  <div class="card"><div class="lbl">الدولار (USD)</div><div class="val" id="v-usd">54.15 ج</div><div class="hint">البنك المركزي المصري</div></div>
+  <div class="card"><div class="lbl">بورصة الدواجن</div><div class="val" id="v-poultry">80–85 ج</div><div class="hint">جريدة المال — بورصة الدواجن</div></div>
 </div></section>
 <section class="wrap"><div class="sec-head"><h2>أحدث أخبار أبو خليفة</h2><a class="more" href="/news.html">كل الأخبار ‹</a></div>
   <div class="news-grid">{cards}</div></section>'''
@@ -229,9 +237,9 @@ weather = '''<section class="wrap"><div class="sec-head"><h2>حالة الطقس
 write('/weather.html', page('حالة الطقس', weather, active='weather.html'))
 
 economy = '''<section class="wrap"><div class="sec-head"><h2>أسعار الذهب والدولار</h2></div>
-<div class="info"><div class="card"><div class="lbl">ذهب عيار 21</div><div class="val">٥٬٥٧٢ ج</div><div class="hint">مباشر</div></div>
-<div class="card"><div class="lbl">الدولار (USD)</div><div class="val">54.15 ج</div><div class="hint">سعر الصرف الرسمي</div></div>
-<div class="card"><div class="lbl">بورصة الدواجن</div><div class="val">80–85 ج</div><div class="hint">كيلو الفراخ البيضاء</div></div></div></section>'''
+<div class="info"><div class="card"><div class="lbl">ذهب عيار 21</div><div class="val" id="v-gold">٥٬٥٧٢ ج</div><div class="hint">رادار الذهب</div></div>
+<div class="card"><div class="lbl">الدولار (USD)</div><div class="val" id="v-usd">54.15 ج</div><div class="hint">البنك المركزي المصري</div></div>
+<div class="card"><div class="lbl">بورصة الدواجن</div><div class="val" id="v-poultry">80–85 ج</div><div class="hint">جريدة المال — بورصة الدواجن</div></div></div></section>'''
 write('/economy.html', page('الذهب والدولار', economy, active='economy.html'))
 
 # ---------- البحث ----------

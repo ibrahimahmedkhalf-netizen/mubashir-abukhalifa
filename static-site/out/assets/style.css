@@ -113,3 +113,8 @@ footer p,footer li{font-size:.82rem;color:var(--muted)}
 footer ul{list-style:none;padding:0;margin:0}
 footer li{margin:4px 0}
 .copy{margin-top:18px;padding-top:12px;border-top:1px solid #14273F;font-size:.75rem;color:#64748B;text-align:center}
+
+.act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.act-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.act-grid{grid-template-columns:repeat(4,1fr)}}
+.act-grid .act{width:auto;flex:initial}
