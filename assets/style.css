@@ -419,3 +419,8 @@ main > section.wrap + section.wrap{margin-top:16px !important}
 @media(min-width:760px){main > section.wrap + section.wrap{margin-top:22px !important}}
 /* على الموبايل: زرار منيو واحد بس — أيقونة «الأقسام» القديمة بتختفي لأن المنيو فيه «كل الأقسام» */
 @media(max-width:759px){.icons a.ico[aria-label="الأقسام"]{display:none}}
+
+/* نسبة الأبعاد: نخلي المتصفح يحسب البُعد التاني من نسبة الصورة بدل سمات width/height
+   (من غير القاعدة دي اللوجو وأي صورة CSS بيحدد ارتفاعها بس بتتمدد بالعرض) */
+img{height:auto}
+.hd-logo img,.hero-line img{width:auto}
