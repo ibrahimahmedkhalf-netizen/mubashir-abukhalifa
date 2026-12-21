@@ -130,3 +130,7 @@ a.btn.wide.fb-open,.fb-open{background:#166fe0!important}
 
 /* حقوق النشر في الفوتر: كان ٣.٩٧:١ على الكحلي (أقل من ٤.٥) — رفعناه لـ#94A3B8 */
 .copy{color:#94A3B8}
+
+/* نسبة الأبعاد: البُعد التاني يتحسب من نسبة الصورة بدل سمات width/height */
+img{height:auto}
+.hd-logo img,.hero-line img{width:auto}
