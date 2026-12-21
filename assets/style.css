@@ -130,8 +130,8 @@ footer li{margin:4px 0}
 .founder-name{font-weight:900;color:var(--gold2);font-size:1rem;line-height:1.3}
 .founder-role{font-size:.72rem;color:#CBD5E1}
 .hero-search{margin:16px auto 0;max-width:640px;box-shadow:none;background:rgba(13,28,51,.85)}
-.reg-cta{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#F5D061,#D4AF37);color:#0A192F;box-shadow:0 14px 30px rgba(212,175,55,.25)}
-.reg-cta .reg-ic{width:42px;height:42px;border-radius:14px;background:rgba(10,25,47,.14);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.reg-cta{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:15px;background:linear-gradient(180deg,#F5D061,#D4AF37);color:#0A192F;box-shadow:0 14px 30px rgba(212,175,55,.25)}
+.reg-cta .reg-ic{width:36px;height:36px;border-radius:11px;background:rgba(10,25,47,.14);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
 .reg-cta b{display:block;font-size:1.02rem;font-weight:900}
 .reg-cta small{display:block;font-size:.76rem;font-weight:700;opacity:.8}
 .frow{margin-bottom:10px}
@@ -140,11 +140,11 @@ footer li{margin:4px 0}
 
 .act-track{scrollbar-width:none;-ms-overflow-style:none}
 .act-track::-webkit-scrollbar{display:none}
-.dir-block{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#112A4E,#0D1C33);border:1px solid rgba(212,175,55,.5);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.dir-block .dir-ic{width:46px;height:46px;border-radius:14px;background:rgba(212,175,55,.16);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.dir-block{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:15px;background:linear-gradient(135deg,#112A4E,#0D1C33);border:1px solid rgba(212,175,55,.5);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.dir-block .dir-ic{width:40px;height:40px;border-radius:12px;background:rgba(212,175,55,.16);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
 .dir-block .dir-tx{flex:1;min-width:0}
 .dir-block b{display:block;font-size:1.02rem;font-weight:900}
-.dir-block small{display:block;font-size:.78rem;color:var(--muted);line-height:1.5}
+.dir-block small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4}
 .dir-block .dir-go{flex:0 0 auto;color:var(--gold2);font-weight:900;font-size:.86rem}
 
 /* دليلك — قائمة الأنشطة الكاملة */
