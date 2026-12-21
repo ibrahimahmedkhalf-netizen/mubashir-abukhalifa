@@ -3,10 +3,18 @@
    وإبراهيم شافها «باهتة» أكتر من مرة. هنا بنرفع لون النص الثانوي ونشيل أي شفافية مخففة.
    الملف بيتحمّل آخر ملف ستايل عشان يغلب اللي قبله. */
 
-:root {
+/* متغيرات الوضع الغامق (زي ما هي) — الوضع الفاتح ليه قيمه في style.css ومش بنلمسها */
+:root,
+html[data-theme="dark"] {
   --muted: #B6A9FF;          /* كان #7F6CD4 — تباين ٣.٨ على الكحلي و٢.٩ على الكروت */
   --ink: #F2F5FF;            /* كان #e6edfb */
   --line: rgba(153, 130, 255, .22);
+}
+/* الوضع الفاتح: نفس المتغيرات بقيم مقروءة على الخلفيات الفاتحة */
+html[data-theme="light"] {
+  --muted: #475569;
+  --ink: #0A192F;
+  --line: #D8E0EA;
 }
 
 /* النص الثانوي اللي كان مكتوب بلون ثابت (مش متغير) */
@@ -115,7 +123,8 @@ button.chip.spec.on,
 /* دليل المنطقة (daleel.html): نصوص كانت #7F72C9 على كحلي غامق = ٤.٠:١ */
 .pd-nophone,
 .pd-src { color: var(--muted) !important; }
-.pd-n { color: #F2F5FF !important; font-size: 13px !important; }
+html[data-theme="dark"] .pd-n { color: #F2F5FF !important; font-size: 13px !important; }
+html[data-theme="light"] .pd-n { color: #0A192F !important; font-size: 13px !important; }
 
 /* زرار التثبيت الثانوي: أبيض على تدرّج بنفسجي فاتح = ٣.٦:١ */
 .inst-btn.alt,
@@ -128,9 +137,87 @@ button.inst-btn.alt {
 /* زر «تابعنا على فيسبوك»: أبيض على #1877f2 = ٤.٢٣ (أقل من ٤.٥). غمّقنا الأزرق لـ#166fe0 = ٤.٧٩ — نفس علامة فيسبوك. */
 a.btn.wide.fb-open,.fb-open{background:#166fe0!important}
 
-/* حقوق النشر في الفوتر: كان ٣.٩٧:١ على الكحلي (أقل من ٤.٥) — رفعناه لـ#94A3B8 */
-.copy{color:#94A3B8}
+/* حقوق النشر في الفوتر: كان ٣.٩٧:١ على الكحلي (أقل من ٤.٥) — رفعناه لـ#94A3B8 في الغامق، وفي الفاتح #475569 */
+html[data-theme="dark"] .copy{color:#94A3B8}
+html[data-theme="light"] .copy{color:#475569}
 
 /* نسبة الأبعاد: البُعد التاني يتحسب من نسبة الصورة بدل سمات width/height */
 img{height:auto}
 .hd-logo img,.hero-line img{width:auto}
+
+/* ===== الوضع الفاتح: تغطية العناصر اللي كانت واخدة ألوان الغامق ===== */
+html[data-theme="light"] .card,
+html[data-theme="light"] .dgroup,
+html[data-theme="light"] .news-card,
+html[data-theme="light"] .act,
+html[data-theme="light"] .rv-box,
+html[data-theme="light"] .fb-card,
+html[data-theme="light"] .tal-card,
+html[data-theme="light"] .hot,
+html[data-theme="light"] .plan,
+html[data-theme="light"] .cm-item,
+html[data-theme="light"] .ad-card,
+html[data-theme="light"] .sec-tile {
+  background: #FFFFFF !important;
+  border-color: #D8E0EA !important;
+  color: #0A192F !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
+}
+html[data-theme="light"] .hot b,
+html[data-theme="light"] .hot-group h3,
+html[data-theme="light"] .dtag,
+html[data-theme="light"] .v-badge { color: #7A5C0E !important; }
+html[data-theme="light"] .hot span,
+html[data-theme="light"] .tal-talent,
+html[data-theme="light"] .tal-area { color: #475569 !important; }
+html[data-theme="light"] .btn,
+html[data-theme="light"] button.btn { background: #B8912A !important; color: #FFFFFF !important; }
+html[data-theme="light"] .btn-gold { background: #B8912A !important; color: #FFFFFF !important; }
+html[data-theme="light"] .btn-ghost { background: #FFFFFF !important; color: #0A192F !important; border-color: #D8E0EA !important; }
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: #FFFFFF !important;
+  color: #0A192F !important;
+  border-color: #D8E0EA !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder { color: #64748B !important; }
+html[data-theme="light"] .dsearch input { background: #FFFFFF !important; color: #0A192F !important; }
+html[data-theme="light"] .drow { border-bottom-color: #E2E8F0 !important; }
+html[data-theme="light"] .dtel { color: #8A6A16 !important; }
+html[data-theme="light"] .dreg { background: #FFF8E1 !important; border-color: #E5C86A !important; color: #7A5C0E !important; }
+html[data-theme="light"] footer { background: #FFFFFF !important; border-top-color: #E2E8F0 !important; }
+html[data-theme="light"] footer h4 { color: #0A192F !important; }
+html[data-theme="light"] footer p,
+html[data-theme="light"] footer a,
+html[data-theme="light"] footer li { color: #475569 !important; }
+html[data-theme="light"] header { background: rgba(255,255,255,.96) !important; border-bottom-color: #E2E8F0 !important; }
+html[data-theme="light"] .navlink { background: #FFFFFF !important; border-color: #D8E0EA !important; color: #334155 !important; }
+html[data-theme="light"] .navlink.on { background: #B8912A !important; border-color: #B8912A !important; color: #FFFFFF !important; }
+html[data-theme="light"] .ico { background: #FFFFFF !important; border-color: #D8E0EA !important; color: #8A6A16 !important; }
+html[data-theme="light"] .sec-head h2 { color: #0A192F !important; }
+html[data-theme="light"] .sec-head .more { color: #8A6A16 !important; }
+html[data-theme="light"] .gal-grid a,
+html[data-theme="light"] .gallery-row img { border-color: #E2E8F0 !important; }
+html[data-theme="light"] .muted,
+html[data-theme="light"] .darea,
+html[data-theme="light"] .nc-body p,
+html[data-theme="light"] .tal-tx p,
+html[data-theme="light"] .art-body p { color: #475569 !important; }
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] .dname,
+html[data-theme="light"] .act-tx b,
+html[data-theme="light"] .news-card h3 { color: #0A192F !important; }
+/* الهيرو بيبقى غامق في الوضعين — نصوصه تفضل فاتحة */
+html[data-theme="light"] .hero h1,
+html[data-theme="light"] .hero .sub,
+html[data-theme="light"] .hero p,
+html[data-theme="light"] .hero .founder-name,
+html[data-theme="light"] .hero .founder-role,
+html[data-theme="light"] .hero-line,
+html[data-theme="light"] .hero h1 { color: #F8FAFC !important; }
+html[data-theme="light"] .hero h1 { color: #FFFFFF !important; }
