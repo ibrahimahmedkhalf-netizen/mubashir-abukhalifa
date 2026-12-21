@@ -417,3 +417,5 @@ html[data-theme="light"] .ack-body p{color:#475569}
 main > section.wrap{margin:0}
 main > section.wrap + section.wrap{margin-top:16px !important}
 @media(min-width:760px){main > section.wrap + section.wrap{margin-top:22px !important}}
+/* على الموبايل: زرار منيو واحد بس — أيقونة «الأقسام» القديمة بتختفي لأن المنيو فيه «كل الأقسام» */
+@media(max-width:759px){.icons a.ico[aria-label="الأقسام"]{display:none}}

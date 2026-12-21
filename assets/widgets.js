@@ -186,3 +186,19 @@ document.addEventListener('click', function (ev) {
     if (e.key === 'Escape') setOpen(false);
   });
 })();
+
+/* المواهب: بتتقرا من data/talents.json — الصفحة المستقلة بتتحدث لوحدها */
+(function () {
+  var box = document.querySelector('[data-talents]');
+  if (!box) return;
+  fetch('data/talents.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.items || !j.items.length) return;
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    box.innerHTML = j.items.map(function (it) {
+      var img = (it.photos && it.photos[0]) || (it.thumbs && it.thumbs[0]) || '';
+      return '<article class="card tal-card"><div class="tal-ph"><img src="' + esc(img) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async"></div>' +
+        '<div class="tal-tx"><span class="dtag">' + esc(it.kind) + '</span><h3>' + esc(it.name) + '</h3>' +
+        '<div class="tal-talent">' + esc(it.talent) + '</div><div class="tal-area">' + esc(it.area) + '</div><p>' + esc(it.about) + '</p></div></article>';
+    }).join('');
+  }).catch(function () {});
+})();
