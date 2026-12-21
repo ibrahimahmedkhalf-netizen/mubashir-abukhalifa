@@ -240,6 +240,28 @@
     </div>
 
   </div>
+
+<section class="wrap" id="gal-pending"><div class="card">
+  <h2 style="margin:0 0 6px;font-size:1.05rem">صور مستنية الموافقة</h2>
+  <p style="margin:0 0 10px;font-size:.82rem;color:#475569">أي صورة بتيجي على واتساب بتتسجل هنا الأول ومبتنزلش على المنصة ولا في المعرض غير لما تعتمدها. الرفض بيشيلها خالص.</p>
+  <div id="cx-gal-pending" style="font-size:.85rem">جاري التحميل…</div>
+</div></section>
+<script>
+(function(){
+  var box=document.getElementById('cx-gal-pending'); if(!box) return;
+  fetch('../data/gallery_pending.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    var items=(j&&j.items)||[];
+    if(!items.length){box.innerHTML='<p style="margin:0;color:#64748B">مفيش صور مستنية موافقة دلوقتي.</p>';return;}
+    box.innerHTML=items.map(function(it){
+      return '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)">'+
+        (it.thumb?'<img src="'+it.thumb+'" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:8px">':'')+
+        '<div style="flex:1"><b>'+((it.title||'').replace(/[<>&]/g,''))+'</b><br><small style="color:#94A3B8">'+
+        ((it.by||'—').replace(/[<>&]/g,''))+' · '+((it.at||'').replace(/[<>&]/g,''))+'</small></div>'+
+        '<span style="color:#F5D061">مستنية الموافقة</span></div>';
+    }).join('');
+  }).catch(function(){ box.innerHTML='<p style="margin:0;color:#64748B">تعذّر تحميل القائمة.</p>'; });
+})();
+</script>
 </main>
 
 <script src="assets/js/b-js-1b062c0c.js?v=1b062c0c"></script>

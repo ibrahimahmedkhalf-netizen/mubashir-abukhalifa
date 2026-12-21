@@ -426,3 +426,8 @@ img{height:auto}
 .hd-logo img,.hero-line img{width:auto}
 /* عنوان صفحة قائمة (h1) بنفس مقاس عناوين الأقسام .sec-head h2 */
 .sec-head .sec-title,.sec-title{margin:0;font-size:1.55rem;font-weight:900;color:#F5D061}
+/* زرار «شارك صورتك» في صفحة الصور */
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 14px}
+.share-bar .share-note,.share-bottom .share-note{margin:0;font-size:.78rem;color:#CBD5E1;max-width:60ch}
+.share-bottom{margin-top:6px}
+.share-photo{display:inline-flex;align-items:center;gap:6px}
