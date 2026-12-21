@@ -35,6 +35,16 @@ ACCUSATION_WORDS = [
     "تحرش", "قتل", "جريمة", "بلطجة", "خان", "كذب", "مزور", "مزيفة",
 ]
 NEWS = "data/news.json"
+
+
+def _hidden_ids():
+    """ids ممنوعة بأمر المالك (data/news_hidden.json) — أي إضافة أو بناء جديد يستبعدها."""
+    try:
+        import json as _json
+        with open("data/news_hidden.json", encoding="utf-8") as f:
+            return set(_json.load(f).get("ids", []))
+    except Exception:
+        return set()
 LOG = "data/news_log.json"
 # طابور المراجعة بقى في Cloudflare KV — بيتقرا ويتكتب من queue_store، مش ملف في المستودع
 SYNC_LOG = "NEWS-SYNC-LOG.md"
@@ -140,8 +150,12 @@ def add(inbox_path, dry_run=False):
     queue = queue_store.read_queue()
     have = {n.get("id") for n in news} | {q.get("id") for q in queue}
     added, held, skipped, new_held = [], [], [], []
+    hidden = _hidden_ids()
     for it in inbox:
         pid = (it.get("id") or "").strip()
+        if pid and pid in hidden:
+            skipped.append((pid, "في قائمة الاستبعاد (news_hidden.json)"))
+            continue
         url = (it.get("url") or "").strip()
         title = (it.get("title") or "").strip()
         body = (it.get("body") or "").strip()
