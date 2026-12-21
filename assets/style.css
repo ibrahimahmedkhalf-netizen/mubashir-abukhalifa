@@ -404,3 +404,11 @@ html[data-theme="light"] .ack-body p{color:#475569}
 /* مجموعات أرقام الخدمات */
 .hot-groups{display:grid;gap:14px}
 .hot-group h3{margin:0 0 8px;font-size:.92rem;font-weight:900;color:#F5D061}
+/* منيو الموبايل: الـnav بيتحوّل لقائمة جوه زرار على الشاشات الضيقة */
+.nav-toggle{display:none}
+@media(max-width:759px){
+  .navrow{display:none;flex-direction:column;gap:6px;overflow:visible;padding-bottom:10px}
+  .navrow.open{display:flex}
+  .navrow .navlink{text-align:center;padding:10px 12px;font-size:.86rem}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+}
