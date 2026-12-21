@@ -424,3 +424,5 @@ main > section.wrap + section.wrap{margin-top:16px !important}
    (من غير القاعدة دي اللوجو وأي صورة CSS بيحدد ارتفاعها بس بتتمدد بالعرض) */
 img{height:auto}
 .hd-logo img,.hero-line img{width:auto}
+/* عنوان صفحة قائمة (h1) بنفس مقاس عناوين الأقسام .sec-head h2 */
+.sec-head .sec-title,.sec-title{margin:0;font-size:1.55rem;font-weight:900;color:#F5D061}
