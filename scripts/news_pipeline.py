@@ -58,6 +58,28 @@ SETTINGS_DEFAULT = {
     "allow_commentary": False,
 }
 
+
+# --------------------------------------------------- نطاقات ممنوعة نهائيًا (قاعدة إبراهيم)
+# ٢١ ديسمبر ٢٠٢٦: «عرب خبر» (arabkhabar.com) بيعيد نشر أخبار قديمة بتاريخ النهاردة،
+# فممنوع يتنشر منه أي خبر حتى لو اتزقّ يدوي. أي نطاق تابع (subdomain) بيتحجب معاه.
+# الممنوع بيتسجل في اللوج كـ blocked، ومبيتضافش للطابور ولا للنشر.
+BLOCKED_DOMAINS = ("arabkhabar.com",)
+
+
+def blocked_domain(url_or_host):
+    """يرجّع النطاق الممنوع لو اللينك/الهوست تابع له، وإلا None."""
+    raw = (url_or_host or "").strip()
+    if not raw:
+        return None
+    host = urllib.parse.urlparse(raw).netloc if "//" in raw else raw
+    host = host.split("@")[-1].split(":")[0].strip(".").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    for d in BLOCKED_DOMAINS:
+        if host == d or host.endswith("." + d):
+            return d
+    return None
+
 SOURCE_DOMAINS = {
     "اليوم السابع": "youm7.com", "بوابة الشروق": "shorouknews.com", "الشروق": "shorouknews.com",
     "الوطن": "elwatannews.com", "فيتو": "vetogate.com", "جريدة الدستور": "dostor.org",
@@ -439,14 +461,25 @@ def collect(fetched, log):
             items += got
         except Exception as e:
             log.append(("Bing News: " + q[:40], "fail: %s" % type(e).__name__, 0))
-    return items
+    kept, blocked_hits = [], 0
+    for it in items:
+        dom = (blocked_domain(it.get("url") or "")
+               or blocked_domain(it.get("source_domain") or "")
+               or blocked_domain(it.get("source_name") or ""))
+        if dom:
+            blocked_hits += 1
+            continue
+        kept.append(it)
+    if blocked_hits:
+        log.append(("blocked: " + "، ".join(BLOCKED_DOMAINS), "blocked", blocked_hits))
+    return kept
 
 
 # ------------------------------------------------------------------ المعالجة
 def process(items, published, queue, now, max_age_days=4):
     SETTINGS = read_settings()
     ALLOWLIST = read_allowlist()
-    stats = dict(fetched=len(items), no_place=0, old=0, dup=0, auto=0, review=0, fallback=0)
+    stats = dict(fetched=len(items), no_place=0, old=0, dup=0, auto=0, review=0, fallback=0, blocked=0)
     seen_url, seen_title = set(), set()
     pub_tokens = [(p.get("title", ""), p.get("published_at", ""), tokens(p.get("title", ""))) for p in published]
     queued_tokens = [(q.get("title", ""), tokens(q.get("title", ""))) for q in queue]
@@ -456,6 +489,12 @@ def process(items, published, queue, now, max_age_days=4):
     bing = [i for i in items if i.get("url_kind") == "direct" and i.get("source_tier") == "aggregator"]
 
     for it in items:
+        # حارس تاني: أي عنصر جاي من نطاق ممنوع بيتشال قبل أي معالجة أو إضافة للطابور
+        if (blocked_domain(it.get("url") or "")
+                or blocked_domain(it.get("source_domain") or "")
+                or blocked_domain(it.get("source_name") or "")):
+            stats["blocked"] += 1
+            continue
         nm = it["source_name"]
         dom = (it.get("source_domain") or "").replace("www.", "")
         if dom in DOMAIN_NAME:
