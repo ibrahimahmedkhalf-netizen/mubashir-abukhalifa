@@ -414,6 +414,6 @@ html[data-theme="light"] .ack-body p{color:#475569}
 }
 
 /* مسافات رأسية موحّدة بين سكاشن الرئيسية */
-main > section{margin:0}
-main > section + section{margin-top:16px}
-@media(min-width:760px){main > section + section{margin-top:22px}}
+main > section.wrap{margin:0}
+main > section.wrap + section.wrap{margin-top:16px !important}
+@media(min-width:760px){main > section.wrap + section.wrap{margin-top:22px !important}}
