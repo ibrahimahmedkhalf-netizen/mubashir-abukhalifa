@@ -25,7 +25,7 @@
 </div>
 <div class="wrap navrow" id="mb-nav"><a class="navlink" href="index.html">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليل المشروعات</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink on" href="all-sections.html">كل الأقسام</a></div>
 </header>
-<main><section class="wrap"><div class="sec-head"><h2>قسم</h2></div><div class="legacy-body"><main>
+<main><section class="wrap"><div class="sec-head"><h2>قسم</h2><span class="more"></span></div><div class="legacy-body"><main>
   <div class="list" id="list"><p class="empty">جاري التحميل…</p></div>
 </main>
 <script>
@@ -68,8 +68,12 @@
     var cats = d.categories || [];
     var c = cats.filter(function (x) { return x.id === cat; })[0] || null;
     var list = (d.entries || []).filter(function (e) { return e.cat === cat; });
+    var h2 = document.querySelector('.sec-head h2');
+    if (h2) h2.textContent = c ? c.name : 'قسم';
     if (window.mbHdr) window.mbHdr.set({ title: c ? c.name : 'قسم' });
     document.title = (c ? c.name : 'قسم') + ' — مباشر من أبوخليفة';
+    var more = document.querySelector('.sec-head .more');
+    if (more) more.textContent = list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل';
     if (window.mbHdr) window.mbHdr.set({ pill: list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل' });
     var box = document.getElementById('list');
     if (!list.length) {
