@@ -99,8 +99,17 @@ document.addEventListener('click', function (ev) {
   var hot = document.querySelector('[data-hot]');
   if (hot) getJSON('data/hotlines.json').then(function (j) {
     if (!j || !j.items || !j.items.length) return;
-    hot.innerHTML = j.items.map(function (h) {
-      return '<a class="hot" href="tel:' + esc(h.num) + '"><b>' + esc(h.num) + '</b><span>' + esc(h.label) + '</span></a>';
+    var order = [], groups = {};
+    j.items.forEach(function (h) {
+      var g = h.group || 'خدمات';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(h);
+    });
+    hot.innerHTML = order.map(function (g) {
+      return '<div class="hot-group"><h3>' + esc(g) + '</h3><div class="hot-row">' +
+        groups[g].map(function (h) {
+          return '<a class="hot" href="tel:' + esc(h.num) + '"><b>' + esc(h.num) + '</b><span>' + esc(h.label) + '</span></a>';
+        }).join('') + '</div></div>';
     }).join('');
   });
 
