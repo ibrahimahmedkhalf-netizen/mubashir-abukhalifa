@@ -19,6 +19,17 @@
       ],
       "active": true,
       "createdAt": "2026-12-19T00:00:00.000Z"
+    },
+    {
+      "id": "usr-mxz97nrp-7epom",
+      "name": "عبدالرحمن محمود خلف",
+      "email": "abdulrahmanmahmoudkhalaf@gmail.com",
+      "phone": "01027144388",
+      "passwordHash": "52e147133610730849b898a9a1590b9d:0870fc9eb5f97fb2a9d666b725b85a3264c1a062dd2fdbce8b3a7ce6cadef71e88d19fac558a1d13f6a979da0b557c72537c1d145742f9ed308ac5214c79fb75",
+      "role": "user",
+      "permissions": [],
+      "active": true,
+      "createdAt": "2026-12-22T22:06:57.301Z"
     }
   ],
   "categories": [
