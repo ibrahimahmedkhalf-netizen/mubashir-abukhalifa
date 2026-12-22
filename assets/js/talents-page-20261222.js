@@ -254,9 +254,12 @@
     var textFirst = (cat === 'writing' || cat === 'science' || cat === 'teach');
     var vid = isHttp(e.video || '') ? '<a class="tp-video-btn" href="' + esc(e.video) + '" target="_blank" rel="noopener nofollow">▶ شاهد الفيديو</a>' : '';
     var smp = samplesHtml(e);
-    var body = textFirst ? (smp + gal) : (gal + smp);
+    var title, body;
+    if (smp) { title = worksTitle(cat); body = textFirst ? (smp + gal) : (gal + smp); }
+    else if (gal) { title = 'معرض الصور'; body = gal; }
+    else { title = worksTitle(cat); body = ''; }
     if (!body && !vid) return '';
-    return '<div class="tp-works"><h3>' + worksTitle(cat) + '</h3>' + vid + body + '</div>';
+    return '<div class="tp-works"><h3>' + title + '</h3>' + vid + body + '</div>';
   }
 
   function samplesHtml(e) {
