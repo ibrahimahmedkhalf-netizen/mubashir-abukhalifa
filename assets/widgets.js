@@ -185,6 +185,12 @@ document.addEventListener('click', function (ev) {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setOpen(false);
   });
+  /* النقر خارج القائمة يقفلها (كان ناقص) */
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (nav.contains(e.target) || btn.contains(e.target)) return;
+    setOpen(false);
+  });
 })();
 
 /* المواهب: بتتقرا من data/talents.json — الصفحة المستقلة بتتحدث لوحدها */
