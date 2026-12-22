@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var FILE = 'data/talents.json';
   var BASE = 'assets/img/talents/';
-  var MAXP = 6;
+  var MAXP = 12;
   var t = null;
 
   function mb() { return (window.MB && window.MB.gh && window.MB.commitFile) ? window.MB : null; }
@@ -54,10 +54,11 @@
   }
 
   function reset() {
-    ['t-name', 't-talent', 't-area', 't-about', 't-edit'].forEach(function (i) {
+    ['t-name', 't-talent', 't-area', 't-about', 't-edit', 't-sub', 't-video', 't-page', 't-s1t', 't-s1x', 't-s2t', 't-s2x', 't-s3t', 't-s3x'].forEach(function (i) {
       var el = $(i); if (el) el.value = '';
     });
     var v = $('t-verified'); if (v) v.checked = false;
+    var ft = $('t-featured'); if (ft) ft.checked = false;
     var p = $('t-photos'); if (p) p.value = '';
     var c = $('t-cancel'); if (c) c.classList.add('hidden');
     var b = $('t-approve'); if (b) b.textContent = '✅ اعتماد الموهبة ونشرها في التطبيق';
@@ -80,6 +81,25 @@
       e.name = name;
       e.area = $('t-area').value.trim();
       e.about = $('t-about').value.trim();
+      e.category = $('t-cat') ? $('t-cat').value : '';
+      e.sub = $('t-sub') ? $('t-sub').value.trim() : '';
+      e.level = $('t-level') ? $('t-level').value : '';
+      e.video = $('t-video') ? $('t-video').value.trim() : '';
+      e.page = $('t-page') ? $('t-page').value.trim() : '';
+      if ($('t-featured') && $('t-featured').checked) e.featured = true; else delete e.featured;
+      if (!e.category) delete e.category;
+      if (!e.sub) delete e.sub;
+      if (!e.level) delete e.level;
+      if (!e.video) delete e.video;
+      if (!e.page) delete e.page;
+      var smp = [];
+      for (var k = 1; k <= 3; k++) {
+        var st = $('t-s' + k + 't'), sx = $('t-s' + k + 'x');
+        var txt = sx ? String(sx.value || '').trim() : '';
+        if (!txt) continue;
+        smp.push({ title: st ? String(st.value || '').trim() : '', text: txt.slice(0, 1200) });
+      }
+      if (smp.length) e.samples = smp; else delete e.samples;
         if ($('t-verified').checked) e.verified = true; else delete e.verified;
       e.updated = new Date().toISOString().slice(0, 10);
 
@@ -120,6 +140,18 @@
     $('t-name').value = e.name || '';
     $('t-area').value = e.area || '';
     $('t-about').value = e.about || '';
+    if ($('t-cat')) $('t-cat').value = e.category || '';
+    if ($('t-sub')) $('t-sub').value = e.sub || '';
+    if ($('t-level')) $('t-level').value = e.level || '';
+    if ($('t-video')) $('t-video').value = e.video || '';
+    if ($('t-page')) $('t-page').value = e.page || '';
+    if ($('t-featured')) $('t-featured').checked = !!e.featured;
+    for (var k = 1; k <= 3; k++) {
+      var se = (e.samples || [])[k - 1] || {};
+      var st = $('t-s' + k + 't'), sx = $('t-s' + k + 'x');
+      if (st) st.value = se.title || '';
+      if (sx) sx.value = se.text || '';
+    }
     $('t-verified').checked = !!e.verified;
     $('t-cancel').classList.remove('hidden');
     $('t-approve').textContent = '💾 حفظ التعديل';
@@ -169,11 +201,25 @@
     });
   }
 
+    function loadCats() {
+    var sel = $('t-cat');
+    if (!sel) return;
+    fetch('data/talents.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var cs = (d && d.categories) || [];
+        var html = '<option value="">بدون تصنيف</option>';
+        for (var i = 0; i < cs.length; i++) html += '<option value="' + cs[i].id + '">' + cs[i].name + '</option>';
+        sel.innerHTML = html;
+      })
+      .catch(function () { });
+  }
   var ok = $('t-approve');
   if (ok) ok.addEventListener('click', approve);
   var cl = $('t-cancel');
   if (cl) cl.addEventListener('click', function () { reset(); st('', ''); });
   var rf = $('t-refresh');
   if (rf) rf.addEventListener('click', load);
+  loadCats();
   document.addEventListener('mb-login', load);
 })();
