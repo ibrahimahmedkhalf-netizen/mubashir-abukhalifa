@@ -29,7 +29,7 @@
 
 
 <link rel="stylesheet" href="assets/css/font-hybrid.css?v=20261248">
-<link rel="stylesheet" href="assets/css/contrast.css?v=20261262">
+<link rel="stylesheet" href="assets/css/contrast.css?v=20261292">
 <link rel="stylesheet" href="assets/css/legible-20261218.css?v=20261269">
 <style>
 /* وضوح صناديق التعليمات: النص كان شبه أبيض على خلفية كريمي (تباين ~1.05) فبقى غير مقروء.
@@ -82,24 +82,24 @@
         <textarea id="d-paste" rows="6" placeholder="الصق الرسالة هنا ثم اضغط تحليل"></textarea></div>
       <button class="btn gray" id="d-parse" type="button">تحليل الرسالة</button>
       <div id="d-form" style="margin-top:12px">
-        <div class="field"><label>القسم</label><select id="d-cat"></select></div>
-        <div class="field"><label>التخصص أو النوع</label><input id="d-spec"></div>
-        <div class="field"><label>الاسم</label><input id="d-name"></div>
-        <div class="field"><label>وصف قصير (المالك، تفاصيل)</label><input id="d-sub"></div>
-        <div class="field"><label>السعر (للإعلانات)</label><input id="d-price"></div>
-        <div class="field"><label>أرقام الموبايل (افصل بينهم بفاصلة)</label><input id="d-phones" dir="ltr"></div>
-        <div class="field"><label>واتساب النشاط</label><input id="d-wa" dir="ltr"></div>
-        <div class="field"><label>العنوان</label><input id="d-addr"></div>
-        <div class="field"><label>رابط اللوكيشن</label><input id="d-maps" dir="ltr"></div>
-        <div class="field"><label>المواعيد</label><input id="d-hours"></div>
-        <div class="field"><label>حالة الإعلان / النشاط</label><select id="d-state"><option value="">بدون حالة (يظهر زي ما هو)</option><option value="accepted">مقبول ومنشور</option><option value="pending">معلّق (مش بيظهر)</option><option value="rejected">مرفوض (مش بيظهر)</option><option value="expired">منتهي (مش بيظهر)</option></select></div>
-        <div class="field"><label>تاريخ آخر تحديث (اختياري)</label><input id="d-updated" type="date"></div>
-        <div class="field"><label>تاريخ انتهاء الإعلان (اختياري)</label><input id="d-expires" type="date"></div>
-        <div class="field"><label>العرض (اختياري — يظهر في قسم العروض وعلى الكارت)</label><input id="d-offer" placeholder="مثال: خصم ١٠٪ على كل الأقمشة"></div>
-        <div class="field"><label>العرض ساري لحد (اختياري — سيبه فاضي يبقى لحد إشعار آخر)</label><input id="d-offer-until" type="date"></div>
+        <div class="field"><label for="d-cat">القسم</label><select  id="d-cat"></select></div>
+        <div class="field"><label for="d-spec">التخصص أو النوع</label><input  id="d-spec"></div>
+        <div class="field"><label for="d-name">الاسم</label><input  id="d-name"></div>
+        <div class="field"><label for="d-sub">وصف قصير (المالك، تفاصيل)</label><input  id="d-sub"></div>
+        <div class="field"><label for="d-price">السعر (للإعلانات)</label><input  id="d-price"></div>
+        <div class="field"><label for="d-phones">أرقام الموبايل (افصل بينهم بفاصلة)</label><input  id="d-phones" dir="ltr"></div>
+        <div class="field"><label for="d-wa">واتساب النشاط</label><input  id="d-wa" dir="ltr"></div>
+        <div class="field"><label for="d-addr">العنوان</label><input  id="d-addr"></div>
+        <div class="field"><label for="d-maps">رابط اللوكيشن</label><input  id="d-maps" dir="ltr"></div>
+        <div class="field"><label for="d-hours">المواعيد</label><input  id="d-hours"></div>
+        <div class="field"><label for="d-state">حالة الإعلان / النشاط</label><select  id="d-state"><option value="">بدون حالة (يظهر زي ما هو)</option><option value="accepted">مقبول ومنشور</option><option value="pending">معلّق (مش بيظهر)</option><option value="rejected">مرفوض (مش بيظهر)</option><option value="expired">منتهي (مش بيظهر)</option></select></div>
+        <div class="field"><label for="d-updated">تاريخ آخر تحديث (اختياري)</label><input  id="d-updated" type="date"></div>
+        <div class="field"><label for="d-expires">تاريخ انتهاء الإعلان (اختياري)</label><input  id="d-expires" type="date"></div>
+        <div class="field"><label for="d-offer">العرض (اختياري — يظهر في قسم العروض وعلى الكارت)</label><input  id="d-offer" placeholder="مثال: خصم ١٠٪ على كل الأقمشة"></div>
+        <div class="field"><label for="d-offer-until">العرض ساري لحد (اختياري — سيبه فاضي يبقى لحد إشعار آخر)</label><input  id="d-offer-until" type="date"></div>
         <label class="check"><input type="checkbox" id="d-verified"><span>موثّق ومعتمد (بتظهر له شارة «معتمد»)</span></label>
-        <div class="field"><label>لوجو (اختياري)</label><input id="d-logo" type="file" accept="image/*"></div>
-        <div class="field"><label>صور (اختياري، لحد 6)</label><input id="d-photos" type="file" accept="image/*" multiple></div>
+        <div class="field"><label for="d-logo">لوجو (اختياري)</label><input  id="d-logo" type="file" accept="image/*"></div>
+        <div class="field"><label for="d-photos">صور (اختياري، لحد 6)</label><input  id="d-photos" type="file" accept="image/*" multiple></div>
         <input type="hidden" id="d-edit">
         <button class="btn green" id="d-approve" type="button">✅ اعتماد ونشر في التطبيق</button>
         <button class="btn gray hidden" id="d-cancel" type="button">إلغاء التعديل</button>
@@ -110,7 +110,7 @@
           <button class="btn yellow" id="d-save-draft" type="button">💾 حفظ النموذج كمسودة محلية</button>
           <div id="d-drafts" style="margin-top:8px"><p class="muted">مفيش مسودات محلية.</p></div>
         </div>
-        <div id="d-out" class="hidden"><label>الملف الجاهز (انسخه كله)</label><textarea id="d-out-text" rows="6" dir="ltr" readonly></textarea><button class="btn yellow" id="d-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="d-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
+        <div id="d-out" class="hidden"><label for="d-out-text">الملف الجاهز (انسخه كله)</label><textarea id="d-out-text" rows="6" dir="ltr" readonly></textarea><button class="btn yellow" id="d-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="d-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
       </div>
       <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
       <h3 style="margin:0 0 6px">2) المنشور حاليًا</h3>
@@ -120,13 +120,13 @@
     <div class="card hidden" id="tal-card">
       <h2>مواهب بلدنا (إضافة وتعديل ومسح)</h2>
       <div class="notice">التسجيل بيجيلك على واتساب زي ما هو. هنا بتضيف الموهبة بنفسك: الاسم، الموهبة، المنطقة، وأكتر من صورة — والكارت بيظهر في المنصة بنفس شكل كارت الأنشطة، وكارت تعريفي من غير أزرار اتصال (قرار إبراهيم).</div>
-      <div class="field"><label>نوع الموهبة</label><select id="t-kind"><option value="فنية">مواهب فنية</option><option value="دينية">مواهب دينية</option><option value="حرفية">حرفيين ومهن حرة</option></select></div>
-      <div class="field"><label>الموهبة (بتظهر كتاج على الكارت)</label><input id="t-talent" placeholder="مثال: خط عربي، تلاوة، رسم"></div>
-      <div class="field"><label>الاسم</label><input id="t-name" placeholder="اسم صاحب الموهبة"></div>
-      <div class="field"><label>المنطقة (اختياري)</label><input id="t-area" placeholder="مثال: أبوخليفة، القنطرة غرب"></div>
-      <div class="field"><label>نبذة (اختياري)</label><textarea id="t-about" rows="3" placeholder="اتعلمها فين، من إمتى، وأي تفاصيل مفيدة"></textarea></div>
+      <div class="field"><label for="t-kind">نوع الموهبة</label><select  id="t-kind"><option value="فنية">مواهب فنية</option><option value="دينية">مواهب دينية</option><option value="حرفية">حرفيين ومهن حرة</option></select></div>
+      <div class="field"><label for="t-talent">الموهبة (بتظهر كتاج على الكارت)</label><input  id="t-talent" placeholder="مثال: خط عربي، تلاوة، رسم"></div>
+      <div class="field"><label for="t-name">الاسم</label><input  id="t-name" placeholder="اسم صاحب الموهبة"></div>
+      <div class="field"><label for="t-area">المنطقة (اختياري)</label><input  id="t-area" placeholder="مثال: أبوخليفة، القنطرة غرب"></div>
+      <div class="field"><label for="t-about">نبذة (اختياري)</label><textarea  id="t-about" rows="3" placeholder="اتعلمها فين، من إمتى، وأي تفاصيل مفيدة"></textarea></div>
       <label class="check"><input type="checkbox" id="t-verified"><span>موثّق ومعتمد (بتظهر له شارة «معتمد»)</span></label>
-      <div class="field"><label>صور (لحد 6 — أول صورة هي الصورة الكبيرة)</label><input id="t-photos" type="file" accept="image/*" multiple></div>
+      <div class="field"><label for="t-photos">صور (لحد 6 — أول صورة هي الصورة الكبيرة)</label><input  id="t-photos" type="file" accept="image/*" multiple></div>
       <input type="hidden" id="t-edit">
       <button class="btn green" id="t-approve" type="button">✅ اعتماد الموهبة ونشرها في التطبيق</button>
       <button class="btn gray hidden" id="t-cancel" type="button">إلغاء التعديل</button>
@@ -151,7 +151,7 @@
       <div class="field"><label for="r-date">التاريخ (اختياري)</label><input id="r-date" type="date"></div>
       <button class="btn green" id="r-add" type="button">✅ اعتماد ونشر التقييم</button>
       <p class="status" id="r-status"></p>
-      <div id="r-out" class="hidden"><label>الملف الجاهز (انسخه كله)</label><textarea id="r-out-text" rows="8" dir="ltr" readonly style="width:100%;box-sizing:border-box;margin-bottom:8px"></textarea><button class="btn yellow" id="r-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="r-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
+      <div id="r-out" class="hidden"><label for="r-out-text">الملف الجاهز (انسخه كله)</label><textarea id="r-out-text" rows="8" dir="ltr" readonly style="width:100%;box-sizing:border-box;margin-bottom:8px"></textarea><button class="btn yellow" id="r-copy" type="button">📋 نسخ الملف</button> <a class="btn green" id="r-gh-edit" target="_blank" rel="noopener">✏️ افتح محرر GitHub</a><p class="muted">في محرر GitHub: امسح كل المحتوى، الصق الملف الجديد، واضغط Commit changes ثم Commit changes تاني.</p></div>
       <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
       <h3 style="margin:0 0 6px">2) التقييمات المنشورة</h3>
       <div id="r-list"><p class="muted">جاري التحميل...</p></div>
@@ -164,24 +164,24 @@
 
     <div class="card">
       <h2>إعدادات التطبيق</h2>
-      <div class="field"><label>اسم التطبيق</label><input id="s-title"></div>
-      <div class="field"><label>الجملة التعريفية</label><input id="s-tagline"></div>
-      <div class="field"><label>عن التطبيق</label><textarea id="s-about"></textarea></div>
-      <div class="field"><label>رقم التليفون الأول</label><input id="s-phone1" dir="ltr"></div>
-      <div class="field"><label>رقم التليفون التاني</label><input id="s-phone2" dir="ltr"></div>
-      <div class="field"><label>الإيميل</label><input id="s-email" dir="ltr"></div>
-      <div class="field"><label>شريط الأخبار العاجلة (يظهر فوق كل الصفحات)</label><textarea id="s-breaking" rows="2" placeholder="اكتب الخبر العاجل هنا. سيبها فاضية لو مفيش عاجل، والشريط هيختفي لوحده."></textarea></div>
+      <div class="field"><label for="s-title">اسم التطبيق</label><input  id="s-title"></div>
+      <div class="field"><label for="s-tagline">الجملة التعريفية</label><input  id="s-tagline"></div>
+      <div class="field"><label for="s-about">عن التطبيق</label><textarea  id="s-about"></textarea></div>
+      <div class="field"><label for="s-phone1">رقم التليفون الأول</label><input  id="s-phone1" dir="ltr"></div>
+      <div class="field"><label for="s-phone2">رقم التليفون التاني</label><input  id="s-phone2" dir="ltr"></div>
+      <div class="field"><label for="s-email">الإيميل</label><input  id="s-email" dir="ltr"></div>
+      <div class="field"><label for="s-breaking">شريط الأخبار العاجلة (يظهر فوق كل الصفحات)</label><textarea  id="s-breaking" rows="2" placeholder="اكتب الخبر العاجل هنا. سيبها فاضية لو مفيش عاجل، والشريط هيختفي لوحده."></textarea></div>
       <p class="muted" style="margin:-4px 0 8px">الشريط بيظهر أول ما تكتب أي كلمة هنا وتضغط حفظ، وبيختفي تاني لو مسحت النص.</p>
     </div>
 
     <div class="card">
       <h2>مساحة إعلان الرئيسية</h2>
       <div class="notice">الإعلان ده بيظهر في الرئيسية فوق «أحدث الإعلانات» طول المدة اللي تحددها. سيب التواريخ فاضية لو عايزه يظهر على طول. لو مفيش صورة ولا عنوان، المساحة بتختفي خالص من الرئيسية.</div>
-      <div class="field"><label>صورة الإعلان (صورة عريضة أفضل)</label><input id="pr-image" type="file" accept="image/*"></div>
-      <div class="field"><label>العنوان</label><input id="pr-title" placeholder="مثال: الباش مهندس ديزين — تشطيبات وديكور"></div>
-      <div class="field"><label>اللينك (اختياري)</label><input id="pr-link" type="url" dir="ltr" placeholder="https://..."></div>
-      <div class="field"><label>يبدأ من (اختياري)</label><input id="pr-start" type="date"></div>
-      <div class="field"><label>ينتهي في (اختياري)</label><input id="pr-end" type="date"></div>
+      <div class="field"><label for="pr-image">صورة الإعلان (صورة عريضة أفضل)</label><input  id="pr-image" type="file" accept="image/*"></div>
+      <div class="field"><label for="pr-title">العنوان</label><input  id="pr-title" placeholder="مثال: الباش مهندس ديزين — تشطيبات وديكور"></div>
+      <div class="field"><label for="pr-link">اللينك (اختياري)</label><input  id="pr-link" type="url" dir="ltr" placeholder="https://..."></div>
+      <div class="field"><label for="pr-start">يبدأ من (اختياري)</label><input  id="pr-start" type="date"></div>
+      <div class="field"><label for="pr-end">ينتهي في (اختياري)</label><input  id="pr-end" type="date"></div>
       <img id="pr-prev" alt="" style="max-width:100%;border-radius:10px;margin:6px 0;display:none">
       <button class="btn gray" id="pr-clear" type="button">مسح الإعلان من الرئيسية</button>
       <p class="muted" style="margin-top:6px">بعد ما تدوس «حفظ كل التعديلات»، الإعلان بيظهر على الموقع في خلال دقيقة.</p>
@@ -191,14 +191,14 @@
       <h2>المنشورات</h2>
       <div id="post-list"></div>
       <hr style="margin:14px 0;border:0;border-top:1px solid #e2e8f0">
-      <div class="field"><label>عنوان المنشور</label><input id="p-title"></div>
-      <div class="field"><label>نص المنشور</label><textarea id="p-body"></textarea></div>
-      <div class="field"><label>التاريخ</label><input id="p-date" type="date"></div>
-      <div class="field"><label>المصدر (اختياري)</label><input id="p-source" placeholder="مثال: إدارة مباشر من أبوخليفة"></div>
-      <div class="field"><label>المحرر (اختياري)</label><input id="p-editor" placeholder="مثال: إبراهيم خلف"></div>
+      <div class="field"><label for="p-title">عنوان المنشور</label><input  id="p-title"></div>
+      <div class="field"><label for="p-body">نص المنشور</label><textarea  id="p-body"></textarea></div>
+      <div class="field"><label for="p-date">التاريخ</label><input  id="p-date" type="date"></div>
+      <div class="field"><label for="p-source">المصدر (اختياري)</label><input  id="p-source" placeholder="مثال: إدارة مباشر من أبوخليفة"></div>
+      <div class="field"><label for="p-editor">المحرر (اختياري)</label><input  id="p-editor" placeholder="مثال: إبراهيم خلف"></div>
       <label class="check"><input type="checkbox" id="p-urgent"><span>خبر عاجل (بتظهر له شارة عاجل)</span></label>
       <label class="check"><input type="checkbox" id="p-pinned"><span>تثبيت الخبر في الأول</span></label>
-      <div class="field"><label>صورة (اختياري)</label><input id="p-image" type="file" accept="image/*"></div>
+      <div class="field"><label for="p-image">صورة (اختياري)</label><input  id="p-image" type="file" accept="image/*"></div>
       <input type="hidden" id="p-id">
       <button class="btn yellow" id="add-post">إضافة / تحديث المنشور</button>
       <button class="btn gray hidden" id="cancel-edit">إلغاء التعديل</button>
