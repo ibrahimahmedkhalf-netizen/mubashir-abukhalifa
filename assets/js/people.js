@@ -1,12 +1,10 @@
 /* عداد الأشخاص في مباشر من أبوخليفة — غير عداد الزيارات اللي في counter.js
    الفرق: عداد الزيارات بيعد كل جلسة، وده بيعد الشخص مرة واحدة بس على كل جهاز/متصفح،
    عشان يبان عدد الأشخاص الحقيقيين اللي دخلوا المنصة فعلًا.
-   نفس الخدمة المجانية (abacus) بدون تسجيل ولا حساب ولا حاجة من صاحب الموقع.
+   نفس عدّاد المنصة على Cloudflare (mb-count) — مجاني وبدون أي بيانات شخصية.
    لو الخدمة مش متاحة، بيظهر آخر رقم معروف عند الزائر بدل ما يبان مكسور، ولو مفيش رقم خالص بيتخفي. */
 (function () {
-  var NS = 'mubashir-abukhalifa';
-  var KEY = 'people';
-  var BASE = 'https://abacus.jasoncameron.dev';
+  var BASE = 'https://mb-count.mubashir-abukhalifa.workers.dev';
   var ID = 'mb_person_id';
   var LAST = 'mb_people_last';
 
@@ -45,7 +43,7 @@
     var st = store();
     var seen = '';
     try { seen = st ? (st.getItem(ID) || '') : ''; } catch (e) {}
-    var url = BASE + (st && !seen ? '/hit/' : '/get/') + NS + '/' + KEY;
+    var url = BASE + (st && !seen ? '/c/people/hit' : '/c/people');
     fetch(url, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('bad')); })
       .then(function (d) {

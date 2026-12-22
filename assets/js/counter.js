@@ -1,10 +1,8 @@
-/* عداد زوار مباشر من أبوخليفة — خدمة مجانية بدون تسجيل ولا حساب (abacus.jasoncameron.dev)
-   بيعد الزيارة مرة واحدة في الجلسة، ولو الخدمة مش متاحة بيعرض آخر رقم معروف عند الزائر
-   بدل ما يبان مكسور. لو مفيش أي رقم، العداد بيفضل مخفي. */
+/* عداد زوار مباشر من أبوخليفة — عدّاد المنصة على حسابنا في Cloudflare (mb-count)،
+   مجاني بدون تسجيل ولا خدمة خارجية ولا أي بيانات شخصية: رقم مجمّع بس.
+   لو الوركر مش متاح، بيظهر آخر رقم معروف عند الزائر بدل ما يبان مكسور، ولو مفيش رقم بيتخفي. */
 (function () {
-  var NS = 'mubashir-abukhalifa';
-  var KEY = 'visits';
-  var BASE = 'https://abacus.jasoncameron.dev';
+  var BASE = 'https://mb-count.mubashir-abukhalifa.workers.dev';
 
   function digits(n) {
     var ar = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -24,7 +22,7 @@
     if (!document.getElementById('visit-count')) return;
     var counted = false;
     try { counted = sessionStorage.getItem('mb_visit_counted') === '1'; } catch (e) {}
-    var url = BASE + (counted ? '/get/' : '/hit/') + NS + '/' + KEY;
+    var url = BASE + (counted ? '/c/visits' : '/c/visits/hit');
     fetch(url, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('bad')); })
       .then(function (d) {
