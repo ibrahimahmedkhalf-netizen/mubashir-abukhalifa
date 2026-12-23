@@ -226,3 +226,22 @@ html[data-theme="light"] .hero h1 { color: #FFFFFF !important; }
 .sec-head h1{margin:0;font-size:clamp(1.12rem,3.4vw,1.55rem);font-weight:900}
 html[data-theme="light"] .sec-head h1{color:#0A192F}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* فوتر الموبايل: توسيط كل محتوى الفوتر أفقيًا على الشاشات الصغيرة فقط.
+   إعادة محاذاة بس — مفيش أي تغيير في الألوان أو الخطوط أو الأحجام أو المحتوى.
+   الشاشات 760px وأكبر (تابلت/كمبيوتر) زي ما هي. */
+@media (max-width:759px){
+  footer{text-align:center}
+  footer .wrap{text-align:center}
+  footer .fgrid{justify-items:center;text-align:center}
+  footer .fgrid>div{width:100%;text-align:center}
+  footer h4{text-align:center}
+  footer ul{text-align:center;padding:0;margin-left:auto;margin-right:auto}
+  footer li{text-align:center}
+  footer p{text-align:center;margin-left:auto;margin-right:auto}
+  footer .copy{text-align:center}
+  footer .visit-box{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  footer .visit-pill{margin-left:auto;margin-right:auto;justify-content:center;text-align:center}
+  footer .visit-hint{text-align:center}
+  footer .btn{margin-left:auto;margin-right:auto}
+}
