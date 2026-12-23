@@ -68,8 +68,8 @@
     var cats = d.categories || [];
     var c = cats.filter(function (x) { return x.id === cat; })[0] || null;
     var list = (d.entries || []).filter(function (e) { return e.cat === cat; });
-    var h2 = document.querySelector('.sec-head h2');
-    if (h2) h2.textContent = c ? c.name : 'قسم';
+    var hd = document.querySelector('.sec-head h1, .sec-head h2');
+    if (hd) hd.textContent = c ? c.name : 'قسم';
     if (window.mbHdr) window.mbHdr.set({ title: c ? c.name : 'قسم' });
     document.title = (c ? c.name : 'قسم') + ' — مباشر من أبوخليفة';
     var more = document.querySelector('.sec-head .more');
