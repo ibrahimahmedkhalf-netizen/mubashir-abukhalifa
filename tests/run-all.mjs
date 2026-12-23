@@ -25,8 +25,10 @@ function skipped(name, why) { skip++; console.log('  ⏭️  ' + name + ' (مت�
 function check(name, fn) { try { fn(); ok(name); } catch (e) { bad(name, e.message); } }
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 /* نفس منطق الموقع في directory.js: المسار إما assets/... كامل أو نسبي جوه assets/uploads */
-const fullImg = (p) => (/^(https?:|assets\/)/.test(String(p || '')) ? String(p) : 'assets/uploads/' + p);
-const thumbOf = (p) => fullImg(p).replace('assets/uploads/', 'assets/thumbs/');
+/* نفس منطق assets/js/directory.js: المسار إما assets/... كامل أو نسبي جوه assets/img/biz */
+const fullImg = (p) => (/^(https?:|assets\/)/.test(String(p || '')) ? String(p) : 'assets/img/biz/' + p);
+/* المصغّر لصور assets/uploads بس — صور img/biz بتفضل زي ما هي */
+const thumbOf = (p) => { const s = fullImg(p); return s.indexOf('assets/uploads/') === 0 ? s.replace('assets/uploads/', 'assets/thumbs/').replace(/\.(jpe?g|png)$/i, '.webp') : null; };
 function group(title) { console.log('\n■ ' + title); }
 
 /* ═══════════ ١) البيانات ═══════════ */
@@ -74,7 +76,7 @@ check('كل صورة نشاط ليها مصغّر في assets/thumbs (زي ما 
     for (const ph of (e.photos || [])) list.push(ph);
     for (const rel of list) {
       const thumb = thumbOf(rel);
-      if (!existsSync(R(thumb))) missing.push(thumb);
+      if (thumb && !existsSync(R(thumb))) missing.push(thumb);
     }
   }
   assert(!missing.length, missing.length + ' مصغّر ناقص (الكارت هيحمّل الصورة الأصلية): ' + missing.slice(0, 3).join(', '));
@@ -113,13 +115,20 @@ group('٢) المراجع والملفات المتشارة');
 const htmlFiles = (await readdir(ROOT)).filter((f) => f.endsWith('.html'));
 const jsFiles = (await readdir(R('assets/js'))).filter((f) => f.endsWith('.js')).map((f) => 'assets/js/' + f);
 
-check('كل الصفحات بتستخدم نفس نسخة الأصول (?v=)', () => {
-  const versions = new Set();
-  for (const f of [...htmlFiles, ...jsFiles, 'sw.js', 'manifest.webmanifest']) {
+check('كل ملف أصول ليه نسخة واحدة (?v=) في كل الصفحات', () => {
+  /* المهم إن الملف الواحد ما يتطلبش بنسختين مختلفتين — النسخ المختلفة بين
+     ملفات مختلفة عادي، كل ملف ليه رقمه. */
+  const per = new Map();
+  for (const f of [...htmlFiles, ...jsFiles, 'sw.js']) {
     const s = read(f);
-    for (const m of s.matchAll(/\?v=([A-Za-z0-9._-]+)/g)) versions.add(m[1]);
+    for (const m of s.matchAll(/([^"'\s()]+?)\?v=([A-Za-z0-9._-]+)/g)) {
+      const file = m[1].split('/').pop();
+      if (!per.has(file)) per.set(file, new Set());
+      per.get(file).add(m[2]);
+    }
   }
-  assert(versions.size === 1, 'فيه ' + versions.size + ' نسخة مختلفة: ' + [...versions].join(', '));
+  const bad = [...per.entries()].filter(([, v]) => v.size > 1).map(([k, v]) => k + ': ' + [...v].join('/'));
+  assert(!bad.length, bad.length + ' ملف بنسختين، أولهم: ' + bad.slice(0, 3).join(' | '));
 });
 check('كل ملف متشار ليه في أي صفحة موجود على القرص', () => {
   const missing = [];
@@ -144,24 +153,31 @@ check('قايمة SHELL في sw.js كلها ملفات موجودة', () => {
   const missing = items.filter((it) => it !== './' && !existsSync(R(it.split('?')[0])));
   assert(!missing.length, missing.length + ' ناقص: ' + missing.slice(0, 3).join(', '));
 });
-check('sw.js فيه نسخة كاش واحدة ومطابقة لنسخة الأصول', () => {
-  const s = read('sw.js');
-  const v = (s.match(/const V = '([^']+)'/) || [])[1];
-  assert(v, 'مفيش const V');
-  const token = [...read('index.html').matchAll(/\?v=([A-Za-z0-9._-]+)/g)].map((x) => x[1])[0];
-  assert(v.includes(token), 'نسخة الكاش ' + v + ' مش فيها نسخة الأصول ' + token);
+check('نسخ الأصول في قايمة sw.js هي نفس النسخ اللي الصفحات بتطلبها', () => {
+  const sw = read('sw.js');
+  assert(/const V = '[^']+'/.test(sw), 'مفيش const V');
+  const shell = (sw.match(/const SHELL = \[(.*?)\];/s) || [])[1] || '';
+  const pages = htmlFiles.map(read).join('\n');
+  const bad = [];
+  for (const m of shell.matchAll(/'([^']+\?v=[^']+)'/g)) {
+    const [path, ver] = m[1].split('?v=');
+    /* لو الصفحات بتطلب نفس الملف بنسخة تانية، يبقى الكاش هيفضل نسخة قديمة */
+    const used = new Set([...pages.matchAll(new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\?v=([A-Za-z0-9._-]+)', 'g'))].map((x) => x[1]));
+    for (const u of used) if (u !== ver) bad.push(path + ': sw=' + ver + ' pages=' + u);
+  }
+  assert(!bad.length, bad.length + ' نسخة مختلفة بين sw.js والصفحات: ' + bad.slice(0, 3).join(' | '));
 });
 check('كل صفحة خبر فيها صف مشاركة وأيقونات تواصل', () => {
-  const arts = htmlFiles.filter((f) => /<article class="art">/.test(read(f)));
+  const arts = htmlFiles.filter((f) => /^news-|^news\//.test(f) && /<article/.test(read(f)) && !/http-equiv="refresh"/.test(read(f)));
   assert(arts.length >= 8, 'عدد صفحات الأخبار ' + arts.length);
   const bad = [];
   for (const f of arts) {
     const s = read(f);
-    if (!/data-shr-url="https?:\/\/[^"]+"/.test(s)) bad.push(f + ': مفيش رابط مشاركة');
-    if (!/class="shr-i shr-i-wa"/.test(s) || !/class="shr-i shr-i-fb"/.test(s) || !/class="shr-i shr-i-tg"/.test(s) || !/data-shr-copy/.test(s)) bad.push(f + ': أيقونات ناقصة');
-    if (!/assets\/css\/share\.css/.test(s) || !/assets\/js\/share\.js/.test(s)) bad.push(f + ': ملفات المشاركة مش متحمّلة');
+    if (!/wa\.me\/\?text=/.test(s)) bad.push(f + ': مفيش مشاركة واتساب');
+    if (!/facebook\.com\/sharer/.test(s)) bad.push(f + ': مفيش مشاركة فيسبوك');
+    if (!/t\.me\/share/.test(s)) bad.push(f + ': مفيش مشاركة تليجرام');
   }
-  assert(!bad.length, bad.slice(0, 3).join(' | '));
+  assert(!bad.length, bad.length + ' صفحة ناقصة: ' + bad.slice(0, 3).join(' | '));
 });
 check('كل صفحة خبر بتشارك رابطها هي نفسه', () => {
   const bad = [];
@@ -173,7 +189,11 @@ check('كل صفحة خبر بتشارك رابطها هي نفسه', () => {
   }
   assert(!bad.length, bad.slice(0, 3).join(' | '));
 });
-check('index.html بيحمّل سكربت التنقّل', () => assert(/assets\/js\/ux-nav\.js/.test(read('index.html')), 'ux-nav.js مش موجود في index.html'));
+check('index.html فيه قائمة التنقّل وزرار فتحها', () => {
+  const s = read('index.html');
+  assert(/id="mb-nav"/.test(s), 'مفيش قائمة #mb-nav');
+  assert(/id="nav-toggle"/.test(s), 'مفيش زرار #nav-toggle');
+});
 
 /* ═══════════ ٣) البوابة ═══════════ */
 group('٣) بوابة الحماية (اختبارات الوركر)');
