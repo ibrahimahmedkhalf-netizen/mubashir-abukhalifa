@@ -288,6 +288,32 @@
  ],
  "entries": [
   {
+   "id": "crafts-4",
+   "cat": "crafts",
+   "spec": "حرف البناء والتشطيبات",
+   "craft": "فني تركيب أطقم صحية",
+   "name": "تشطيبات كريم",
+   "sub": "المسؤول: كريم ايمن",
+   "address": "اسماعليه",
+   "hours": "",
+   "phones": [
+    "01001964036"
+   ],
+   "whatsapp": "01001964036",
+   "maps": "",
+   "noLoc": true,
+   "verified": true,
+   "updated": "2026-12-24",
+   "logo": "",
+   "photos": [
+    "assets/uploads/crafts-4/p1.jpg",
+    "assets/uploads/crafts-4/p2.jpg",
+    "assets/uploads/crafts-4/p3.jpg"
+   ],
+   "price": "",
+   "about": ""
+  },
+  {
    "id": "shops-3",
    "cat": "shops",
    "spec": "",
