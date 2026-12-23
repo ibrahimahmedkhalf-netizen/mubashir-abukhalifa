@@ -245,3 +245,24 @@ html[data-theme="light"] .sec-head h1{color:#0A192F}
   footer .visit-hint{text-align:center}
   footer .btn{margin-left:auto;margin-right:auto}
 }
+
+/* ── ٢٤ ديسمبر ٢٠٢٦: تباين الوضع الفاتح ────────────────────────────────
+   نصوص ذهبية/بنفسجية كانت على خلفية فاتحة بنسبة تباين أقل من ٤.٥:١
+   (رقم عدّاد الزوار ١.٣٩، نص العدّاد ٣.٠، نجوم التقييم و«افتح الصفحة»
+   ١.٤٩، زر ذهبي أبيض على ذهبي ٢.٩٥). التعديل ده للوضع الفاتح بس —
+   الوضع الغامق والهوية زي ما هما. */
+html[data-theme="light"] .btn-gold{color:#0A192F!important}
+html[data-theme="light"] .fb-card .dir-go,
+html[data-theme="light"] .dtel,
+html[data-theme="light"] .rv-avg b,
+html[data-theme="light"] .rv-stars-txt,
+html[data-theme="light"] .rv-s,
+html[data-theme="light"] .rv-form h4,
+html[data-theme="light"] .rv-st.on,
+html[data-theme="light"] .star,
+html[data-theme="light"] .dlegend .star,
+html[data-theme="light"] .plan-feats li::before{color:#8A6A16}
+html[data-theme="light"] .nc-cat{color:#FFFFFF}
+html[data-theme="light"] .visit-pill{color:#3F2FA0;border-color:#3F2FA0;background:rgba(63,47,160,.10)}
+html[data-theme="light"] .visit-pill b{color:#8A6A16}
+html[data-theme="light"] .rv-avg,html[data-theme="light"] .rv-avg *{color:#8A6A16}
