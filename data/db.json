@@ -1,11 +1,11 @@
 {
+  "_security_note": "اتشالت هاشات كلمات المرور من الملف ده (٢٣ ديسمبر ٢٠٢٦) لأنه متاح للعام ومش بيستخدمه أي صفحة؛ البيانات والباقي زي ما هو. تسجيل الدخول على بوابة mb-gate.",
   "users": [
     {
       "id": "usr-admin-1",
       "name": "إدارة مباشر من أبوخليفة",
       "email": "admin@abukhalifa.live",
       "phone": "01000000001",
-      "passwordHash": "8c75d0229ec873aba038c56be86faacd:afaee1d2c7d5114adaf056a9acd16cfa4ae5d985c9e302a950517c7ec0165b35da6c51af07f93cc303c4a6d151461dc5390e578cfb1a07e86fbfc0e4c4b2da13",
       "role": "admin",
       "permissions": [
         "manage_news",
@@ -25,7 +25,6 @@
       "name": "عبدالرحمن محمود خلف",
       "email": "abdulrahmanmahmoudkhalaf@gmail.com",
       "phone": "01027144388",
-      "passwordHash": "52e147133610730849b898a9a1590b9d:0870fc9eb5f97fb2a9d666b725b85a3264c1a062dd2fdbce8b3a7ce6cadef71e88d19fac558a1d13f6a979da0b557c72537c1d145742f9ed308ac5214c79fb75",
       "role": "user",
       "permissions": [],
       "active": true,
