@@ -46,8 +46,10 @@
 
   function card(e) {
     var logo = e.logo ? '<img src="' + esc(e.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + esc((e.name || '?').trim().charAt(0)) + '\'">' : esc((e.name || '?').trim().charAt(0));
-    var phones = (e.phones || []).filter(Boolean).map(function (p) {
-      return '<a class="b call" href="tel:' + esc(p) + '">' + ICO.phone + '<bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi></a>';
+    var phones = (e.phones || []).filter(Boolean).map(function (p, i) {
+      var note = (e.phoneNotes || [])[i];
+      return '<a class="b call" href="tel:' + esc(p) + '">' + ICO.phone + '<bdi dir="ltr">' + esc(fmtPhone(p)) + '</bdi>' +
+        (note ? '<span style="font-size:.7em;font-weight:700;opacity:.85;margin-inline-start:5px;white-space:nowrap">' + esc(note) + '</span>' : '') + '</a>';
     }).join('');
     var wa = e.whatsapp ? '<a class="b wa" href="https://wa.me/2' + esc(String(e.whatsapp).replace(/\D/g, '')) + '" target="_blank" rel="noopener">' + ICO.wa + 'واتساب</a>' : '';
     var maps = (e.maps && !e.noLoc) ? '<a class="b maps" href="' + esc(e.maps) + '" target="_blank" rel="noopener">' + ICO.map + 'الموقع</a>' : '';
