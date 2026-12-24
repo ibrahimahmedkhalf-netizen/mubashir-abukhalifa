@@ -7,11 +7,11 @@
     "url": "https://goldradar.net/eg"
   },
   "poultry": {
-    "farm": 63,
-    "consumer_low": 80,
-    "consumer_high": 85,
+    "farm": 62,
+    "consumer_low": 75,
+    "consumer_high": 80,
     "src": "جريدة المال — بورصة الدواجن",
-    "url": "https://almalnews.com/2155794/"
+    "url": "https://almalnews.com/2156007/"
   },
   "usd": {
     "buy": 53.8472,
