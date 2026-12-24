@@ -81,6 +81,13 @@ check('كل صورة نشاط ليها مصغّر في assets/thumbs (زي ما 
   }
   assert(!missing.length, missing.length + ' مصغّر ناقص (الكارت هيحمّل الصورة الأصلية): ' + missing.slice(0, 3).join(', '));
 });
+check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
+  const html = read('news.html');
+  const label = (html.match(/<span class="more">\s*([0-9٠-٩]+)\s*خبر/) || [])[1];
+  const cards = (html.match(/class="news-card/g) || []).length;
+  assert(label != null, 'مفيش عداد خبر في news.html');
+  assert(String(label).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) === String(cards), 'العداد مكتوب ' + label + ' والكروت ' + cards);
+});
 check('الأخبار: كل خبر ليه id وعنوان ونص وتاريخ، والصور موجودة', () => {
   assert(news.length > 0, 'مفيش أخبار');
   const seen = new Set();
