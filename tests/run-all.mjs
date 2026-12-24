@@ -360,7 +360,40 @@ if (!puppeteer || !existsSync(CHROME)) {
   } finally { await b.close(); }
 }
 
+/* ═══════════ ٦) الأرقام الاحتياطية للأسعار ═══════════ */
+group('٦) الأرقام الاحتياطية للأسعار مطابقة لـ data/prices.json');
+
+const pricesJson = json('data/prices.json');
+const arNum = (n) => Number(n).toLocaleString('ar-EG');
+const fallbackOf = (file, id) => {
+  const m = read(file).match(new RegExp('id="' + id + '">([^<]*)<'));
+  assert(m, 'مفيش خانة ' + id + ' في ' + file);
+  return String(m[1]).trim();
+};
+check('ذهب عيار 21 الاحتياطي مطابق للملف في index و economy', () => {
+  const want = arNum(pricesJson.gold.k21) + ' ج';
+  for (const f of ['index.html', 'economy.html']) {
+    const got = fallbackOf(f, 'v-gold');
+    assert(got === want, f + ': «' + got + '» ≠ «' + want + '»');
+  }
+});
+check('الدولار الاحتياطي مطابق للملف في index و economy', () => {
+  const want = Number(pricesJson.usd.sell || pricesJson.usd.buy).toFixed(2) + ' ج';
+  for (const f of ['index.html', 'economy.html']) {
+    const got = fallbackOf(f, 'v-usd');
+    assert(got === want, f + ': «' + got + '» ≠ «' + want + '»');
+  }
+});
+check('الدواجن الاحتياطية مطابقة للملف في index و economy', () => {
+  const want = arNum(pricesJson.poultry.consumer_low) + '–' + arNum(pricesJson.poultry.consumer_high) + ' ج';
+  for (const f of ['index.html', 'economy.html']) {
+    const got = fallbackOf(f, 'v-poultry');
+    assert(got === want, f + ': «' + got + '» ≠ «' + want + '»');
+  }
+});
+
 server.close();
+
 
 /* ═══════════ الملخص ═══════════ */
 console.log('\n──────────────────────────────');
