@@ -263,7 +263,7 @@ for (const f of htmlFiles) {
 }
 
 /* ═══════════ ٥) المتصفح (اختياري) ═══════════ */
-group('٥) المتصفح: الدليل والبحث والتنقّل (اختياري)');
+group('٥) المتصفح: الرئيسية ودليلك والبحث والأخبار (اختياري)');
 let puppeteer = null;
 async function loadPuppeteer() {
   try { return (await import('puppeteer-core')).default; } catch {}
@@ -277,6 +277,8 @@ async function loadPuppeteer() {
 }
 puppeteer = await loadPuppeteer();
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+/* الأرقام ممكن تيجي عربية أو إنجليزية */
+const num = (t) => { const m = String(t || '').match(/[0-9٠-٩]+/); if (!m) return null; return Number(m[0].replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))); };
 if (!puppeteer || !existsSync(CHROME)) {
   skipped('اختبارات المتصفح', !puppeteer ? 'مفيش puppeteer-core' : 'مفيش متصفح على ' + CHROME);
 } else {
@@ -287,61 +289,62 @@ if (!puppeteer || !existsSync(CHROME)) {
     const errs = [];
     p.on('pageerror', (e) => errs.push(String(e).slice(0, 120)));
     await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+
+    /* ١) الرئيسية: شرايط الأنشطة + قائمة الموبايل */
     await p.goto(base + '/index.html', { waitUntil: 'load', timeout: 60000 });
-    await p.waitForFunction(() => document.querySelectorAll('#dir-list .entry').length > 0, { timeout: 30000 }).catch(() => {});
-    const cards = await p.evaluate(() => document.querySelectorAll('#dir-list .entry').length);
-    if (cards !== dir.entries.length) bad('الدليل بيعرض كل الأنشطة', 'ظهر ' + cards + ' من ' + dir.entries.length);
-    else ok('الدليل بيعرض كل الأنشطة (' + cards + ')');
-
-    const dirShare = await p.evaluate(() => {
-      const es = [...document.querySelectorAll('#dir-list .entry')];
-      return { entries: es.length, withRow: es.filter((e) => e.querySelector('.shr-row .shr-i-wa') && e.querySelector('.shr-row .shr-i-fb') && e.querySelector('.shr-row .shr-i-tg') && e.querySelector('.shr-row [data-shr-copy]')).length };
-    });
-    if (dirShare.withRow !== dirShare.entries) bad('كل كارت نشاط فيه صف أيقونات مشاركة', 'ظهر في ' + dirShare.withRow + ' من ' + dirShare.entries);
-    else ok('كل كارت نشاط فيه صف أيقونات مشاركة (' + dirShare.withRow + ')');
-
-
-    // اختيار قسم ينزل على النتايج
-    const before = await p.evaluate(() => Math.round(scrollY));
-    await p.evaluate(() => { const t = document.querySelector('[data-sc]'); if (t) t.click(); });
-    await sleep(1500);
-    const afterClick = await p.evaluate(() => ({ tab: (document.querySelector('.tab.active') || {}).id, listTop: Math.round(document.getElementById('dir-list').getBoundingClientRect().top) }));
-    if (afterClick.tab !== 'tab-dir') bad('اختيار قسم بيفتح تاب الأقسام', 'التاب: ' + afterClick.tab);
-    else if (afterClick.listTop > 400) bad('القسم بينزل على النتايج', 'القايمة على بُعد ' + afterClick.listTop + 'px من أول الشاشة');
-    else ok('القسم بينزل على النتايج (القايمة على بُعد ' + afterClick.listTop + 'px)');
-
-    // البحث بيرجع نتايج
-    const sampleName = dir.entries[0].name.split(' ')[0];
-    const sr = await p.goto(base + '/search.html?q=' + encodeURIComponent(sampleName), { waitUntil: 'load', timeout: 60000 });
-    await sleep(2500);
-    const results = await p.evaluate(() => document.querySelectorAll('#jp-results .jp-card, #jp-results article').length);
-    if (sr.status() !== 200 || results < 1) bad('البحث بيرجع نتايج', 'نتايج: ' + results + ' لكلمة ' + sampleName);
-    else ok('البحث بيرجع نتايج (' + results + ' نتيجة لكلمة «' + sampleName + '»)');
-
-    await p.goto(base + '/index.html#news', { waitUntil: 'load', timeout: 60000 });
-    await p.waitForFunction(() => document.querySelectorAll('#posts .pn-row').length > 5, { timeout: 30000 }).catch(() => {});
     await sleep(1200);
-    const newsShare = await p.evaluate(() => {
-      const cards = [...document.querySelectorAll('#posts .pn-row')];
-      const withRow = cards.filter((c) => {
-        const w = c.closest('.shr-wrap');
-        const r = w && w.querySelector('.shr-row');
-        return !!(r && r.querySelector('.shr-i-wa') && r.querySelector('.shr-i-fb') && r.querySelector('.shr-i-tg') && r.querySelector('[data-shr-copy]'));
-      }).length;
-      return { cards: cards.length, withRow };
-    });
-    if (!newsShare.cards || newsShare.withRow !== newsShare.cards) bad('كل كارت خبر فيه صف أيقونات مشاركة', 'ظهر في ' + newsShare.withRow + ' من ' + newsShare.cards);
-    else ok('كل كارت خبر فيه صف أيقونات مشاركة (' + newsShare.withRow + ')');
+    const home = await p.evaluate(() => ({
+      acts: document.querySelectorAll('.act-track .act').length,
+      proj: [...new Set([...document.querySelectorAll('a[href*="project/"]')].map((a) => a.getAttribute('href')))],
+    }));
+    if (home.acts < 10) bad('الرئيسية فيها شرايط أنشطة', 'ظهر ' + home.acts + ' كارت');
+    else ok('الرئيسية فيها شرايط أنشطة (' + home.acts + ' كارت)');
 
-    const shareLink = await p.evaluate(() => {
-      const card = [...document.querySelectorAll('#posts .pn-row')].find((c) => /news-.*\.html$/.test(c.getAttribute('href') || ''));
-      if (!card) return null;
-      const w = card.closest('.shr-wrap');
-      const wa = w.querySelector('.shr-i-wa').getAttribute('href');
-      return { ok: decodeURIComponent(wa).indexOf(card.getAttribute('href')) >= 0 };
-    });
-    if (shareLink && !shareLink.ok) bad('رابط المشاركة بيوّدي على صفحة الخبر', 'الرابط مش جوه لينك الخبر');
-    else if (shareLink) ok('رابط المشاركة بيوّدي على صفحة الخبر');
+    await p.click('#nav-toggle');
+    await sleep(400);
+    const nav = await p.evaluate(() => { const n = document.getElementById('mb-nav'); return { d: getComputedStyle(n).display, links: n.querySelectorAll('a').length }; });
+    if (nav.d === 'none' || nav.links < 5) bad('قائمة الموبايل بتفتح', nav.d + ' / ' + nav.links + ' روابط');
+    else ok('قائمة الموبايل بتفتح (' + nav.links + ' روابط)');
+
+    /* ٢) كل لينك نشاط في الرئيسية بيرجع 200 */
+    const deadActs = [];
+    for (const h of home.proj) { const r = await fetch(base + '/' + h); if (r.status !== 200) deadActs.push(h + ' → ' + r.status); }
+    if (deadActs.length) bad('كل لينكات الأنشطة في الرئيسية بتفتح', deadActs.slice(0, 3).join(', '));
+    else ok('كل لينكات الأنشطة في الرئيسية بتفتح (' + home.proj.length + ')');
+
+    /* ٣) دليلك: العدد المعروض = عدد الصفوف، والبحث بينزّل العدد */
+    await p.goto(base + '/directory.html', { waitUntil: 'load', timeout: 60000 });
+    await sleep(1200);
+    const d1 = await p.evaluate(() => ({
+      count: (document.getElementById('d-count') || {}).textContent,
+      rows: document.querySelectorAll('#d-list .drow').length,
+    }));
+    if (num(d1.count) !== d1.rows) bad('عدد دليلك مطابق للصفوف', num(d1.count) + ' مكتوب مقابل ' + d1.rows + ' صف');
+    else ok('عدد دليلك مطابق للصفوف (' + d1.rows + ')');
+    await p.focus('#dq');
+    await p.keyboard.type('صيدلية', { delay: 30 });
+    await sleep(1000);
+    const d2 = await p.evaluate(() => (document.getElementById('d-count') || {}).textContent);
+    if (!(num(d2) > 0 && num(d2) < num(d1.count))) bad('بحث دليلك بينزّل النتايج', num(d1.count) + ' → ' + num(d2));
+    else ok('بحث دليلك بينزّل النتايج (' + num(d1.count) + ' → ' + num(d2) + ')');
+
+    /* ٤) البحث بيرجع نتايج */
+    const q = String(dir.entries[0].name).split(' ')[0];
+    const sr = await p.goto(base + '/search.html?q=' + encodeURIComponent(q), { waitUntil: 'load', timeout: 60000 });
+    await sleep(1500);
+    const results = await p.evaluate(() => document.querySelectorAll('#results a[href]').length);
+    if (sr.status() !== 200 || results < 1) bad('البحث بيرجع نتايج', 'نتايج: ' + results + ' لكلمة ' + q);
+    else ok('البحث بيرجع نتايج (' + results + ' نتيجة لكلمة «' + q + '»)');
+
+    /* ٥) الأخبار: كل كارت بيفتح */
+    await p.goto(base + '/news.html', { waitUntil: 'load', timeout: 60000 });
+    await sleep(1200);
+    const newsLinks = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="news-"]')].map((a) => a.getAttribute('href')))]);
+    const deadNews = [];
+    for (const h of newsLinks) { const r = await fetch(base + '/' + h); if (r.status !== 200) deadNews.push(h + ' → ' + r.status); }
+    if (!newsLinks.length) bad('تبويب الأخبار فيه كروت', 'مفيش كروت');
+    else if (deadNews.length) bad('كل كارت خبر بيفتح', deadNews.slice(0, 3).join(', '));
+    else ok('كل كارت خبر بيفتح (' + newsLinks.length + ')');
 
     if (errs.length) bad('صفر أخطاء JavaScript', errs.slice(0, 2).join(' | '));
     else ok('صفر أخطاء JavaScript');
