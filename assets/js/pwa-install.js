@@ -1,7 +1,7 @@
 /* pwa-install.js — زرار «حمّل التطبيق» = تثبيت المنصة على الشاشة الرئيسية (PWA)
    أندرويد/كروم: نافذة التثبيت الرسمية. آيفون/سفاري: تعليمات قصيرة.
    جوه واتساب/فيسبوك: بانر «افتح في كروم» + زرار «انسخ اللينك».
-   غير كده: اللينك بيفتح install.html اللي فيها الشرح كامل. */
+   الزرار ما بينقلش الزائر لأي صفحة: بيفتح نافذة التثبيت، أو بيوضّح في سطر واحد. */
 (function () {
   'use strict';
   var PAGE = 'https://is.gd/abokhalifa';
@@ -71,27 +71,21 @@
   function inAppBanner() {
     banner('إنت فاتح المنصة من جوه <b>واتساب/فيسبوك</b>، والتثبيت مش بيشتغل هنا.<br>' +
       'دوس <b>«انسخ اللينك»</b> وافتحه في <b>كروم</b> أو <b>سفاري</b>، وبعدها ثبّت من قائمة المتصفح.' +
-      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>' +
-      ' · <a href="install.html" style="color:#f6c53c">الشرح بالصور</a>');
+      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
   }
 
   function showManual() {
-    banner('متصفحك مش بيسمح بالتثبيت من هنا.<br>افتح اللينك في <b>كروم</b> أو <b>سفاري</b> وثبّت من قائمة المتصفح.' +
-      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>' +
-      ' · <a href="install.html" style="color:#f6c53c">الشرح بالصور</a>');
+    banner('افتح اللينك في <b>كروم</b> أو <b>سفاري</b> وثبّت من قائمة المتصفح.' +
+      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
   }
 
   var btn = document.getElementById('btn-install-app');
   if (btn) {
     btn.addEventListener('click', function (ev) {
-      /* جوه واتساب/فيسبوك: التثبيت مستحيل — نوضّح وننسخ اللينك بدل ما نحيله على صفحة مش هتثبّت */
-      if (isInApp) {
-        ev.preventDefault();
-        inAppBanner();
-        return;
-      }
+      /* الزرار ما بينقلش الزائر لأي صفحة — بيفتح نافذة التثبيت أو بيوضّح في سطر */
+      ev.preventDefault();
+      if (isInApp) { inAppBanner(); return; }
       if (deferred) {
-        ev.preventDefault();
         var d = deferred;
         deferred = null;
         try {
@@ -101,19 +95,20 @@
         return;
       }
       if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-        ev.preventDefault();
         toast('المنصة متثبتة عندك بالفعل ✅');
         return;
       }
       if (isIOS) {
-        ev.preventDefault();
-        toast('اضغط زر المشاركة <b>⬆︎</b> ثم <b>«إضافة إلى الشاشة الرئيسية»</b>' +
-              '<br><a href="install.html" style="color:#f6c53c">الشرح بالصور</a>');
+        toast('من زرار المشاركة <b>⬆︎</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b>');
         return;
       }
-      /* غير كده: اللينك بيفتح install.html (فيه الخطوات لكل متصفح) */
+      showManual();
     });
   }
+
+  /* سطر آيفون القصير تحت الزرار — آيفون بس */
+  var iosNote = document.getElementById('ios-note');
+  if (iosNote && isIOS) iosNote.hidden = false;
 
   /* جوه واتساب/فيسبوك: البانر يبان من أول ما الصفحة تفتح */
   if (isInApp) {
