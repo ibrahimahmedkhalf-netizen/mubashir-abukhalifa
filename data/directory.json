@@ -1990,6 +1990,30 @@
    "photos": [
     "assets/uploads/doctors-4/p1.jpg"
    ]
+  },
+  {
+   "id": "industry-2",
+   "cat": "industry",
+   "spec": "صيانة الأدوات المنزلية",
+   "name": "ابو خلف لصيانة الأدوات المنزلية",
+   "sub": "المسؤول: عبدالرحمن محمود خلف",
+   "about": "صيانة وإصلاح كل الأدوات والأجهزة المنزلية — مراوح، مكانس، خلاطات، غلايات، مكاوي، ومواتير مياه — بخبرة واهتمام بالتفاصيل، وبقطع غيار حسب الحاجة. إصلاح سريع، جودة عالية، وأسعار مناسبة.",
+   "address": "قرية أبوخليفة — بجوار مسجد القرية، أول شارع المدارس",
+   "hours": "يوميًا من ٩ ص إلى ٥ م (وفي الصيف المواعيد بتزيد)",
+   "phones": [
+    "01027144388"
+   ],
+   "whatsapp": "01027144388",
+   "logo": "assets/thumbs/industry-2/p1.webp",
+   "maps": "",
+   "photos": [
+    "assets/uploads/industry-2/p1.jpg",
+    "assets/uploads/industry-2/p2.jpg",
+    "assets/uploads/industry-2/p3.jpg",
+    "assets/uploads/industry-2/p4.jpg",
+    "assets/uploads/industry-2/logo.jpg"
+   ],
+   "updated": "2026-12-24"
   }
  ],
  "subs": {
