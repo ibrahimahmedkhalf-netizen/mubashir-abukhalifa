@@ -259,3 +259,6 @@ html[data-theme="light"] .sec-head h1{color:#0A192F}
 .inst-steps li{margin:0 0 9px;font-size:.92rem;line-height:1.75}
 .inst-steps .inst-url{margin:6px 0 0;font-size:.9rem;color:#a8b6d4}
 html[data-theme="light"] .inst-steps{background:rgba(10,25,47,.04);border-color:rgba(10,25,47,.12)}
+
+/* التقييمات: احترام سطرين في تعليق واحد زي ما صاحب النشاط كتبهم */
+.rv-item p{white-space:pre-line}
