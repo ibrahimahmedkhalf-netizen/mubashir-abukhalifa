@@ -541,7 +541,7 @@ def process(items, published, queue, now, max_age_days=4):
             pass
         lead = "" if (how.startswith("rewritten") or not body) else ("نقلًا عن " + it["source_name"] + ": ")
         rec = dict(id=item_id(it["url"], title), title=new_title, title_original=title,
-                   body=(lead + body).strip(), byline="بقلم إبراهيم خلف · مباشر من أبوخليفة",
+                   body=(lead + body).strip(), byline="مباشر من أبوخليفة",
                    source_name=it["source_name"],
                    source_domain=it.get("source_domain", ""), source_tier=it["source_tier"],
                    url=it["url"], url_kind=it["url_kind"],
