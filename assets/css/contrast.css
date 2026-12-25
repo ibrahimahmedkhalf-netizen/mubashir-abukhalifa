@@ -245,3 +245,9 @@ html[data-theme="light"] .sec-head h1{color:#0A192F}
   footer .visit-hint{text-align:center}
   footer .btn{margin-left:auto;margin-right:auto}
 }
+
+/* ===== ترويسة الموبايل: نرجّع هامش الـwrap للترويسة =====
+   .hd في style.css بياخد padding:8px 0 فبيلغي هامش الـwrap (16px)،
+   فاللوجو بيلزق في حد الشاشة من الشمال ويبان مقصوص من فوق. */
+.hd.wrap{padding:10px 16px}
+@media (max-width:480px){.hd.wrap{padding:10px 14px}}
