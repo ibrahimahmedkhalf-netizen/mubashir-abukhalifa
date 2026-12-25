@@ -109,6 +109,13 @@ check('كارت «دليلك» في الرئيسية مطابق للصفوف', (
   assert(ar(m[1]) === String(rows), 'الرئيسية مكتوب فيها ' + ar(m[1]) + ' والصفوف ' + rows);
   assert(ar(m[2]) === String(groups), 'الرئيسية مكتوب فيها ' + ar(m[2]) + ' نوع والأقسام ' + groups);
 });
+check('كل نشاط مسجل في directory.json ظاهر في دليلك', () => {
+  const norm = (x) => String(x).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\w\u0600-\u06FF]+/g, ' ').trim().toLowerCase();
+  const html = read('directory.html');
+  const regs = new Set([...html.matchAll(/data-k="([^"]+)" data-kind="reg"/g)].map((m) => norm(m[1])));
+  const missing = dir.entries.filter((e) => !regs.has(norm(e.name)));
+  assert(!missing.length, missing.length + ' نشاط مسجل مش في دليلك: ' + missing.slice(0, 4).map((e) => e.name).join(' / '));
+});
 check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
   const html = read('news.html');
   const label = (html.match(/<span class="more">\s*([0-9٠-٩]+)\s*خبر/) || [])[1];
