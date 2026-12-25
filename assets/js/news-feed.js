@@ -35,7 +35,7 @@
       '<span class="nf-time">' + when(n.published_at) + '</span></div>' +
       '<h3 class="nf-title">' + esc(n.title) + '</h3>' +
       (n.body ? '<p class="nf-body">' + esc(n.body) + '</p>' : '') +
-      '<div class="nf-byline">' + esc(n.byline || '') + '</div>' +
+      (n.byline ? '<div class="nf-byline">' + esc(n.byline) + '</div>' : '') +
       src + others + '</article>';
   }
 
