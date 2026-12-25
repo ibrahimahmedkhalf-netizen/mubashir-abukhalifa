@@ -78,6 +78,13 @@
     if (more) more.textContent = list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل';
     if (window.mbHdr) window.mbHdr.set({ pill: list.length ? (ar(list.length) + ' نشاط مسجل في القسم ده') : 'لسه مفيش نشاط مسجل' });
     var box = document.getElementById('list');
+    if (!cat) {
+      /* الصفحة دي بتتفتح بلينك قسم (section.html?cat=...). لو اتفتحت لوحدها مفيش قسم متحدد. */
+      box.innerHTML = '<div class="empty"><b>اختار قسم الأول</b>الصفحة دي بتعرض أنشطة قسم واحد. <a href="all-sections.html" style="color:#f6c53c;font-weight:800">شوف كل الأقسام من هنا</a>.</div>';
+      var more0 = document.querySelector('.sec-head .more');
+      if (more0) more0.textContent = '';
+      return;
+    }
     if (!list.length) {
       box.innerHTML = '<div class="empty"><b>القسم ده لسه فاضي</b>مفيش نشاط مسجل فيه لحد الآن. تقدر تسجل نشاطك من الرئيسية في دقيقة.</div>';
       return;
