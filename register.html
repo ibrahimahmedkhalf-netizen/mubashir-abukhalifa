@@ -106,8 +106,22 @@
       'نبذة: ' + v('r-about'),
       '', DECL_MSG];
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join(String.fromCharCode(10)));
-    window.open(url, '_blank', 'noopener');
-    msgEl.textContent = 'فتحنا واتساب — ابعت الرسالة وهنراجعها.';
+    /* في متصفحات واتساب/فيسبوك الداخلية window.open بيتقفل، فالاحتياطي نفتح في نفس الصفحة */
+    var w = null;
+    try { w = window.open(url, '_blank', 'noopener'); } catch (e) { w = null; }
+    if (!w) { try { location.href = url; } catch (e2) {} }
+    var fb = document.getElementById('reg-wa-fallback');
+    if (!fb) {
+      fb = document.createElement('p');
+      fb.id = 'reg-wa-fallback';
+      fb.style.cssText = 'margin:12px 0 0;font-size:.95rem;line-height:1.7';
+      fb.innerHTML = 'لو واتساب مفتحش لوحده، <a id="reg-wa-link" style="color:#f6c53c;font-weight:800" href="' + url + '" target="_blank" rel="noopener">دوس هنا وابعت الطلب</a>.';
+      if (msgEl && msgEl.parentNode) msgEl.parentNode.insertBefore(fb, msgEl.nextSibling);
+    } else {
+      var a = document.getElementById('reg-wa-link');
+      if (a) a.setAttribute('href', url);
+    }
+    msgEl.textContent = 'جهزنا طلبك — ابعت الرسالة على واتساب وهنراجعها وننشرها.';
   }
   window.sendReg = sendReg;
   var b = document.getElementById('reg-send');
