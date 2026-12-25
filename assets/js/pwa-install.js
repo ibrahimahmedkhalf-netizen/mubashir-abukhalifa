@@ -68,16 +68,32 @@
     toast('اللينك: <b dir="ltr">is.gd/abokhalifa</b><br>اكتبه في كروم أو سفاري.');
   }
 
+  /* أندرويد: intent بيفتح اللينك في كروم على طول من جوه واتساب/فيسبوك */
+  var CHROME_INTENT = 'intent://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/install.html' +
+    '#Intent;scheme=https;package=com.android.chrome;end';
+  var isAndroid = /android/i.test(ua);
+
   function inAppBanner() {
-    banner('إنت فاتح المنصة من جوه <b>واتساب/فيسبوك</b>، والتثبيت مش بيشتغل هنا.<br>' +
-      'دوس <b>«انسخ اللينك»</b> وافتحه في <b>كروم</b> أو <b>سفاري</b>، وبعدها ثبّت من قائمة المتصفح.' +
-      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
+    var act = isAndroid
+      ? '<a href="' + CHROME_INTENT + '" id="pwa-chrome" style="display:inline-block;margin-top:8px;background:#f6c53c;color:#0a1e47;font-weight:900;padding:9px 16px;border-radius:10px;text-decoration:none">افتح في كروم</a>' +
+        '<div style="margin-top:8px"><a href="#" id="pwa-copy" style="color:#9fb0d0;font-weight:800;font-size:.85rem;text-decoration:none">أو انسخ اللينك</a></div>'
+      : '<div style="margin-top:8px"><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a> والصقه في <b>سفاري</b></div>';
+    var br = isIOS ? 'سفاري' : 'كروم';
+    banner('إنت فاتح اللينك جوه <b>واتساب</b> — التثبيت مش بيشتغل هنا.<br>' +
+      'افتحه في <b>' + br + '</b> وبعدها دوس «تثبيت التطبيق».' + act);
   }
 
   function showManual() {
     banner('افتح اللينك في <b>كروم</b> أو <b>سفاري</b> وثبّت من قائمة المتصفح.' +
       '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
   }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('#pwa-chrome') : null;
+    if (!a) return;
+    /* لو intent مشتغلش (مفيش كروم) ما نسيبهوش في صفحة بيضا */
+    setTimeout(function () { showManual(); }, 1500);
+  });
 
   var btn = document.getElementById('btn-install-app');
   if (btn) {

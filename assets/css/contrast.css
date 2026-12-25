@@ -251,3 +251,11 @@ html[data-theme="light"] .sec-head h1{color:#0A192F}
    فاللوجو بيلزق في حد الشاشة من الشمال ويبان مقصوص من فوق. */
 .hd.wrap{padding:10px 16px}
 @media (max-width:480px){.hd.wrap{padding:10px 14px}}
+
+/* ===== صفحة التثبيت: خطوات ثابتة تشتغل من غير جافاسكريبت ===== */
+.inst-steps{margin-top:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04)}
+.inst-steps .inst-h{margin:0 0 8px;font-weight:800;font-size:.95rem;color:#f6c53c}
+.inst-steps ol{margin:0;padding-inline-start:20px}
+.inst-steps li{margin:0 0 9px;font-size:.92rem;line-height:1.75}
+.inst-steps .inst-url{margin:6px 0 0;font-size:.9rem;color:#a8b6d4}
+html[data-theme="light"] .inst-steps{background:rgba(10,25,47,.04);border-color:rgba(10,25,47,.12)}
