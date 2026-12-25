@@ -262,3 +262,7 @@ html[data-theme="light"] .inst-steps{background:rgba(10,25,47,.04);border-color:
 
 /* التقييمات: احترام سطرين في تعليق واحد زي ما صاحب النشاط كتبهم */
 .rv-item p{white-space:pre-line}
+
+/* اللوجو الأساسي الجديد (٢٥ ديسمبر ٢٠٢٦): مربع ومفصّل، فمحتاج مساحة أكبر من 38px عشان يبان */
+.hd-logo img{height:56px;width:auto}
+@media(max-width:380px){.hd-logo img{height:48px}}

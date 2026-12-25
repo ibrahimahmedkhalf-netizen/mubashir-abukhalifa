@@ -6,7 +6,7 @@
   'use strict';
   var cs = document.currentScript;
   var d = (cs && cs.dataset) || {};
-  var LOGO = 'assets/img/royal/logo-final-600.webp?v=20261290';
+  var LOGO = 'assets/img/royal/logo-final-600.webp?v=20261295';
   var state = { title: d.title || '', sub: d.sub || '', pill: d.pill || '' };
 
   /* div مش header: صفحات الأخبار عندها ستايل عام على header بيكسر الترويسة */
