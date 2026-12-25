@@ -266,12 +266,13 @@
       }
     }
     var smp = samplesHtml(e);
+    var h = vid ? '<div class="tp-works"><h3>فيديو</h3>' + vid + '</div>' : '';
     var title, body;
     if (smp) { title = worksTitle(cat); body = textFirst ? (smp + gal) : (gal + smp); }
     else if (gal) { title = 'معرض الصور'; body = gal; }
     else { title = worksTitle(cat); body = ''; }
-    if (!body && !vid) return '';
-    return '<div class="tp-works"><h3>' + title + '</h3>' + vid + body + '</div>';
+    if (body) h += '<div class="tp-works"><h3>' + title + '</h3>' + body + '</div>';
+    return h;
   }
 
   function samplesHtml(e) {
