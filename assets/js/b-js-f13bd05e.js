@@ -1562,10 +1562,7 @@ window.MB = {
       const m = '<p class="muted">لسه مفيش أخبار.</p>';
       box.innerHTML = m; if (feat) feat.innerHTML = m; return;
     }
-    const srcLine = (p) => (p.source || p.editor)
-      ? '<span class="nb-src">' + (p.source ? 'المصدر: ' + escH(p.source) : '') +
-        (p.source && p.editor ? ' · ' : '') + (p.editor ? 'تحرير: ' + escH(p.editor) : '') + '</span>'
-      : '';
+    const srcLine = () => '';
     const big = (p) => '<article class="news-big">' +
       (p.image ? '<div class="nb-img"><img src="' + escH(p.image) + '" alt="" loading="lazy" decoding="async"></div>' : '') +
       '<div class="nb-body"><span class="nb-date">' + escH(p.date) + '</span>' +

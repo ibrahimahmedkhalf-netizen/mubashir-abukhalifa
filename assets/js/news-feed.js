@@ -25,11 +25,9 @@
         ? '<span class="nf-b nf-ok">مؤكد من أكثر من مصدر</span>'
         : '<span class="nf-b">مصدر معتمد</span>');
     var img = n.image ? '<img class="nf-img" src="' + esc(n.image) + '" alt="" loading="lazy">' : '';
-    var src = n.url
-      ? '<a class="nf-src" href="' + esc(n.url) + '" target="_blank" rel="noopener nofollow">المصدر: ' + esc(n.source_name) + '</a>'
-      : '<span class="nf-src">المصدر: ' + esc(n.source_name) + '</span>';
-    var others = (n.also_reported_by || []).length
-      ? '<div class="nf-others">نُقل كذلك عن: ' + n.also_reported_by.map(function (o) { return esc(o.source_name); }).join('، ') + '</div>' : '';
+    /* مفيش سطر مصدر ولا أسماء صحف تانية: الكلام بتاعنا، والمصدر الرسمي بيتذكر جوه النص */
+    var src = '';
+    var others = '';
     return '<article class="nf-card" data-nid="' + esc(n.id || '') + '">' + img +
       '<div class="nf-top"><img class="nf-logo" src="' + LOGO + '" alt="مباشر من أبوخليفة" loading="lazy">' + badge +
       '<span class="nf-time">' + when(n.published_at) + '</span></div>' +

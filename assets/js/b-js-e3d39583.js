@@ -233,11 +233,8 @@
         ? '<span class="nf-b nf-ok">مؤكد من أكثر من مصدر</span>'
         : '<span class="nf-b">مصدر معتمد</span>');
     var img = n.image ? '<img class="nf-img" src="' + esc(n.image) + '" alt="" loading="lazy">' : '';
-    var src = n.url
-      ? '<a class="nf-src" href="' + esc(n.url) + '" target="_blank" rel="noopener nofollow">المصدر: ' + esc(n.source_name) + '</a>'
-      : '<span class="nf-src">المصدر: ' + esc(n.source_name) + '</span>';
-    var others = (n.also_reported_by || []).length
-      ? '<div class="nf-others">نُقل كذلك عن: ' + n.also_reported_by.map(function (o) { return esc(o.source_name); }).join('، ') + '</div>' : '';
+    var src = '';
+    var others = '';
     return '<article class="nf-card" data-nid="' + esc(n.id || '') + '">' + img +
       '<div class="nf-top"><img class="nf-logo" src="' + LOGO + '" alt="مباشر من أبوخليفة" loading="lazy">' + badge +
       '<span class="nf-time">' + when(n.published_at) + '</span></div>' +
@@ -321,11 +318,7 @@
     return cut.replace(/[\s،,.:;·\-]+$/, '') + '…';
   }
 
-  function srcLine(it, cls) {
-    var name = it.source_name || PAGE_NAME;
-    return '<a class="' + (cls || 'pn-src') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow">' +
-      'المصدر: ' + esc(name) + ' ↗</a>';
-  }
+  function srcLine() { return ''; }
 
   function hero(it) {
     var excerpt = trunc(cleanBody(it.title, it.body), 150);
@@ -338,7 +331,7 @@
       '<div class="pn-hero-body">' + (it.image ? '' : '<span class="pn-date">' + esc(fmtDate(it.published_at)) + '</span>') +
       '<h3>' + esc(it.title) + '</h3>' +
       (excerpt ? '<p>' + esc(excerpt) + '</p>' : '') +
-      '<span class="pn-src">المصدر: ' + esc(it.source_name || PAGE_NAME) + ' ↗</span></div></a>';
+      '</div></a>';
   }
 
   function row(it) {
