@@ -252,7 +252,19 @@
   function worksHtml(e, gal) {
     var cat = itemCat(e);
     var textFirst = (cat === 'writing' || cat === 'science' || cat === 'teach');
-    var vid = isHttp(e.video || '') ? '<a class="tp-video-btn" href="' + esc(e.video) + '" target="_blank" rel="noopener nofollow">▶ شاهد الفيديو</a>' : '';
+    var vid = '';
+    if (isHttp(e.video || '')) {
+      var vurl = e.video;
+      var vposter = (e.thumbs && e.thumbs[0]) || (e.photos && e.photos[0]) || '';
+      if (/\.(mp4|webm|m4v)(\?|#|$)/i.test(vurl)) {
+        vid = '<video controls playsinline preload="metadata"' + (vposter ? ' poster="' + esc(vposter) + '"' : '') +
+          ' style="width:100%;max-width:560px;border-radius:14px;display:block;margin:0 0 14px;background:#000">' +
+          '<source src="' + esc(vurl) + '" type="video/mp4">' +
+          '<a class="tp-video-btn" href="' + esc(vurl) + '" target="_blank" rel="noopener nofollow">▶ شاهد الفيديو</a></video>';
+      } else {
+        vid = '<a class="tp-video-btn" href="' + esc(vurl) + '" target="_blank" rel="noopener nofollow">▶ شاهد الفيديو</a>';
+      }
+    }
     var smp = samplesHtml(e);
     var title, body;
     if (smp) { title = worksTitle(cat); body = textFirst ? (smp + gal) : (gal + smp); }
