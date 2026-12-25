@@ -81,6 +81,34 @@ check('كل صورة نشاط ليها مصغّر في assets/thumbs (زي ما 
   }
   assert(!missing.length, missing.length + ' مصغّر ناقص (الكارت هيحمّل الصورة الأصلية): ' + missing.slice(0, 3).join(', '));
 });
+check('عدادات دليلك مطابقة للصفوف (directory.html و daleel.html)', () => {
+  const ar = (x) => String(x).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  for (const f of ['directory.html', 'daleel.html']) {
+    const html = read(f);
+    const rows = (html.match(/class="drow/g) || []).length;
+    const reg = (html.match(/class="drow"[^>]*data-kind="reg"/g) || []).length;
+    const head = ar((html.match(/id="d-count">\s*([0-9٠-٩]+)/) || [])[1]);
+    const all = ar((html.match(/data-g="all">الكل <small>([0-9٠-٩]+)/) || [])[1]);
+    const rg = ar((html.match(/data-g="__reg">المسجل بنفسه <small>([0-9٠-٩]+)/) || [])[1]);
+    assert(head === String(rows), f + ': العنوان مكتوب ' + head + ' والصفوف ' + rows);
+    assert(all === String(rows), f + ': شريحة «الكل» مكتوبة ' + all + ' والصفوف ' + rows);
+    assert(rg === String(reg), f + ': شريحة «المسجل» مكتوبة ' + rg + ' والمسجل ' + reg);
+  }
+});
+check('daleel.html فيه نفس صفوف directory.html', () => {
+  const a = (read('directory.html').match(/class="drow/g) || []).length;
+  const b = (read('daleel.html').match(/class="drow/g) || []).length;
+  assert(a === b, 'directory.html فيه ' + a + ' وdaleel.html فيه ' + b);
+});
+check('كارت «دليلك» في الرئيسية مطابق للصفوف', () => {
+  const ar = (x) => String(x).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const rows = (read('directory.html').match(/class="drow/g) || []).length;
+  const groups = (read('directory.html').match(/class="card dgroup"/g) || []).length;
+  const m = read('index.html').match(/<b>دليلك<\/b><small>([0-9٠-٩]+) نشاط في ([0-9٠-٩]+) نوع/);
+  assert(m, 'مفيش كارت دليلك في الرئيسية');
+  assert(ar(m[1]) === String(rows), 'الرئيسية مكتوب فيها ' + ar(m[1]) + ' والصفوف ' + rows);
+  assert(ar(m[2]) === String(groups), 'الرئيسية مكتوب فيها ' + ar(m[2]) + ' نوع والأقسام ' + groups);
+});
 check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
   const html = read('news.html');
   const label = (html.match(/<span class="more">\s*([0-9٠-٩]+)\s*خبر/) || [])[1];
