@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /data/
+Disallow: /worker/
+Disallow: /tests/
+Disallow: /templates/
 Disallow: /preview/
 Disallow: /pv-9t4k7m2x/
 
