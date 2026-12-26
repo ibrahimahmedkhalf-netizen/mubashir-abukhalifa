@@ -25,7 +25,7 @@
 </div>
 <div class="wrap navrow" id="mb-nav"><a class="navlink" href="index.html">الرئيسية</a><a class="navlink" href="news.html">الأخبار</a><a class="navlink" href="directory.html">دليلك</a><a class="navlink" href="gallery.html">الصور</a><a class="navlink" href="economy.html">الذهب والدولار</a><a class="navlink" href="weather.html">الطقس</a><a class="navlink" href="search.html">بحث</a><a class="navlink on" href="all-sections.html">كل الأقسام</a></div>
 </header>
-<main><section class="wrap"><div class="sec-head"><h1>قسم</h1><span class="more"></span></div><div class="legacy-body"><main>
+<main><section class="wrap"><div class="sec-head"><h1>قسم</h1><span class="more"></span></div><div class="searchbox" id="sec-search" style="margin:14px auto 4px" hidden><label for="sec-q">ابحث في القسم</label><form class="srow" onsubmit="return false"><input id="sec-q" type="search" placeholder="اسم النشاط أو التخصص…" autocomplete="off"></form></div><div class="legacy-body"><main>
   <div class="list" id="list"><p class="empty">جاري التحميل…</p></div>
 </main>
 <script>
@@ -44,6 +44,50 @@
   var cat = new URLSearchParams(location.search).get('cat') || '';
 
 
+
+  /* بحث داخل القسم: عربي وإنجليزي، وبيطابق أي جزء من الاسم مش أوله بس */
+  function normKey(t) {
+    return String(t == null ? '' : t).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A')
+      .replace(/\u0629/g, '\u0647').replace(/\u0624/g, '\u0648')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/\s+/g, ' ').trim();
+  }
+  function wireSearch() {
+    var wrap = document.getElementById('sec-search');
+    var inp = document.getElementById('sec-q');
+    var box = document.getElementById('list');
+    if (!wrap || !inp || !box) return;
+    wrap.hidden = false;
+    var note = document.getElementById('sec-noresult');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'sec-noresult';
+      note.className = 'empty';
+      note.hidden = true;
+      note.innerHTML = '<b>مفيش نشاط بالاسم ده في القسم</b>جرّب كلمة تانية أو شوف كل الأنشطة من <a href="all-sections.html" style="color:#f6c53c;font-weight:800">كل الأقسام</a>.';
+      box.parentNode.insertBefore(note, box.nextSibling);
+    }
+    var moreEl = document.querySelector('.sec-head .more');
+    var moreOrig = moreEl ? moreEl.textContent : '';
+    function run() {
+      var q = normKey(inp.value);
+      var cards = box.querySelectorAll('article.e');
+      var shown = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var hit = !q || (cards[i].getAttribute('data-s') || '').indexOf(q) > -1;
+        cards[i].style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      }
+      note.hidden = !!shown || !q;
+      if (moreEl) moreEl.textContent = q ? (ar(shown) + ' من ' + ar(cards.length) + ' نشاط') : moreOrig;
+    }
+    inp.addEventListener('input', run);
+    inp.addEventListener('search', run);
+  }
+
   function card(e) {
     var logo = e.logo ? '<img src="' + esc(e.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + esc((e.name || '?').trim().charAt(0)) + '\'">' : esc((e.name || '?').trim().charAt(0));
     var phones = (e.phones || []).filter(Boolean).map(function (p, i) {
@@ -53,7 +97,8 @@
     }).join('');
     var wa = e.whatsapp ? '<a class="b wa" href="https://wa.me/2' + esc(String(e.whatsapp).replace(/\D/g, '')) + '" target="_blank" rel="noopener">' + ICO.wa + 'واتساب</a>' : '';
     var maps = (e.maps && !e.noLoc) ? '<a class="b maps" href="' + esc(e.maps) + '" target="_blank" rel="noopener">' + ICO.map + 'الموقع</a>' : '';
-    return '<article class="e">' +
+    var sk = normKey((e.name || '') + ' ' + (e.spec || '') + ' ' + (e.sub || '') + ' ' + (e.talent || ''));
+    return '<article class="e" data-s="' + esc(sk) + '">' +
       '<div class="e-logo">' + logo + '</div>' +
       '<div class="e-b">' +
         '<h2 class="e-n">' + esc(e.name || '') + '</h2>' +
@@ -91,6 +136,7 @@
     }
     list.sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
     box.innerHTML = list.map(card).join('');
+    wireSearch();
   }).catch(function () {
     document.getElementById('list').innerHTML = '<div class="empty"><b>مش قادر أحمّل البيانات</b>جرّب تحدّث الصفحة.</div>';
   });
