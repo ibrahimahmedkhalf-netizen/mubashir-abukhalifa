@@ -119,5 +119,7 @@ figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
   </article>
 </div>
 <script src="../../assets/js/share.js?v=20261226" defer></script>
+<script>/* توحيد h1: عنوان الترويسة يتحول لعنصر بنفس الكلاس عشان يفضل h1 واحد للصفحة */
+(function(){try{var h=document.querySelector('h1.mb-ttl');if(h){var d=document.createElement('div');d.className=h.className;d.setAttribute('role','heading');d.setAttribute('aria-level','1');d.innerHTML=h.innerHTML;h.parentNode.replaceChild(d,h);}}catch(e){}})();</script>
 </body>
 </html>
