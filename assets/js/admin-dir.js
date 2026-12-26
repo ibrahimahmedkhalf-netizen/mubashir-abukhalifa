@@ -216,7 +216,8 @@
     await t('موقع التطبيق نفسه', 'data/directory.json?t=' + Date.now(), { cache: 'no-store' });
     await t('github.com (الموقع)', 'https://github.com/favicon.ico', { mode: 'no-cors' });
     const z = await t('api.github.com (من غير رمز)', 'https://api.github.com/zen');
-    const tk = (document.getElementById('token').value || '').replace(/[^A-Za-z0-9_]/g, '');
+    const tkEl = document.getElementById('token');
+    const tk = tkEl ? (tkEl.value || '').replace(/[^A-Za-z0-9_]/g, '') : '';
     if (tk) {
       const rp = (document.getElementById('repo').value || '').replace(/[^A-Za-z0-9_.\/-]/g, '') || 'ibrahimahmedkhalf-netizen/mubashir-abukhalifa';
       const H = { headers: { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' } };
