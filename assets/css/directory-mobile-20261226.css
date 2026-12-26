@@ -1,0 +1,27 @@
+/* directory-mobile-20261226.css — تكبير خط وأهداف اللمس في صفحة «دليلك» على الموبايل
+   القرار: إبراهيم (٢٦ ديسمبر ٢٠٢٦) — نفس الهوية والألوان، بس أوضح وأسهل في الضغط. */
+
+@media (max-width: 640px){
+  /* اسم النشاط */
+  .dname{ font-size: 1rem !important; font-weight: 800 !important; line-height: 1.5 !important; }
+  /* المنطقة/العنوان */
+  .darea{ font-size: 0.875rem !important; line-height: 1.6 !important; }
+  /* رقم التليفون: هدف لمس مريح */
+  .dtel{
+    font-size: 0.9375rem !important; font-weight: 700 !important;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 6px 12px; border-radius: 12px;
+    background: rgba(245,208,97,.10); border: 1px solid rgba(245,208,97,.38);
+  }
+  /* شيب «مسجل» و«ده نشاطك؟ سجله» */
+  .dreg, .dchip{
+    font-size: 0.8125rem !important; line-height: 1.4 !important;
+    min-height: 40px; display: inline-flex; align-items: center;
+    padding: 8px 14px !important;
+  }
+  .dchip small{ margin-inline-start: 5px; font-size: 0.75rem !important; }
+  /* صف النشاط: مساحة أكبر بين السطور */
+  .drow{ padding: 12px 0 !important; row-gap: 8px !important; }
+  /* زر «بلّغ عن بيانات غلط» */
+  .drow a, .dlist a{ min-height: 40px; }
+}
