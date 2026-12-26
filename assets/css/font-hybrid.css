@@ -13,13 +13,13 @@
 body, p, li, small, span, div, a, button, input, textarea, select, option, label, td, th, caption, dt, dd, figcaption, blockquote,
 b, strong, i, em, u, s, sup, sub, mark,
 .nv-links a, .tabbar a, .tabbar button, .h2-card, .pn-row, .nf-item, .inst-btn, .inst-alt, .more, .wa, .call, .acts a {
-  font-family: 'PlexArabic', 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, system-ui, sans-serif !important;
 }
 /* العناوين: Alexandria */
 h1, h2, h3, h4, h5, h6,
 .tagline, .tagline-fix, .h2-welcome, .nv-brand, .inst-brand-tx b, .sf-brand b,
 .hero h1, .pg-head h1, .h2-card b, .h2-tile b, .wx-h, .usd-lbl, .nf-title, .pn-title {
-  font-family: 'Alexandria', 'PlexArabic', Tahoma, system-ui, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, system-ui, sans-serif !important;
   letter-spacing: 0;
 }
 h1, h2, h3, .tagline, .tagline-fix { font-weight: 700 !important; }
@@ -35,21 +35,21 @@ b, strong,
 .inst-brand-tx b, .sf-brand b, .nv-brand,
 .tagline, .tagline-fix, .wx-h, .usd-lbl,
 .idea, .h2-more, .h2-area {
-  font-family: 'Alexandria', 'PlexArabic', Tahoma, system-ui, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, system-ui, sans-serif !important;
   letter-spacing: 0;
 }
 
 /* ---------- hero-polish: تناسق الخطوط والألوان في الهيرو ---------- */
 /* اسم المؤسس: ألكسندريا ٨٠٠، والمقاس على سلم واحد مع سطر المؤسسة */
 .hero.royal .nameplate b {
-  font-family: 'Alexandria', 'PlexArabic', Tahoma, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, sans-serif !important;
   font-weight: 800 !important;
   font-size: 18px !important;
   letter-spacing: 0 !important;
   color: #FFFFFF !important;
 }
 .hero.royal .nameplate span {
-  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, sans-serif !important;
   font-weight: 500 !important;
   font-size: 12px !important;
   color: #E8E4FF !important;
@@ -68,7 +68,7 @@ b, strong,
   image-rendering: auto;
 }
 .hero.royal .brand-issue span {
-  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, sans-serif !important;
   font-weight: 500 !important;
   font-size: 11.5px !important;
   line-height: 1.5 !important;
@@ -79,13 +79,13 @@ b, strong,
 .hero.royal .plate img { image-rendering: auto; }
 /* سلم واحد للهيرو: tagline ٧٠٠ ألكسندريا، والسطر التوضيحي ٥٠٠ بلكس */
 .hero.royal .tagline-fix {
-  font-family: 'Alexandria', 'PlexArabic', Tahoma, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, sans-serif !important;
   font-weight: 700 !important;
   font-size: 17.5px !important;
   color: #FFFFFF !important;
 }
 .hero.royal .tagline {
-  font-family: 'PlexArabic', Tahoma, sans-serif !important;
+  font-family: 'Cairo', 'CairoMB', Tahoma, sans-serif !important;
   font-weight: 500 !important;
   font-size: 13px !important;
   color: #DED8FF !important;
