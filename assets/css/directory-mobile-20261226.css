@@ -10,7 +10,7 @@
   .dtel{
     font-size: 0.9375rem !important; font-weight: 700 !important;
     display: inline-flex; align-items: center; gap: 6px;
-    min-height: 44px; padding: 6px 12px; border-radius: 12px;
+    min-height: 44px; height: 44px; padding: 0 12px; border-radius: 12px;
     background: rgba(245,208,97,.10); border: 1px solid rgba(245,208,97,.38);
   }
   /* شيب «مسجل» و«ده نشاطك؟ سجله» */
@@ -20,8 +20,23 @@
     padding: 8px 14px !important;
   }
   .dchip small{ margin-inline-start: 5px; font-size: 0.75rem !important; }
-  /* صف النشاط: مساحة أكبر بين السطور */
-  .drow{ padding: 12px 0 !important; row-gap: 8px !important; }
+  /* صف النشاط: سطرين مرتّبين — الاسم والمنطقة فوق، والتليفون والشيب تحت على نفس الحد */
+  .drow{
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 12px 0 !important;
+  }
+  .drow > *{ order: 6; }
+  .drow > .dname{ order: 1; min-width: 0; }
+  .drow > .darea{ order: 2; flex: 1 1 auto; min-width: 0; }
+  /* فاصل بيفرض نزول سطر جديد بعد الاسم والمنطقة */
+  .drow::before{ content: ""; order: 3; flex: 0 0 100%; height: 0; margin: 0; border: 0; }
+  .drow > .dtel{ order: 4; margin-inline-start: 0 !important; }
+  .drow > .dreg,
+  .drow > .dchip,
+  .drow > .star{ order: 5; margin-inline-start: 0 !important; }
   /* زر «بلّغ عن بيانات غلط» */
   .drow a, .dlist a{ min-height: 40px; }
 }
