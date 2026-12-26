@@ -4,7 +4,7 @@
    اختياري:  PUPPETEER_CORE=/path/to/puppeteer-core node tests/run-all.mjs   لاختبارات المتصفح
    مفيش أي اعتماد خارجي مطلوب. اللي بيحتاج متصفح بيقول «متخطّى» لو مش موجود. */
 
-import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
+import { readFileSync, existsSync, statSync, createReadStream, readdirSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -115,6 +115,20 @@ check('كل نشاط مسجل في directory.json ظاهر في دليلك', () 
   const regs = new Set([...html.matchAll(/data-k="([^"]+)" data-kind="reg"/g)].map((m) => norm(m[1])));
   const missing = dir.entries.filter((e) => !regs.has(norm(e.name)));
   assert(!missing.length, missing.length + ' نشاط مسجل مش في دليلك: ' + missing.slice(0, 4).map((e) => e.name).join(' / '));
+});
+check('sitemap.xml: ملفات موجودة، صفحات الأنشطة كلها، ومفيش صفحات داخلية', () => {
+  const base = 'https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/';
+  const xml = read('sitemap.xml');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert(locs.length > 100, 'الـsitemap فيه ' + locs.length + ' لينك بس');
+  const dead = locs.filter((u) => { const p = u.replace(base, ''); return p && !existsSync(R(p)); });
+  assert(!dead.length, dead.length + ' لينك مش موجود على القرص: ' + dead.slice(0, 3).join(', '));
+  const internal = ['admin.html', 'edit.html', 'news-review.html', 'studio.html', 'assistant.html'];
+  const listed = internal.filter((p) => locs.indexOf(base + p) >= 0);
+  assert(!listed.length, 'صفحات داخلية في الـsitemap: ' + listed.join(', '));
+  const projects = readdirSync(R('project')).filter((f) => f.endsWith('.html'));
+  const miss = projects.filter((f) => locs.indexOf(base + 'project/' + f) < 0);
+  assert(!miss.length, miss.length + ' صفحة نشاط مش في الـsitemap: ' + miss.slice(0, 3).join(', '));
 });
 check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
   const html = read('news.html');

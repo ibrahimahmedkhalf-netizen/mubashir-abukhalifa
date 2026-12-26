@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/admin.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20,12 +20,6 @@
   </url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/all-sections.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/assistant.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -73,12 +67,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/edit.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/fire-abukhalifa-20261220.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -89,6 +77,12 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/hadoutet-elking.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/index.html</loc>
@@ -102,6 +96,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/jobs.html</loc><lastmod>2026-12-23</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/map.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -114,18 +109,39 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-asmeda-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-azarbaijan-ismailia-20261221.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-bridges-ismailia-20261221.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-drugs-qantara-gharb-20261221.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-exams-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-factories-stopped-qantara-sharq-20261218.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-fz-zahraa-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-handball-ismailia-abukhalifa-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-health-certificate-qantara-20261214.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-himam-ismailia-20261221.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-ideal-student-mohamed-farid-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-izala-qantara-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-cleaners-economic-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-ismailia-20261208.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -138,6 +154,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-ismailia-20261221.html</loc><lastmod>2026-12-21</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-laqqanat-20261213.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -150,6 +167,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-translator-egyptnilehome-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-masane-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-mcv-jobs-ismailia-20261224.html</loc><lastmod>2026-12-22</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-mostafa-sharara-20261212.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -181,25 +201,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-drugs-qantara-gharb-20261221.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-himam-ismailia-20261221.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-rahma-abukhalifa-20261220.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-review.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -222,6 +224,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-straw-qantara-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-straw-rawda-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-stray-dogs-ismailia-20261214.html</loc>
     <lastmod>2026-12-20</lastmod>
@@ -252,74 +256,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-water-qantara-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/plans.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/privacy-2026-12-07.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/privacy.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/register.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/remove.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/search.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/section.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/studio.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/terms.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/video.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/weather.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -457,10 +396,414 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/</loc>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/plans.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/privacy-2026-12-07.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/privacy.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/ads-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/build-mxoxxctp.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/clothes-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/clothes-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/contracting-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/contracting-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/contracting-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/crafts-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/crafts-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/crafts-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/crafts-4.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/designers-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/doctors-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/doctors-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/doctors-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/doctors-4.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/elec-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/engineers-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/friends-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/gov-mxp6sbuv.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/hair-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/hosp-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/industry-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/industry-2.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/lawyers-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/lawyers-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/lawyers-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/makeup-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/market-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/market-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/mobiles-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/mobiles-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/mobiles-4.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/mobiles-5.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-4.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-5.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-6.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-7.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-8.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/other-mxoxihyu.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/perfume-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/pharmacy-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/pharmacy-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/re-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/re-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/re-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/re-4.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/re-5.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/reciters-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/restaurants-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/restaurants-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/restaurants-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/restaurants-4.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/schools-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/schools-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/shops-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/shops-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/shops-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/shops-mxabr26.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/skincare-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/sports-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/sports-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/sports-3.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/talents-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/textiles-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/textiles-mxw9vykj.html</loc>
@@ -469,34 +812,63 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/trade-1.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/trade-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/register.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/remove.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/search.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/section.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/talents.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-<url>
-    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/register-talent.html</loc>
-    <lastmod>2026-12-21</lastmod>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/terms.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/video.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/weather.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-handball-ismailia-abukhalifa-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-mcv-jobs-ismailia-20261224.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-exams-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-straw-qantara-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-izala-qantara-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-masane-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-asmeda-ismailia-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-bridges-ismailia-20261221.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-azarbaijan-ismailia-20261221.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-straw-rawda-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-ideal-student-mohamed-farid-20261222.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/jobs.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/crafts-4.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/project/industry-2.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-water-qantara-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-translator-egyptnilehome-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-cleaners-economic-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-fz-zahraa-20261224.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news-jobs-ismailia-20261221.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
