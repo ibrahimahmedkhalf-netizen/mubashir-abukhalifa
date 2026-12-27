@@ -1,0 +1,36 @@
+/* notify-20261228.css — شريط «خلّي الجديد يوصلك» (إشعارات المتصفح) — ملف مستقل عشان ما يتلغبطش مع style.css */
+.mb-notify { margin: 16px 0 8px; }
+.mb-notify[hidden] { display: none; }
+.mb-notify .nb-in {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 16px; border-radius: 16px;
+  background: linear-gradient(135deg, #121a33, #1b2447);
+  border: 1px solid rgba(212, 175, 55, .38);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+}
+.mb-notify .nb-tx { flex: 1 1 200px; min-width: 0; }
+.mb-notify .nb-tx b { display: block; font-size: 1rem; font-weight: 900; color: #F8FAFC; margin-bottom: 3px; }
+.mb-notify .nb-tx span { display: block; font-size: .84rem; line-height: 1.6; color: #cbd5e1; }
+.mb-notify .nb-btn {
+  flex: 0 0 auto; cursor: pointer; font-family: inherit;
+  font-size: .92rem; font-weight: 900; padding: 11px 18px; border-radius: 999px; border: 0;
+  background: linear-gradient(180deg, #F5D061, #D4AF37); color: #0A192F;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, .28);
+}
+.mb-notify .nb-btn:disabled { opacity: .7; cursor: default; }
+.mb-notify .nb-hint {
+  margin-top: 10px; padding: 11px 14px; border-radius: 12px;
+  font-size: .84rem; line-height: 1.75; color: #e2e8f0;
+  background: rgba(139, 118, 232, .14); border: 1px solid rgba(139, 118, 232, .38);
+}
+.mb-notify .nb-hint[hidden] { display: none; }
+@media (max-width: 420px) {
+  .mb-notify .nb-btn { width: 100%; }
+}
+
+/* شريط قناة الواتساب — بديل بسيط تحت الأخبار */
+.mb-notify .nb-wa { text-decoration: none; color: inherit; background: linear-gradient(135deg, #0f8a53, #0a5c38); border-color: #2fbf74; }
+.mb-notify .nb-wa .nb-tx b { color: #eafff4; }
+.mb-notify .nb-wa .nb-tx span { color: #d6f5e6; }
+.mb-notify .nb-wa .nb-btn { background: #ffffff; color: #0a5c38; }
+.mb-notify .nb-wa:hover { filter: brightness(1.05); }
