@@ -2046,6 +2046,27 @@
    "photos": [],
    "price": "",
    "about": "مدرس"
+  },
+  {
+   "id": "restaurants-5",
+   "cat": "food",
+   "spec": "",
+   "name": "كافيه الفلسطيني",
+   "sub": "المسؤول: محمد محمود",
+   "address": "أبو خليفة، على الترعة، بجوار فيلا نصار",
+   "hours": "٢٤ ساعة",
+   "phones": [
+    "01031584759"
+   ],
+   "whatsapp": "01031584759",
+   "maps": "",
+   "noLoc": true,
+   "verified": false,
+   "updated": "2026-12-27",
+   "logo": "",
+   "photos": [],
+   "price": "",
+   "about": "موجود جميع أنواع المشروبات"
   }
  ],
  "subs": {
