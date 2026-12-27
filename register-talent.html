@@ -11,10 +11,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=20261299"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mb_theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="stylesheet" href="assets/style.css?v=20261299a"><link rel="stylesheet" href="assets/css/contrast.css?v=20261305">
-<script src="assets/widgets.js?v=20261292" defer></script>
+<script src="assets/widgets.js?v=20261313" defer></script>
 <script src="assets/slider.js?v=20261222c" defer></script>
 <link rel="stylesheet" href="assets/css/talents-page-20261222.css?v=20261295">
-<script src="assets/js/register-talent-20261222.js?v=20261295" defer></script>
+<script src="assets/js/register-talent-20261222.js?v=20261312" defer></script>
 <link rel="stylesheet" href="assets/css/font-cairo-20261226.css?v=20261226">
 <link rel="stylesheet" href="assets/css/typography-cairo-20261226.css?v=20261226">
 <link rel="canonical" href="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/register-talent.html">
@@ -49,7 +49,7 @@
       <h2 class="rt-h">١. بياناتك</h2>
       <div class="frow"><label for="rt-name">الاسم بالكامل *</label><input id="rt-name" autocomplete="name" placeholder="الاسم زي ما تحب يظهر"></div>
       <div class="frow"><label for="rt-age">السن *</label><input id="rt-age" inputmode="numeric" placeholder="مثال: 24"></div>
-      <div class="frow"><label for="rt-birth">تاريخ الميلاد (اختياري)</label><input id="rt-birth" type="date"></div>
+      <div class="frow"><label for="rt-birth-d">تاريخ الميلاد (اختياري)</label><div style="display:grid;grid-template-columns:1fr 1.35fr 1.1fr;gap:8px"><input id="rt-birth-d" inputmode="numeric" maxlength="2" placeholder="يوم" aria-label="يوم الميلاد"><select id="rt-birth-m" aria-label="شهر الميلاد"><option value="">الشهر</option><option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option><option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option><option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option></select><input id="rt-birth-y" inputmode="numeric" maxlength="4" placeholder="سنة — 2005" aria-label="سنة الميلاد"></div><p id="rt-birth-out" aria-live="polite" style="display:none;margin:8px 0 0;font-weight:900;color:#f6c53c"></p><p id="rt-birth-err" role="alert" style="display:none;color:#ff7b72;font-size:.9rem;font-weight:700;margin:6px 0 0">التاريخ مش مكتمل أو مش منطقي — اكتب يوم (١-٣١) واختار الشهر واكتب السنة (٤ أرقام)</p></div>
       <div class="frow"><label for="rt-gender">النوع (اختياري)</label><select id="rt-gender"><option value="">مش محدد</option><option>ذكر</option><option>أنثى</option></select></div>
       <div class="frow"><label for="rt-area">القرية أو المنطقة *</label><input id="rt-area" list="rt-areas" placeholder="أبوخليفة، القنطرة غرب، ...">
         <datalist id="rt-areas"><option value="أبوخليفة"></option><option value="القنطرة غرب"></option><option value="ابوطفيلة"></option><option value="الإسماعيلية"></option></datalist></div>

@@ -208,3 +208,59 @@ document.addEventListener('click', function (ev) {
     }).join('');
   }).catch(function () {});
 })();
+
+/* زر «رجوع» — فوق تحت الهيدر في كل صفحة داخلية (مش الرئيسية).
+   بيرجع للصفحة اللي قبلها، ولو مفيش تاريخ بيرجع للرئيسية. في RTL السهم ناحية اليمين. */
+(function () {
+  var path = location.pathname;
+  if (/\/$/.test(path) || /\/index\.html$/.test(path)) return;
+  if (document.querySelector('.mb-backbar')) return;
+
+  var style = document.createElement('style');
+  style.textContent =
+    '.mb-backbar{position:sticky;z-index:40;padding:8px 12px 2px;display:flex;justify-content:flex-end;pointer-events:none;background:transparent}' +
+    '.mb-back{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(10,30,71,.94);color:#fff;' +
+    'border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 14px;font:800 .9rem/1 "Cairo",system-ui,sans-serif;' +
+    'cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}' +
+    '.mb-back:hover,.mb-back:focus-visible{background:rgba(18,46,100,.98);outline:2px solid rgba(212,175,55,.55);outline-offset:2px}' +
+    '.mb-back svg{width:16px;height:16px;flex:0 0 auto}' +
+    '@media(max-width:520px){.mb-back{padding:6px 12px;font-size:.86rem}}' +
+    '@media print{.mb-backbar{display:none!important}}';
+  document.head.appendChild(style);
+
+  var bar = document.createElement('div');
+  bar.className = 'mb-backbar';
+  bar.innerHTML = '<button type="button" class="mb-back" aria-label="رجوع للصفحة السابقة">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M9 5l7 7-7 7"/></svg><span>رجوع</span></button>';
+
+  var header = document.querySelector('header');
+  var main = document.querySelector('main');
+  if (main && main.parentNode) main.parentNode.insertBefore(bar, main);
+  else if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
+  else document.body.insertBefore(bar, document.body.firstChild);
+
+  function place() {
+    var h = header ? Math.round(header.getBoundingClientRect().height) : 56;
+    var sticky = false;
+    try { sticky = header && getComputedStyle(header).position === 'sticky'; } catch (e) { }
+    bar.style.top = (sticky ? h : 0) + 'px';
+  }
+  place();
+  window.addEventListener('resize', place);
+  window.addEventListener('orientationchange', place);
+
+  function home() {
+    var a = document.querySelector('.hd-logo');
+    var href = a && a.getAttribute('href');
+    if (href) return href;
+    return /\/project\//.test(path) ? '../index.html' : 'index.html';
+  }
+
+  bar.querySelector('.mb-back').addEventListener('click', function () {
+    var same = false;
+    try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { same = false; }
+    if (same && history.length > 1) { history.back(); return; }
+    location.href = home();
+  });
+})();

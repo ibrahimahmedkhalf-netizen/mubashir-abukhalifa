@@ -13,7 +13,69 @@
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
   function checked(id) { var e = $(id); return !!(e && e.checked); }
-  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  var ARD = { '\u0660': '0', '\u0661': '1', '\u0662': '2', '\u0663': '3', '\u0664': '4', '\u0665': '5', '\u0666': '6', '\u0667': '7', '\u0668': '8', '\u0669': '9', '\u06F0': '0', '\u06F1': '1', '\u06F2': '2', '\u06F3': '3', '\u06F4': '4', '\u06F5': '5', '\u06F6': '6', '\u06F7': '7', '\u06F8': '8', '\u06F9': '9' };
+  function latin(s) { return String(s == null ? '' : s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) { return ARD[c] || c; }); }
+  function digits(s) { return latin(s).replace(/[^0-9]/g, ''); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* تاريخ الميلاد: يوم (أرقام) + شهر (قائمة) + سنة (أرقام) — بيتقبل أرقام عربية أو إنجليزية.
+     تحت الخانة بيظهر التاريخ بالعربي كامل (١٥ مارس ٢٠٠٥)، ولو ناقص أو مش منطقي بيظهر سطر أحمر. */
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function arDigits(n) { return String(n).replace(/[0-9]/g, function (c) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+c); }); }
+  function birthParts() {
+    return {
+      d: parseInt(digits(val('rt-birth-d')), 10) || 0,
+      m: parseInt(val('rt-birth-m'), 10) || 0,
+      y: parseInt(digits(val('rt-birth-y')), 10) || 0
+    };
+  }
+  function parseBirth() {
+    var p = birthParts();
+    if (!p.d || !p.m || !p.y) return null;
+    if (p.y < 1900 || p.y > new Date().getFullYear()) return null;
+    if (p.m < 1 || p.m > 12) return null;
+    var dim = new Date(p.y, p.m, 0).getDate();
+    if (p.d < 1 || p.d > dim) return null;
+    if (new Date(p.y, p.m - 1, p.d).getTime() > Date.now()) return null;
+    return p;
+  }
+  function birthText() { var b = parseBirth(); return b ? (pad2(b.d) + '/' + pad2(b.m) + '/' + b.y) : ''; }
+  function birthLong() { var b = parseBirth(); return b ? (arDigits(b.d) + ' ' + MONTHS[b.m - 1] + ' ' + arDigits(b.y)) : ''; }
+  function ageFromBirth() {
+    var b = parseBirth();
+    if (!b) return 0;
+    var n = new Date(), a = n.getFullYear() - b.y;
+    if (n.getMonth() + 1 < b.m || (n.getMonth() + 1 === b.m && n.getDate() < b.d)) a--;
+    return a;
+  }
+  var ageAuto = false, settingAge = false;
+  function birthUI() {
+    var out = $('rt-birth-out'), err = $('rt-birth-err'), p = birthParts();
+    var b = parseBirth();
+    if (out) { out.textContent = b ? birthLong() : ''; out.style.display = b ? 'block' : 'none'; }
+    var partial = !!(p.d || p.m || p.y);
+    if (err) err.style.display = (partial && !b) ? 'block' : 'none';
+    var d = $('rt-birth-d'), y = $('rt-birth-y');
+    if (d) d.setAttribute('aria-invalid', (partial && !b) ? 'true' : 'false');
+    if (y) y.setAttribute('aria-invalid', (partial && !b) ? 'true' : 'false');
+    if (b) {
+      var ageEl = $('rt-age');
+      if (ageEl && (ageAuto || !ageEl.value.trim())) {
+        settingAge = true;
+        ageEl.value = String(ageFromBirth());
+        ageAuto = true;
+        settingAge = false;
+      }
+    }
+    guardianCheck();
+    return !!b;
+  }
+  /* السن المعتمد: من تاريخ الميلاد لو مكتمل وصحيح، وإلا من خانة السن */
+  function ageNow() {
+    var a = ageFromBirth();
+    if (a > 0) return a;
+    return parseInt(digits(val('rt-age')), 10) || 0;
+  }
   function isHttp(u) { return u.indexOf('http://') === 0 || u.indexOf('https://') === 0; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -61,7 +123,7 @@
   }
 
   function guardianCheck() {
-    var age = parseInt(digits(val('rt-age')), 10);
+    var age = ageNow();
     var box = $('rt-guardian');
     if (!box) return;
     var minor = age > 0 && age < 18;
@@ -86,7 +148,13 @@
     clearErr();
     if (n === 1) {
       if (val('rt-name').length < 3) return fail('rt-name', 'اكتب الاسم بالكامل (٣ حروف على الأقل).');
-      var age = parseInt(digits(val('rt-age')), 10);
+      var bp = birthParts();
+      if ((bp.d || bp.m || bp.y) && !parseBirth()) {
+        birthUI();
+        return fail('rt-birth-d', 'تاريخ الميلاد مش مكتمل أو مش منطقي — راجع اليوم والشهر والسنة.');
+      }
+      birthUI();
+      var age = ageNow();
       if (!age || age < 5 || age > 90) return fail('rt-age', 'اكتب السن بالأرقام (من ٥ لـ ٩٠).');
       if (!val('rt-area')) return fail('rt-area', 'اكتب القرية أو المنطقة.');
       var ph = digits(val('rt-phone'));
@@ -111,7 +179,7 @@
       if (!checked('rt-ok-privacy')) return fail('rt-ok-privacy', 'لازم توافق على الشروط والخصوصية.');
       if (!checked('rt-ok-publish')) return fail('rt-ok-publish', 'لازم توافق على نشر الملف بعد المراجعة.');
       if (!checked('rt-ok-own')) return fail('rt-ok-own', 'لازم تقر إن البيانات والصور ملكك.');
-      var age2 = parseInt(digits(val('rt-age')), 10);
+      var age2 = ageNow();
       if (age2 > 0 && age2 < 18) {
         if (val('rt-g-name').length < 3) return fail('rt-g-name', 'اكتب اسم ولي الأمر.');
         var gp = digits(val('rt-g-phone'));
@@ -163,7 +231,7 @@
     L.push('------------------------------');
     L.push('الاسم: ' + (val('rt-name') || '-'));
     L.push('السن: ' + (val('rt-age') || '-'));
-    line(L, 'تاريخ الميلاد', val('rt-birth'));
+    if (birthText()) L.push('تاريخ الميلاد: ' + birthText() + ' — ' + birthLong());
     line(L, 'النوع', val('rt-gender'));
     L.push('المنطقة: ' + (val('rt-area') || '-'));
     L.push('الموبايل: ' + (val('rt-phone') || '-'));
@@ -220,7 +288,7 @@
     L.push('  موافق على نشر الملف بعد المراجعة: ' + yn('rt-ok-publish'));
     L.push('  مقر إن البيانات والصور ملكي: ' + yn('rt-ok-own'));
     L.push('  موافق إن رقمي للإدارة بس ومش بيتنشر على المنصة: ' + yn('rt-ok-contact'));
-    var age = parseInt(digits(val('rt-age')), 10);
+    var age = ageNow();
     if (age > 0 && age < 18) {
       L.push('');
       L.push('ولي الأمر (الموهبة تحت ١٨):');
@@ -284,7 +352,15 @@
     var cat = $('rt-cat');
     if (cat) cat.addEventListener('change', fillSubs);
     var age = $('rt-age');
-    if (age) age.addEventListener('input', guardianCheck);
+    if (age) age.addEventListener('input', function () { if (!settingAge) ageAuto = false; guardianCheck(); });
+    /* تاريخ الميلاد: فحص فوري مع كل كتابة أو اختيار */
+    ['rt-birth-d', 'rt-birth-m', 'rt-birth-y'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', birthUI);
+      el.addEventListener('change', birthUI);
+      el.addEventListener('blur', birthUI);
+    });
 
     var form = $('rt-form');
     form.addEventListener('submit', function (ev) { ev.preventDefault(); });
