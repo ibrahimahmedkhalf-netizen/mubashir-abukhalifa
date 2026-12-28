@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://ibrahimahmedkhalf-netizen.github.io https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; media-src 'self'; frame-src https://www.facebook.com https://web.facebook.com https://www.youtube-nocookie.com; connect-src 'self' https://mb-count.mubashir-abukhalifa.workers.dev https://api.github.com https://api.open-meteo.com https://generativelanguage.googleapis.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://abacus.jasoncameron.dev; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1B57"><link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20261226">
 <title>بحث | مباشر من أبوخليفة</title>
@@ -37,7 +39,8 @@
 function doSearch(){const q=(document.getElementById('sq').value||'').trim();const box=document.getElementById('results');
 if(!q){box.innerHTML='';return;}
 const r=IDX.filter(x=>x.t.includes(q)||(x.k||'').includes(q)).slice(0,40);
-box.innerHTML=r.length?r.map(x=>`<a class="card res" href="${x.u}"><b>${x.t}</b><span>${x.k||''}</span></a>`).join(''):'<p class="muted">مفيش نتائج.</p>';}
+function esc2(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+box.innerHTML=r.length?r.map(x=>`<a class="card res" href="${esc2(x.u)}"><b>${esc2(x.t)}</b><span>${esc2(x.k||'')}</span></a>`).join(''):'<p class="muted">مفيش نتائج.</p>';}
 document.getElementById('sq').addEventListener('input',doSearch);
 /* المؤشر بيتكمّل من بيانات المنصة نفسها (news.json + directory.json) بدل ما يفضل ثابت،
    فأي خبر أو نشاط جديد بيدخل البحث أوتوماتيك. لو التحميل فشل، المؤشر الثابت بيشتغل عادي. */
