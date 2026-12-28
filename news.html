@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://ibrahimahmedkhalf-netizen.github.io https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; media-src 'self'; frame-src https://www.facebook.com https://web.facebook.com https://www.youtube-nocookie.com; connect-src 'self' https://mb-count.mubashir-abukhalifa.workers.dev https://api.github.com https://api.open-meteo.com https://generativelanguage.googleapis.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://abacus.jasoncameron.dev; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://ibrahimahmedkhalf-netizen.github.io https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; media-src 'self'; frame-src https://www.facebook.com https://web.facebook.com https://www.youtube-nocookie.com; connect-src 'self' https://mb-count.mubashir-abukhalifa.workers.dev https://mb-push.mubashir-abukhalifa.workers.dev https://api.github.com https://api.open-meteo.com https://generativelanguage.googleapis.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://abacus.jasoncameron.dev; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1B57"><link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=20261226">
@@ -22,6 +22,7 @@ html[data-theme="light"] .nc-fallback img{border-color:rgba(138,106,22,.45)}
 <link rel="stylesheet" href="assets/css/font-cairo-20261226.css?v=20261226">
 <link rel="stylesheet" href="assets/css/typography-cairo-20261226.css?v=20261226">
 <link rel="canonical" href="https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/news.html">
+<link rel="stylesheet" href="assets/css/notify-20261228.css?v=20261228">
 </head>
 <body>
 <header><div class="wrap hd">
@@ -225,7 +226,21 @@ html[data-theme="light"] .nc-fallback img{border-color:rgba(138,106,22,.45)}
       <div class="nc-body"><span class="nc-cat">أخبار</span>
       <h3>🔥 أبوخليفة كلها في تليفونك… تخيل! 📱</h3><p>الأخبار، الخدمات، الإعلانات، دليل الأنشطة، أرقام الطوارئ، والمساعد الذكي… كل ده بقى أقرب ليك من أي وقت فات!
 
-🚀…</p></div></a></div></section></main>
+🚀…</p></div></a></div></section>
+<section class="wrap mb-notify" id="mb-notify" hidden>
+  <div class="nb-in">
+    <div class="nb-tx"><b>خلّي الجديد يوصلك</b><span id="mb-notify-sub">فعّل الإشعارات مرة واحدة، ويوصلك كل جديد على المنصة.</span></div>
+    <button class="nb-btn" id="mb-notify-btn" type="button">فعّل الإشعارات</button>
+  </div>
+  <div class="nb-hint" id="mb-notify-hint" hidden></div>
+</section>
+<div class="wrap mb-notify">
+  <a class="nb-in nb-wa" href="https://whatsapp.com/channel/0029VbCQTl7ATRSfFS1Gbl0i" target="_blank" rel="noopener">
+    <span class="nb-tx"><b>قناة الواتساب: كل خبر أول ما ينزل</b><span>انضم للقناة، ويوصلك الجديد على واتساب على طول.</span></span>
+    <span class="nb-btn">انضم للقناة</span>
+  </a>
+</div>
+</main>
 <footer><div class="wrap fgrid">
   <div><h4>مباشر من أبوخليفة</h4><p>دليلك الشامل. أبوخليفه - القنطرة غرب - المناطق المجاورة — المنصة الإخبارية والخدمية والتجارية الأولى لخدمة أهالي مدينة أبو خليفة.</p><p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg> 01006792727 · ✉️ Ibrahim.ahmed.khalf@gmail.com</p></div>
   <div><h4>أقسام المنصة</h4><ul><li><a href="news.html">الأخبار</a></li><li><a href="directory.html">دليلك</a></li><li><a href="gallery.html">صور المدينة</a></li><li><a href="economy.html">الذهب والدولار</a></li><li><a href="weather.html">حالة الطقس</a></li></ul></div>
@@ -250,4 +265,5 @@ html[data-theme="light"] .nc-fallback img{border-color:rgba(138,106,22,.45)}
   if(more) more.textContent=ar(shown)+' خبر';
 })();
 </script>
+<script src="assets/js/notify.js?v=20261228" defer></script>
 </body></html>
