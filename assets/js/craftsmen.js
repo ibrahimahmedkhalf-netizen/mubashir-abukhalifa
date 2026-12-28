@@ -6,7 +6,7 @@
   'use strict';
 
   var S = { gid: null, idx: null, q: '', demo: false };
-  var C = null, D = null, ENTRIES = [], ADMIN = '01287796297';
+  var C = null, D = null, ENTRIES = [], ADMIN = '01006792727';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -278,7 +278,7 @@
       C = res[0] || { groups: [] };
       D = res[1] || { entries: [] };
       var settings = (res[2] && res[2].settings) || {};
-      if (settings.phone1) ADMIN = settings.phone1;
+      ADMIN = settings.waLink || settings.phone1 || ADMIN;
       ENTRIES = (D.entries || []).filter(inSection);
       if (S.demo && res[3] && res[3].entries) ENTRIES = ENTRIES.concat(res[3].entries);
       fillSelects();

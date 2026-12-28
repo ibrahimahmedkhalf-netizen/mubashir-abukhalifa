@@ -30,7 +30,7 @@
       fetch('data/data.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          var p = d && d.settings && d.settings.phone1;
+          var p = d && d.settings && (d.settings.waLink || d.settings.phone1);
           if (intl(p)) { admin = intl(p); refresh(); }
         })
         .catch(function () { });

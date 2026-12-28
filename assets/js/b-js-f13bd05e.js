@@ -221,7 +221,7 @@ window.MB = {
   }
 
   function reportHref(e) {
-    const admin = String((S.settings && S.settings.phone1) || '01287796297').replace(/\D/g, '');
+    const admin = String((S.settings && S.settings.phone1) || '01006792727').replace(/\D/g, '');
     const txt = 'بلاغ عن بيانات في مباشر من أبوخليفة\n' + 'النشاط: ' + (e.name || '') + '\nالكود: ' + (e.id || '') + '\nاللي محتاج تصحيح: ';
     return 'https://wa.me/' + intl(admin) + '?text=' + encodeURIComponent(txt);
   }
@@ -625,7 +625,7 @@ window.MB = {
   const PROMO = {
     href: 'https://wa.me/201287796297',
     img: 'assets/img/ads/pattern-ibrahim.webp',
-    alt: 'إعلان: المهندس إبراهيم خلف لتصميم الباترون بالكمبيوتر باستخدام برنامج GERBER AccuMark — واتساب 01287796297'
+    alt: 'إعلان: المهندس إبراهيم خلف لتصميم الباترون بالكمبيوتر باستخدام برنامج GERBER AccuMark — واتساب 01006792727'
   };
   const MQ_WINDOW = 6, MQ_STEP = 3, MQ_EVERY = 16000;
   let mqTimer = null, mqOff = 0, mqAds = [];
@@ -635,7 +635,7 @@ window.MB = {
       '<span class="ad-thumb"><img src="' + PROMO.img + '" alt="' + esc(PROMO.alt) + '" loading="lazy" decoding="async"></span>' +
       '<b class="ad-name">المهندس إبراهيم خلف</b>' +
       '<span class="ad-tag">تصميم باترون بالكمبيوتر</span>' +
-      '<span class="ad-meta">GERBER AccuMark · واتساب 01287796297</span>' +
+      '<span class="ad-meta">GERBER AccuMark · واتساب 01006792727</span>' +
       '</a>';
   }
 
@@ -838,7 +838,7 @@ window.MB = {
 
   /* رسالة التسجيل بتروح على واتساب إبراهيم برقمه الدولي (مصر 20) */
   function waUrl(msg) {
-    const owner = String((S.settings && S.settings.phone1) || '01287796297').replace(/\D/g, '');
+    const owner = String((S.settings && S.settings.phone1) || '01006792727').replace(/\D/g, '');
     return 'https://wa.me/' + intl(owner) + '?text=' + encodeURIComponent(msg);
   }
 

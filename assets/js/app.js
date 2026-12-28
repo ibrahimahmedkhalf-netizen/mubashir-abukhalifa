@@ -161,7 +161,7 @@
       .filter((a) => !a.expires || String(a.expires) >= today);
     const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     if (!ads.length) {
-      const num = String((s && s.phone1) || '').replace(/\D/g, '');
+      const num = String((s && (s.waLink || s.phone1)) || '').replace(/\D/g, '');
       const wa = num ? 'https://wa.me/' + (num.indexOf('0') === 0 ? '2' + num : num) + '?text=' + encodeURIComponent('عايز أعلن في مباشر من أبوخليفة') : '#';
       box.innerHTML = '<div class="ad-empty"><p>المساحة دي للإعلانات. لو عندك محل أو نشاط وعايز إعلانك يظهر هنا، كلمنا.</p>' +
         '<a class="btn yellow" href="' + wa + '" target="_blank" rel="noopener">أعلن معانا</a></div>';

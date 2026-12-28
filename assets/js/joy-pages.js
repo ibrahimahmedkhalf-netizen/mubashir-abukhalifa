@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var state = { data: null, promise: null, admin: '01287796297' };
+  var state = { data: null, promise: null, admin: '01006792727' };
 
   /* 17 قسم رئيسي فوق الـ30 قسم الحاليين. مفيش قسم بيتغير اسمه ولا نشاط بيتنقل. */
   var SECTIONS = [
@@ -52,7 +52,7 @@
       var d = res[0] || {};
       d.categories = d.categories || []; d.entries = (d.entries || []).filter(function (e) { return !e.hidden; }); d.subs = d.subs || {}; d.hotlines = d.hotlines || [];
       var st = (res[1] && res[1].settings) || {};
-      if (st.phone1) state.admin = digits(st.phone1) || state.admin;
+      if (st.waLink || st.phone1) state.admin = digits(st.waLink || st.phone1) || state.admin;
       d.settings = st;
       state.data = d;
       return d;

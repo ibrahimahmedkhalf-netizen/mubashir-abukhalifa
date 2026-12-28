@@ -5,7 +5,7 @@
   'use strict';
 
   var S = { tab: 'all', craft: 'all', area: 'all', q: '', demo: false };
-  var D = null, C = null, ENTRIES = [], ADMIN = '01287796297';
+  var D = null, C = null, ENTRIES = [], ADMIN = '01006792727';
 
   var AREAS = [
     { id: 'all', label: 'كل المنطقة' },
@@ -322,7 +322,7 @@
       D = res[0] || { entries: [] };
       C = res[1] || { groups: [] };
       var settings = (res[2] && res[2].settings) || {};
-      if (settings.phone1) ADMIN = settings.phone1;
+      ADMIN = settings.waLink || settings.phone1 || ADMIN;
       ENTRIES = (D.entries || []).filter(inSection);
       var demo = res[3];
       if (S.demo && demo && demo.entries) ENTRIES = ENTRIES.concat(demo.entries);

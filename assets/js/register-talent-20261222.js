@@ -88,7 +88,7 @@
       fetch('data/data.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          var p = d && d.settings && d.settings.phone1;
+          var p = d && d.settings && (d.settings.waLink || d.settings.phone1);
           var n = digits(p);
           if (n) { if (n.indexOf('00') === 0) n = n.slice(2); if (n.charAt(0) === '0') n = '2' + n; ADMIN = n; }
         })
