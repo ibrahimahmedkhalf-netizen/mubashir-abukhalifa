@@ -1,23 +1,48 @@
 /* pwa-install.js — زرار «حمّل التطبيق» = تثبيت المنصة على الشاشة الرئيسية (PWA)
-   أندرويد/كروم: نافذة التثبيت الرسمية. آيفون/سفاري: تعليمات قصيرة.
-   جوه واتساب/فيسبوك: بانر «افتح في كروم» + زرار «انسخ اللينك».
-   الزرار ما بينقلش الزائر لأي صفحة: بيفتح نافذة التثبيت، أو بيوضّح في سطر واحد. */
+   الزرار مضمون في كل الحالات ومابيسيبش الزائر في زرار ميت:
+   1) beforeinstallprompt متاح  → نافذة التثبيت الرسمية.
+   2) مش متاح (متصفح مش داعم / الحدث مش وصل / اتثبت قبل كده) → صفحة التثبيت بالخطوات على طول.
+   3) التطبيق متثبت بالفعل → الزرار بيبقى «افتح التطبيق».
+   4) جوه واتساب/فيسبوك → بانر «افتح في كروم» + زرار «انسخ اللينك».
+   أي عنصر عليه id="btn-install-app" أو data-install بيشتغل بنفس السلوك. */
 (function () {
   'use strict';
-  var PAGE = 'https://is.gd/abokhalifa';
+  var INSTALL_PAGE = 'install.html';
   var ua = navigator.userAgent || '';
   var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /android/i.test(ua);
   /* متصفحات جوه التطبيقات (واتساب/فيسبوك/إنستجرام) مبتسمحش بالتثبيت خالص */
   var isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|MicroMessenger|Twitter/i.test(ua);
   var deferred = null;
   var timer = null;
+  var installed = false;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function onInstallPage() { return /install\.html/.test(location.pathname); }
+
+  installed = isStandalone();
+
+  function pickDeferred() {
+    if (window.__mbBIP) deferred = window.__mbBIP;
+    return deferred;
+  }
+  pickDeferred();
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
+    window.__mbBIP = e;
   });
+  window.addEventListener('mb-bip', pickDeferred);
   window.addEventListener('appinstalled', function () {
     deferred = null;
+    window.__mbBIP = null;
+    installed = true;
+    sync();
     toast('تمام، المنصة اتثبتت. هتلاقي أيقونتها على الشاشة الرئيسية ✅');
   });
 
@@ -58,6 +83,7 @@
   }
 
   function copyLink() {
+    var PAGE = 'https://is.gd/abokhalifa';
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(PAGE).then(function () { toast('تم نسخ اللينك ✅ افتحه في <b>كروم</b> أو <b>سفاري</b> والصقه في شريط العنوان.'); },
@@ -71,7 +97,6 @@
   /* أندرويد: intent بيفتح اللينك في كروم على طول من جوه واتساب/فيسبوك */
   var CHROME_INTENT = 'intent://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/install.html' +
     '#Intent;scheme=https;package=com.android.chrome;end';
-  var isAndroid = /android/i.test(ua);
 
   function inAppBanner() {
     var act = isAndroid
@@ -83,43 +108,90 @@
       'افتحه في <b>' + br + '</b> وبعدها دوس «تثبيت التطبيق».' + act);
   }
 
-  function showManual() {
-    banner('افتح اللينك في <b>كروم</b> أو <b>سفاري</b> وثبّت من قائمة المتصفح.' +
-      '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
-  }
-
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('#pwa-chrome') : null;
     if (!a) return;
     /* لو intent مشتغلش (مفيش كروم) ما نسيبهوش في صفحة بيضا */
-    setTimeout(function () { showManual(); }, 1500);
+    setTimeout(function () {
+      banner('افتح اللينك في <b>كروم</b> وثبّت من قائمة المتصفح.' +
+        '<br><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a>');
+    }, 1500);
   });
 
-  var btn = document.getElementById('btn-install-app');
-  if (btn) {
-    btn.addEventListener('click', function (ev) {
-      /* الزرار ما بينقلش الزائر لأي صفحة — بيفتح نافذة التثبيت أو بيوضّح في سطر */
-      ev.preventDefault();
-      if (isInApp) { inAppBanner(); return; }
-      if (deferred) {
-        var d = deferred;
-        deferred = null;
-        try {
-          d.prompt();
-          d.userChoice.then(function () {}, function () { showManual(); });
-        } catch (err) { showManual(); }
-        return;
+  /* الزرار: «حمّل التطبيق» / «افتح التطبيق» */
+  function sync() {
+    var btns = document.querySelectorAll('#btn-install-app,[data-install]');
+    for (var i = 0; i < btns.length; i++) {
+      var el = btns[i];
+      if (installed) {
+        el.textContent = 'افتح التطبيق';
+        el.setAttribute('aria-label', 'افتح التطبيق');
       }
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-        toast('المنصة متثبتة عندك بالفعل ✅');
-        return;
+    }
+  }
+
+  function openApp() {
+    if (isStandalone()) { location.href = 'index.html'; return; }
+    toast('المنصة متثبتة على جهازك ✅<br>افتحها من أيقونتها على الشاشة الرئيسية.');
+  }
+
+  function steps() {
+    var el = document.getElementById('inst-steps');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('اتبع الخطوات دي بالترتيب ⬇︎');
+  }
+
+  function goInstallPage() { location.href = INSTALL_PAGE; }
+
+  function fallback() {
+    if (onInstallPage()) steps();
+    else goInstallPage();
+  }
+
+  function promptFlow() {
+    var d = deferred;
+    deferred = null;
+    window.__mbBIP = null;
+    try {
+      d.prompt();
+      var choice = d.userChoice;
+      if (choice && choice.then) {
+        choice.then(function (res) {
+          if (res && res.outcome === 'accepted') {
+            installed = true;
+            sync();
+          } else if (onInstallPage()) {
+            steps();
+          } else {
+            toast('لو نافذة التثبيت مش ظهرت: <a href="' + INSTALL_PAGE + '" style="color:#f6c53c;font-weight:800">الخطوات بالتفصيل</a>');
+          }
+        }, function () { fallback(); });
       }
-      if (isIOS) {
-        toast('من زرار المشاركة <b>⬆︎</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b>');
-        return;
-      }
-      showManual();
-    });
+    } catch (err) { fallback(); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('#btn-install-app,[data-install]') : null;
+    if (!el) return;
+    e.preventDefault();
+    pickDeferred();
+    if (isInApp) { inAppBanner(); return; }
+    if (installed) { openApp(); return; }
+    if (deferred && deferred.prompt) { promptFlow(); return; }
+    fallback();
+  });
+
+  /* لو التطبيق متثبت بالفعل — الزرار يبان «افتح التطبيق» من أول ما الصفحة تفتح */
+  if (installed) sync();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+  else sync();
+
+  if (navigator.getInstalledRelatedApps) {
+    try {
+      navigator.getInstalledRelatedApps().then(function (apps) {
+        if (apps && apps.length) { installed = true; sync(); }
+      }, function () {});
+    } catch (e) {}
   }
 
   /* سطر آيفون القصير تحت الزرار — آيفون بس */
