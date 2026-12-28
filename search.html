@@ -40,7 +40,8 @@ function doSearch(){const q=(document.getElementById('sq').value||'').trim();con
 if(!q){box.innerHTML='';return;}
 const r=IDX.filter(x=>x.t.includes(q)||(x.k||'').includes(q)).slice(0,40);
 function esc2(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-box.innerHTML=r.length?r.map(x=>`<a class="card res" href="${esc2(x.u)}"><b>${esc2(x.t)}</b><span>${esc2(x.k||'')}</span></a>`).join(''):'<p class="muted">مفيش نتائج.</p>';}
+function safeUrl(u){u=String(u==null?'':u).trim();return /^(https?:\/\/|\/|\.\/|[\w-]+\.html$|[\w-]+\/)/i.test(u)?u:'#';}
+box.innerHTML=r.length?r.map(x=>`<a class="card res" href="${esc2(safeUrl(x.u))}"><b>${esc2(x.t)}</b><span>${esc2(x.k||'')}</span></a>`).join(''):'<p class="muted">مفيش نتائج.</p>';}
 document.getElementById('sq').addEventListener('input',doSearch);
 /* المؤشر بيتكمّل من بيانات المنصة نفسها (news.json + directory.json) بدل ما يفضل ثابت،
    فأي خبر أو نشاط جديد بيدخل البحث أوتوماتيك. لو التحميل فشل، المؤشر الثابت بيشتغل عادي. */
