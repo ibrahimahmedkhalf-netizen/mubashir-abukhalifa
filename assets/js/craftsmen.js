@@ -6,7 +6,7 @@
   'use strict';
 
   var S = { gid: null, idx: null, q: '', demo: false };
-  var C = null, D = null, ENTRIES = [], ADMIN = '01006792727';
+  var C = null, D = null, ENTRIES = [], ADMIN = '01287796297';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

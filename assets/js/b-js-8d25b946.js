@@ -229,7 +229,7 @@
 (function () {
   'use strict';
 
-  var state = { data: null, promise: null, admin: '01006792727' };
+  var state = { data: null, promise: null, admin: '01287796297' };
 
   /* 17 قسم رئيسي فوق الـ30 قسم الحاليين. مفيش قسم بيتغير اسمه ولا نشاط بيتنقل. */
   var SECTIONS = [

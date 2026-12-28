@@ -121,7 +121,7 @@ document.addEventListener('click', function (ev) {
       return '<article class="card plan"><h3>' + esc(p.name) + '</h3>' +
         '<div class="plan-price">' + esc(p.price) + ' <small>/ ' + esc(p.unit) + '</small></div>' +
         '<ul class="plan-feats">' + feats + '</ul>' +
-        '<a class="btn btn-ghost" href="https://wa.me/201006792727?text=' + encodeURIComponent('استفسار عن ' + (p.name || '')) + '" target="_blank" rel="noopener">استفسر على واتساب</a></article>';
+        '<a class="btn btn-ghost" href="https://wa.me/201287796297?text=' + encodeURIComponent('استفسار عن ' + (p.name || '')) + '" target="_blank" rel="noopener">استفسر على واتساب</a></article>';
     }).join('');
   });
 

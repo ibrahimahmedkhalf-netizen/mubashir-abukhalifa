@@ -7,7 +7,7 @@
   'use strict';
 
   var DATA_URL = 'data/talents.json';
-  var ADMIN_FALLBACK = '201006792727';
+  var ADMIN_FALLBACK = '201287796297';
   var NL = String.fromCharCode(10);
   var DIAC = new RegExp('[' + String.fromCharCode(0x064B) + '-' + String.fromCharCode(0x065F) + String.fromCharCode(0x0670) + ']', 'g');
   var SPACES = new RegExp('[ ' + String.fromCharCode(9, 10, 13) + ']+', 'g');

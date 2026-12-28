@@ -1702,7 +1702,7 @@
 (function () {
   'use strict';
 
-  var ADMIN_FALLBACK = '201006792727';
+  var ADMIN_FALLBACK = '201287796297';
   var admin = ADMIN_FALLBACK;
 
   /* أسماء المهن الاحتياطية لو ملف الحرفيين مفتحش */
