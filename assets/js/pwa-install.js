@@ -11,8 +11,22 @@
   var ua = navigator.userAgent || '';
   var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   var isAndroid = /android/i.test(ua);
-  /* متصفحات جوه التطبيقات (واتساب/فيسبوك/إنستجرام) مبتسمحش بالتثبيت خالص */
-  var isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|MicroMessenger|Twitter/i.test(ua);
+  /* متصفحات جوه التطبيقات (واتساب/فيسبوك/إنستجرام/ماسنجر) مبتسمحش بالتثبيت خالص.
+     كمان أي WebView (علامة "; wv" في الـUA) بيتعامل كمتصفح داخلي: التثبيت مش بيشتغل فيه. */
+  function appName() {
+    if (/FBAN\/Messenger|MessengerForiOS|\bMESSENGER\b/i.test(ua)) return 'ماسنجر';
+    if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'فيسبوك';
+    if (/Instagram/i.test(ua)) return 'إنستجرام';
+    if (/WhatsApp/i.test(ua)) return 'واتساب';
+    if (/Line\//i.test(ua)) return 'لاين';
+    if (/MicroMessenger/i.test(ua)) return 'وي تشات';
+    if (/Twitter/i.test(ua)) return 'تويتر';
+    if (/TikTok|BytedanceWebview/i.test(ua)) return 'تيك توك';
+    if (/\bwv\b/i.test(ua)) return 'تطبيق تاني';
+    return null;
+  }
+  var inAppName = appName();
+  var isInApp = inAppName !== null;
   var deferred = null;
   var timer = null;
   var installed = false;
@@ -104,7 +118,7 @@
         '<div style="margin-top:8px"><a href="#" id="pwa-copy" style="color:#9fb0d0;font-weight:800;font-size:.85rem;text-decoration:none">أو انسخ اللينك</a></div>'
       : '<div style="margin-top:8px"><a href="#" id="pwa-copy" style="color:#f6c53c;font-weight:800">انسخ اللينك</a> والصقه في <b>سفاري</b></div>';
     var br = isIOS ? 'سفاري' : 'كروم';
-    banner('إنت فاتح اللينك جوه <b>واتساب</b> — التثبيت مش بيشتغل هنا.<br>' +
+    banner('إنت فاتح اللينك جوه <b>' + inAppName + '</b> — التثبيت مش بيشتغل هنا.<br>' +
       'افتحه في <b>' + br + '</b> وبعدها دوس «تثبيت التطبيق».' + act);
   }
 
@@ -170,6 +184,25 @@
     } catch (err) { fallback(); }
   }
 
+  /* بانر «ثبّت المنصة» للمتصفحات الحقيقية (كروم/سامسونج/سفاري).
+     ما بيقولش «افتح في كروم» أبداً، وما بيظهرش لو التطبيق متثبت، وبيظهر مرة واحدة في الجلسة. */
+  function installBanner() {
+    if (isStandalone() || isInApp) return;
+    try { if (sessionStorage.getItem('mb-install-banner') === '1') return; sessionStorage.setItem('mb-install-banner', '1'); } catch (e) {}
+    var html = 'ثبّت <b>مباشر من أبوخليفة</b> على شاشتك — تفتحها في ثانية من غير ما تكتب اللينك.' +
+      '<div style="margin-top:8px"><a href="#" id="pwa-install-cta" style="display:inline-block;background:#f6c53c;color:#0a1e47;font-weight:900;padding:9px 16px;border-radius:10px;text-decoration:none">تثبيت المنصة</a></div>';
+    banner(html);
+    var cta = document.getElementById('pwa-install-cta');
+    if (cta) cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      var el = document.getElementById('pwa-toast');
+      if (el) el.hidden = true;
+      pickDeferred();
+      if (deferred && deferred.prompt) { promptFlow(); return; }
+      fallback();
+    });
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('#btn-install-app,[data-install]') : null;
     if (!el) return;
@@ -198,9 +231,13 @@
   var iosNote = document.getElementById('ios-note');
   if (iosNote && isIOS) iosNote.hidden = false;
 
-  /* جوه واتساب/فيسبوك: البانر يبان من أول ما الصفحة تفتح */
-  if (isInApp) {
-    if (document.body) inAppBanner();
-    else document.addEventListener('DOMContentLoaded', inAppBanner);
+  /* جوه واتساب/فيسبوك/إنستجرام: بانر «افتح في كروم» من أول ما الصفحة تفتح.
+     في متصفح حقيقي: بانر «ثبّت المنصة» بس. ولو التطبيق متثبت: مفيش أي بانر. */
+  function autoBanner() {
+    if (isStandalone()) return;
+    if (isInApp) { inAppBanner(); return; }
+    setTimeout(installBanner, 1200);
   }
+  if (document.body) autoBanner();
+  else document.addEventListener('DOMContentLoaded', autoBanner);
 })();
