@@ -130,6 +130,18 @@ check('sitemap.xml: ملفات موجودة، صفحات الأنشطة كلها
   const miss = projects.filter((f) => locs.indexOf(base + 'project/' + f) < 0);
   assert(!miss.length, miss.length + ' صفحة نشاط مش في الـsitemap: ' + miss.slice(0, 3).join(', '));
 });
+check('أرقام الواتساب كلها على الرقم الجديد (والظاهر في النص زي ما هو)', () => {
+  /* قاعدة إبراهيم (١٩ ديسمبر، مؤكدة مرتين): الرقم الظاهر في النصوص يفضل 01006792727،
+     وكل لينكات wa.me على 01287796297. الفحص ده يمنع أي لينك واتساب يرجع للرقم القديم. */
+  const files = ['index.html', 'contact.html', 'about.html', 'advertise.html', 'register.html', 'install.html', 'complaints.html', 'remove.html', 'edit.html', 'directory.html', 'jobs.html', 'talents.html'];
+  const wrong = [];
+  for (const f of files) {
+    const html = read(f);
+    for (const m of html.matchAll(/wa\.me\/(\d{10,15})/g)) if (m[1] !== '201287796297') wrong.push(f + ': ' + m[1]);
+  }
+  assert(!wrong.length, 'لينكات واتساب مش على الرقم الجديد: ' + wrong.slice(0, 4).join(' | '));
+  assert(read('contact.html').indexOf('01006792727') >= 0, 'الرقم الظاهر اختفى من صفحة «اتصل بنا»');
+});
 check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
   const html = read('news.html');
   const label = (html.match(/<span class="more">\s*([0-9٠-٩]+)\s*خبر/) || [])[1];
