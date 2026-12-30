@@ -142,6 +142,13 @@ check('أرقام الواتساب كلها على الرقم الجديد (وا
   assert(!wrong.length, 'لينكات واتساب مش على الرقم الجديد: ' + wrong.slice(0, 4).join(' | '));
   assert(read('contact.html').indexOf('01006792727') >= 0, 'الرقم الظاهر اختفى من صفحة «اتصل بنا»');
 });
+check('كل صفحات الأخبار (news-*.html) موجودة في الـsitemap', () => {
+  const base = 'https://ibrahimahmedkhalf-netizen.github.io/mubashir-abukhalifa/';
+  const locs = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  const pages = readdirSync(R('.'), { withFileTypes: true }).filter((d) => d.isFile() && /^news-.*\.html$/.test(d.name) && d.name !== 'news-review.html').map((d) => d.name);
+  const miss = pages.filter((p) => !locs.has(base + p));
+  assert(!miss.length, miss.length + ' صفحة خبر مش في الـsitemap: ' + miss.slice(0, 3).join(', '));
+});
 check('عداد الأخبار في news.html مطابق لعدد الكروت', () => {
   const html = read('news.html');
   const label = (html.match(/<span class="more">\s*([0-9٠-٩]+)\s*خبر/) || [])[1];
