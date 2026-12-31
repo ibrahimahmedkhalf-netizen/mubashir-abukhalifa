@@ -64,7 +64,7 @@
 
   /* ---------- الصوت: فرقعة الشماريخ + جينجل قصير، متولّد بالكود (مفيش أي ملف صوت) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext;
-  var actx = null, master = null, audioOn = false, pendingSound = false, muted = false, lastUnlock = 0;
+  var actx = null, master = null, audioOn = false, pendingSound = false, muted = false, lastUnlock = 0, unlockTried = false;
   try { muted = localStorage.getItem('mb_ny2027_sound') === 'off'; } catch (e) {}
 
   function audioInit() {
@@ -73,7 +73,15 @@
       actx = new AC();
       master = actx.createGain();
       master.gain.value = 0.0001;
-      master.connect(actx.destination);
+      /* ليمتر بسيط: بيمنع التشويش (clipping) لو الصوت علي */
+      var lim = actx.createDynamicsCompressor();
+      lim.threshold.value = -10;
+      lim.knee.value = 6;
+      lim.ratio.value = 20;
+      lim.attack.value = 0.003;
+      lim.release.value = 0.25;
+      master.connect(lim);
+      lim.connect(actx.destination);
     } catch (e) { actx = null; }
     return actx;
   }
@@ -106,15 +114,15 @@
   function jingle() {
     if (!actx) return;
     var t = actx.currentTime + 0.04;
-    note(523.25, t, 0.34, 'triangle', 0.15);
-    note(659.25, t + 0.16, 0.34, 'triangle', 0.15);
-    note(783.99, t + 0.32, 0.40, 'triangle', 0.15);
-    note(1046.50, t + 0.50, 0.90, 'triangle', 0.19);
-    note(523.25, t, 1.35, 'sine', 0.07);
-    note(261.63, t, 1.60, 'sine', 0.09);
-    note(1318.51, t + 0.92, 0.45, 'sine', 0.05);
-    note(1567.98, t + 1.14, 0.45, 'sine', 0.05);
-    note(2093.00, t + 1.36, 0.55, 'sine', 0.045);
+    note(523.25, t, 0.34, 'triangle', 0.30);
+    note(659.25, t + 0.16, 0.34, 'triangle', 0.30);
+    note(783.99, t + 0.32, 0.40, 'triangle', 0.30);
+    note(1046.50, t + 0.50, 0.90, 'triangle', 0.38);
+    note(523.25, t, 1.35, 'sine', 0.14);
+    note(261.63, t, 1.60, 'sine', 0.18);
+    note(1318.51, t + 0.92, 0.45, 'sine', 0.10);
+    note(1567.98, t + 1.14, 0.45, 'sine', 0.10);
+    note(2093.00, t + 1.36, 0.55, 'sine', 0.09);
   }
 
   /* طخّ الشمروخ: نبضة ضوضاء + دفعة واطية */
@@ -133,14 +141,14 @@
       var src = actx.createBufferSource(); src.buffer = buf;
       var bp = actx.createBiquadFilter(); bp.type = 'bandpass';
       bp.frequency.value = big ? 950 : 1500; bp.Q.value = 0.7;
-      var g = actx.createGain(); g.gain.value = big ? 0.8 : 0.5;
+      var g = actx.createGain(); g.gain.value = big ? 1.5 : 0.95;
       src.connect(bp); bp.connect(g); g.connect(master);
       src.start(t);
       var o = actx.createOscillator(); o.type = 'sine';
       o.frequency.setValueAtTime(big ? 120 : 160, t);
       o.frequency.exponentialRampToValueAtTime(48, t + 0.2);
       var og = actx.createGain();
-      og.gain.setValueAtTime(big ? 0.5 : 0.3, t);
+      og.gain.setValueAtTime(big ? 0.95 : 0.6, t);
       og.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
       o.connect(og); og.connect(master);
       o.start(t); o.stop(t + 0.34);
@@ -154,15 +162,18 @@
     var go = function () {
       if (audioOn || muted) return;
       audioOn = true; pendingSound = false;
-      fadeMaster(0.42, 0.35);
+      fadeMaster(0.9, 0.35);
       jingle();
     };
     if (actx.state === 'suspended') {
+      /* بنعلّم إن الصوت مستني لمسة قبل ما نجرب، عشان لو الوعد ما اتحلّش خالص
+         أول لمسة تفضل «تفتح الصوت» مش «تقفل الشاشة». */
+      pendingSound = true;
       try {
         actx.resume().then(function () {
-          if (actx && actx.state === 'running') go(); else pendingSound = true;
-        }, function () { pendingSound = true; });
-      } catch (e) { pendingSound = true; }
+          if (actx && actx.state === 'running') go();
+        }, function () {});
+      } catch (e) {}
     } else { go(); }
   }
 
@@ -330,8 +341,8 @@
       var tg = e.target;
       if (tg && tg.closest && (tg.closest('.ny27-close') || tg.closest('.ny27-mute'))) return;
       /* لو المتصفح منع الصوت التلقائي: أول لمسة بتفتح الصوت بدل ما تقفل الشاشة */
-      if (pendingSound && !closed) { lastUnlock = Date.now(); startSound(); return; }
-      if (Date.now() - lastUnlock < 700) return;
+      if (pendingSound && !unlockTried && !closed) { unlockTried = true; lastUnlock = Date.now(); startSound(); return; }
+      if (Date.now() - lastUnlock < 300) return;
       close();
     }, { passive: true });
   });
@@ -351,7 +362,7 @@
       muted = !muted;
       try { localStorage.setItem('mb_ny2027_sound', muted ? 'off' : 'on'); } catch (e2) {}
       if (muted) { fadeMaster(0.0001, 0.12); }
-      else { startSound(); if (audioOn) fadeMaster(0.42, 0.2); }
+      else { startSound(); if (audioOn) fadeMaster(0.9, 0.2); }
       syncMute();
     });
   }
