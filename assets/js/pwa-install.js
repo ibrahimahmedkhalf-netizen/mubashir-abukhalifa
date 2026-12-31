@@ -236,7 +236,18 @@
   function autoBanner() {
     if (isStandalone()) return;
     if (isInApp) { inAppBanner(); return; }
-    setTimeout(installBanner, 1200);
+    /* البانر بيتعلق تحت الشاشة، فمش بيظهر غير بعد ما الزائر يعدّي الهيرو،
+       عشان ما يغطّيش زرار «حمّل التطبيق» ولا يسرق اللمسة عليه. */
+    var shown = false;
+    function maybe() {
+      if (shown) return;
+      if ((window.pageYOffset || document.documentElement.scrollTop || 0) < 320) return;
+      shown = true;
+      window.removeEventListener('scroll', maybe);
+      installBanner();
+    }
+    window.addEventListener('scroll', maybe, { passive: true });
+    setTimeout(maybe, 2500);
   }
   if (document.body) autoBanner();
   else document.addEventListener('DOMContentLoaded', autoBanner);
