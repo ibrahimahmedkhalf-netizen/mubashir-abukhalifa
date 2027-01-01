@@ -375,6 +375,8 @@ if (!puppeteer || !existsSync(CHROME)) {
     if (home.acts < 10) bad('الرئيسية فيها شرايط أنشطة', 'ظهر ' + home.acts + ' كارت');
     else ok('الرئيسية فيها شرايط أنشطة (' + home.acts + ' كارت)');
 
+    /* شاشة تهنئة رأس السنة (لو ظاهرة) بتقفل بأي لمسة — بنشيلها قبل اختبار القائمة */
+    await p.evaluate(() => { const n = document.getElementById('ny27'); if (n && n.parentNode) n.parentNode.removeChild(n); });
     await p.click('#nav-toggle');
     await sleep(400);
     const nav = await p.evaluate(() => { const n = document.getElementById('mb-nav'); return { d: getComputedStyle(n).display, links: n.querySelectorAll('a').length }; });
