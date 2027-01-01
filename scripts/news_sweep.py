@@ -14,6 +14,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -33,6 +34,47 @@ def read_json(path, default):
 def write_json(path, obj):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
+
+
+NEWS_HTML = os.path.join(ROOT, 'news.html')
+CARD_RE = re.compile(r'<a class="news-card"\s[^>]*href="([^"]+)"[^>]*>.*?</a>', re.S)
+AR = '٠١٢٣٤٥٦٧٨٩'
+
+
+def ar(n):
+    return ''.join(AR[int(d)] if d.isdigit() else d for d in str(n))
+
+
+def card_id(href):
+    """news-<id>.html أو news/<id>.html → <id>"""
+    m = re.search(r'(?:^|/)(?:news-)?([^/]+?)\.html$', href)
+    return m.group(1) if m else None
+
+
+def sync_cards(keep_ids):
+    """يشيل من news.html أي كارت لخبر مش موجود في data/news.json،
+       ويحدّث رقم العدّاد المكتوب في الصفحة. بيرجع (عدد المشال، العدد النهائي)."""
+    if not os.path.exists(NEWS_HTML):
+        return (0, None)
+    with open(NEWS_HTML, encoding='utf-8') as f:
+        html = f.read()
+    removed = [0]
+
+    def repl(m):
+        cid = card_id(m.group(1))
+        if cid and cid not in keep_ids:
+            removed[0] += 1
+            return ''
+        return m.group(0)
+
+    html2 = CARD_RE.sub(repl, html)
+    left = len(CARD_RE.findall(html2))
+    html2 = re.sub(r'(<span class="more">\s*)[^<]*(</span>)',
+                   lambda m: m.group(1) + ar(left) + ' خبر ' + m.group(2), html2, count=1)
+    if html2 != html:
+        with open(NEWS_HTML, 'w', encoding='utf-8') as f:
+            f.write(html2)
+    return (removed[0], left)
 
 
 def parse_dt(value):
@@ -78,6 +120,12 @@ def main():
         print('  - %s | %s | %s' % (it.get('id'), it.get('published_at', '')[:10], reason))
 
     if not move:
+        if args.apply:
+            gone, left = sync_cards({x.get('id') for x in keep})
+            if gone:
+                print('مفيش أخبار للكنس، بس اتشال %d كارت قديم من news.html. الكروت الباقية: %d.'
+                      % (gone, left))
+                return 0
         print('مفيش حاجة محتاجة كنس.')
         return 0
     if not args.apply:
@@ -92,8 +140,11 @@ def main():
         archive['items'].append(rec)
     write_json(NEWS, keep)
     write_json(ARCHIVE, archive)
+    gone, left = sync_cards({x.get('id') for x in keep})
     print('اتنقل %d خبر للأرشيف. الباقي في التاب: %d. إجمالي الأرشيف: %d.'
           % (len(move), len(keep), len(archive['items'])))
+    if gone:
+        print('اتشال %d كارت من news.html. الكروت الباقية: %d.' % (gone, left))
     return 0
 
 
